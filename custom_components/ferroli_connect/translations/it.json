@@ -36,9 +36,9 @@
     "step": {
       "init": {
         "title": "Controllo di Sicurezza",
-        "description": "Il Controllo del Termostato consente di modificare la Temperatura Obiettivo dell'Ambiente. Separatamente, il Controllo delle Impostazioni della Caldaia consente di sovrascrivere le Impostazioni del Riscaldamento dell'Acqua Calda Sanitaria",
+        "description": "Il controllo del termostato consente di modificare la temperatura obiettivo e usare Heat/Off con i preset Riscaldamento, Programmazione e Vacanza. I codici 2 (Programmazione) e 3 (Vacanza) sono ipotesi non verificate: validarli su hardware reale prima dell'uso. Separatamente, il controllo caldaia consente di scrivere i setpoint di riscaldamento e acqua calda sanitaria.",
         "data": {
-          "confirm_control": "Ho Capito e Attivo il Controllo della Temperatura del Termostato",
+          "confirm_control": "Ho capito e attivo il controllo di temperatura, modalità e preset del termostato, inclusi quelli non verificati",
           "confirm_boiler_setpoints": "Ho Capito e Attivo il Controllo delle Impostazioni della Caldaia"
         }
       }
@@ -50,7 +50,18 @@
   },
   "entity": {
       "climate": {
-        "room_thermostat": {"name": "Termostato Ambiente"}
+        "room_thermostat": {
+          "name": "Termostato Ambiente",
+          "state_attributes": {
+            "preset_mode": {
+              "state": {
+                "heat": "Riscaldamento",
+                "vacation": "Vacanza",
+                "programming": "Programmazione"
+              }
+            }
+          }
+        }
       },
       "binary_sensor": {
         "heating_active": {"name": "Riscaldamento Attivo"}

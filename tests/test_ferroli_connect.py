@@ -69,16 +69,20 @@ def test_setup_failure_closes_runtime_and_delegates_reauth_to_home_assistant():
     asyncio.run(check(RuntimeError("setup failed"), RuntimeError))
 
 
-def test_climate_exposes_only_verified_thermostat_controls():
+def test_climate_exposes_gated_thermostat_modes_and_presets():
     climate = (ROOT / "climate.py").read_text()
     assert "_attr_available = False" in climate
     assert '_attr_translation_key = "room_thermostat"' in climate
     assert "control_thermostat" in climate
     assert "relay_command" not in climate
     assert "DHW" not in climate
-    assert "if mode in (1, 4)" in climate and 'elif mode == 0' in climate
+    assert "THERMOSTAT_MODE_PROGRAMMING" in climate
+    assert "THERMOSTAT_MODE_VACATION" in climate
+    assert '"heat": THERMOSTAT_MODE_MANUAL' in climate
+    assert '"vacation": THERMOSTAT_MODE_VACATION' in climate
+    assert '"programming": THERMOSTAT_MODE_PROGRAMMING' in climate
     assert "ClimateEntityFeature.TARGET_TEMPERATURE" in climate
-    assert "else ClimateEntityFeature(0)" in climate
+    assert "ClimateEntityFeature.PRESET_MODE" in climate
     assert "thermostat_mode_command" in climate
     assert "NotImplementedError" not in climate
     assert "thermostat_temperature_command" in climate

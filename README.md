@@ -29,7 +29,7 @@ The integration provides `climate`, `binary_sensor`, and `sensor` platforms. The
 
 | Entity | Platform | Behaviour |
 | --- | --- | --- |
-| Room thermostat | Climate | Reports room temperature, target and thermostat state. Verified Heat/Off mode and temperature-target controls are gated by the control-safety option. In automatic mode, target reporting is limited to an active saved override; scheduled bands are not decoded. |
+| Room thermostat | Climate | Reports room temperature, target and thermostat state. Heat/Off and the heat/vacation/programming presets are gated by the control-safety option and require telemetry readback. The proposed wire values for vacation and programming are reverse-engineering hypotheses, not live-verified. Unsupported mode values are ignored; program schedule bands are not decoded. |
 | Heating active | Binary sensor | Read-only boiler heating-active status from MQTT telemetry. |
 | Heating modulation | Sensor | Read-only boiler heating modulation percentage from MQTT telemetry (`0–100%`). |
 | Heating water temperature | Sensor | Read-only current heating-water temperature from MQTT telemetry. |
@@ -115,7 +115,7 @@ The API and packet contract were derived by static inspection of Ferroli Connect
 
 **MQTT:** Broker configuration and topic templates come from the cloud. The integration connects over TLS, subscribes to status/message topics at QoS 2, publishes commands at QoS 1, reconnects with exponential backoff up to 60 seconds, and refreshes the MQTT password on reconnect. Incomplete device metadata or unresolved topic templates fail setup instead of being guessed.
 
-**Limitations:** The weekly 7×48 Ferroli program and room schedule bands are not implemented; in automatic mode the room target is shown only when an override is active. DHW and summer modes are not modelled as heating. Boiler relay on/off is not controllable. Behaviour through cloud outages, token expiry, and re-authentication has not been live-verified. Offline tests cover codec vectors, malformed packets, thermostat point parsing, control encoding/gating/readback, entity contracts, and the legacy device cleanup guard; tests do not contact the cloud or MQTT.
+**Limitations:** The proposed thermostat mode values `2` (programming) and `3` (vacation) are user-supplied reverse-engineering hypotheses and are not confirmed against real hardware. Mode value `0` is not supported. The weekly 7×48 Ferroli program and room schedule bands are not decoded. DHW and summer modes are not modelled as heating. Boiler relay on/off is not controllable. Behaviour through cloud outages, token expiry, and re-authentication has not been live-verified. Offline tests cover codec vectors, malformed packets, thermostat point parsing, control encoding/gating/readback, entity contracts, and the legacy device cleanup guard; tests do not contact the cloud or MQTT.
 
 ## FAQ
 

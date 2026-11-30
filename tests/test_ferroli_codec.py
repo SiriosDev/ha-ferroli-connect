@@ -215,8 +215,6 @@ def test_thermostat_point_hex_vectors_and_invalid_values():
     manual = parse_thermostat_points({"100F": "01", "1010": "00d7", "1001": "0078"})
     assert manual["room_target_temperature"] == 21.5
     assert manual["room_base_target_temperature"] == 12.0
-    override = parse_thermostat_points({"100F": "00", "1016": "01", "1017": "00d7"})
-    assert override["room_target_temperature"] == 21.5
     standby = parse_thermostat_points({"1000": "010a", "1001": "0078", "100F": "04",
                                        "1010": "00d2", "1016": "00", "1017": "00d7"})
     assert standby["room_override_target_temperature"] == 21.5
@@ -225,8 +223,6 @@ def test_thermostat_point_hex_vectors_and_invalid_values():
         {"1017": "bad!"})
     assert "room_target_temperature" not in parse_thermostat_points(
         {"100F": "04", "1016": "01", "1017": "00d7"})
-    assert "room_target_temperature" not in parse_thermostat_points(
-        {"100F": "00", "1016": "00", "1001": "0078"})
     assert "room_target_temperature" not in parse_thermostat_points(
         {"100F": "01", "1010": "bad!"})
 
@@ -261,13 +257,27 @@ def test_room_thermostat_control_vectors_and_validation():
         "100f000101001700041234abcd")
     assert thermostat_mode_command("1234abcd", 4, timestamp_ms=0) == prefix + bytes.fromhex(
         "100f000104001700041234abcd")
-    for mode in (0, 2, 3, 5):
+    assert thermostat_mode_command("1234abcd", 2, timestamp_ms=0) == prefix + bytes.fromhex(
+        "100f000102001700041234abcd")
+    assert thermostat_mode_command("1234abcd", 3, timestamp_ms=0) == prefix + bytes.fromhex(
+        "100f000103001700041234abcd")
+    for mode in (0, 5, True):
         try:
             thermostat_mode_command("1234abcd", mode, timestamp_ms=0)
         except ValueError:
             pass
         else:
             raise AssertionError("invalid thermostat mode accepted")
+
+
+def test_thermostat_parser_preserves_hypothesized_modes():
+    assert parse_thermostat_points({"100F": "02"})["room_mode"] == 2
+    assert parse_thermostat_points({"100F": "03"})["room_mode"] == 3
+    unsupported_mode = parse_thermostat_points(
+        {"100F": "00", "1016": "01", "1017": "00d7"})
+    assert "room_mode" not in unsupported_mode
+    assert "room_target_temperature" not in unsupported_mode
+    assert unsupported_mode["room_override_target_temperature"] == 21.5
 
 
 if __name__ == "__main__":
