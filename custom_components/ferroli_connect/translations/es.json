@@ -93,6 +93,9 @@
       },
       "room_override_target_temperature": {
         "name": "Objetivo guardado de anulación"
+      },
+      "heating_modulation": {
+        "name": "Modulación del quemador"
       }
     },
     "number": {

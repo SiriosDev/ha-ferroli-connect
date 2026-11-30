@@ -93,6 +93,9 @@
       },
       "room_override_target_temperature": {
         "name": "Temperatura Target Stanza Sovrascritta"
+      },
+      "heating_modulation": {
+        "name": "Modulazione Bruciatore"
       }
     },
     "number": {

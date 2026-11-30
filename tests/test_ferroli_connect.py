@@ -189,6 +189,9 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
             "device", "confirm_control", "confirm_boiler_setpoints"}
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
+        assert translation["entity"]["sensor"]["heating_modulation"]["name"]
+    italian = json.loads((ROOT / "translations/it.json").read_text())
+    assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
@@ -201,7 +204,7 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert '"room_base_target_temperature"' in sensor
     runtime = (ROOT / "runtime.py").read_text()
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime
-    assert "Heating modulation" in (ROOT / "sensor.py").read_text()
+    assert '"heating_modulation"' in sensor
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()
 
 
