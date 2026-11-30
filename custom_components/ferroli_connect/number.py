@@ -5,6 +5,7 @@ from homeassistant.components.number import NumberDeviceClass, NumberEntity, Num
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import EntityCategory
 
 from . import codec
 from .const import CONFIRM_BOILER_SETPOINTS, DOMAIN, get_entry_option
@@ -26,6 +27,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class FerroliWaterTargetNumber(NumberEntity):
     _attr_has_entity_name = True
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_device_class = NumberDeviceClass.TEMPERATURE
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_native_step = 1

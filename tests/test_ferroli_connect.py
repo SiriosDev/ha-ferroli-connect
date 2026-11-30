@@ -108,6 +108,17 @@ def test_water_sensor_platform_is_distinct_and_read_only():
     assert "if not get_entry_option(self.entry, CONFIRM_CONTROL)" in climate
 
 
+def test_entity_categories_distinguish_controls_from_diagnostics():
+    number = (ROOT / "number.py").read_text()
+    sensor = (ROOT / "sensor.py").read_text()
+    climate = (ROOT / "climate.py").read_text()
+    binary_sensor = (ROOT / "binary_sensor.py").read_text()
+    assert "_attr_entity_category = EntityCategory.CONFIG" in number
+    assert "_attr_entity_category = EntityCategory.DIAGNOSTIC" in sensor
+    assert "_attr_entity_category" not in climate
+    assert "_attr_entity_category" not in binary_sensor
+
+
 def test_verified_boiler_setpoint_writes_are_readback_gated():
     const = (ROOT / "const.py").read_text()
     number = (ROOT / "number.py").read_text()
