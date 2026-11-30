@@ -47,6 +47,14 @@ def _heating_device_info(device):
     }
 
 
+def _domestic_hot_water_device_info(device):
+    return {
+        "identifiers": {(DOMAIN, f"{device.get('slug')}_dhw")},
+        "translation_key": "domestic_hot_water",
+        "manufacturer": "Ferroli",
+    }
+
+
 def _device_metadata_attributes(device):
     attributes = {"api_field_names": sorted(str(key) for key in device)}
     for key in DEVICE_METADATA_FIELDS:
@@ -100,11 +108,7 @@ class FerroliWaterSensor(SensorEntity):
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         if state_key.startswith("dhw_"):
-            self._attr_device_info = {
-                "identifiers": {(DOMAIN, f"{device.get('slug')}_dhw")},
-                "translation_key": "domestic_hot_water",
-                "manufacturer": "Ferroli",
-            }
+            self._attr_device_info = _domestic_hot_water_device_info(device)
         else:
             self._attr_device_info = _heating_device_info(device)
         self._attr_native_value = None
@@ -179,4 +183,4 @@ class FerroliDeviceMetadataSensor(SensorEntity):
         self._attr_available = value is not None
         self._attr_extra_state_attributes = _device_metadata_attributes(device)
         self._attr_unique_id = f"{device.get('slug')}_device_metadata_raw"
-        self._attr_device_info = _heating_device_info(device)
+        self._attr_device_info = _domestic_hot_water_device_info(device)

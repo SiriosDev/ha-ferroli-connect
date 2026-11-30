@@ -107,7 +107,7 @@
         "name": "Boiler TLV fields (raw)"
       },
       "device_metadata_raw": {
-        "name": "Device metadata (raw)"
+        "name": "Device metadata and serial number (raw)"
       }
     },
     "number": {

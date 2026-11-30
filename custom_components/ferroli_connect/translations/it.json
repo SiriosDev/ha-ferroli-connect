@@ -107,7 +107,7 @@
         "name": "Campi TLV caldaia (grezzi)"
       },
       "device_metadata_raw": {
-        "name": "Metadati dispositivo (grezzi)"
+        "name": "Metadati e seriale del dispositivo (grezzi)"
       }
     },
     "number": {

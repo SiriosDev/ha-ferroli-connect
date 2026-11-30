@@ -107,7 +107,7 @@
         "name": "Campos TLV de caldera (sin procesar)"
       },
       "device_metadata_raw": {
-        "name": "Metadatos del dispositivo (sin procesar)"
+        "name": "Metadatos y número de serie del dispositivo (sin procesar)"
       }
     },
     "number": {

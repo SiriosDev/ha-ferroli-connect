@@ -210,11 +210,12 @@ def test_raw_device_metadata_exposes_only_selected_values():
                     any(isinstance(target, ast.Name) and target.id in {
                         "DEVICE_METADATA_FIELDS", "CHILD_METADATA_FIELDS"}
                         for target in node.targets)]
-    function = next(node for node in sensor_tree.body
-                    if isinstance(node, ast.FunctionDef) and
-                    node.name == "_device_metadata_attributes")
-    namespace = {}
-    exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
+    functions = [node for node in sensor_tree.body
+                 if isinstance(node, ast.FunctionDef) and
+                 node.name in ("_device_metadata_attributes",
+                               "_domestic_hot_water_device_info")]
+    namespace = {"DOMAIN": "ferroli_connect"}
+    exec(compile(ast.Module(body=declarations + functions, type_ignores=[]),
                  str(ROOT / "sensor.py"), "exec"), namespace)
     attributes = namespace["_device_metadata_attributes"]({
         "model_name": "sample model",
@@ -231,6 +232,11 @@ def test_raw_device_metadata_exposes_only_selected_values():
     assert attributes["child_devices.0.sdid"] == "thermostat-id"
     assert attributes["child_devices.0.version"] == "0000002e"
     assert "must not be exposed" not in repr(attributes)
+    assert namespace["_domestic_hot_water_device_info"]({"slug": "boiler"}) == {
+        "identifiers": {("ferroli_connect", "boiler_dhw")},
+        "translation_key": "domestic_hot_water",
+        "manufacturer": "Ferroli",
+    }
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
@@ -255,6 +261,7 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert '"translation_key": "heating"' in climate
     assert '"translation_key": "heating"' in binary
     assert '"translation_key": "domestic_hot_water"' in sensor
+    assert "self._attr_device_info = _domestic_hot_water_device_info(device)" in sensor
     assert 'f"{device.get(\'slug\')}_dhw"' in sensor
     assert 'f"{device.get(\'slug\')}_{unique_suffix}"' in sensor
     assert 'str(device.get("slug")) + "_heating"' in climate
