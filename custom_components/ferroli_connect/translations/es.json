@@ -11,8 +11,11 @@
       },
       "device": {
         "title": "Selecciona el dispositivo",
+        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Permanecerán desactivados si no los seleccionas.",
         "data": {
-          "device": "Dispositivo"
+          "device": "Dispositivo",
+          "confirm_control": "Entiendo y activo el control de temperatura, Heat/Off y los preajustes de calefacción/programación/vacaciones",
+          "confirm_boiler_setpoints": "Entiendo y activo las consignas de agua de la caldera"
         }
       },
       "reauth_confirm": {

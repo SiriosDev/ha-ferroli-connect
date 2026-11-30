@@ -105,7 +105,7 @@ def test_water_sensor_platform_is_distinct_and_read_only():
     assert '"domestic_hot_water_target"' in number
     climate = (ROOT / "climate.py").read_text()
     assert '_attr_translation_key = "room_thermostat"' in climate
-    assert 'if not self.entry.options.get("confirm_control", False)' in climate
+    assert "if not get_entry_option(self.entry, CONFIRM_CONTROL)" in climate
 
 
 def test_verified_boiler_setpoint_writes_are_readback_gated():
@@ -115,7 +115,7 @@ def test_verified_boiler_setpoint_writes_are_readback_gated():
     runtime = (ROOT / "runtime.py").read_text()
     assert '"number"' in const
     assert "dhw_target_command" in codec and "target_command" in codec
-    assert 'entry.options.get("confirm_boiler_setpoints", False)' in number
+    assert "get_entry_option(entry, CONFIRM_BOILER_SETPOINTS)" in number
     assert number.count("FerroliWaterTargetNumber") >= 2
     method = runtime[runtime.index("async def control_boiler_setpoint"):runtime.index("def next_message_id")]
     assert "update.get(waiter[0]) == waiter[1]" in runtime
@@ -133,6 +133,27 @@ def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     assert "async_update_reload_and_abort" in flow
     assert "async_set_unique_id(str(device.get(\"slug\")))" in flow
     assert "_abort_if_unique_id_configured()" in flow
+    assert "CONFIRM_CONTROL: user_input[CONFIRM_CONTROL]" in flow
+    assert "CONFIRM_BOILER_SETPOINTS:" in flow
+    assert "default=get_entry_option(self.config_entry, CONFIRM_CONTROL)" in flow
+    assert "default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)" in flow
+
+
+def test_initial_control_values_are_fallbacks_but_options_take_precedence():
+    const = ast.parse((ROOT / "const.py").read_text())
+    function = next(node for node in const.body
+                    if isinstance(node, ast.FunctionDef) and node.name == "get_entry_option")
+    namespace = {}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(ROOT / "const.py"),
+                 "exec"), namespace)
+    get_entry_option = namespace["get_entry_option"]
+
+    initial = types.SimpleNamespace(
+        data={"confirm_control": True}, options={})
+    overridden = types.SimpleNamespace(
+        data={"confirm_control": True}, options={"confirm_control": False})
+    assert get_entry_option(initial, "confirm_control") is True
+    assert get_entry_option(overridden, "confirm_control") is False
 
 
 def test_translation_keys_match_and_only_confirmed_writes_are_described():
@@ -153,6 +174,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
         assert set(translation["device"]) == {"heating", "domestic_hot_water"}
         assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
+        assert set(translation["config"]["step"]["device"]["data"]) == {
+            "device", "confirm_control", "confirm_boiler_setpoints"}
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
 

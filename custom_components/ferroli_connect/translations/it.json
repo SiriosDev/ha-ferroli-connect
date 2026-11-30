@@ -11,8 +11,11 @@
       },
       "device": {
         "title": "Seleziona Dispositivo",
+        "description": "Seleziona un dispositivo e, facoltativamente, abilita i controlli. Restano disabilitati se non li selezioni.",
         "data": {
-          "device": "Dispositivo"
+          "device": "Dispositivo",
+          "confirm_control": "Ho capito e attivo il controllo di temperatura, Heat/Off e i preset Riscaldamento/Programmazione/Vacanza",
+          "confirm_boiler_setpoints": "Ho capito e attivo i controlli dei setpoint dell'acqua della caldaia"
         }
       },
       "reauth_confirm": {

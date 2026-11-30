@@ -15,7 +15,7 @@ from .codec import (
     thermostat_mode_command,
     thermostat_temperature_command,
 )
-from .const import DOMAIN
+from .const import CONFIRM_CONTROL, DOMAIN, get_entry_option
 
 PRESET_TO_MODE = {
     "heat": THERMOSTAT_MODE_MANUAL,
@@ -50,7 +50,7 @@ class FerroliHeating(ClimateEntity):
         self._state = {}
         self._attr_hvac_mode = None
         self._attr_supported_features = ClimateEntityFeature(0)
-        if entry.options.get("confirm_control", False):
+        if get_entry_option(entry, CONFIRM_CONTROL):
             self._attr_supported_features = (
                 ClimateEntityFeature.TARGET_TEMPERATURE | ClimateEntityFeature.PRESET_MODE)
         device = entry.data["device"]
@@ -91,8 +91,8 @@ class FerroliHeating(ClimateEntity):
                 "timezone_offset_hours": max(0, min(255, 12 - int(time.timezone / 3600)))}
 
     async def _control_allowed(self):
-        if not self.entry.options.get("confirm_control", False):
-            raise RuntimeError("Enable thermostat control in integration options first")
+        if not get_entry_option(self.entry, CONFIRM_CONTROL):
+            raise RuntimeError("Enable thermostat control during setup or in integration options")
         if self.sdid is None:
             raise RuntimeError("A single thermostat child device is required")
 

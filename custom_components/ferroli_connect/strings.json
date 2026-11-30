@@ -11,8 +11,11 @@
       },
       "device": {
         "title": "Select device",
+        "description": "Choose a device and optionally enable controls. Controls remain off unless selected.",
         "data": {
-          "device": "Device"
+          "device": "Device",
+          "confirm_control": "I understand and enable thermostat temperature, Heat/Off, and heat/programming/vacation preset controls",
+          "confirm_boiler_setpoints": "I understand and enable boiler water setpoint controls"
         }
       },
       "reauth_confirm": {

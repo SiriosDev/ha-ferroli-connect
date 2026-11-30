@@ -82,7 +82,7 @@ If the cloud session expires or rejects the token, Home Assistant prompts you to
 
 ### Control safety option
 
-Controls are disabled by default. In **Configure**, enable thermostat temperature/Heat-Off control and, separately, **I understand and enable boiler water setpoint controls** to expose heating-water and DHW Number entities. All controls require readback confirmation; disabling the boiler option removes the Number platform. The integration reloads after options change.
+Controls are disabled by default. You can enable thermostat temperature/Heat-Off and, separately, boiler water setpoint controls during initial device setup or later in **Configure**. Configure preselects the effective saved state of each control. Enabling boiler setpoints exposes heating-water and DHW Number entities. All controls require readback confirmation; disabling the boiler option removes the Number platform. The integration reloads after options change.
 
 ## Safety & trust
 
@@ -125,7 +125,7 @@ The password is used to authenticate and re-authenticate but is not stored. The 
 
 ### How do I enable boiler water setpoint controls?
 
-Enable **I understand and enable boiler water setpoint controls** separately in integration options. Heating-water and DHW writes have been readback-tested on a real boiler; the controls remain disabled by default and require matching MQTT telemetry before success is reported.
+Enable **I understand and enable boiler water setpoint controls** during initial setup or separately in **Configure**. Its checkbox reflects the effective saved state. Heating-water and DHW writes have been readback-tested on a real boiler; the controls remain disabled by default and require matching MQTT telemetry before success is reported.
 
 ### Which Home Assistant version has been tested?
 
@@ -145,7 +145,7 @@ Open a GitHub issue with your Home Assistant and integration versions, relevant 
 - **`no_devices` / “No devices found”**: the account has no devices visible through the cloud API.
 - **`cannot_connect` / “Unable to sign in or retrieve devices”**: sign-in or device retrieval failed; check Home Assistant network access to `eu-api.topband-cloud.com`.
 - **Entities unavailable**: the MQTT connection or thermostat poll may be failing. Enable debug logs and look for `Ferroli MQTT connection failed` or `Ferroli thermostat poll failed`.
-- **“Enable thermostat control in integration options first”**: enable the control-safety option under **Configure**.
+- **“Enable thermostat control during setup or in integration options”**: enable the control-safety option during initial setup or under **Configure**.
 - **“Temperature changes require known OFF or manual mode”** or **“A valid saved manual target is required”**: the thermostat mode or saved manual target is not suitable/known. Set manual mode on the thermostat itself first.
 - **“Thermostat command was published but readback did not confirm it”**: the command may or may not have applied. Check the thermostat values on the device before retrying.
 - **“Selected device lacks product_code/device_code”** or missing MQTT topic templates: the cloud returned incomplete device/MQTT data. Setup stops rather than guessing topics.

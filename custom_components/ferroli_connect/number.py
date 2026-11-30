@@ -7,7 +7,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from . import codec
-from .const import DOMAIN
+from .const import CONFIRM_BOILER_SETPOINTS, DOMAIN, get_entry_option
 
 
 NUMBERS = (
@@ -19,7 +19,7 @@ NUMBERS = (
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    if entry.options.get("confirm_boiler_setpoints", False):
+    if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS):
         async_add_entities([FerroliWaterTargetNumber(hass, entry, *description)
                             for description in NUMBERS])
 
@@ -73,8 +73,8 @@ class FerroliWaterTargetNumber(NumberEntity):
         self.async_write_ha_state()
 
     async def async_set_native_value(self, value):
-        if not self.entry.options.get("confirm_boiler_setpoints", False):
-            raise RuntimeError("Enable boiler setpoint controls in integration options first")
+        if not get_entry_option(self.entry, CONFIRM_BOILER_SETPOINTS):
+            raise RuntimeError("Enable boiler setpoint controls during setup or in integration options")
         current = self.runtime.state.get(self.state_key)
         if current is None:
             raise RuntimeError("A current boiler setpoint telemetry value is required")
