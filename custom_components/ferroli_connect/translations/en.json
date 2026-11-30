@@ -36,9 +36,9 @@
     "step": {
       "init": {
         "title": "Control safety",
-        "description": "Thermostat control enables room temperature target and Heat/Off control with heat, programming, and vacation presets. Programming (wire mode 2) and vacation (wire mode 3) are unverified hypotheses; verify them on real hardware before use. Separately, boiler setpoint control enables heating-water and domestic hot water writes, confirmed on real hardware on 2026-11-09.",
+        "description": "Thermostat control enables room temperature target and Heat/Off control with heat, vacation, and two programming test presets. Wire modes 0 and 5 are programming candidates; mode 2 selects vacation and mode 3 is not exposed. Mode 5 is unverified. Off can be requested when the current mode is unknown; Heat requires a saved manual target. Program schedule bands are not decoded. Separately, boiler setpoint control enables heating-water and domestic hot water writes, confirmed on real hardware on 2026-11-09.",
         "data": {
-          "confirm_control": "I understand and enable thermostat temperature, mode, and preset controls, including unverified modes",
+          "confirm_control": "I understand and enable thermostat temperature, Heat/Off, vacation, and programming test presets",
           "confirm_boiler_setpoints": "I understand and enable boiler water setpoint controls"
         }
       }
@@ -57,7 +57,8 @@
               "state": {
                 "heat": "Heat",
                 "vacation": "Vacation",
-                "programming": "Programming"
+                "programming": "Programming (mode 0)",
+                "programming_alt": "Programming (mode 5)"
               }
             }
           }

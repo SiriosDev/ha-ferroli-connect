@@ -10,6 +10,7 @@ from .codec import (
     THERMOSTAT_MODE_MANUAL,
     THERMOSTAT_MODE_OFF,
     THERMOSTAT_MODE_PROGRAMMING,
+    THERMOSTAT_MODE_PROGRAMMING_ALT,
     THERMOSTAT_MODE_VACATION,
     thermostat_manual_temperature_flag,
     thermostat_mode_command,
@@ -21,12 +22,14 @@ PRESET_TO_MODE = {
     "heat": THERMOSTAT_MODE_MANUAL,
     "vacation": THERMOSTAT_MODE_VACATION,
     "programming": THERMOSTAT_MODE_PROGRAMMING,
+    "programming_alt": THERMOSTAT_MODE_PROGRAMMING_ALT,
 }
 MODE_TO_PRESET = {mode: preset for preset, mode in PRESET_TO_MODE.items()}
 ACTIVE_MODES = (
-    THERMOSTAT_MODE_MANUAL,
     THERMOSTAT_MODE_PROGRAMMING,
+    THERMOSTAT_MODE_MANUAL,
     THERMOSTAT_MODE_VACATION,
+    THERMOSTAT_MODE_PROGRAMMING_ALT,
 )
 
 
@@ -114,16 +117,12 @@ class FerroliHeating(ClimateEntity):
         if hvac_mode == HVACMode.HEAT:
             if mode in ACTIVE_MODES:
                 return
-            if mode != THERMOSTAT_MODE_OFF:
-                raise RuntimeError("Heat requires a known OFF or active thermostat mode")
             if self._state.get("room_manual_target_temperature") is None:
-                raise RuntimeError("Manual heat requires a saved target temperature")
+                raise RuntimeError("Heat requires a saved manual target temperature")
             wire_mode = THERMOSTAT_MODE_MANUAL
         elif hvac_mode == HVACMode.OFF:
             if mode == THERMOSTAT_MODE_OFF:
                 return
-            if mode not in ACTIVE_MODES:
-                raise RuntimeError("OFF requires a known active thermostat mode")
             wire_mode = THERMOSTAT_MODE_OFF
         else:
             raise ValueError("Only HEAT and OFF HVAC modes are supported")
@@ -133,8 +132,6 @@ class FerroliHeating(ClimateEntity):
         await self._control_allowed()
         if preset_mode not in PRESET_TO_MODE:
             raise ValueError(f"Unsupported thermostat preset: {preset_mode}")
-        if self._state.get("room_mode") not in (*ACTIVE_MODES, THERMOSTAT_MODE_OFF):
-            raise RuntimeError("Preset changes require a known OFF or active thermostat mode")
         if (preset_mode == "heat" and
                 self._state.get("room_manual_target_temperature") is None):
             raise RuntimeError("Manual heat requires a saved target temperature")

@@ -36,9 +36,9 @@
     "step": {
       "init": {
         "title": "Seguridad del control",
-        "description": "El control del termostato permite cambiar la temperatura objetivo y usar Calefacción/Apagado con los preajustes Calefacción, Programación y Vacaciones. Los códigos 2 (Programación) y 3 (Vacaciones) son hipótesis no verificadas; compruébalos en un equipo real antes de usarlos. Por separado, el control de consignas de la caldera permite escribir las consignas de calefacción y agua caliente sanitaria, confirmadas en un equipo real el 2026-11-09.",
+        "description": "El control del termostato permite cambiar la temperatura objetivo y usar Calefacción/Apagado con los preajustes Calefacción, Vacaciones y dos opciones de prueba de Programación. Los códigos 0 y 5 son candidatos para Programación; el código 2 activa Vacaciones y el código 3 no se expone. El código 5 no está verificado. Se puede solicitar Apagado cuando se desconoce el modo actual; Calefacción requiere una consigna manual guardada. Las franjas horarias del programa no se decodifican. Por separado, el control de consignas de la caldera permite escribir las consignas de calefacción y agua caliente sanitaria, confirmadas en un equipo real el 2026-11-09.",
         "data": {
-          "confirm_control": "Entiendo y activo el control de temperatura, modos y preajustes del termostato, incluidos los no verificados",
+          "confirm_control": "Entiendo y activo el control de temperatura, Heat/Off, vacaciones y las opciones de prueba de programación",
           "confirm_boiler_setpoints": "Entiendo y activo las consignas de agua de la caldera"
         }
       }
@@ -57,7 +57,8 @@
               "state": {
                 "heat": "Calefacción",
                 "vacation": "Vacaciones",
-                "programming": "Programación"
+                "programming": "Programación (modo 0)",
+                "programming_alt": "Programación (modo 5)"
               }
             }
           }
