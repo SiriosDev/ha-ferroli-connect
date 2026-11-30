@@ -11,11 +11,11 @@
       },
       "device": {
         "title": "Selecciona el dispositivo",
-        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Permanecerán desactivados si no los seleccionas.",
+        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Controls permanece desactivado a menos que se seleccione",
         "data": {
           "device": "Dispositivo",
-          "confirm_control": "Entiendo y activo el control de temperatura, Heat/Off y los preajustes de calefacción/programación/vacaciones",
-          "confirm_boiler_setpoints": "Entiendo y activo las consignas de agua de la caldera"
+          "confirm_control": "Entendido, activar el control del termostato",
+          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera"
         }
       },
       "reauth_confirm": {
@@ -39,47 +39,69 @@
     "step": {
       "init": {
         "title": "Seguridad del control",
-        "description": "El control del termostato permite cambiar la temperatura objetivo y usar Calefacción/Apagado con los preajustes Calefacción, Programación y Vacaciones. El código 0 activa Programación, el código 2 activa Vacaciones y el código 3 no se expone. Se puede solicitar Apagado cuando se desconoce el modo actual; Calefacción requiere una consigna manual guardada. Las franjas horarias del programa no se decodifican. Por separado, el control de consignas de la caldera permite escribir las consignas de calefacción y agua caliente sanitaria, confirmadas en un equipo real el 2026-11-09.",
+        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria.",
         "data": {
-          "confirm_control": "Entiendo y activo el control de temperatura, Heat/Off y los preajustes de calefacción/programación/vacaciones",
-          "confirm_boiler_setpoints": "Entiendo y activo las consignas de agua de la caldera"
+          "confirm_control": "Entendido, activar el control del termostato",
+          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera"
         }
       }
     }
   },
   "device": {
-    "heating": {"name": "Calefacción"},
-    "domestic_hot_water": {"name": "Agua caliente sanitaria (ACS)"}
+    "heating": {
+      "name": "Calefacción"
+    },
+    "domestic_hot_water": {
+      "name": "Agua caliente sanitaria (ACS)"
+    }
   },
   "entity": {
-      "climate": {
-        "room_thermostat": {
-          "name": "Termostato de ambiente",
-          "state_attributes": {
-            "preset_mode": {
-              "state": {
-                "heat": "Calefacción",
-                "vacation": "Vacaciones",
-                "programming": "Programación"
-              }
+    "climate": {
+      "room_thermostat": {
+        "name": "Termostato de ambiente",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Calefacción",
+              "vacation": "Vacaciones",
+              "programming": "Programación"
             }
           }
         }
+      }
+    },
+    "binary_sensor": {
+      "heating_active": {
+        "name": "Calefacción activa"
+      }
+    },
+    "sensor": {
+      "heating_water_temperature": {
+        "name": "Temperatura del agua de calefacción"
       },
-      "binary_sensor": {
-        "heating_active": {"name": "Calefacción activa"}
+      "domestic_hot_water_temperature": {
+        "name": "Temperatura del agua caliente sanitaria"
       },
-      "sensor": {
-        "heating_water_temperature": {"name": "Temperatura del agua de calefacción"},
-        "domestic_hot_water_temperature": {"name": "Temperatura del agua caliente sanitaria"},
-        "room_temperature": {"name": "Temperatura de ambiente"},
-        "room_target_temperature": {"name": "Objetivo de ambiente"},
-        "room_base_target_temperature": {"name": "Objetivo base de ambiente"},
-        "room_override_target_temperature": {"name": "Objetivo guardado de anulación"}
+      "room_temperature": {
+        "name": "Temperatura de ambiente"
       },
-      "number": {
-        "heating_water_target": {"name": "Objetivo del agua de calefacción"},
-        "domestic_hot_water_target": {"name": "Objetivo del agua caliente sanitaria"}
+      "room_target_temperature": {
+        "name": "Objetivo de ambiente"
+      },
+      "room_base_target_temperature": {
+        "name": "Objetivo base de ambiente"
+      },
+      "room_override_target_temperature": {
+        "name": "Objetivo guardado de anulación"
+      }
+    },
+    "number": {
+      "heating_water_target": {
+        "name": "Objetivo del agua de calefacción"
+      },
+      "domestic_hot_water_target": {
+        "name": "Objetivo del agua caliente sanitaria"
       }
     }
+  }
 }

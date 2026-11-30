@@ -14,8 +14,8 @@
         "description": "Choose a device and optionally enable controls. Controls remain off unless selected.",
         "data": {
           "device": "Device",
-          "confirm_control": "I understand and enable thermostat temperature, Heat/Off, and heat/programming/vacation preset controls",
-          "confirm_boiler_setpoints": "I understand and enable boiler water setpoint controls"
+          "confirm_control": "I Understand, Enable Thermostat Control",
+          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control"
         }
       },
       "reauth_confirm": {
@@ -32,17 +32,17 @@
       "invalid_auth": "Invalid username or password."
     },
     "abort": {
-      "reauth_successful": "Re-authentication successful"
+      "reauth_successful": "Succesful Reauthentication"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Control safety",
-        "description": "Thermostat control enables room temperature target and Heat/Off control with heat, programming, and vacation presets. Wire mode 0 selects programming, mode 2 selects vacation, and mode 3 is not exposed. Off can be requested when the current mode is unknown; Heat requires a saved manual target. Program schedule bands are not decoded. Separately, boiler setpoint control enables heating-water and domestic hot water writes, confirmed on real hardware on 2026-11-09.",
+        "title": "Safety Control",
+        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water.",
         "data": {
-          "confirm_control": "I understand and enable thermostat temperature, Heat/Off, and heat/programming/vacation preset controls",
-          "confirm_boiler_setpoints": "I understand and enable boiler water setpoint controls"
+          "confirm_control": "I Understand, Enable Thermostat Control",
+          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control"
         }
       }
     }
@@ -77,30 +77,30 @@
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Heating water temperature"
+        "name": "Heating Water Temperature"
       },
       "domestic_hot_water_temperature": {
-        "name": "Domestic hot water temperature"
+        "name": "Domestic Hot Water Temperature"
       },
       "room_temperature": {
-        "name": "Room temperature"
+        "name": "Room Temperature"
       },
       "room_target_temperature": {
-        "name": "Room target"
+        "name": "Room Target Temperature"
       },
       "room_base_target_temperature": {
-        "name": "Room base target"
+        "name": "Room Target Actual Temperature"
       },
       "room_override_target_temperature": {
-        "name": "Room saved override target"
+        "name": "Room Overridden Target Temperature"
       }
     },
     "number": {
       "heating_water_target": {
-        "name": "Heating water target"
+        "name": "Heating Water Target Temperature"
       },
       "domestic_hot_water_target": {
-        "name": "Domestic hot water target"
+        "name": "Domestic Hot Water Target Temperature"
       }
     }
   }
