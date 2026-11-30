@@ -90,6 +90,7 @@ Controls are disabled by default. In **Configure**, enable thermostat temperatur
 - Verified writes are the room thermostat target, Heat/Off thermostat modes, heating-water setpoint, and DHW setpoint; all were confirmed with readback on real hardware. Master-relay control is not a writable feature.
 - A command requires fresh, known thermostat state and a valid saved manual target. After publishing, the integration reads values back over HTTPS (up to three attempts); it updates state only if the result matches, with no optimistic update.
 - The implementation validates the thermostat mode and target before sending. Heat/Off mode commands are limited to known manual or off states. Unknown state or an unconfirmed readback blocks/reports failure rather than claiming success.
+- The manual thermostat setpoint point is selected from the detected child firmware profile. Known profiles currently cover `0x1004` and `0x1010`; unknown firmware uses the conservative `0x1010` fallback until verified.
 - Boiler heating modulation is decoded from the source-observed `0x2023` one-byte percentage field; values above 100 or malformed lengths are rejected.
 
 Room target range is 5.0–35.0 °C in 0.1 °C steps and requires known Off or manual mode and saved manual target. Boiler heating-water range is 25–85 °C; DHW is 30–65 °C, both in 1 °C steps. Each write updates state only after matching readback.

@@ -6,7 +6,11 @@ from homeassistant.const import UnitOfTemperature
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
-from .codec import thermostat_mode_command, thermostat_temperature_command
+from .codec import (
+    thermostat_manual_temperature_flag,
+    thermostat_mode_command,
+    thermostat_temperature_command,
+)
 from .const import DOMAIN
 
 
@@ -34,6 +38,7 @@ class FerroliHeating(ClimateEntity):
         device = entry.data["device"]
         children = device.get("child_devices", [])
         self.sdid = children[0].get("sdid") if len(children) == 1 and isinstance(children[0], dict) else None
+        self.manual_temp_flag = thermostat_manual_temperature_flag(device)
         self._attr_unique_id = str(device.get("slug")) + "_heating"
         self._attr_device_info = {"identifiers": {(DOMAIN, str(device.get("slug")))},
                                   "name": "Calefacción", "manufacturer": "Ferroli"}
@@ -77,7 +82,8 @@ class FerroliHeating(ClimateEntity):
             raise RuntimeError("A valid saved manual target is required before changing temperature")
         value = kwargs.get("temperature")
         await self.runtime.control_thermostat(
-            thermostat_temperature_command(self.sdid, value, **self._header()),
+            thermostat_temperature_command(
+                self.sdid, value, manual_temp_flag=self.manual_temp_flag, **self._header()),
             expected_mode=self._state["room_mode"], expected_temperature=float(value))
 
     async def async_set_hvac_mode(self, hvac_mode):

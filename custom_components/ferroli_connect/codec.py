@@ -23,10 +23,27 @@ ACS_MIN_FLAG = 0x200A
 ACS_MAX_FLAG = 0x2009
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
 THERMOSTAT_MANUAL_TEMP_FLAG = 0x1010
+THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE = {
+    "0000001f": 0x1004,
+    "0000002e": 0x1010,
+}
 THERMOSTAT_MODE_FLAG = 0x100F
 
 
-def parse_thermostat_points(payload) -> dict[str, float | bool]:
+def thermostat_manual_temperature_flag(device: dict | None) -> int:
+    """Select the manual setpoint point from the thermostat firmware profile."""
+    children = device.get("child_devices", []) if isinstance(device, dict) else []
+    firmware = children[0].get("version") if (
+        len(children) == 1 and isinstance(children[0], dict)) else None
+    if isinstance(firmware, str):
+        return THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE.get(
+            firmware.lower(), THERMOSTAT_MANUAL_TEMP_FLAG)
+    return THERMOSTAT_MANUAL_TEMP_FLAG
+
+
+def parse_thermostat_points(
+    payload, *, manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG
+) -> dict[str, float | bool]:
     """Parse thermostat points and only derive a source-backed active target."""
     if not isinstance(payload, dict):
         return {}
@@ -58,18 +75,19 @@ def parse_thermostat_points(payload) -> dict[str, float | bool]:
         parsed["room_override_target_temperature"] = saved_override
     override_active = byte_value("1016")
 
-    # APK thermostat mode 1 is manual; 1010 is the manual target.
+    manual_point = f"{manual_temp_flag:04x}"
+    # APK thermostat mode 1 is manual; the manual point depends on firmware.
     # In auto mode 0 only an active override (1016 == 1) with 1017 set
     # establishes an effective target. Program schedule bands are not
     # derivable without the thermostat's version/time-program data.
     mode = byte_value("100F")
     if mode in (0, 1, 4):
         parsed["room_mode"] = mode
-    manual_target = temperature("1010")
+    manual_target = temperature(manual_point)
     if manual_target is not None:
         parsed["room_manual_target_temperature"] = manual_target
     if mode == 1:
-        effective = temperature("1010")
+        effective = temperature(manual_point)
         if effective is not None:
             parsed["room_target_temperature"] = effective
     elif mode == 0 and override_active == 1:
@@ -86,7 +104,10 @@ def thermostat_id(sdid: str) -> bytes:
     return bytes.fromhex(sdid)
 
 
-def thermostat_temperature_command(sdid: str, temperature: float, **header) -> bytes:
+def thermostat_temperature_command(
+    sdid: str, temperature: float, *,
+    manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG, **header
+) -> bytes:
     try:
         value = float(temperature)
     except (TypeError, ValueError):
@@ -98,7 +119,7 @@ def thermostat_temperature_command(sdid: str, temperature: float, **header) -> b
         raise ValueError("Temperature must be a finite 0.1 °C step from 5 to 35 °C")
     # APK ThermostatActivity chains the point before thermostat(therid); the SDK
     # appends TLVs in call order (MessagePacket.java:84-85,154-156).
-    return control_packet([(THERMOSTAT_MANUAL_TEMP_FLAG, deci.to_bytes(2, "big")),
+    return control_packet([(manual_temp_flag, deci.to_bytes(2, "big")),
                            (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
 
 

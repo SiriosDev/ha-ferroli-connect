@@ -11,7 +11,12 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.util.ssl import client_context
 
 from .api import FerroliApi
-from .codec import decode_boiler_telemetry, parse_thermostat_points, query_packet
+from .codec import (
+    decode_boiler_telemetry,
+    parse_thermostat_points,
+    query_packet,
+    thermostat_manual_temperature_flag,
+)
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -38,6 +43,8 @@ class FerroliRuntime:
         self._thermostat_task: asyncio.Task | None = None
         self._api = FerroliApi(async_get_clientsession(hass), entry.data["token"])
         self._thermostat_control_lock = asyncio.Lock()
+        self._thermostat_manual_temp_flag = thermostat_manual_temperature_flag(
+            entry.data.get("device"))
         self._boiler_control_lock = asyncio.Lock()
         self._boiler_control_waiter: tuple[str, float, asyncio.Event] | None = None
 
@@ -142,7 +149,8 @@ class FerroliRuntime:
             try:
                 result = await self._api.thermostat_points(
                     str(self.entry.data["device"]["device_code"]), self._thermostat_sdid)
-                update = parse_thermostat_points(result)
+                update = parse_thermostat_points(
+                    result, manual_temp_flag=self._thermostat_manual_temp_flag)
                 for key in ("room_temperature", "room_target_temperature",
                             "room_base_target_temperature", "room_override_target_temperature",
                             "room_mode", "room_manual_target_temperature"):
@@ -208,8 +216,10 @@ class FerroliRuntime:
             for attempt in range(3):
                 if attempt:
                     await asyncio.sleep(1)
-                points = parse_thermostat_points(await self._api.thermostat_points(
-                    str(self.entry.data["device"]["device_code"]), self._thermostat_sdid))
+                points = parse_thermostat_points(
+                    await self._api.thermostat_points(
+                        str(self.entry.data["device"]["device_code"]), self._thermostat_sdid),
+                    manual_temp_flag=self._thermostat_manual_temp_flag)
                 confirmed = points.get("room_mode") == expected_mode
                 if expected_temperature is not None:
                     confirmed = confirmed and points.get("room_manual_target_temperature") == expected_temperature
