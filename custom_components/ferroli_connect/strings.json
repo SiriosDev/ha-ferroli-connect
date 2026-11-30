@@ -96,6 +96,18 @@
       },
       "heating_modulation": {
         "name": "Burner Modulation"
+      },
+      "device_error_raw": {
+        "name": "deviceError (raw)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (raw)"
+      },
+      "raw_tlv_fields": {
+        "name": "Boiler TLV fields (raw)"
+      },
+      "device_metadata_raw": {
+        "name": "Device metadata (raw)"
       }
     },
     "number": {

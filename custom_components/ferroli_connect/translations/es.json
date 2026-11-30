@@ -96,6 +96,18 @@
       },
       "heating_modulation": {
         "name": "Modulación del quemador"
+      },
+      "device_error_raw": {
+        "name": "deviceError (sin procesar)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (sin procesar)"
+      },
+      "raw_tlv_fields": {
+        "name": "Campos TLV de caldera (sin procesar)"
+      },
+      "device_metadata_raw": {
+        "name": "Metadatos del dispositivo (sin procesar)"
       }
     },
     "number": {

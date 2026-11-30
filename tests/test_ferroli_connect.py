@@ -193,8 +193,44 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
+        for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
+                    "device_metadata_raw"):
+            assert translation["entity"]["sensor"][key]["name"]
     italian = json.loads((ROOT / "translations/it.json").read_text())
     assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
+    for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
+                "device_metadata_raw"):
+        assert italian["entity"]["sensor"][key]["name"]
+
+
+def test_raw_device_metadata_exposes_only_selected_values():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    declarations = [node for node in sensor_tree.body
+                    if isinstance(node, ast.Assign) and
+                    any(isinstance(target, ast.Name) and target.id in {
+                        "DEVICE_METADATA_FIELDS", "CHILD_METADATA_FIELDS"}
+                        for target in node.targets)]
+    function = next(node for node in sensor_tree.body
+                    if isinstance(node, ast.FunctionDef) and
+                    node.name == "_device_metadata_attributes")
+    namespace = {}
+    exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
+                 str(ROOT / "sensor.py"), "exec"), namespace)
+    attributes = namespace["_device_metadata_attributes"]({
+        "model_name": "sample model",
+        "serial_number": "sample serial",
+        "api_token": "must not be exposed",
+        "child_devices": [{
+            "sdid": "thermostat-id",
+            "version": "0000002e",
+            "password": "must not be exposed",
+        }],
+    })
+    assert attributes["model_name"] == "sample model"
+    assert attributes["serial_number"] == "sample serial"
+    assert attributes["child_devices.0.sdid"] == "thermostat-id"
+    assert attributes["child_devices.0.version"] == "0000002e"
+    assert "must not be exposed" not in repr(attributes)
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():

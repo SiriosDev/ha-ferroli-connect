@@ -277,6 +277,10 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
     if boiler_id is not None and boiler_id != BOILER_ID.to_bytes(4, "big"):
         raise ValueError("packet belongs to a different boiler")
     state = {}
+    for flag, key in ((0x200E, "device_error_raw"), (0x200D, "error_info_raw")):
+        raw = fields.get(flag)
+        if raw is not None:
+            state[key] = f"0x{raw.hex().upper()}"
     if RELAY_FLAG in fields:
         value = relay_is_open(fields[RELAY_FLAG])
         if value is not None:
@@ -316,4 +320,8 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
             state[key] = raw[0]
     if not state:
         raise ValueError("response has no recognized boiler telemetry")
+    state["raw_tlv_fields"] = {
+        f"0x{flag:04X}": f"0x{raw.hex().upper()}"
+        for flag, raw in fields.items()
+    }
     return state

@@ -96,6 +96,18 @@
       },
       "heating_modulation": {
         "name": "Modulazione Bruciatore"
+      },
+      "device_error_raw": {
+        "name": "deviceError (grezzo)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (grezzo)"
+      },
+      "raw_tlv_fields": {
+        "name": "Campi TLV caldaia (grezzi)"
+      },
+      "device_metadata_raw": {
+        "name": "Metadati dispositivo (grezzi)"
       }
     },
     "number": {

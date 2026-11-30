@@ -88,6 +88,10 @@ def test_binary_telemetry_vector():
         "relay_open": True, "target_temperature": 55.0,
         "heating_water_target_temperature": 55.0,
         "current_temperature": 50, "min_temperature": 30, "max_temperature": 85,
+        "raw_tlv_fields": {
+            "0x2024": "0x5555AAAA", "0x2011": "0x02", "0x200B": "0x0226",
+            "0x2000": "0x01F4", "0x2008": "0x1E", "0x2007": "0x55",
+        },
     }
     try:
         decode_boiler_telemetry(response[:1] + b"\x02" + response[2:])
@@ -95,6 +99,18 @@ def test_binary_telemetry_vector():
         pass
     else:
         raise AssertionError("control packet accepted as telemetry")
+
+
+def test_boiler_error_tlvs_are_exposed_without_decoding():
+    response = (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                bytes.fromhex("200e0001ff200d00020102"))
+    state = decode_boiler_telemetry(response)
+    assert state["device_error_raw"] == "0xFF"
+    assert state["error_info_raw"] == "0x0102"
+    assert state["raw_tlv_fields"] == {
+        "0x200E": "0xFF",
+        "0x200D": "0x0102",
+    }
 
 
 def test_unsolicited_telemetry_4100_vectors():
