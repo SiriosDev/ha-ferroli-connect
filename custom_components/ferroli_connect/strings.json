@@ -11,7 +11,7 @@
       },
       "device": {
         "title": "Select device",
-        "description": "Choose a device and optionally enable controls. Controls remain off unless selected.",
+        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water.",
         "data": {
           "device": "Device",
           "confirm_control": "I Understand, Enable Thermostat Control",
