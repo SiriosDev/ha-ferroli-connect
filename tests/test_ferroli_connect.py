@@ -77,12 +77,10 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "relay_command" not in climate
     assert "DHW" not in climate
     assert "THERMOSTAT_MODE_PROGRAMMING" in climate
-    assert "THERMOSTAT_MODE_PROGRAMMING_ALT" in climate
     assert "THERMOSTAT_MODE_VACATION" in climate
     assert '"heat": THERMOSTAT_MODE_MANUAL' in climate
     assert '"vacation": THERMOSTAT_MODE_VACATION' in climate
     assert '"programming": THERMOSTAT_MODE_PROGRAMMING' in climate
-    assert '"programming_alt": THERMOSTAT_MODE_PROGRAMMING_ALT' in climate
     assert "Heat requires a saved manual target temperature" in climate
     assert "OFF requires a known active thermostat mode" not in climate
     assert "ClimateEntityFeature.TARGET_TEMPERATURE" in climate

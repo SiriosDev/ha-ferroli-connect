@@ -10,7 +10,6 @@ from .codec import (
     THERMOSTAT_MODE_MANUAL,
     THERMOSTAT_MODE_OFF,
     THERMOSTAT_MODE_PROGRAMMING,
-    THERMOSTAT_MODE_PROGRAMMING_ALT,
     THERMOSTAT_MODE_VACATION,
     thermostat_manual_temperature_flag,
     thermostat_mode_command,
@@ -22,14 +21,12 @@ PRESET_TO_MODE = {
     "heat": THERMOSTAT_MODE_MANUAL,
     "vacation": THERMOSTAT_MODE_VACATION,
     "programming": THERMOSTAT_MODE_PROGRAMMING,
-    "programming_alt": THERMOSTAT_MODE_PROGRAMMING_ALT,
 }
 MODE_TO_PRESET = {mode: preset for preset, mode in PRESET_TO_MODE.items()}
 ACTIVE_MODES = (
     THERMOSTAT_MODE_PROGRAMMING,
     THERMOSTAT_MODE_MANUAL,
     THERMOSTAT_MODE_VACATION,
-    THERMOSTAT_MODE_PROGRAMMING_ALT,
 )
 
 

@@ -257,8 +257,6 @@ def test_room_thermostat_control_vectors_and_validation():
         "100f000101001700041234abcd")
     assert thermostat_mode_command("1234abcd", 0, timestamp_ms=0) == prefix + bytes.fromhex(
         "100f000100001700041234abcd")
-    assert thermostat_mode_command("1234abcd", 5, timestamp_ms=0) == prefix + bytes.fromhex(
-        "100f000105001700041234abcd")
     assert thermostat_mode_command("1234abcd", 4, timestamp_ms=0) == prefix + bytes.fromhex(
         "100f000104001700041234abcd")
     assert thermostat_mode_command("1234abcd", 2, timestamp_ms=0) == prefix + bytes.fromhex(
@@ -278,14 +276,13 @@ def test_thermostat_parser_maps_programming_and_vacation_modes():
     assert programming["room_mode"] == 0
     assert "room_target_temperature" not in programming
     assert programming["room_override_target_temperature"] == 21.5
-    alternate_programming = parse_thermostat_points({"100F": "05"})
-    assert alternate_programming["room_mode"] == 5
     assert parse_thermostat_points({"100F": "02"})["room_mode"] == 2
     unknown_mode = parse_thermostat_points(
         {"100F": "03", "1016": "01", "1017": "00d7"})
     assert "room_mode" not in unknown_mode
     assert "room_target_temperature" not in unknown_mode
     assert unknown_mode["room_override_target_temperature"] == 21.5
+    assert "room_mode" not in parse_thermostat_points({"100F": "05"})
 
 
 if __name__ == "__main__":

@@ -33,8 +33,6 @@ THERMOSTAT_MODE_PROGRAMMING = 0
 THERMOSTAT_MODE_MANUAL = 1
 THERMOSTAT_MODE_VACATION = 2
 THERMOSTAT_MODE_OFF = 4
-# Alternative programming code requested for hardware testing; not yet verified.
-THERMOSTAT_MODE_PROGRAMMING_ALT = 5
 
 
 def thermostat_manual_temperature_flag(device: dict | None) -> int:
@@ -85,8 +83,7 @@ def parse_thermostat_points(
     # APK thermostat mode 1 is manual; the manual point depends on firmware.
     mode = byte_value("100F")
     if mode in (THERMOSTAT_MODE_PROGRAMMING, THERMOSTAT_MODE_MANUAL,
-                THERMOSTAT_MODE_VACATION, THERMOSTAT_MODE_OFF,
-                THERMOSTAT_MODE_PROGRAMMING_ALT):
+                THERMOSTAT_MODE_VACATION, THERMOSTAT_MODE_OFF):
         parsed["room_mode"] = mode
     manual_target = temperature(manual_point)
     if manual_target is not None:
@@ -131,7 +128,6 @@ def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:
         THERMOSTAT_MODE_MANUAL,
         THERMOSTAT_MODE_VACATION,
         THERMOSTAT_MODE_OFF,
-        THERMOSTAT_MODE_PROGRAMMING_ALT,
     ):
         raise ValueError("Unsupported thermostat mode")
     return control_packet([(THERMOSTAT_MODE_FLAG, bytes((mode,))),

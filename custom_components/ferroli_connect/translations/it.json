@@ -36,9 +36,9 @@
     "step": {
       "init": {
         "title": "Controllo di Sicurezza",
-        "description": "Il controllo del termostato consente di modificare la temperatura obiettivo e usare Heat/Off con i preset Riscaldamento, Vacanza e due opzioni di test Programmazione. I codici 0 e 5 sono candidati per Programmazione; il codice 2 attiva Vacanza e il codice 3 non viene esposto. Il codice 5 non è verificato. È possibile richiedere Off con modalità corrente sconosciuta; Heat richiede un setpoint manuale salvato. Le fasce orarie del programma non sono decodificate. Separatamente, il controllo caldaia consente di scrivere i setpoint di riscaldamento e acqua calda sanitaria.",
+        "description": "Il controllo del termostato consente di modificare la temperatura obiettivo e usare Heat/Off con i preset Riscaldamento, Programmazione e Vacanza. Il codice 0 attiva Programmazione, il codice 2 attiva Vacanza e il codice 3 non viene esposto. È possibile richiedere Off con modalità corrente sconosciuta; Heat richiede un setpoint manuale salvato. Le fasce orarie del programma non sono decodificate. Separatamente, il controllo caldaia consente di scrivere i setpoint di riscaldamento e acqua calda sanitaria.",
         "data": {
-          "confirm_control": "Ho capito e attivo il controllo di temperatura, Heat/Off, Vacanza e le opzioni di test Programmazione",
+          "confirm_control": "Ho capito e attivo il controllo di temperatura, Heat/Off e i preset Riscaldamento/Programmazione/Vacanza",
           "confirm_boiler_setpoints": "Ho Capito e Attivo il Controllo delle Impostazioni della Caldaia"
         }
       }
@@ -57,8 +57,7 @@
               "state": {
                 "heat": "Riscaldamento",
                 "vacation": "Vacanza",
-                "programming": "Programmazione (modo 0)",
-                "programming_alt": "Programmazione (modo 5)"
+                "programming": "Programmazione"
               }
             }
           }
