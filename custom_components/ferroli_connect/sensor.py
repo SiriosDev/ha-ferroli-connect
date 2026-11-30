@@ -37,7 +37,9 @@ class FerroliWaterSensor(SensorEntity):
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         self.state_key = state_key
         self._attr_translation_key = translation_key
-        if state_key == "heating_modulation":
+        if state_key == "room_temperature":
+            self._attr_entity_category = None
+        elif state_key == "heating_modulation":
             self._attr_native_unit_of_measurement = PERCENTAGE
             self._attr_device_class = None
             self._attr_state_class = SensorStateClass.MEASUREMENT

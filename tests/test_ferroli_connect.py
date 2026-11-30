@@ -115,7 +115,10 @@ def test_entity_categories_distinguish_controls_from_diagnostics():
     binary_sensor = (ROOT / "binary_sensor.py").read_text()
     assert "_attr_entity_category = EntityCategory.CONFIG" in number
     assert "_attr_entity_category = EntityCategory.DIAGNOSTIC" in sensor
-    assert "_attr_entity_category" not in climate
+    assert "_attr_entity_category = None" in climate
+    assert "_attr_name = None" not in climate
+    assert 'if state_key == "room_temperature":' in sensor
+    assert "self._attr_entity_category = None" in sensor
     assert "_attr_entity_category" not in binary_sensor
 
 

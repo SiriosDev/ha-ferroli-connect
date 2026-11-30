@@ -36,6 +36,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class FerroliHeating(ClimateEntity):
     _attr_has_entity_name = True
+    _attr_entity_category = None
     _attr_translation_key = "room_thermostat"
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
