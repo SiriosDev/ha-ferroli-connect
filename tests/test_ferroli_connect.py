@@ -81,6 +81,16 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert '"heat": THERMOSTAT_MODE_MANUAL' in climate
     assert '"vacation": THERMOSTAT_MODE_VACATION' in climate
     assert '"programming": THERMOSTAT_MODE_PROGRAMMING' in climate
+    assert '_attr_preset_modes = ["heat", "programming", "vacation"]' in climate
+    icons = json.loads((ROOT / "icons.json").read_text())
+    assert icons["entity"]["climate"]["room_thermostat"]["state_attributes"]["preset_mode"] == {
+        "default": "mdi:thermostat",
+        "state": {
+            "heat": "mdi:fire",
+            "vacation": "mdi:bag-checked",
+            "programming": "mdi:clock",
+        },
+    }
     assert "Heat requires a saved manual target temperature" in climate
     assert "OFF requires a known active thermostat mode" not in climate
     assert "ClimateEntityFeature.TARGET_TEMPERATURE" in climate

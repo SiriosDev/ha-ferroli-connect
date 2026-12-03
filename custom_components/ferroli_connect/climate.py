@@ -40,7 +40,7 @@ class FerroliHeating(ClimateEntity):
     _attr_translation_key = "room_thermostat"
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
-    _attr_preset_modes = list(PRESET_TO_MODE)
+    _attr_preset_modes = ["heat", "programming", "vacation"]
     _attr_supported_features = ClimateEntityFeature(0)
     _attr_available = False
 

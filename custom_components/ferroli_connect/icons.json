@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "climate": {
+      "room_thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "default": "mdi:thermostat",
+            "state": {
+              "heat": "mdi:fire",
+              "vacation": "mdi:bag-checked",
+              "programming": "mdi:clock"
+            }
+          }
+        }
+      }
+    }
+  }
+}
