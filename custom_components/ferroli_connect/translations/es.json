@@ -48,6 +48,9 @@
     }
   },
   "device": {
+    "boiler": {
+      "name": "Caldera"
+    },
     "heating": {
       "name": "Calefacción"
     },

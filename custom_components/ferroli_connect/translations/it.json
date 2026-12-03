@@ -48,6 +48,9 @@
     }
   },
   "device": {
+    "boiler": {
+      "name": "Caldaia"
+    },
     "heating": {
       "name": "Riscaldamento"
     },

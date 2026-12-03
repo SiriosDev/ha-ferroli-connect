@@ -48,6 +48,9 @@
     }
   },
   "device": {
+    "boiler": {
+      "name": "Boiler"
+    },
     "heating": {
       "name": "Heating"
     },

@@ -196,7 +196,9 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert "domestic hot water" in description or "agua caliente sanitaria" in description
         assert "2026-11-09" in description
         assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
-        assert set(translation["device"]) == {"heating", "domestic_hot_water"}
+        assert set(translation["device"]) == {
+            "boiler", "heating", "domestic_hot_water"}
+        assert translation["device"]["boiler"]["name"]
         assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
         assert set(translation["config"]["step"]["device"]["data"]) == {
             "device", "confirm_control", "confirm_boiler_setpoints"}
@@ -207,6 +209,7 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
                     "device_metadata_raw"):
             assert translation["entity"]["sensor"][key]["name"]
     italian = json.loads((ROOT / "translations/it.json").read_text())
+    assert italian["device"]["boiler"]["name"] == "Caldaia"
     assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
     for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
                 "device_metadata_raw"):
@@ -220,12 +223,11 @@ def test_raw_device_metadata_exposes_only_selected_values():
                     any(isinstance(target, ast.Name) and target.id in {
                         "DEVICE_METADATA_FIELDS", "CHILD_METADATA_FIELDS"}
                         for target in node.targets)]
-    functions = [node for node in sensor_tree.body
-                 if isinstance(node, ast.FunctionDef) and
-                 node.name in ("_device_metadata_attributes",
-                               "_domestic_hot_water_device_info")]
-    namespace = {"DOMAIN": "ferroli_connect"}
-    exec(compile(ast.Module(body=declarations + functions, type_ignores=[]),
+    function = next(node for node in sensor_tree.body
+                    if isinstance(node, ast.FunctionDef) and
+                    node.name == "_device_metadata_attributes")
+    namespace = {}
+    exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
                  str(ROOT / "sensor.py"), "exec"), namespace)
     attributes = namespace["_device_metadata_attributes"]({
         "model_name": "sample model",
@@ -242,11 +244,31 @@ def test_raw_device_metadata_exposes_only_selected_values():
     assert attributes["child_devices.0.sdid"] == "thermostat-id"
     assert attributes["child_devices.0.version"] == "0000002e"
     assert "must not be exposed" not in repr(attributes)
-    assert namespace["_domestic_hot_water_device_info"]({"slug": "boiler"}) == {
-        "identifiers": {("ferroli_connect", "boiler_dhw")},
-        "translation_key": "domestic_hot_water",
+
+
+def test_heating_and_acs_devices_are_children_of_boiler():
+    device_info_tree = ast.parse((ROOT / "device_info.py").read_text())
+    functions = [node for node in device_info_tree.body
+                 if isinstance(node, ast.FunctionDef)]
+    namespace = {"DOMAIN": "ferroli_connect"}
+    exec(compile(ast.Module(body=functions, type_ignores=[]),
+                 str(ROOT / "device_info.py"), "exec"), namespace)
+    device = {"slug": "sample"}
+    boiler = namespace["boiler_device_info"](device)
+    heating = namespace["heating_device_info"](device)
+    acs = namespace["domestic_hot_water_device_info"](device)
+    parent = ("ferroli_connect", "sample_boiler")
+    assert boiler == {
+        "identifiers": {parent},
+        "translation_key": "boiler",
         "manufacturer": "Ferroli",
     }
+    assert heating["identifiers"] == {("ferroli_connect", "sample")}
+    assert heating["via_device"] == parent
+    assert heating["translation_key"] == "heating"
+    assert acs["identifiers"] == {("ferroli_connect", "sample_dhw")}
+    assert acs["via_device"] == parent
+    assert acs["translation_key"] == "domestic_hot_water"
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
@@ -260,6 +282,10 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     runtime = (ROOT / "runtime.py").read_text()
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime
     assert '"heating_modulation"' in sensor
+    assert 'elif state_key == "heating_modulation"' in sensor
+    assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 2
+    assert "self._attr_device_info = heating_device_info(device)" in sensor
+    assert "self._attr_device_info = domestic_hot_water_device_info(device)" in sensor
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()
 
 
@@ -272,12 +298,12 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert '"translation_key": "heating"' in climate
     assert '"translation_key": "heating"' in binary
     assert '"translation_key": "domestic_hot_water"' in sensor
-    assert "self._attr_device_info = _domestic_hot_water_device_info(device)" in sensor
+    assert "domestic_hot_water_device_info(device)" in sensor
     assert 'f"{device.get(\'slug\')}_dhw"' in sensor
     assert 'f"{device.get(\'slug\')}_{unique_suffix}"' in sensor
     assert 'str(device.get("slug")) + "_heating"' in climate
     assert 'f"{entry.data[\'device\'].get(\'slug\')}_heating_active"' in binary
-    assert '"via_device"' not in sensor
+    assert '"via_device"' in (ROOT / "device_info.py").read_text()
 
 
 def test_legacy_thermostat_cleanup_is_guarded_and_runs_after_setup():

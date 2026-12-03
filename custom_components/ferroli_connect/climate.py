@@ -16,6 +16,7 @@ from .codec import (
     thermostat_temperature_command,
 )
 from .const import CONFIRM_CONTROL, DOMAIN, get_entry_option
+from .device_info import heating_device_info
 
 PRESET_TO_MODE = {
     "heat": THERMOSTAT_MODE_MANUAL,
@@ -59,11 +60,7 @@ class FerroliHeating(ClimateEntity):
         self.sdid = children[0].get("sdid") if len(children) == 1 and isinstance(children[0], dict) else None
         self.manual_temp_flag = thermostat_manual_temperature_flag(device)
         self._attr_unique_id = str(device.get("slug")) + "_heating"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, str(device.get("slug")))},
-            "translation_key": "heating",
-            "manufacturer": "Ferroli",
-        }
+        self._attr_device_info = heating_device_info(device)
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()

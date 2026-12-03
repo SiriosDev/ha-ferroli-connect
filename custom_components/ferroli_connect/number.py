@@ -9,6 +9,7 @@ from homeassistant.helpers.entity import EntityCategory
 
 from . import codec
 from .const import CONFIRM_BOILER_SETPOINTS, DOMAIN, get_entry_option
+from .device_info import domestic_hot_water_device_info, heating_device_info
 
 
 NUMBERS = (
@@ -48,18 +49,10 @@ class FerroliWaterTargetNumber(NumberEntity):
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         if dhw:
             self.flag = 0x2003
-            self._attr_device_info = {
-                "identifiers": {(DOMAIN, f"{device.get('slug')}_dhw")},
-                "translation_key": "domestic_hot_water",
-                "manufacturer": "Ferroli",
-            }
+            self._attr_device_info = domestic_hot_water_device_info(device)
         else:
             self.flag = 0x200B
-            self._attr_device_info = {
-                "identifiers": {(DOMAIN, str(device.get('slug')))},
-                "translation_key": "heating",
-                "manufacturer": "Ferroli",
-            }
+            self._attr_device_info = heating_device_info(device)
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()

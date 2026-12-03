@@ -6,6 +6,11 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
 
 from .const import DOMAIN
+from .device_info import (
+    boiler_device_info,
+    domestic_hot_water_device_info,
+    heating_device_info,
+)
 
 
 SENSORS = (
@@ -37,22 +42,6 @@ CHILD_METADATA_FIELDS = (
     "firmware_version", "firmwareVersion", "software_version", "sw_version",
     "hardware_version", "hardwareVersion", "hw_version",
 )
-
-
-def _heating_device_info(device):
-    return {
-        "identifiers": {(DOMAIN, str(device.get("slug")))},
-        "translation_key": "heating",
-        "manufacturer": "Ferroli",
-    }
-
-
-def _domestic_hot_water_device_info(device):
-    return {
-        "identifiers": {(DOMAIN, f"{device.get('slug')}_dhw")},
-        "translation_key": "domestic_hot_water",
-        "manufacturer": "Ferroli",
-    }
 
 
 def _device_metadata_attributes(device):
@@ -108,9 +97,11 @@ class FerroliWaterSensor(SensorEntity):
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         if state_key.startswith("dhw_"):
-            self._attr_device_info = _domestic_hot_water_device_info(device)
+            self._attr_device_info = domestic_hot_water_device_info(device)
+        elif state_key == "heating_modulation":
+            self._attr_device_info = boiler_device_info(device)
         else:
-            self._attr_device_info = _heating_device_info(device)
+            self._attr_device_info = heating_device_info(device)
         self._attr_native_value = None
         self._attr_available = False
 
@@ -142,7 +133,7 @@ class FerroliRawDiagnosticSensor(SensorEntity):
         self._attr_translation_key = translation_key
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
-        self._attr_device_info = _heating_device_info(device)
+        self._attr_device_info = boiler_device_info(device)
         self._attr_native_value = None
         self._attr_extra_state_attributes = None
         self._attr_available = False
@@ -183,4 +174,4 @@ class FerroliDeviceMetadataSensor(SensorEntity):
         self._attr_available = value is not None
         self._attr_extra_state_attributes = _device_metadata_attributes(device)
         self._attr_unique_id = f"{device.get('slug')}_device_metadata_raw"
-        self._attr_device_info = _domestic_hot_water_device_info(device)
+        self._attr_device_info = domestic_hot_water_device_info(device)

@@ -4,6 +4,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from .const import DOMAIN
+from .device_info import heating_device_info
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -21,11 +22,7 @@ class FerroliHeatingActive(BinarySensorEntity):
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         self._attr_unique_id = f"{entry.data['device'].get('slug')}_heating_active"
         device = entry.data["device"]
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, str(device.get("slug")))},
-            "translation_key": "heating",
-            "manufacturer": "Ferroli",
-        }
+        self._attr_device_info = heating_device_info(device)
         self._attr_is_on = None
         self._attr_available = False
 
