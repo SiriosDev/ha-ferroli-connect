@@ -39,7 +39,7 @@ class FerroliHeating(ClimateEntity):
     _attr_has_entity_name = True
     _attr_entity_category = None
     _attr_translation_key = "room_thermostat"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_preset_modes = ["heat", "programming", "vacation"]
     _attr_supported_features = ClimateEntityFeature(0)
