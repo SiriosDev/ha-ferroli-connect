@@ -7,8 +7,8 @@
             "default": "mdi:thermostat",
             "state": {
               "heat": "mdi:fire",
-              "vacation": "mdi:bag-checked",
-              "programming": "mdi:clock"
+              "programming": "mdi:calendar-clock",
+              "vacation": "mdi:bag-checked"
             }
           }
         }
