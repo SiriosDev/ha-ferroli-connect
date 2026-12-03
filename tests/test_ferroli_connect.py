@@ -208,9 +208,35 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
                     "device_metadata_raw"):
             assert translation["entity"]["sensor"][key]["name"]
+    for translation in translations[:2]:
+        assert translation["entity"]["sensor"]["heating_water_temperature"]["name"] == \
+            "Water Temperature"
+        assert translation["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
+            "Water Temperature"
+        assert translation["entity"]["number"]["heating_water_target"]["name"] == \
+            "Water Target Temperature"
+        assert translation["entity"]["number"]["domestic_hot_water_target"]["name"] == \
+            "Water Target Temperature"
+    spanish = translations[2]
+    assert spanish["entity"]["sensor"]["heating_water_temperature"]["name"] == \
+        "Temperatura del agua"
+    assert spanish["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
+        "Temperatura del agua"
+    assert spanish["entity"]["number"]["heating_water_target"]["name"] == \
+        "Objetivo de temperatura del agua"
+    assert spanish["entity"]["number"]["domestic_hot_water_target"]["name"] == \
+        "Objetivo de temperatura del agua"
     italian = json.loads((ROOT / "translations/it.json").read_text())
     assert italian["device"]["boiler"]["name"] == "Caldaia"
     assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
+    assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
+        "Temperatura Acqua"
+    assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
+        "Temperatura Acqua"
+    assert italian["entity"]["number"]["heating_water_target"]["name"] == \
+        "Temperatura Target Acqua"
+    assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
+        "Temperatura Target Acqua"
     for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
                 "device_metadata_raw"):
         assert italian["entity"]["sensor"][key]["name"]

@@ -80,10 +80,10 @@
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Temperatura del agua de calefacción"
+        "name": "Temperatura del agua"
       },
       "domestic_hot_water_temperature": {
-        "name": "Temperatura del agua caliente sanitaria"
+        "name": "Temperatura del agua"
       },
       "room_temperature": {
         "name": "Temperatura de ambiente"
@@ -115,10 +115,10 @@
     },
     "number": {
       "heating_water_target": {
-        "name": "Objetivo del agua de calefacción"
+        "name": "Objetivo de temperatura del agua"
       },
       "domestic_hot_water_target": {
-        "name": "Objetivo del agua caliente sanitaria"
+        "name": "Objetivo de temperatura del agua"
       }
     }
   }

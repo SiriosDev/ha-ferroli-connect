@@ -80,10 +80,10 @@
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Heating Water Temperature"
+        "name": "Water Temperature"
       },
       "domestic_hot_water_temperature": {
-        "name": "Domestic Hot Water Temperature"
+        "name": "Water Temperature"
       },
       "room_temperature": {
         "name": "Room Temperature"
@@ -115,10 +115,10 @@
     },
     "number": {
       "heating_water_target": {
-        "name": "Heating Water Target Temperature"
+        "name": "Water Target Temperature"
       },
       "domestic_hot_water_target": {
-        "name": "Domestic Hot Water Target Temperature"
+        "name": "Water Target Temperature"
       }
     }
   }
