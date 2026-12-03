@@ -13,7 +13,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class FerroliHeatingActive(BinarySensorEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "heating_active"
-    _attr_device_class = BinarySensorDeviceClass.RUNNING
+    _attr_device_class = BinarySensorDeviceClass.HEAT
 
     def __init__(self, hass, entry):
         self.hass = hass

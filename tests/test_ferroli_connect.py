@@ -267,6 +267,7 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     sensor = (ROOT / "sensor.py").read_text()
     climate = (ROOT / "climate.py").read_text()
     binary = (ROOT / "binary_sensor.py").read_text()
+    assert "BinarySensorDeviceClass.HEAT" in binary
     assert '"translation_key": "heating"' in sensor
     assert '"translation_key": "heating"' in climate
     assert '"translation_key": "heating"' in binary
