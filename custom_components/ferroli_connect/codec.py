@@ -29,6 +29,11 @@ THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE = {
 }
 THERMOSTAT_MODE_FLAG = 0x100F
 
+THERMOSTAT_MODE_PROGRAMMING = 0
+THERMOSTAT_MODE_MANUAL = 1
+THERMOSTAT_MODE_VACATION = 2
+THERMOSTAT_MODE_OFF = 4
+
 
 def thermostat_manual_temperature_flag(device: dict | None) -> int:
     """Select the manual setpoint point from the thermostat firmware profile."""
@@ -73,25 +78,18 @@ def parse_thermostat_points(
     saved_override = temperature("1017")
     if saved_override is not None:
         parsed["room_override_target_temperature"] = saved_override
-    override_active = byte_value("1016")
 
     manual_point = f"{manual_temp_flag:04x}"
     # APK thermostat mode 1 is manual; the manual point depends on firmware.
-    # In auto mode 0 only an active override (1016 == 1) with 1017 set
-    # establishes an effective target. Program schedule bands are not
-    # derivable without the thermostat's version/time-program data.
     mode = byte_value("100F")
-    if mode in (0, 1, 4):
+    if mode in (THERMOSTAT_MODE_PROGRAMMING, THERMOSTAT_MODE_MANUAL,
+                THERMOSTAT_MODE_VACATION, THERMOSTAT_MODE_OFF):
         parsed["room_mode"] = mode
     manual_target = temperature(manual_point)
     if manual_target is not None:
         parsed["room_manual_target_temperature"] = manual_target
-    if mode == 1:
+    if mode == THERMOSTAT_MODE_MANUAL:
         effective = temperature(manual_point)
-        if effective is not None:
-            parsed["room_target_temperature"] = effective
-    elif mode == 0 and override_active == 1:
-        effective = temperature("1017")
         if effective is not None:
             parsed["room_target_temperature"] = effective
     return parsed
@@ -124,9 +122,14 @@ def thermostat_temperature_command(
 
 
 def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:
-    """Build the verified manual-heat/off thermostat mode command."""
-    if mode not in (1, 4):
-        raise ValueError("Only explicit manual (1) and off (4) modes are supported")
+    """Build a thermostat mode command for supported modes."""
+    if isinstance(mode, bool) or mode not in (
+        THERMOSTAT_MODE_PROGRAMMING,
+        THERMOSTAT_MODE_MANUAL,
+        THERMOSTAT_MODE_VACATION,
+        THERMOSTAT_MODE_OFF,
+    ):
+        raise ValueError("Unsupported thermostat mode")
     return control_packet([(THERMOSTAT_MODE_FLAG, bytes((mode,))),
                            (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
 
@@ -274,6 +277,10 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
     if boiler_id is not None and boiler_id != BOILER_ID.to_bytes(4, "big"):
         raise ValueError("packet belongs to a different boiler")
     state = {}
+    for flag, key in ((0x200E, "device_error_raw"), (0x200D, "error_info_raw")):
+        raw = fields.get(flag)
+        if raw is not None:
+            state[key] = f"0x{raw.hex().upper()}"
     if RELAY_FLAG in fields:
         value = relay_is_open(fields[RELAY_FLAG])
         if value is not None:
@@ -313,4 +320,8 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
             state[key] = raw[0]
     if not state:
         raise ValueError("response has no recognized boiler telemetry")
+    state["raw_tlv_fields"] = {
+        f"0x{flag:04X}": f"0x{raw.hex().upper()}"
+        for flag, raw in fields.items()
+    }
     return state

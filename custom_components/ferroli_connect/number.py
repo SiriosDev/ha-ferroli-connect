@@ -5,38 +5,42 @@ from homeassistant.components.number import NumberDeviceClass, NumberEntity, Num
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import EntityCategory
 
 from . import codec
-from .const import DOMAIN
+from .const import CONFIRM_BOILER_SETPOINTS, DOMAIN, get_entry_option
+from .device_info import domestic_hot_water_device_info, heating_device_info
 
 
 NUMBERS = (
-    ("heating_water_target_temperature", "heating_water_target", "Heating water target",
+    ("heating_water_target_temperature", "heating_water_target", "heating_water_target",
      25, 85, False),
-    ("dhw_target_temperature", "domestic_hot_water_target", "Domestic hot water target",
+    ("dhw_target_temperature", "domestic_hot_water_target", "domestic_hot_water_target",
      30, 65, True),
 )
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    if entry.options.get("confirm_boiler_setpoints", False):
+    if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS):
         async_add_entities([FerroliWaterTargetNumber(hass, entry, *description)
                             for description in NUMBERS])
 
 
 class FerroliWaterTargetNumber(NumberEntity):
     _attr_has_entity_name = True
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_device_class = NumberDeviceClass.TEMPERATURE
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_native_step = 1
     _attr_mode = NumberMode.BOX
 
-    def __init__(self, hass, entry, state_key, unique_suffix, name, minimum, maximum, dhw):
+    def __init__(self, hass, entry, state_key, unique_suffix, translation_key,
+                 minimum, maximum, dhw):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         self.state_key = state_key
-        self._attr_name = name
+        self._attr_translation_key = translation_key
         self._attr_native_min_value = minimum
         self._attr_native_max_value = maximum
         self._attr_native_value = None
@@ -45,16 +49,10 @@ class FerroliWaterTargetNumber(NumberEntity):
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         if dhw:
             self.flag = 0x2003
-            self._attr_device_info = {
-                "identifiers": {(DOMAIN, f"{device.get('slug')}_dhw")},
-                "name": "Agua caliente sanitaria (ACS)", "manufacturer": "Ferroli",
-            }
+            self._attr_device_info = domestic_hot_water_device_info(device)
         else:
             self.flag = 0x200B
-            self._attr_device_info = {
-                "identifiers": {(DOMAIN, str(device.get('slug')))},
-                "name": "Calefacción", "manufacturer": "Ferroli",
-            }
+            self._attr_device_info = heating_device_info(device)
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
@@ -70,8 +68,8 @@ class FerroliWaterTargetNumber(NumberEntity):
         self.async_write_ha_state()
 
     async def async_set_native_value(self, value):
-        if not self.entry.options.get("confirm_boiler_setpoints", False):
-            raise RuntimeError("Enable boiler setpoint controls in integration options first")
+        if not get_entry_option(self.entry, CONFIRM_BOILER_SETPOINTS):
+            raise RuntimeError("Enable boiler setpoint controls during setup or in integration options")
         current = self.runtime.state.get(self.state_key)
         if current is None:
             raise RuntimeError("A current boiler setpoint telemetry value is required")

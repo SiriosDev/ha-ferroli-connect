@@ -11,7 +11,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-from .const import DOMAIN, NUMBER_PLATFORM, PLATFORMS
+from .const import (
+    CONFIRM_BOILER_SETPOINTS,
+    DOMAIN,
+    NUMBER_PLATFORM,
+    PLATFORMS,
+    get_entry_option,
+)
 from .runtime import FerroliRuntime
 
 _LOGGER = logging.getLogger(__name__)
@@ -81,7 +87,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(_async_reload_entry))
     try:
         platforms = [*PLATFORMS]
-        if entry.options.get("confirm_boiler_setpoints", False):
+        if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS):
             platforms.append(NUMBER_PLATFORM)
         await hass.config_entries.async_forward_entry_setups(entry, platforms)
     except Exception:

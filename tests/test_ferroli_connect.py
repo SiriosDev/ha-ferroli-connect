@@ -69,16 +69,32 @@ def test_setup_failure_closes_runtime_and_delegates_reauth_to_home_assistant():
     asyncio.run(check(RuntimeError("setup failed"), RuntimeError))
 
 
-def test_climate_exposes_only_verified_thermostat_controls():
+def test_climate_exposes_gated_thermostat_modes_and_presets():
     climate = (ROOT / "climate.py").read_text()
     assert "_attr_available = False" in climate
-    assert '"Room thermostat"' in climate
+    assert '_attr_translation_key = "room_thermostat"' in climate
     assert "control_thermostat" in climate
     assert "relay_command" not in climate
     assert "DHW" not in climate
-    assert "if mode in (1, 4)" in climate and 'elif mode == 0' in climate
+    assert "THERMOSTAT_MODE_PROGRAMMING" in climate
+    assert "THERMOSTAT_MODE_VACATION" in climate
+    assert '"heat": THERMOSTAT_MODE_MANUAL' in climate
+    assert '"vacation": THERMOSTAT_MODE_VACATION' in climate
+    assert '"programming": THERMOSTAT_MODE_PROGRAMMING' in climate
+    assert '_attr_preset_modes = ["heat", "programming", "vacation"]' in climate
+    icons = json.loads((ROOT / "icons.json").read_text())
+    assert icons["entity"]["climate"]["room_thermostat"]["state_attributes"]["preset_mode"] == {
+        "default": "mdi:thermostat",
+        "state": {
+            "heat": "mdi:fire",
+            "vacation": "mdi:bag-checked",
+            "programming": "mdi:clock",
+        },
+    }
+    assert "Heat requires a saved manual target temperature" in climate
+    assert "OFF requires a known active thermostat mode" not in climate
     assert "ClimateEntityFeature.TARGET_TEMPERATURE" in climate
-    assert "else ClimateEntityFeature(0)" in climate
+    assert "ClimateEntityFeature.PRESET_MODE" in climate
     assert "thermostat_mode_command" in climate
     assert "NotImplementedError" not in climate
     assert "thermostat_temperature_command" in climate
@@ -87,17 +103,33 @@ def test_climate_exposes_only_verified_thermostat_controls():
 def test_water_sensor_platform_is_distinct_and_read_only():
     assert '"sensor"' in (ROOT / "const.py").read_text()
     sensor = (ROOT / "sensor.py").read_text()
-    assert "Heating water temperature" in sensor
-    assert "Domestic hot water temperature" in sensor
+    assert '_attr_translation_key = translation_key' in sensor
+    assert '"heating_water_temperature"' in sensor
+    assert '"domestic_hot_water_temperature"' in sensor
     assert "Heating water target" not in sensor  # targets moved to number.py (v0.1.6+)
     assert "Domestic hot water target" not in sensor
     assert ".publish(" not in sensor
     number = (ROOT / "number.py").read_text()
-    assert "Heating water target" in number
-    assert "Domestic hot water target" in number
+    assert '_attr_translation_key = translation_key' in number
+    assert '"heating_water_target"' in number
+    assert '"domestic_hot_water_target"' in number
     climate = (ROOT / "climate.py").read_text()
-    assert '_attr_name = "Room thermostat"' in climate
-    assert 'if not self.entry.options.get("confirm_control", False)' in climate
+    assert '_attr_translation_key = "room_thermostat"' in climate
+    assert "if not get_entry_option(self.entry, CONFIRM_CONTROL)" in climate
+
+
+def test_entity_categories_distinguish_controls_from_diagnostics():
+    number = (ROOT / "number.py").read_text()
+    sensor = (ROOT / "sensor.py").read_text()
+    climate = (ROOT / "climate.py").read_text()
+    binary_sensor = (ROOT / "binary_sensor.py").read_text()
+    assert "_attr_entity_category = EntityCategory.CONFIG" in number
+    assert "_attr_entity_category = EntityCategory.DIAGNOSTIC" in sensor
+    assert "_attr_entity_category = None" in climate
+    assert "_attr_name = None" not in climate
+    assert 'if state_key == "room_temperature":' in sensor
+    assert "self._attr_entity_category = None" in sensor
+    assert "_attr_entity_category" not in binary_sensor
 
 
 def test_verified_boiler_setpoint_writes_are_readback_gated():
@@ -107,7 +139,7 @@ def test_verified_boiler_setpoint_writes_are_readback_gated():
     runtime = (ROOT / "runtime.py").read_text()
     assert '"number"' in const
     assert "dhw_target_command" in codec and "target_command" in codec
-    assert 'entry.options.get("confirm_boiler_setpoints", False)' in number
+    assert "get_entry_option(entry, CONFIRM_BOILER_SETPOINTS)" in number
     assert number.count("FerroliWaterTargetNumber") >= 2
     method = runtime[runtime.index("async def control_boiler_setpoint"):runtime.index("def next_message_id")]
     assert "update.get(waiter[0]) == waiter[1]" in runtime
@@ -125,6 +157,27 @@ def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     assert "async_update_reload_and_abort" in flow
     assert "async_set_unique_id(str(device.get(\"slug\")))" in flow
     assert "_abort_if_unique_id_configured()" in flow
+    assert "CONFIRM_CONTROL: user_input[CONFIRM_CONTROL]" in flow
+    assert "CONFIRM_BOILER_SETPOINTS:" in flow
+    assert "default=get_entry_option(self.config_entry, CONFIRM_CONTROL)" in flow
+    assert "default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)" in flow
+
+
+def test_initial_control_values_are_fallbacks_but_options_take_precedence():
+    const = ast.parse((ROOT / "const.py").read_text())
+    function = next(node for node in const.body
+                    if isinstance(node, ast.FunctionDef) and node.name == "get_entry_option")
+    namespace = {}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(ROOT / "const.py"),
+                 "exec"), namespace)
+    get_entry_option = namespace["get_entry_option"]
+
+    initial = types.SimpleNamespace(
+        data={"confirm_control": True}, options={})
+    overridden = types.SimpleNamespace(
+        data={"confirm_control": True}, options={"confirm_control": False})
+    assert get_entry_option(initial, "confirm_control") is True
+    assert get_entry_option(overridden, "confirm_control") is False
 
 
 def test_translation_keys_match_and_only_confirmed_writes_are_described():
@@ -143,18 +196,122 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert "domestic hot water" in description or "agua caliente sanitaria" in description
         assert "2026-11-09" in description
         assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
+        assert set(translation["device"]) == {
+            "boiler", "heating", "domestic_hot_water"}
+        assert translation["device"]["boiler"]["name"]
+        assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
+        assert set(translation["config"]["step"]["device"]["data"]) == {
+            "device", "confirm_control", "confirm_boiler_setpoints"}
+        assert translation["entity"]["climate"]["room_thermostat"]["name"]
+        assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
+        assert translation["entity"]["sensor"]["heating_modulation"]["name"]
+        for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
+                    "device_metadata_raw"):
+            assert translation["entity"]["sensor"][key]["name"]
+    for translation in translations[:2]:
+        assert translation["entity"]["sensor"]["heating_water_temperature"]["name"] == \
+            "Water Temperature"
+        assert translation["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
+            "Water Temperature"
+        assert translation["entity"]["number"]["heating_water_target"]["name"] == \
+            "Water Target Temperature"
+        assert translation["entity"]["number"]["domestic_hot_water_target"]["name"] == \
+            "Water Target Temperature"
+    spanish = translations[2]
+    assert spanish["entity"]["sensor"]["heating_water_temperature"]["name"] == \
+        "Temperatura del agua"
+    assert spanish["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
+        "Temperatura del agua"
+    assert spanish["entity"]["number"]["heating_water_target"]["name"] == \
+        "Objetivo de temperatura del agua"
+    assert spanish["entity"]["number"]["domestic_hot_water_target"]["name"] == \
+        "Objetivo de temperatura del agua"
+    italian = json.loads((ROOT / "translations/it.json").read_text())
+    assert italian["device"]["boiler"]["name"] == "Caldaia"
+    assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
+    assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
+        "Temperatura Acqua"
+    assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
+        "Temperatura Acqua"
+    assert italian["entity"]["number"]["heating_water_target"]["name"] == \
+        "Temperatura Target Acqua"
+    assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
+        "Temperatura Target Acqua"
+    for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
+                "device_metadata_raw"):
+        assert italian["entity"]["sensor"][key]["name"]
+
+
+def test_raw_device_metadata_exposes_only_selected_values():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    declarations = [node for node in sensor_tree.body
+                    if isinstance(node, ast.Assign) and
+                    any(isinstance(target, ast.Name) and target.id in {
+                        "DEVICE_METADATA_FIELDS", "CHILD_METADATA_FIELDS"}
+                        for target in node.targets)]
+    function = next(node for node in sensor_tree.body
+                    if isinstance(node, ast.FunctionDef) and
+                    node.name == "_device_metadata_attributes")
+    namespace = {}
+    exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
+                 str(ROOT / "sensor.py"), "exec"), namespace)
+    attributes = namespace["_device_metadata_attributes"]({
+        "model_name": "sample model",
+        "serial_number": "sample serial",
+        "api_token": "must not be exposed",
+        "child_devices": [{
+            "sdid": "thermostat-id",
+            "version": "0000002e",
+            "password": "must not be exposed",
+        }],
+    })
+    assert attributes["model_name"] == "sample model"
+    assert attributes["serial_number"] == "sample serial"
+    assert attributes["child_devices.0.sdid"] == "thermostat-id"
+    assert attributes["child_devices.0.version"] == "0000002e"
+    assert "must not be exposed" not in repr(attributes)
+
+
+def test_heating_and_acs_devices_are_children_of_boiler():
+    device_info_tree = ast.parse((ROOT / "device_info.py").read_text())
+    functions = [node for node in device_info_tree.body
+                 if isinstance(node, ast.FunctionDef)]
+    namespace = {"DOMAIN": "ferroli_connect"}
+    exec(compile(ast.Module(body=functions, type_ignores=[]),
+                 str(ROOT / "device_info.py"), "exec"), namespace)
+    device = {"slug": "sample"}
+    boiler = namespace["boiler_device_info"](device)
+    heating = namespace["heating_device_info"](device)
+    acs = namespace["domestic_hot_water_device_info"](device)
+    parent = ("ferroli_connect", "sample_boiler")
+    assert boiler == {
+        "identifiers": {parent},
+        "translation_key": "boiler",
+        "manufacturer": "Ferroli",
+    }
+    assert heating["identifiers"] == {("ferroli_connect", "sample")}
+    assert heating["via_device"] == parent
+    assert heating["translation_key"] == "heating"
+    assert acs["identifiers"] == {("ferroli_connect", "sample_dhw")}
+    assert acs["via_device"] == parent
+    assert acs["translation_key"] == "domestic_hot_water"
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     api = (ROOT / "api.py").read_text()
     assert '"GET", path' in api
     assert "thermostat_points" in api and "thermostat_points" in (ROOT / "runtime.py").read_text()
-    assert "Room temperature" in (ROOT / "sensor.py").read_text()
-    assert "Room target" in (ROOT / "sensor.py").read_text()
-    assert "Room base target" in (ROOT / "sensor.py").read_text()
+    sensor = (ROOT / "sensor.py").read_text()
+    assert '"room_temperature"' in sensor
+    assert '"room_target_temperature"' in sensor
+    assert '"room_base_target_temperature"' in sensor
     runtime = (ROOT / "runtime.py").read_text()
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime
-    assert "Heating modulation" in (ROOT / "sensor.py").read_text()
+    assert '"heating_modulation"' in sensor
+    assert 'elif state_key == "heating_modulation"' in sensor
+    assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 2
+    assert "self._attr_device_info = heating_device_info(device)" in sensor
+    assert "self._attr_device_info = domestic_hot_water_device_info(device)" in sensor
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()
 
 
@@ -162,14 +319,17 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     sensor = (ROOT / "sensor.py").read_text()
     climate = (ROOT / "climate.py").read_text()
     binary = (ROOT / "binary_sensor.py").read_text()
-    assert '"name": "Calefacción"' in sensor and '"name": "Calefacción"' in climate
-    assert '"name": "Calefacción"' in binary
-    assert '"name": "Agua caliente sanitaria (ACS)"' in sensor
+    assert "BinarySensorDeviceClass.HEAT" in binary
+    assert '"translation_key": "heating"' in sensor
+    assert '"translation_key": "heating"' in climate
+    assert '"translation_key": "heating"' in binary
+    assert '"translation_key": "domestic_hot_water"' in sensor
+    assert "domestic_hot_water_device_info(device)" in sensor
     assert 'f"{device.get(\'slug\')}_dhw"' in sensor
     assert 'f"{device.get(\'slug\')}_{unique_suffix}"' in sensor
     assert 'str(device.get("slug")) + "_heating"' in climate
     assert 'f"{entry.data[\'device\'].get(\'slug\')}_heating_active"' in binary
-    assert '"via_device"' not in sensor
+    assert '"via_device"' in (ROOT / "device_info.py").read_text()
 
 
 def test_legacy_thermostat_cleanup_is_guarded_and_runs_after_setup():
@@ -194,7 +354,7 @@ def test_saved_override_sensor_is_read_only_and_cleared_on_poll_failure():
     sensor = (ROOT / "sensor.py").read_text()
     runtime = (ROOT / "runtime.py").read_text()
     assert '"room_override_target_temperature"' in sensor
-    assert '"Room saved override target"' in sensor
+    assert '"room_override_target_temperature"' in sensor
     assert '.publish(' not in sensor
     assert runtime.count('"room_override_target_temperature"') >= 2
 

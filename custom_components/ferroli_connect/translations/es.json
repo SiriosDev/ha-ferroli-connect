@@ -1,14 +1,125 @@
 {
   "config": {
     "step": {
-      "user": {"title": "Ferroli Connect", "description": "Inicia sesión con tu cuenta de Ferroli Connect.", "data": {"username": "Nombre de usuario", "password": "Contraseña"}},
-      "device": {"title": "Selecciona el dispositivo", "data": {"device": "Dispositivo"}},
-      "reauth_confirm": {"title": "Reautenticación", "data": {"username": "Nombre de usuario", "password": "Contraseña"}}
+      "user": {
+        "title": "Ferroli Connect",
+        "description": "Inicia sesión con tu cuenta de Ferroli Connect.",
+        "data": {
+          "username": "Nombre de usuario",
+          "password": "Contraseña"
+        }
+      },
+      "device": {
+        "title": "Selecciona el dispositivo",
+        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Controls permanece desactivado a menos que se seleccione. El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria.",
+        "data": {
+          "device": "Dispositivo",
+          "confirm_control": "Entendido, activar el control del termostato",
+          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautenticación",
+        "data": {
+          "username": "Nombre de usuario",
+          "password": "Contraseña"
+        }
+      }
     },
-    "error": {"cannot_connect": "No se pudo iniciar sesión ni obtener los dispositivos.", "no_devices": "No se encontraron dispositivos.", "invalid_auth": "Nombre de usuario o contraseña incorrectos."},
-    "abort": {"reauth_successful": "Reautenticación completada"}
+    "error": {
+      "cannot_connect": "No se pudo iniciar sesión ni obtener los dispositivos.",
+      "no_devices": "No se encontraron dispositivos.",
+      "invalid_auth": "Nombre de usuario o contraseña incorrectos."
+    },
+    "abort": {
+      "reauth_successful": "Reautenticación completada"
+    }
   },
   "options": {
-    "step": {"init": {"title": "Seguridad del control", "description": "El control del termostato permite cambiar la temperatura objetivo y los modos Calefacción/Apagado, verificados en un equipo real. Por separado, el control de consignas de la caldera permite escribir las consignas de calefacción y agua caliente sanitaria, confirmadas en un equipo real el 2026-11-09.", "data": {"confirm_control": "Entiendo y activo el control de temperatura y modos del termostato", "confirm_boiler_setpoints": "Entiendo y activo las consignas de agua de la caldera"}}}
+    "step": {
+      "init": {
+        "title": "Seguridad del control",
+        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria.",
+        "data": {
+          "confirm_control": "Entendido, activar el control del termostato",
+          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera"
+        }
+      }
+    }
+  },
+  "device": {
+    "boiler": {
+      "name": "Caldera"
+    },
+    "heating": {
+      "name": "Calefacción"
+    },
+    "domestic_hot_water": {
+      "name": "Agua caliente sanitaria (ACS)"
+    }
+  },
+  "entity": {
+    "climate": {
+      "room_thermostat": {
+        "name": "Termostato de ambiente",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Calefacción",
+              "vacation": "Vacaciones",
+              "programming": "Programación"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "heating_active": {
+        "name": "Calefacción activa"
+      }
+    },
+    "sensor": {
+      "heating_water_temperature": {
+        "name": "Temperatura del agua"
+      },
+      "domestic_hot_water_temperature": {
+        "name": "Temperatura del agua"
+      },
+      "room_temperature": {
+        "name": "Temperatura de ambiente"
+      },
+      "room_target_temperature": {
+        "name": "Objetivo de ambiente"
+      },
+      "room_base_target_temperature": {
+        "name": "Objetivo base de ambiente"
+      },
+      "room_override_target_temperature": {
+        "name": "Objetivo guardado de anulación"
+      },
+      "heating_modulation": {
+        "name": "Modulación del quemador"
+      },
+      "device_error_raw": {
+        "name": "deviceError (sin procesar)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (sin procesar)"
+      },
+      "raw_tlv_fields": {
+        "name": "Campos TLV de caldera (sin procesar)"
+      },
+      "device_metadata_raw": {
+        "name": "Metadatos y número de serie del dispositivo (sin procesar)"
+      }
+    },
+    "number": {
+      "heating_water_target": {
+        "name": "Objetivo de temperatura del agua"
+      },
+      "domestic_hot_water_target": {
+        "name": "Objetivo de temperatura del agua"
+      }
+    }
   }
 }
