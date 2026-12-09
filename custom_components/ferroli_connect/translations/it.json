@@ -81,7 +81,7 @@
         "name": "Bruciatore attivo"
       },
       "domestic_hot_water_active": {
-        "name": "ACS attiva"
+        "name": "Acqua Calda Sanitaria attiva"
       }
     },
     "sensor": {
