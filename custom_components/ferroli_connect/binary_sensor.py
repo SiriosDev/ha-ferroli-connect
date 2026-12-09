@@ -23,7 +23,20 @@ async def async_setup_entry(hass, entry, async_add_entities):
         FerroliActivitySensor(
             hass, entry, "dhw_active", "domestic_hot_water_active",
             "domestic_hot_water_active", domestic_hot_water_device_info(device)),
+        FerroliBoilerErrorSensor(hass, entry),
     ])
+
+
+def _boiler_error_active(state):
+    error_info = state.get("error_info_raw")
+    device_error = state.get("device_error_raw")
+    if (not isinstance(error_info, str) or not error_info.startswith("0x") or
+            not isinstance(device_error, str) or not device_error.startswith("0x")):
+        return None
+    combined = error_info[2:] + device_error[2:]
+    if not combined:
+        return None
+    return combined != "0000"
 
 
 class FerroliActivitySensor(BinarySensorEntity):
@@ -52,4 +65,33 @@ class FerroliActivitySensor(BinarySensorEntity):
         valid = state.get(self.state_key)
         self._attr_available = isinstance(valid, bool)
         self._attr_is_on = valid if isinstance(valid, bool) else None
+        self.async_write_ha_state()
+
+
+class FerroliBoilerErrorSensor(BinarySensorEntity):
+    _attr_has_entity_name = True
+    _attr_device_class = BinarySensorDeviceClass.PROBLEM
+    _attr_translation_key = "boiler_error"
+
+    def __init__(self, hass, entry):
+        self.hass = hass
+        self.entry = entry
+        self.runtime = hass.data[DOMAIN][entry.entry_id]
+        device = entry.data["device"]
+        self._attr_unique_id = f"{device.get('slug')}_boiler_error"
+        self._attr_device_info = boiler_device_info(device)
+        self._attr_is_on = None
+        self._attr_available = False
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.async_on_remove(async_dispatcher_connect(
+            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self._handle_update(self.runtime.state)
+
+    @callback
+    def _handle_update(self, state):
+        error_active = _boiler_error_active(state)
+        self._attr_available = error_active is not None
+        self._attr_is_on = error_active
         self.async_write_ha_state()

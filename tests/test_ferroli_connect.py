@@ -208,6 +208,7 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
         assert translation["entity"]["binary_sensor"]["burner_active"]["name"]
         assert translation["entity"]["binary_sensor"]["domestic_hot_water_active"]["name"]
+        assert translation["entity"]["binary_sensor"]["boiler_error"]["name"]
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                     "raw_tlv_fields",
@@ -238,6 +239,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         "Bruciatore attivo"
     assert italian["entity"]["binary_sensor"]["domestic_hot_water_active"]["name"] == \
         "Acqua Calda Sanitaria attiva"
+    assert italian["entity"]["binary_sensor"]["boiler_error"]["name"] == \
+        "Errore caldaia"
     assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
         "Temperatura Acqua"
     assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
@@ -354,8 +357,10 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     climate = (ROOT / "climate.py").read_text()
     binary = (ROOT / "binary_sensor.py").read_text()
     assert "BinarySensorDeviceClass.HEAT" in binary
+    assert "BinarySensorDeviceClass.PROBLEM" in binary
     assert '"burner_active"' in binary
     assert '"dhw_active"' in binary
+    assert '"boiler_error"' in binary
     assert '"translation_key": "heating"' in sensor
     assert '"translation_key": "heating"' in climate
     assert '"translation_key": "heating"' in binary
@@ -371,6 +376,20 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
         "mdi:water-boiler"
     assert "burner_active" not in icons["entity"]["binary_sensor"]
     assert '"via_device"' in (ROOT / "device_info.py").read_text()
+
+
+def test_boiler_error_binary_compares_untrimmed_code_to_zero_code():
+    binary_tree = ast.parse((ROOT / "binary_sensor.py").read_text())
+    function = next(node for node in binary_tree.body
+                    if isinstance(node, ast.FunctionDef) and
+                    node.name == "_boiler_error_active")
+    namespace = {}
+    exec(compile(ast.Module(body=[function], type_ignores=[]),
+                 str(ROOT / "binary_sensor.py"), "exec"), namespace)
+    is_error = namespace["_boiler_error_active"]
+    assert is_error({"error_info_raw": "0x00", "device_error_raw": "0x00"}) is False
+    assert is_error({"error_info_raw": "0x01", "device_error_raw": "0x00"}) is True
+    assert is_error({"error_info_raw": "0x00"}) is None
 
 
 def test_legacy_thermostat_cleanup_is_guarded_and_runs_after_setup():

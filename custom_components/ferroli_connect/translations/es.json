@@ -82,6 +82,9 @@
       },
       "domestic_hot_water_active": {
         "name": "Agua caliente sanitaria activa"
+      },
+      "boiler_error": {
+        "name": "Error de caldera"
       }
     },
     "sensor": {
