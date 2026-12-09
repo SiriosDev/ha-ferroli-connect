@@ -11,7 +11,13 @@ from homeassistant.core import callback
 from typing import Any
 
 from .api import FerroliApi
-from .const import CONF_DEVICE, DOMAIN
+from .const import (
+    CONF_DEVICE,
+    CONFIRM_BOILER_SETPOINTS,
+    CONFIRM_CONTROL,
+    DOMAIN,
+    get_entry_option,
+)
 
 
 class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -66,9 +72,14 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                                            data={"username": self._api_data["username"],
                                                  "token": self._api_data["token"],
                                                  "user_slug": self._api_data["user_slug"],
-                                                 CONF_DEVICE: device})
+                                                 CONF_DEVICE: device,
+                                                 CONFIRM_CONTROL: user_input[CONFIRM_CONTROL],
+                                                 CONFIRM_BOILER_SETPOINTS:
+                                                     user_input[CONFIRM_BOILER_SETPOINTS]})
         return self.async_show_form(step_id="device", data_schema=vol.Schema({
-            vol.Required(CONF_DEVICE): vol.In(options)}))
+            vol.Required(CONF_DEVICE): vol.In(options),
+            vol.Required(CONFIRM_CONTROL, default=False): bool,
+            vol.Required(CONFIRM_BOILER_SETPOINTS, default=False): bool}))
 
     @staticmethod
     @callback
@@ -78,8 +89,12 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 class FerroliOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
-        if user_input:
+        if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
         return self.async_show_form(step_id="init", data_schema=vol.Schema({
-            vol.Required("confirm_control", default=False): bool,
-            vol.Required("confirm_boiler_setpoints", default=False): bool}))
+            vol.Required(
+                CONFIRM_CONTROL,
+                default=get_entry_option(self.config_entry, CONFIRM_CONTROL)): bool,
+            vol.Required(
+                CONFIRM_BOILER_SETPOINTS,
+                default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)): bool}))

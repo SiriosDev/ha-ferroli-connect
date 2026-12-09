@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ferroli Connect",
+        "description": "Accedi con il tuo account Ferroli Connect.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Seleziona Dispositivo",
+        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il Controllo del Termostato permette di interagire con Temperatura e le Modalità del Termostato. Non è possibile interagire con la programmazione impostata in APP. Il Controllo della Caldaia consente di impostare i Setpoint del Riscaldamento e Acqua Calda Sanitaria.",
+        "data": {
+          "device": "Dispositivo",
+          "confirm_control": "Ho capito, abilita il controllo tramite termostato",
+          "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautenticazione",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile accedere o recuperare i dispositivi.",
+      "no_devices": "Nessun dispositivo trovato.",
+      "invalid_auth": "Username o password non validi."
+    },
+    "abort": {
+      "reauth_successful": "Reautenticazione riuscita"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Controllo di sicurezza",
+        "description": "Il Controllo del Termostato permette di interagire con Temperatura e le Modalità del Termostato. Non è possibile interagire con la programmazione impostata in APP. Il Controllo della Caldaia consente di impostare i Setpoint del Riscaldamento e Acqua Calda Sanitaria.",
+        "data": {
+          "confirm_control": "Ho capito, abilita il controllo tramite termostato",
+          "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia"
+        }
+      }
+    }
+  },
+  "device": {
+    "boiler": {
+      "name": "Caldaia"
+    },
+    "heating": {
+      "name": "Riscaldamento"
+    },
+    "domestic_hot_water": {
+      "name": "Acqua Calda Sanitaria (ACS)"
+    }
+  },
+  "entity": {
+    "climate": {
+      "room_thermostat": {
+        "name": "Termostato Stanza",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Riscaldamento",
+              "vacation": "Vacanza",
+              "programming": "Programmazione"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "heating_active": {
+        "name": "Riscaldamento attivo"
+      },
+      "burner_active": {
+        "name": "Bruciatore attivo"
+      },
+      "domestic_hot_water_active": {
+        "name": "Acqua Calda Sanitaria attiva"
+      },
+      "boiler_error": {
+        "name": "Errore caldaia"
+      }
+    },
+    "sensor": {
+      "heating_water_temperature": {
+        "name": "Temperatura Acqua"
+      },
+      "domestic_hot_water_temperature": {
+        "name": "Temperatura Acqua"
+      },
+      "room_temperature": {
+        "name": "Temperatura Stanza"
+      },
+      "room_target_temperature": {
+        "name": "Temperatura Target Stanza"
+      },
+      "room_base_target_temperature": {
+        "name": "Temperatura Target Stanza Effettiva"
+      },
+      "room_override_target_temperature": {
+        "name": "Temperatura Target Stanza Sovrascritta"
+      },
+      "heating_modulation": {
+        "name": "Modulazione Bruciatore"
+      },
+      "device_error_raw": {
+        "name": "deviceError (grezzo)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (grezzo)"
+      },
+      "combined_error_code": {
+        "name": "Codice errore combinato"
+      },
+      "raw_tlv_fields": {
+        "name": "Campi TLV caldaia (grezzi)"
+      },
+      "device_metadata_raw": {
+        "name": "Metadati e seriale del dispositivo (grezzi)"
+      }
+    },
+    "number": {
+      "heating_water_target": {
+        "name": "Temperatura Target Acqua"
+      },
+      "domestic_hot_water_target": {
+        "name": "Temperatura Target Acqua"
+      }
+    }
+  }
+}

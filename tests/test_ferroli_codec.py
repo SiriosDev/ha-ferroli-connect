@@ -7,6 +7,7 @@ from codec import (parse_packet, query_packet, relay_command,
                    relay_is_open, target_temperature,
                    decode_boiler_telemetry, parse_thermostat_points,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
+                   thermostat_override_state_command, thermostat_override_temperature_command,
                    thermostat_temperature_command)
 
 
@@ -88,6 +89,10 @@ def test_binary_telemetry_vector():
         "relay_open": True, "target_temperature": 55.0,
         "heating_water_target_temperature": 55.0,
         "current_temperature": 50, "min_temperature": 30, "max_temperature": 85,
+        "raw_tlv_fields": {
+            "0x2024": "0x5555AAAA", "0x2011": "0x02", "0x200B": "0x0226",
+            "0x2000": "0x01F4", "0x2008": "0x1E", "0x2007": "0x55",
+        },
     }
     try:
         decode_boiler_telemetry(response[:1] + b"\x02" + response[2:])
@@ -95,6 +100,18 @@ def test_binary_telemetry_vector():
         pass
     else:
         raise AssertionError("control packet accepted as telemetry")
+
+
+def test_boiler_error_tlvs_are_exposed_without_decoding():
+    response = (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                bytes.fromhex("200e0001ff200d00020102"))
+    state = decode_boiler_telemetry(response)
+    assert state["device_error_raw"] == "0xFF"
+    assert state["error_info_raw"] == "0x0102"
+    assert state["raw_tlv_fields"] == {
+        "0x200E": "0xFF",
+        "0x200D": "0x0102",
+    }
 
 
 def test_unsolicited_telemetry_4100_vectors():
@@ -203,6 +220,35 @@ def test_heating_modulation_percentage_vectors():
             raise AssertionError("invalid heating modulation accepted")
 
 
+def test_burner_status_prefers_flame_flag_and_falls_back_to_modulation():
+    def response(*fields):
+        return (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                b"".join(flag.to_bytes(2, "big") + len(value).to_bytes(2, "big") + value
+                         for flag, value in fields))
+
+    assert decode_boiler_telemetry(
+        response((0x201A, b"\x01"), (0x2023, b"\x00"))
+    )["burner_active"] is True
+    assert decode_boiler_telemetry(
+        response((0x201A, b"\x00"), (0x2023, b"\x32"))
+    )["burner_active"] is False
+    assert decode_boiler_telemetry(
+        response((0x2023, b"\x00"))
+    )["burner_active"] is False
+    assert decode_boiler_telemetry(
+        response((0x2023, b"\x32"))
+    )["burner_active"] is True
+
+
+def test_dhw_activity_uses_positive_water_rate():
+    def response(rate):
+        return (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                bytes.fromhex("2026") + len(rate).to_bytes(2, "big") + rate)
+
+    assert decode_boiler_telemetry(response(b"\x00\x00"))["dhw_active"] is False
+    assert decode_boiler_telemetry(response(b"\x00\x01"))["dhw_active"] is True
+
+
 def test_thermostat_point_hex_vectors_and_invalid_values():
     assert parse_thermostat_points({"1000": "010a", "1001": "00d7"}) == {
         "room_temperature": 26.6, "room_base_target_temperature": 21.5}
@@ -215,18 +261,15 @@ def test_thermostat_point_hex_vectors_and_invalid_values():
     manual = parse_thermostat_points({"100F": "01", "1010": "00d7", "1001": "0078"})
     assert manual["room_target_temperature"] == 21.5
     assert manual["room_base_target_temperature"] == 12.0
-    override = parse_thermostat_points({"100F": "00", "1016": "01", "1017": "00d7"})
-    assert override["room_target_temperature"] == 21.5
     standby = parse_thermostat_points({"1000": "010a", "1001": "0078", "100F": "04",
                                        "1010": "00d2", "1016": "00", "1017": "00d7"})
     assert standby["room_override_target_temperature"] == 21.5
+    assert standby["room_override_active"] is False
     assert "room_target_temperature" not in standby
     assert "room_override_target_temperature" not in parse_thermostat_points(
         {"1017": "bad!"})
     assert "room_target_temperature" not in parse_thermostat_points(
         {"100F": "04", "1016": "01", "1017": "00d7"})
-    assert "room_target_temperature" not in parse_thermostat_points(
-        {"100F": "00", "1016": "00", "1001": "0078"})
     assert "room_target_temperature" not in parse_thermostat_points(
         {"100F": "01", "1010": "bad!"})
 
@@ -250,6 +293,12 @@ def test_room_thermostat_control_vectors_and_validation():
     assert thermostat_temperature_command(
         "1234abcd", 21.5, manual_temp_flag=0x1004, timestamp_ms=0
     ) == prefix + bytes.fromhex("1004000200d7001700041234abcd")
+    assert thermostat_override_temperature_command(
+        "1234abcd", 21.5, timestamp_ms=0
+    ) == prefix + bytes.fromhex("1017000200d7001700041234abcd")
+    assert thermostat_override_state_command(
+        "1234abcd", True, timestamp_ms=0
+    ) == prefix + bytes.fromhex("1016000101001700041234abcd")
     for value in (4.9, 35.1, float("nan"), float("inf"), 21.55):
         try:
             thermostat_temperature_command("1234abcd", value, timestamp_ms=0)
@@ -259,15 +308,35 @@ def test_room_thermostat_control_vectors_and_validation():
             raise AssertionError("invalid thermostat target accepted")
     assert thermostat_mode_command("1234abcd", 1, timestamp_ms=0) == prefix + bytes.fromhex(
         "100f000101001700041234abcd")
+    assert thermostat_mode_command("1234abcd", 0, timestamp_ms=0) == prefix + bytes.fromhex(
+        "100f000100001700041234abcd")
     assert thermostat_mode_command("1234abcd", 4, timestamp_ms=0) == prefix + bytes.fromhex(
         "100f000104001700041234abcd")
-    for mode in (0, 2, 3, 5):
+    assert thermostat_mode_command("1234abcd", 2, timestamp_ms=0) == prefix + bytes.fromhex(
+        "100f000102001700041234abcd")
+    for mode in (3, 5, True):
         try:
             thermostat_mode_command("1234abcd", mode, timestamp_ms=0)
         except ValueError:
             pass
         else:
             raise AssertionError("invalid thermostat mode accepted")
+
+
+def test_thermostat_parser_maps_programming_and_vacation_modes():
+    programming = parse_thermostat_points(
+        {"100F": "00", "1016": "01", "1017": "00d7"})
+    assert programming["room_mode"] == 0
+    assert programming["room_override_active"] is True
+    assert "room_target_temperature" not in programming
+    assert programming["room_override_target_temperature"] == 21.5
+    assert parse_thermostat_points({"100F": "02"})["room_mode"] == 2
+    unknown_mode = parse_thermostat_points(
+        {"100F": "03", "1016": "01", "1017": "00d7"})
+    assert "room_mode" not in unknown_mode
+    assert "room_target_temperature" not in unknown_mode
+    assert unknown_mode["room_override_target_temperature"] == 21.5
+    assert "room_mode" not in parse_thermostat_points({"100F": "05"})
 
 
 if __name__ == "__main__":
@@ -277,6 +346,9 @@ if __name__ == "__main__":
     test_info_length_controls_tlv_offset()
     test_binary_telemetry_vector()
     test_heating_active_flag_values_and_validation()
+    test_heating_modulation_percentage_vectors()
+    test_burner_status_prefers_flame_flag_and_falls_back_to_modulation()
+    test_dhw_activity_uses_positive_water_rate()
     test_heating_and_dhw_water_temperatures_preserve_tenths()
     test_thermostat_point_hex_vectors_and_invalid_values()
     print("Ferroli codec checks passed")

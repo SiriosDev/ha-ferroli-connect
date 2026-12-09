@@ -19,15 +19,24 @@ HEATING_CURRENT_FLAG = 0x2000
 HEATING_DHW_CURRENT_FLAG = 0x2002
 HEATING_DHW_TARGET_FLAG = 0x2003  # Read-only telemetry flag
 HEATING_MODULATION_FLAG = 0x2023  # Boiler heating modulation percentage
+FLAME_STATUS_FLAG = 0x201A
+WATER_RATE_FLAG = 0x2026  # DHW flow rate in liters per minute
 ACS_MIN_FLAG = 0x200A
 ACS_MAX_FLAG = 0x2009
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
 THERMOSTAT_MANUAL_TEMP_FLAG = 0x1010
+THERMOSTAT_OVERRIDE_TEMP_FLAG = 0x1017
 THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE = {
     "0000001f": 0x1004,
     "0000002e": 0x1010,
 }
+THERMOSTAT_OVERRIDE_STATE_FLAG = 0x1016
 THERMOSTAT_MODE_FLAG = 0x100F
+
+THERMOSTAT_MODE_PROGRAMMING = 0
+THERMOSTAT_MODE_MANUAL = 1
+THERMOSTAT_MODE_VACATION = 2
+THERMOSTAT_MODE_OFF = 4
 
 
 def thermostat_manual_temperature_flag(device: dict | None) -> int:
@@ -74,24 +83,20 @@ def parse_thermostat_points(
     if saved_override is not None:
         parsed["room_override_target_temperature"] = saved_override
     override_active = byte_value("1016")
+    if override_active in (0, 1):
+        parsed["room_override_active"] = override_active == 1
 
     manual_point = f"{manual_temp_flag:04x}"
     # APK thermostat mode 1 is manual; the manual point depends on firmware.
-    # In auto mode 0 only an active override (1016 == 1) with 1017 set
-    # establishes an effective target. Program schedule bands are not
-    # derivable without the thermostat's version/time-program data.
     mode = byte_value("100F")
-    if mode in (0, 1, 4):
+    if mode in (THERMOSTAT_MODE_PROGRAMMING, THERMOSTAT_MODE_MANUAL,
+                THERMOSTAT_MODE_VACATION, THERMOSTAT_MODE_OFF):
         parsed["room_mode"] = mode
     manual_target = temperature(manual_point)
     if manual_target is not None:
         parsed["room_manual_target_temperature"] = manual_target
-    if mode == 1:
+    if mode == THERMOSTAT_MODE_MANUAL:
         effective = temperature(manual_point)
-        if effective is not None:
-            parsed["room_target_temperature"] = effective
-    elif mode == 0 and override_active == 1:
-        effective = temperature("1017")
         if effective is not None:
             parsed["room_target_temperature"] = effective
     return parsed
@@ -104,9 +109,8 @@ def thermostat_id(sdid: str) -> bytes:
     return bytes.fromhex(sdid)
 
 
-def thermostat_temperature_command(
-    sdid: str, temperature: float, *,
-    manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG, **header
+def _thermostat_temperature_command(
+    sdid: str, temperature: float, temperature_flag: int, **header
 ) -> bytes:
     try:
         value = float(temperature)
@@ -117,16 +121,43 @@ def thermostat_temperature_command(
     deci = round(value * 10)
     if abs(value * 10 - deci) > 1e-7:
         raise ValueError("Temperature must be a finite 0.1 °C step from 5 to 35 °C")
-    # APK ThermostatActivity chains the point before thermostat(therid); the SDK
-    # appends TLVs in call order (MessagePacket.java:84-85,154-156).
-    return control_packet([(manual_temp_flag, deci.to_bytes(2, "big")),
+    # APK ThermostatActivity chains the temperature point before thermostat(therid).
+    return control_packet([(temperature_flag, deci.to_bytes(2, "big")),
+                           (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
+
+
+def thermostat_temperature_command(
+    sdid: str, temperature: float, *,
+    manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG, **header
+) -> bytes:
+    return _thermostat_temperature_command(
+        sdid, temperature, manual_temp_flag, **header)
+
+
+def thermostat_override_temperature_command(
+    sdid: str, temperature: float, **header
+) -> bytes:
+    return _thermostat_temperature_command(
+        sdid, temperature, THERMOSTAT_OVERRIDE_TEMP_FLAG, **header)
+
+
+def thermostat_override_state_command(sdid: str, active: bool, **header) -> bytes:
+    if not isinstance(active, bool):
+        raise ValueError("Thermostat override state must be a boolean")
+    value = b"\x01" if active else b"\x00"
+    return control_packet([(THERMOSTAT_OVERRIDE_STATE_FLAG, value),
                            (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
 
 
 def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:
-    """Build the verified manual-heat/off thermostat mode command."""
-    if mode not in (1, 4):
-        raise ValueError("Only explicit manual (1) and off (4) modes are supported")
+    """Build a thermostat mode command for supported modes."""
+    if isinstance(mode, bool) or mode not in (
+        THERMOSTAT_MODE_PROGRAMMING,
+        THERMOSTAT_MODE_MANUAL,
+        THERMOSTAT_MODE_VACATION,
+        THERMOSTAT_MODE_OFF,
+    ):
+        raise ValueError("Unsupported thermostat mode")
     return control_packet([(THERMOSTAT_MODE_FLAG, bytes((mode,))),
                            (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
 
@@ -274,6 +305,10 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
     if boiler_id is not None and boiler_id != BOILER_ID.to_bytes(4, "big"):
         raise ValueError("packet belongs to a different boiler")
     state = {}
+    for flag, key in ((0x200E, "device_error_raw"), (0x200D, "error_info_raw")):
+        raw = fields.get(flag)
+        if raw is not None:
+            state[key] = f"0x{raw.hex().upper()}"
     if RELAY_FLAG in fields:
         value = relay_is_open(fields[RELAY_FLAG])
         if value is not None:
@@ -298,10 +333,19 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
         if len(raw) != 1 or raw[0] > 100:
             raise ValueError("invalid heating modulation percentage")
         state["heating_modulation"] = raw[0]
+        state.setdefault("burner_active", raw[0] > 0)
     if HEATING_ACTIVE_FLAG in fields and len(fields[HEATING_ACTIVE_FLAG]) == 1:
         value = fields[HEATING_ACTIVE_FLAG][0]
         if value in (0, 1):
             state["heating_active"] = value == 0
+    raw = fields.get(FLAME_STATUS_FLAG)
+    if raw is not None and len(raw) == 1 and raw[0] in (0, 1):
+        state["burner_active"] = raw[0] == 1
+    raw = fields.get(WATER_RATE_FLAG)
+    if raw is not None and len(raw) == 2:
+        water_rate = int.from_bytes(raw, "big") / 10
+        # TODO: Replace this proxy if a dedicated DHW-active telemetry flag is identified.
+        state["dhw_active"] = water_rate > 0
     for flag, key in ((0x2008, "min_temperature"), (0x2007, "max_temperature")):
         raw = fields.get(flag)
         if raw is not None and len(raw) == 1 and raw[0] > 0:
@@ -313,4 +357,8 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
             state[key] = raw[0]
     if not state:
         raise ValueError("response has no recognized boiler telemetry")
+    state["raw_tlv_fields"] = {
+        f"0x{flag:04X}": f"0x{raw.hex().upper()}"
+        for flag, raw in fields.items()
+    }
     return state
