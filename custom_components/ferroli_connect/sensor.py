@@ -1,4 +1,7 @@
 """Read-only boiler water temperature sensors."""
+import json
+from pathlib import Path
+
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import PERCENTAGE, UnitOfTemperature
 from homeassistant.core import callback
@@ -11,6 +14,9 @@ from .device_info import (
     domestic_hot_water_device_info,
     heating_device_info,
 )
+
+with Path(__file__).with_name("error_codes.json").open(encoding="utf-8") as file:
+    ERROR_CODES = json.load(file)
 
 
 SENSORS = (
@@ -72,6 +78,29 @@ def _combined_error_code(state):
     if not combined:
         return None
     return combined[1:] if combined.startswith("0") else combined
+
+
+def _combined_error_attributes(error_code, language):
+    locale = (language or "en").split("-", maxsplit=1)[0].lower()
+    locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
+    localized_catalogue = ERROR_CODES.get(locale, ERROR_CODES["en"])
+    details = localized_catalogue["codes"].get(error_code.upper())
+    if details is None:
+        return None
+    definitions = localized_catalogue["definitions"]
+    return {
+        "anomaly": details["anomaly"],
+        "causes": [
+            {
+                definitions["cause"]: cause["cause"],
+                definitions["solution"]: cause["solutions"],
+            }
+            for cause in details["causes"]
+        ],
+        "extra_1": details["extras"][0],
+        "extra_2": details["extras"][1],
+        "extra_3": details["extras"][2],
+    }
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -160,6 +189,10 @@ class FerroliRawDiagnosticSensor(SensorEntity):
             value = _combined_error_code(state)
             self._attr_available = value is not None
             self._attr_native_value = value
+            self._attr_extra_state_attributes = (
+                _combined_error_attributes(value, self.hass.config.language)
+                if value is not None else None
+            )
         elif self.state_key == "raw_tlv_fields":
             value = state.get(self.state_key)
             fields = value if isinstance(value, dict) and value else None

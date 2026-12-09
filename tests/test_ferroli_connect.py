@@ -453,6 +453,47 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert italian["entity"]["sensor"][key]["name"]
 
 
+def test_error_code_name_and_new_locale_strings_are_translated():
+    expected_names = {
+        "en": "Error code",
+        "es": "Código de error",
+        "it": "Codice errore",
+        "el": "Κωδικός σφάλματος",
+        "pl": "Kod błędu",
+    }
+    translations = {
+        locale: json.loads(
+            (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
+        )
+        for locale in expected_names
+    }
+    for locale, translation in translations.items():
+        assert translation["entity"]["sensor"]["combined_error_code"]["name"] == \
+            expected_names[locale]
+
+    english = translations["en"]
+
+    def untranslated_values(source, translated, path=""):
+        if isinstance(source, dict):
+            return [
+                result
+                for key, value in source.items()
+                for result in untranslated_values(value, translated[key], f"{path}.{key}")
+            ]
+        if isinstance(source, list):
+            return [
+                result
+                for index, value in enumerate(source)
+                for result in untranslated_values(value, translated[index], f"{path}[{index}]")
+            ]
+        if isinstance(source, str) and source == translated and source != "Ferroli Connect":
+            return [path]
+        return []
+
+    for locale in ("el", "pl"):
+        assert untranslated_values(english, translations[locale]) == []
+
+
 def test_combined_error_code_strips_only_one_leading_zero():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     function = next(node for node in sensor_tree.body
@@ -466,6 +507,125 @@ def test_combined_error_code_strips_only_one_leading_zero():
     assert combine({"error_info_raw": "0x0001", "device_error_raw": "0x02"}) == "00102"
     assert combine({"error_info_raw": "0x12", "device_error_raw": "0x34"}) == "1234"
     assert combine({"error_info_raw": "0x12"}) is None
+
+
+def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
+    catalogues = json.loads((ROOT / "error_codes.json").read_text(encoding="utf-8"))
+    assert set(catalogues) == {"en", "es", "it", "el", "pl"}
+    expected_codes = set(catalogues["en"]["codes"])
+    assert len(expected_codes) == 50
+    for locale, catalogue in catalogues.items():
+        assert set(catalogue["codes"]) == expected_codes
+        for details in catalogue["codes"].values():
+            assert details["anomaly"]
+            assert details["causes"]
+            for cause in details["causes"]:
+                assert cause["cause"]
+                assert isinstance(cause["solutions"], list)
+            assert len(details["extras"]) == 3
+
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    attribute_helper = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_combined_error_attributes"
+    )
+    error_code_helper = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_combined_error_code"
+    )
+    sensor_class = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.ClassDef)
+        and node.name == "FerroliRawDiagnosticSensor"
+    )
+    update = next(
+        node for node in sensor_class.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_handle_update"
+    )
+    namespace = {
+        "ERROR_CODES": catalogues,
+        "_combined_error_code": None,
+        "_combined_error_attributes": None,
+    }
+    exec(
+        compile(
+            ast.Module(body=[error_code_helper, attribute_helper], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    namespace.update({"callback": lambda function: function})
+    exec(
+        compile(ast.Module(body=[update], type_ignores=[]), str(ROOT / "sensor.py"), "exec"),
+        namespace,
+    )
+
+    class Entity:
+        state_key = "combined_error_code"
+        hass = types.SimpleNamespace(config=types.SimpleNamespace(language="it-IT"))
+
+        def async_write_ha_state(self):
+            pass
+
+    entity = Entity()
+    namespace["_handle_update"](
+        entity, {"error_info_raw": "0x0", "device_error_raw": "0xA01"}
+    )
+    assert entity._attr_native_value == "A01"
+    italian_code = catalogues["it"]["codes"]["A01"]
+    italian_definitions = catalogues["it"]["definitions"]
+    assert entity._attr_extra_state_attributes == {
+        "anomaly": italian_code["anomaly"],
+        "causes": [
+            {
+                italian_definitions["cause"]: cause["cause"],
+                italian_definitions["solution"]: cause["solutions"],
+            }
+            for cause in italian_code["causes"]
+        ],
+        "extra_1": italian_code["extras"][0],
+        "extra_2": italian_code["extras"][1],
+        "extra_3": italian_code["extras"][2],
+    }
+
+    get_attributes = namespace["_combined_error_attributes"]
+    for locale in ("en", "es", "it", "el", "pl", "ell", "pol"):
+        details = get_attributes("A01", locale)
+        catalogue_locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
+        catalogue = catalogues[catalogue_locale]
+        code = catalogue["codes"]["A01"]
+        definitions = catalogue["definitions"]
+        assert details["anomaly"] == code["anomaly"]
+        assert details["causes"] == [
+            {
+                definitions["cause"]: cause["cause"],
+                definitions["solution"]: cause["solutions"],
+            }
+            for cause in code["causes"]
+        ]
+        assert [details[f"extra_{index}"] for index in (1, 2, 3)] == \
+            code["extras"]
+    assert get_attributes("A01", "fr") == get_attributes("A01", "en")
+    assert get_attributes("UNKNOWN", "it") is None
+
+    labels = {
+        "en": ("Fault", "Cause / Solution"),
+        "es": ("Anomalía", "Causa / Solución"),
+        "it": ("Anomalia", "Causa / Soluzione"),
+        "el": ("Βλάβη", "Αιτία / Λύση"),
+        "pl": ("Usterka", "Przyczyna / Rozwiązanie"),
+    }
+    for locale, expected in labels.items():
+        translation = json.loads(
+            (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
+        )
+        attributes = translation["entity"]["sensor"]["combined_error_code"][
+            "state_attributes"
+        ]
+        assert tuple(attributes[key]["name"] for key in ("anomaly", "causes")) == expected
+        assert all(attributes[f"extra_{index}"]["name"] for index in (1, 2, 3))
 
 
 def test_boiler_error_values_remain_in_state_when_omitted_from_later_packets():

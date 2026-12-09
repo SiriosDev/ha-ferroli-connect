@@ -113,7 +113,24 @@
         "name": "ErrorInfo (sin procesar)"
       },
       "combined_error_code": {
-        "name": "Código de error combinado"
+        "name": "Código de error",
+        "state_attributes": {
+          "anomaly": {
+            "name": "Anomalía"
+          },
+          "extra_1": {
+            "name": "Extra (*)"
+          },
+          "extra_2": {
+            "name": "Extra (**)"
+          },
+          "extra_3": {
+            "name": "Extra (***)"
+          },
+          "causes": {
+            "name": "Causa / Solución"
+          }
+        }
       },
       "raw_tlv_fields": {
         "name": "Campos TLV de caldera (sin procesar)"

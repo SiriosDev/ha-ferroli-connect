@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ferroli Connect",
+        "description": "Zaloguj się na konto Ferroli Connect.",
+        "data": {
+          "username": "Nazwa użytkownika",
+          "password": "Hasło"
+        }
+      },
+      "device": {
+        "title": "Wybierz urządzenie",
+        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej.",
+        "data": {
+          "device": "Urządzenie",
+          "confirm_control": "Rozumiem, włącz sterowanie termostatem",
+          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ponowna autoryzacja",
+        "data": {
+          "username": "Nazwa użytkownika",
+          "password": "Hasło"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można się zalogować lub pobrać urządzeń.",
+      "no_devices": "Nie znaleziono urządzeń.",
+      "invalid_auth": "Nieprawidłowa nazwa użytkownika lub hasło."
+    },
+    "abort": {
+      "reauth_successful": "Ponowna autoryzacja zakończona powodzeniem."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bezpieczne sterowanie",
+        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej.",
+        "data": {
+          "confirm_control": "Rozumiem, włącz sterowanie termostatem",
+          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła"
+        }
+      }
+    }
+  },
+  "device": {
+    "boiler": {
+      "name": "Kocioł"
+    },
+    "heating": {
+      "name": "Ogrzewanie"
+    },
+    "domestic_hot_water": {
+      "name": "Ciepła woda użytkowa"
+    }
+  },
+  "entity": {
+    "climate": {
+      "room_thermostat": {
+        "name": "Termostat pokojowy",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Ogrzewanie",
+              "vacation": "Wakacje",
+              "programming": "Program"
+            }
+          },
+          "effective_room_target_temperature": {
+            "name": "Obowiązująca temperatura zadana w pomieszczeniu"
+          },
+          "overridden_room_target_temperature": {
+            "name": "Nadpisana temperatura zadana w pomieszczeniu"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "heating_active": {
+        "name": "Ogrzewanie aktywne"
+      },
+      "burner_active": {
+        "name": "Palnik aktywny"
+      },
+      "domestic_hot_water_active": {
+        "name": "Ciepła woda użytkowa aktywna"
+      },
+      "boiler_error": {
+        "name": "Błąd kotła"
+      }
+    },
+    "sensor": {
+      "heating_water_temperature": {
+        "name": "Temperatura wody"
+      },
+      "domestic_hot_water_temperature": {
+        "name": "Temperatura wody"
+      },
+      "room_temperature": {
+        "name": "Temperatura w pomieszczeniu"
+      },
+      "heating_modulation": {
+        "name": "Modulacja palnika"
+      },
+      "device_error_raw": {
+        "name": "deviceError (surowe)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (surowe)"
+      },
+      "combined_error_code": {
+        "name": "Kod błędu",
+        "state_attributes": {
+          "anomaly": {
+            "name": "Usterka"
+          },
+          "extra_1": {
+            "name": "Dodatki (*)"
+          },
+          "extra_2": {
+            "name": "Dodatki (**)"
+          },
+          "extra_3": {
+            "name": "Dodatki (***)"
+          },
+          "causes": {
+            "name": "Przyczyna / Rozwiązanie"
+          }
+        }
+      },
+      "raw_tlv_fields": {
+        "name": "Pola TLV kotła (surowe)"
+      },
+      "device_metadata_raw": {
+        "name": "Metadane i numer seryjny urządzenia (surowe)"
+      }
+    },
+    "number": {
+      "heating_water_target": {
+        "name": "Zadana temperatura wody"
+      },
+      "domestic_hot_water_target": {
+        "name": "Zadana temperatura wody"
+      }
+    }
+  }
+}
