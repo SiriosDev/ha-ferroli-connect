@@ -17,8 +17,6 @@ SENSORS = (
     ("current_temperature", "heating_water_temperature", "heating_water_temperature"),
     ("dhw_current_temperature", "domestic_hot_water_temperature", "domestic_hot_water_temperature"),
     ("room_temperature", "room_temperature", "room_temperature"),
-    ("room_base_target_temperature", "room_base_target_temperature", "room_base_target_temperature"),
-    ("room_override_target_temperature", "room_override_target_temperature", "room_override_target_temperature"),
     ("heating_modulation", "heating_modulation", "heating_modulation"),
 )
 

@@ -103,12 +103,6 @@
       "room_temperature": {
         "name": "Temperatura Stanza"
       },
-      "room_base_target_temperature": {
-        "name": "Temperatura Target Stanza Effettiva"
-      },
-      "room_override_target_temperature": {
-        "name": "Temperatura Target Stanza Sovrascritta"
-      },
       "heating_modulation": {
         "name": "Modulazione Bruciatore"
       },

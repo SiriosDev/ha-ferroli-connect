@@ -103,12 +103,6 @@
       "room_temperature": {
         "name": "Temperatura de ambiente"
       },
-      "room_base_target_temperature": {
-        "name": "Objetivo base de ambiente"
-      },
-      "room_override_target_temperature": {
-        "name": "Objetivo guardado de anulación"
-      },
       "heating_modulation": {
         "name": "Modulación del quemador"
       },

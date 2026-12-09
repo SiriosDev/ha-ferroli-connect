@@ -547,7 +547,8 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     sensor = (ROOT / "sensor.py").read_text()
     assert '"room_temperature"' in sensor
     assert '"room_target_temperature"' not in sensor
-    assert '"room_base_target_temperature"' in sensor
+    assert '"room_base_target_temperature"' not in sensor
+    assert '"room_override_target_temperature"' not in sensor
     runtime = (ROOT / "runtime.py").read_text()
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime
     assert "expected_temperature_key" in runtime
@@ -624,8 +625,7 @@ def test_legacy_thermostat_cleanup_is_guarded_and_runs_after_setup():
 def test_saved_override_sensor_is_read_only_and_cleared_on_poll_failure():
     sensor = (ROOT / "sensor.py").read_text()
     runtime = (ROOT / "runtime.py").read_text()
-    assert '"room_override_target_temperature"' in sensor
-    assert '"room_override_target_temperature"' in sensor
+    assert '"room_override_target_temperature"' not in sensor
     assert '.publish(' not in sensor
     assert runtime.count('"room_override_target_temperature"') >= 2
 

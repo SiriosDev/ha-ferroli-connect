@@ -103,12 +103,6 @@
       "room_temperature": {
         "name": "Room Temperature"
       },
-      "room_base_target_temperature": {
-        "name": "Room Target Actual Temperature"
-      },
-      "room_override_target_temperature": {
-        "name": "Room Overridden Target Temperature"
-      },
       "heating_modulation": {
         "name": "Burner Modulation"
       },
