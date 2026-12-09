@@ -110,11 +110,11 @@ class FerroliWaterSensor(SensorEntity):
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         if state_key.startswith("dhw_"):
-            self._attr_device_info = domestic_hot_water_device_info(device)
+            self._attr_device_info = domestic_hot_water_device_info(hass, device)
         elif state_key == "heating_modulation":
             self._attr_device_info = boiler_device_info(device)
         else:
-            self._attr_device_info = heating_device_info(device)
+            self._attr_device_info = heating_device_info(hass, device)
         self._attr_native_value = None
         self._attr_available = False
 

@@ -18,6 +18,7 @@ from .const import (
     PLATFORMS,
     get_entry_option,
 )
+from .device_info import boiler_device_info
 from .runtime import FerroliRuntime
 
 _LOGGER = logging.getLogger(__name__)
@@ -44,7 +45,7 @@ def _async_remove_legacy_thermostat(hass: HomeAssistant, entry: ConfigEntry) -> 
         return
     identifier = (DOMAIN, child["sdid"])
     device_registry = dr.async_get(hass)
-    candidates = [device for device in device_registry.devices.values()
+    candidates = [device for device in device_registry.devices
                   if device.identifiers == {identifier}]
     if len(candidates) != 1:
         _LOGGER.debug("Skipping legacy thermostat cleanup: exact identifier candidates=%d",
@@ -89,6 +90,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         platforms = [*PLATFORMS]
         if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS):
             platforms.append(NUMBER_PLATFORM)
+        dr.async_get(hass).async_get_or_create(
+            config_entry_id=entry.entry_id,
+            **boiler_device_info(entry.data["device"]),
+        )
         await hass.config_entries.async_forward_entry_setups(entry, platforms)
     except Exception:
         hass.data[DOMAIN].pop(entry.entry_id, None)

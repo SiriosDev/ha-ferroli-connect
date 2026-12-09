@@ -16,13 +16,13 @@ async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities([
         FerroliActivitySensor(
             hass, entry, "heating_active", "heating_active", "heating_active",
-            heating_device_info(device)),
+            heating_device_info(hass, device)),
         FerroliActivitySensor(
             hass, entry, "burner_active", "burner_active", "burner_active",
             boiler_device_info(device)),
         FerroliActivitySensor(
             hass, entry, "dhw_active", "domestic_hot_water_active",
-            "domestic_hot_water_active", domestic_hot_water_device_info(device)),
+            "domestic_hot_water_active", domestic_hot_water_device_info(hass, device)),
         FerroliBoilerErrorSensor(hass, entry),
     ])
 

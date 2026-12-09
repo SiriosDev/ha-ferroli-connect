@@ -74,6 +74,8 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "_attr_available = False" in climate
     assert '_attr_translation_key = "room_thermostat"' in climate
     assert "_attr_native_temperature_unit = UnitOfTemperature.CELSIUS" in climate
+    assert "_attr_native_target_temperature" in climate
+    assert "_attr_target_temperature" not in climate
     assert "_attr_temperature_unit" not in climate
     assert "control_thermostat" in climate
     assert "relay_command" not in climate
@@ -369,24 +371,31 @@ def test_heating_and_acs_devices_are_children_of_boiler():
     device_info_tree = ast.parse((ROOT / "device_info.py").read_text())
     functions = [node for node in device_info_tree.body
                  if isinstance(node, ast.FunctionDef)]
-    namespace = {"DOMAIN": "ferroli_connect"}
+    parent = ("ferroli_connect", "sample_boiler")
+    registry = types.SimpleNamespace(devices=[
+        types.SimpleNamespace(id="boiler-id", identifiers={parent})
+    ])
+    hass = object()
+    namespace = {
+        "DOMAIN": "ferroli_connect",
+        "dr": types.SimpleNamespace(async_get=lambda actual_hass: registry),
+    }
     exec(compile(ast.Module(body=functions, type_ignores=[]),
                  str(ROOT / "device_info.py"), "exec"), namespace)
     device = {"slug": "sample"}
     boiler = namespace["boiler_device_info"](device)
-    heating = namespace["heating_device_info"](device)
-    acs = namespace["domestic_hot_water_device_info"](device)
-    parent = ("ferroli_connect", "sample_boiler")
+    heating = namespace["heating_device_info"](hass, device)
+    acs = namespace["domestic_hot_water_device_info"](hass, device)
     assert boiler == {
         "identifiers": {parent},
         "translation_key": "boiler",
         "manufacturer": "Ferroli",
     }
     assert heating["identifiers"] == {("ferroli_connect", "sample")}
-    assert heating["via_device"] == parent
+    assert heating["via_device_id"] == "boiler-id"
     assert heating["translation_key"] == "heating"
     assert acs["identifiers"] == {("ferroli_connect", "sample_dhw")}
-    assert acs["via_device"] == parent
+    assert acs["via_device_id"] == "boiler-id"
     assert acs["translation_key"] == "domestic_hot_water"
 
 
@@ -405,8 +414,8 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
     assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 3
-    assert "self._attr_device_info = heating_device_info(device)" in sensor
-    assert "self._attr_device_info = domestic_hot_water_device_info(device)" in sensor
+    assert "self._attr_device_info = heating_device_info(hass, device)" in sensor
+    assert "self._attr_device_info = domestic_hot_water_device_info(hass, device)" in sensor
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()
 
 
@@ -414,26 +423,27 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     sensor = (ROOT / "sensor.py").read_text()
     climate = (ROOT / "climate.py").read_text()
     binary = (ROOT / "binary_sensor.py").read_text()
+    device_info = (ROOT / "device_info.py").read_text()
     assert "BinarySensorDeviceClass.HEAT" in binary
     assert "BinarySensorDeviceClass.PROBLEM" in binary
     assert '"burner_active"' in binary
     assert '"dhw_active"' in binary
     assert '"boiler_error"' in binary
-    assert '"translation_key": "heating"' in sensor
-    assert '"translation_key": "heating"' in climate
-    assert '"translation_key": "heating"' in binary
-    assert '"translation_key": "domestic_hot_water"' in sensor
-    assert "domestic_hot_water_device_info(device)" in sensor
-    assert 'f"{device.get(\'slug\')}_dhw"' in sensor
+    assert '"translation_key": "heating"' in device_info
+    assert '_attr_translation_key = "room_thermostat"' in climate
+    assert "heating_device_info(hass, device)" in binary
+    assert '"translation_key": "domestic_hot_water"' in device_info
+    assert "domestic_hot_water_device_info(hass, device)" in sensor
+    assert 'f"{device.get(\'slug\')}_dhw"' in device_info
     assert 'f"{device.get(\'slug\')}_{unique_suffix}"' in sensor
     assert 'str(device.get("slug")) + "_heating"' in climate
-    assert 'f"{entry.data[\'device\'].get(\'slug\')}_heating_active"' in binary
+    assert 'f"{entry.data[\'device\'].get(\'slug\')}_{unique_suffix}"' in binary
     icons = json.loads((ROOT / "icons.json").read_text())
     assert icons["entity"]["binary_sensor"]["heating_active"]["default"] == "mdi:radiator"
     assert icons["entity"]["binary_sensor"]["domestic_hot_water_active"]["default"] == \
         "mdi:water-boiler"
     assert "burner_active" not in icons["entity"]["binary_sensor"]
-    assert '"via_device"' in (ROOT / "device_info.py").read_text()
+    assert '"via_device_id"' in device_info
 
 
 def test_boiler_error_binary_compares_untrimmed_code_to_zero_code():
@@ -454,7 +464,9 @@ def test_legacy_thermostat_cleanup_is_guarded_and_runs_after_setup():
     setup = (ROOT / "__init__.py").read_text()
     assert "async_remove_device(device.id)" in setup
     assert "async_get_device(" not in setup
-    assert "device_registry.devices.values()" in setup
+    assert "for device in device_registry.devices" in setup
+    assert "config_entry_id=entry.entry_id" in setup
+    assert setup.index("async_get_or_create(") < setup.index("async_forward_entry_setups")
     assert setup.index("async_forward_entry_setups(entry, platforms)") < setup.index(
         "_async_remove_legacy_thermostat(hass, entry)"
     )
@@ -480,7 +492,7 @@ def test_saved_override_sensor_is_read_only_and_cleared_on_poll_failure():
 def test_legacy_thermostat_cleanup_behavior():
     class Registry:
         def __init__(self, devices):
-            self.devices = {device.id: device for device in devices}
+            self.devices = devices
             self.removed = []
 
         def async_remove_device(self, device_id):

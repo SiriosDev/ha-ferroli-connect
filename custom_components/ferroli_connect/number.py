@@ -49,10 +49,10 @@ class FerroliWaterTargetNumber(NumberEntity):
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         if dhw:
             self.flag = 0x2003
-            self._attr_device_info = domestic_hot_water_device_info(device)
+            self._attr_device_info = domestic_hot_water_device_info(hass, device)
         else:
             self.flag = 0x200B
-            self._attr_device_info = heating_device_info(device)
+            self._attr_device_info = heating_device_info(hass, device)
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
