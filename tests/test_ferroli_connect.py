@@ -218,6 +218,25 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         ("readback",),
     ]
 
+    events.clear()
+    responses = iter((
+        {"room_mode": 0, "room_override_active": True,
+         "room_override_target_temperature": 20.0},
+        {"room_mode": 0, "room_override_active": True,
+         "room_override_target_temperature": 20.0},
+        {"room_mode": 0, "room_override_active": True,
+         "room_override_target_temperature": 20.0},
+    ))
+    try:
+        asyncio.run(namespace["control_thermostat"](
+            runtime, b"temperature", expected_mode=0, expected_temperature=21.0,
+            expected_temperature_key="room_override_target_temperature",
+            expected_override_active=True))
+    except RuntimeError as err:
+        assert "21.0" in str(err) and "20.0" in str(err)
+    else:
+        raise AssertionError("unconfirmed thermostat target was accepted")
+
 
 def test_water_sensor_platform_is_distinct_and_read_only():
     assert '"sensor"' in (ROOT / "const.py").read_text()

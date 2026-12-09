@@ -240,6 +240,7 @@ class FerroliRuntime:
                         "Thermostat override activation was published but readback "
                         "did not confirm it")
             await self.publish(payload)
+            last_readback = {}
             for attempt in range(3):
                 if attempt:
                     await asyncio.sleep(1)
@@ -247,6 +248,11 @@ class FerroliRuntime:
                     await self._api.thermostat_points(
                         str(self.entry.data["device"]["device_code"]), self._thermostat_sdid),
                     manual_temp_flag=self._thermostat_manual_temp_flag)
+                last_readback = {
+                    "room_mode": points.get("room_mode"),
+                    expected_temperature_key: points.get(expected_temperature_key),
+                    "room_override_active": points.get("room_override_active"),
+                }
                 confirmed = points.get("room_mode") == expected_mode
                 if expected_temperature is not None:
                     confirmed = (confirmed and points.get(expected_temperature_key) ==
@@ -262,7 +268,12 @@ class FerroliRuntime:
                     self.state.update(points)
                     self.on_update(dict(self.state))
                     return
-            raise RuntimeError("Thermostat command was published but readback did not confirm it")
+            raise RuntimeError(
+                "Thermostat command was published but readback did not confirm it "
+                f"(expected mode={expected_mode}, "
+                f"{expected_temperature_key}={expected_temperature}, "
+                f"override_active={expected_override_active}; "
+                f"latest readback={last_readback})")
 
     def next_message_id(self) -> int:
         self._message_id = self._message_id % 255 + 1
