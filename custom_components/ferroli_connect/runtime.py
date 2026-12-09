@@ -219,7 +219,26 @@ class FerroliRuntime:
         """Publish a command sequence, then require REST readback without optimistic state."""
         async with self._thermostat_control_lock:
             if before_payload is not None:
+                if expected_override_active is not True:
+                    raise ValueError("Override activation requires an active-state readback")
                 await self.publish(before_payload)
+                override_confirmed = False
+                for attempt in range(3):
+                    if attempt:
+                        await asyncio.sleep(1)
+                    points = parse_thermostat_points(
+                        await self._api.thermostat_points(
+                            str(self.entry.data["device"]["device_code"]),
+                            self._thermostat_sdid),
+                        manual_temp_flag=self._thermostat_manual_temp_flag)
+                    if (points.get("room_mode") == expected_mode and
+                            points.get("room_override_active") is True):
+                        override_confirmed = True
+                        break
+                if not override_confirmed:
+                    raise RuntimeError(
+                        "Thermostat override activation was published but readback "
+                        "did not confirm it")
             await self.publish(payload)
             for attempt in range(3):
                 if attempt:
