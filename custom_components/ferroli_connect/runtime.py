@@ -153,7 +153,8 @@ class FerroliRuntime:
                     result, manual_temp_flag=self._thermostat_manual_temp_flag)
                 for key in ("room_temperature", "room_target_temperature",
                             "room_base_target_temperature", "room_override_target_temperature",
-                            "room_mode", "room_manual_target_temperature"):
+                            "room_override_active", "room_mode",
+                            "room_manual_target_temperature"):
                     if key in update:
                         self.state[key] = update[key]
                     else:
@@ -165,7 +166,8 @@ class FerroliRuntime:
             except Exception as err:
                 for key in ("room_temperature", "room_target_temperature",
                             "room_base_target_temperature", "room_override_target_temperature",
-                            "room_mode", "room_manual_target_temperature"):
+                            "room_override_active", "room_mode",
+                            "room_manual_target_temperature"):
                     self.state.pop(key, None)
                 self.on_update(dict(self.state))
                 _LOGGER.warning("Ferroli thermostat poll failed (%s)", type(err).__name__)
@@ -211,9 +213,13 @@ class FerroliRuntime:
     async def control_thermostat(self, payload: bytes, *, expected_mode: int,
                                  expected_temperature: float | None = None,
                                  expected_temperature_key: str =
-                                 "room_manual_target_temperature") -> None:
-        """Publish one explicit command, then require REST readback without optimistic state."""
+                                 "room_manual_target_temperature",
+                                 before_payload: bytes | None = None,
+                                 expected_override_active: bool | None = None) -> None:
+        """Publish a command sequence, then require REST readback without optimistic state."""
         async with self._thermostat_control_lock:
+            if before_payload is not None:
+                await self.publish(before_payload)
             await self.publish(payload)
             for attempt in range(3):
                 if attempt:
@@ -226,9 +232,12 @@ class FerroliRuntime:
                 if expected_temperature is not None:
                     confirmed = (confirmed and points.get(expected_temperature_key) ==
                                  expected_temperature)
+                if expected_override_active is not None:
+                    confirmed = (confirmed and points.get("room_override_active") ==
+                                 expected_override_active)
                 if confirmed:
                     for key in ("room_temperature", "room_target_temperature", "room_base_target_temperature",
-                                "room_override_target_temperature", "room_mode",
+                                "room_override_target_temperature", "room_override_active", "room_mode",
                                 "room_manual_target_temperature"):
                         self.state.pop(key, None)
                     self.state.update(points)

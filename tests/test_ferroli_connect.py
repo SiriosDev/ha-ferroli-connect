@@ -101,7 +101,61 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "NotImplementedError" not in climate
     assert "thermostat_temperature_command" in climate
     assert "thermostat_override_temperature_command" in climate
+    assert "thermostat_override_state_command" in climate
     assert '"room_override_target_temperature"' in climate
+    assert '"room_override_active"' in climate
+
+
+def test_programming_temperature_setter_activates_override_before_writing():
+    climate_tree = ast.parse((ROOT / "climate.py").read_text())
+    climate_class = next(node for node in climate_tree.body
+                         if isinstance(node, ast.ClassDef) and
+                         node.name == "FerroliHeating")
+    setter = next(node for node in climate_class.body
+                  if isinstance(node, ast.AsyncFunctionDef) and
+                  node.name == "async_set_temperature")
+    namespace = {
+        "THERMOSTAT_MODE_PROGRAMMING": 0,
+        "THERMOSTAT_MODE_MANUAL": 1,
+        "THERMOSTAT_MODE_OFF": 4,
+        "thermostat_override_state_command":
+            lambda sdid, active, **header: ("override_state", active),
+        "thermostat_override_temperature_command":
+            lambda sdid, temperature, **header: ("override_temperature", temperature),
+        "thermostat_temperature_command":
+            lambda sdid, temperature, **header: ("manual_temperature", temperature),
+    }
+    exec(compile(ast.Module(body=[setter], type_ignores=[]),
+                 str(ROOT / "climate.py"), "exec"), namespace)
+
+    class Entity:
+        sdid = "1234abcd"
+        manual_temp_flag = 0x1010
+        _state = {"room_mode": 0, "room_override_active": False}
+
+        def __init__(self):
+            self.runtime = types.SimpleNamespace(control_thermostat=AsyncMock())
+
+        async def _control_allowed(self):
+            return None
+
+        def _header(self):
+            return {"msg_id": 1}
+
+    entity = Entity()
+    asyncio.run(namespace["async_set_temperature"](entity, temperature=21.5))
+    entity.runtime.control_thermostat.assert_awaited_once_with(
+        ("override_temperature", 21.5), expected_mode=0, expected_temperature=21.5,
+        expected_temperature_key="room_override_target_temperature",
+        before_payload=("override_state", True), expected_override_active=True)
+
+    entity._state["room_override_active"] = True
+    entity.runtime.control_thermostat.reset_mock()
+    asyncio.run(namespace["async_set_temperature"](entity, temperature=22))
+    entity.runtime.control_thermostat.assert_awaited_once_with(
+        ("override_temperature", 22), expected_mode=0, expected_temperature=22.0,
+        expected_temperature_key="room_override_target_temperature",
+        before_payload=None, expected_override_active=True)
 
 
 def test_water_sensor_platform_is_distinct_and_read_only():
@@ -347,6 +401,7 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     runtime = (ROOT / "runtime.py").read_text()
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime
     assert "expected_temperature_key" in runtime
+    assert "expected_override_active" in runtime
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
     assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 3

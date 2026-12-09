@@ -30,6 +30,7 @@ THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE = {
     "0000001f": 0x1004,
     "0000002e": 0x1010,
 }
+THERMOSTAT_OVERRIDE_STATE_FLAG = 0x1016
 THERMOSTAT_MODE_FLAG = 0x100F
 
 THERMOSTAT_MODE_PROGRAMMING = 0
@@ -81,6 +82,9 @@ def parse_thermostat_points(
     saved_override = temperature("1017")
     if saved_override is not None:
         parsed["room_override_target_temperature"] = saved_override
+    override_active = byte_value("1016")
+    if override_active in (0, 1):
+        parsed["room_override_active"] = override_active == 1
 
     manual_point = f"{manual_temp_flag:04x}"
     # APK thermostat mode 1 is manual; the manual point depends on firmware.
@@ -135,6 +139,14 @@ def thermostat_override_temperature_command(
 ) -> bytes:
     return _thermostat_temperature_command(
         sdid, temperature, THERMOSTAT_OVERRIDE_TEMP_FLAG, **header)
+
+
+def thermostat_override_state_command(sdid: str, active: bool, **header) -> bytes:
+    if not isinstance(active, bool):
+        raise ValueError("Thermostat override state must be a boolean")
+    value = b"\x01" if active else b"\x00"
+    return control_packet([(THERMOSTAT_OVERRIDE_STATE_FLAG, value),
+                           (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
 
 
 def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:

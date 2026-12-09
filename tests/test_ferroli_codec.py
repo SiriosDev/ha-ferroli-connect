@@ -7,7 +7,8 @@ from codec import (parse_packet, query_packet, relay_command,
                    relay_is_open, target_temperature,
                    decode_boiler_telemetry, parse_thermostat_points,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
-                   thermostat_override_temperature_command, thermostat_temperature_command)
+                   thermostat_override_state_command, thermostat_override_temperature_command,
+                   thermostat_temperature_command)
 
 
 def test_relay_vectors():
@@ -263,6 +264,7 @@ def test_thermostat_point_hex_vectors_and_invalid_values():
     standby = parse_thermostat_points({"1000": "010a", "1001": "0078", "100F": "04",
                                        "1010": "00d2", "1016": "00", "1017": "00d7"})
     assert standby["room_override_target_temperature"] == 21.5
+    assert standby["room_override_active"] is False
     assert "room_target_temperature" not in standby
     assert "room_override_target_temperature" not in parse_thermostat_points(
         {"1017": "bad!"})
@@ -294,6 +296,9 @@ def test_room_thermostat_control_vectors_and_validation():
     assert thermostat_override_temperature_command(
         "1234abcd", 21.5, timestamp_ms=0
     ) == prefix + bytes.fromhex("1017000200d7001700041234abcd")
+    assert thermostat_override_state_command(
+        "1234abcd", True, timestamp_ms=0
+    ) == prefix + bytes.fromhex("1016000101001700041234abcd")
     for value in (4.9, 35.1, float("nan"), float("inf"), 21.55):
         try:
             thermostat_temperature_command("1234abcd", value, timestamp_ms=0)
@@ -322,6 +327,7 @@ def test_thermostat_parser_maps_programming_and_vacation_modes():
     programming = parse_thermostat_points(
         {"100F": "00", "1016": "01", "1017": "00d7"})
     assert programming["room_mode"] == 0
+    assert programming["room_override_active"] is True
     assert "room_target_temperature" not in programming
     assert programming["room_override_target_temperature"] == 21.5
     assert parse_thermostat_points({"100F": "02"})["room_mode"] == 2
