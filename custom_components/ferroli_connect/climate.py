@@ -75,7 +75,7 @@ class FerroliHeating(ClimateEntity):
         self._state = dict(state)
         mode = state.get("room_mode")
         self._attr_available = "room_temperature" in state
-        self._attr_current_temperature = state.get("room_temperature")
+        self._attr_native_current_temperature = state.get("room_temperature")
         if mode in (THERMOSTAT_MODE_MANUAL, THERMOSTAT_MODE_OFF):
             self._attr_native_target_temperature = state.get("room_manual_target_temperature")
         elif mode == THERMOSTAT_MODE_PROGRAMMING:

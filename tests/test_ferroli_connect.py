@@ -74,6 +74,8 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "_attr_available = False" in climate
     assert '_attr_translation_key = "room_thermostat"' in climate
     assert "_attr_native_temperature_unit = UnitOfTemperature.CELSIUS" in climate
+    assert "_attr_native_current_temperature" in climate
+    assert "_attr_current_temperature" not in climate
     assert "_attr_native_target_temperature" in climate
     assert "_attr_target_temperature" not in climate
     assert "_attr_temperature_unit" not in climate
@@ -158,6 +160,63 @@ def test_programming_temperature_setter_activates_override_before_writing():
         ("override_temperature", 22), expected_mode=0, expected_temperature=22.0,
         expected_temperature_key="room_override_target_temperature",
         before_payload=None, expected_override_active=True)
+
+
+def test_thermostat_control_waits_for_override_before_setting_temperature():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(node for node in runtime_tree.body
+                         if isinstance(node, ast.ClassDef) and
+                         node.name == "FerroliRuntime")
+    control = next(node for node in runtime_class.body
+                   if isinstance(node, ast.AsyncFunctionDef) and
+                   node.name == "control_thermostat")
+    events = []
+    responses = iter((
+        {"room_mode": 0, "room_override_active": False},
+        {"room_mode": 0, "room_override_active": True},
+        {"room_mode": 0, "room_override_active": True,
+         "room_override_target_temperature": 21.0},
+    ))
+
+    async def publish(payload):
+        events.append(("publish", payload))
+
+    async def get_points(*args):
+        events.append(("readback",))
+        return next(responses)
+
+    async def sleep(delay):
+        events.append(("sleep", delay))
+
+    namespace = {
+        "asyncio": types.SimpleNamespace(sleep=sleep),
+        "parse_thermostat_points": lambda points, manual_temp_flag: points,
+    }
+    exec(compile(ast.Module(body=[control], type_ignores=[]),
+                 str(ROOT / "runtime.py"), "exec"), namespace)
+
+    runtime = types.SimpleNamespace(
+        _thermostat_control_lock=asyncio.Lock(),
+        publish=publish,
+        _api=types.SimpleNamespace(thermostat_points=get_points),
+        entry=types.SimpleNamespace(data={"device": {"device_code": "boiler"}}),
+        _thermostat_sdid="1234abcd",
+        _thermostat_manual_temp_flag=0x1010,
+        state={},
+        on_update=lambda state: None,
+    )
+    asyncio.run(namespace["control_thermostat"](
+        runtime, b"temperature", expected_mode=0, expected_temperature=21.0,
+        expected_temperature_key="room_override_target_temperature",
+        before_payload=b"enable", expected_override_active=True))
+    assert events == [
+        ("publish", b"enable"),
+        ("readback",),
+        ("sleep", 1),
+        ("readback",),
+        ("publish", b"temperature"),
+        ("readback",),
+    ]
 
 
 def test_water_sensor_platform_is_distinct_and_read_only():
