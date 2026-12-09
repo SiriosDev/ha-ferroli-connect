@@ -74,6 +74,8 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "_attr_available = False" in climate
     assert '_attr_translation_key = "room_thermostat"' in climate
     assert "_attr_native_temperature_unit = UnitOfTemperature.CELSIUS" in climate
+    assert "_attr_native_current_temperature" in climate
+    assert "_attr_current_temperature" not in climate
     assert "_attr_native_target_temperature" in climate
     assert "_attr_target_temperature" not in climate
     assert "_attr_temperature_unit" not in climate
