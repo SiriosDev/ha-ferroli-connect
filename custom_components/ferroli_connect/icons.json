@@ -1,5 +1,13 @@
 {
   "entity": {
+    "binary_sensor": {
+      "heating_active": {
+        "default": "mdi:radiator"
+      },
+      "domestic_hot_water_active": {
+        "default": "mdi:water-boiler"
+      }
+    },
     "climate": {
       "room_thermostat": {
         "state_attributes": {

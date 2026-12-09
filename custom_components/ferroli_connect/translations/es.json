@@ -76,6 +76,12 @@
     "binary_sensor": {
       "heating_active": {
         "name": "Calefacción activa"
+      },
+      "burner_active": {
+        "name": "Quemador activo"
+      },
+      "domestic_hot_water_active": {
+        "name": "Agua caliente sanitaria activa"
       }
     },
     "sensor": {

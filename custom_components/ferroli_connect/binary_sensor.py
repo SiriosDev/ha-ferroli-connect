@@ -4,25 +4,40 @@ from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from .const import DOMAIN
-from .device_info import heating_device_info
+from .device_info import (
+    boiler_device_info,
+    domestic_hot_water_device_info,
+    heating_device_info,
+)
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities([FerroliHeatingActive(hass, entry)])
+    device = entry.data["device"]
+    async_add_entities([
+        FerroliActivitySensor(
+            hass, entry, "heating_active", "heating_active", "heating_active",
+            heating_device_info(device)),
+        FerroliActivitySensor(
+            hass, entry, "burner_active", "burner_active", "burner_active",
+            boiler_device_info(device)),
+        FerroliActivitySensor(
+            hass, entry, "dhw_active", "domestic_hot_water_active",
+            "domestic_hot_water_active", domestic_hot_water_device_info(device)),
+    ])
 
 
-class FerroliHeatingActive(BinarySensorEntity):
+class FerroliActivitySensor(BinarySensorEntity):
     _attr_has_entity_name = True
-    _attr_translation_key = "heating_active"
     _attr_device_class = BinarySensorDeviceClass.HEAT
 
-    def __init__(self, hass, entry):
+    def __init__(self, hass, entry, state_key, unique_suffix, translation_key, device_info):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
-        self._attr_unique_id = f"{entry.data['device'].get('slug')}_heating_active"
-        device = entry.data["device"]
-        self._attr_device_info = heating_device_info(device)
+        self.state_key = state_key
+        self._attr_translation_key = translation_key
+        self._attr_unique_id = f"{entry.data['device'].get('slug')}_{unique_suffix}"
+        self._attr_device_info = device_info
         self._attr_is_on = None
         self._attr_available = False
 
@@ -34,7 +49,7 @@ class FerroliHeatingActive(BinarySensorEntity):
 
     @callback
     def _handle_update(self, state):
-        valid = state.get("heating_active")
+        valid = state.get(self.state_key)
         self._attr_available = isinstance(valid, bool)
         self._attr_is_on = valid if isinstance(valid, bool) else None
         self.async_write_ha_state()

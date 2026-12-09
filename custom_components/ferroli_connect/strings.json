@@ -76,6 +76,12 @@
     "binary_sensor": {
       "heating_active": {
         "name": "Heating active"
+      },
+      "burner_active": {
+        "name": "Burner active"
+      },
+      "domestic_hot_water_active": {
+        "name": "Domestic hot water active"
       }
     },
     "sensor": {

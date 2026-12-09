@@ -206,6 +206,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
             "device", "confirm_control", "confirm_boiler_setpoints"}
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
+        assert translation["entity"]["binary_sensor"]["burner_active"]["name"]
+        assert translation["entity"]["binary_sensor"]["domestic_hot_water_active"]["name"]
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
         for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
                     "device_metadata_raw"):
@@ -231,6 +233,10 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
     italian = json.loads((ROOT / "translations/it.json").read_text())
     assert italian["device"]["boiler"]["name"] == "Caldaia"
     assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
+    assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
+        "Bruciatore attivo"
+    assert italian["entity"]["binary_sensor"]["domestic_hot_water_active"]["name"] == \
+        "ACS attiva"
     assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
         "Temperatura Acqua"
     assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
@@ -311,7 +317,7 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
-    assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 2
+    assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 3
     assert "self._attr_device_info = heating_device_info(device)" in sensor
     assert "self._attr_device_info = domestic_hot_water_device_info(device)" in sensor
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()
@@ -322,6 +328,8 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     climate = (ROOT / "climate.py").read_text()
     binary = (ROOT / "binary_sensor.py").read_text()
     assert "BinarySensorDeviceClass.HEAT" in binary
+    assert '"burner_active"' in binary
+    assert '"dhw_active"' in binary
     assert '"translation_key": "heating"' in sensor
     assert '"translation_key": "heating"' in climate
     assert '"translation_key": "heating"' in binary
@@ -331,6 +339,11 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert 'f"{device.get(\'slug\')}_{unique_suffix}"' in sensor
     assert 'str(device.get("slug")) + "_heating"' in climate
     assert 'f"{entry.data[\'device\'].get(\'slug\')}_heating_active"' in binary
+    icons = json.loads((ROOT / "icons.json").read_text())
+    assert icons["entity"]["binary_sensor"]["heating_active"]["default"] == "mdi:radiator"
+    assert icons["entity"]["binary_sensor"]["domestic_hot_water_active"]["default"] == \
+        "mdi:water-boiler"
+    assert "burner_active" not in icons["entity"]["binary_sensor"]
     assert '"via_device"' in (ROOT / "device_info.py").read_text()
 
 

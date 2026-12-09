@@ -219,6 +219,35 @@ def test_heating_modulation_percentage_vectors():
             raise AssertionError("invalid heating modulation accepted")
 
 
+def test_burner_status_prefers_flame_flag_and_falls_back_to_modulation():
+    def response(*fields):
+        return (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                b"".join(flag.to_bytes(2, "big") + len(value).to_bytes(2, "big") + value
+                         for flag, value in fields))
+
+    assert decode_boiler_telemetry(
+        response((0x201A, b"\x01"), (0x2023, b"\x00"))
+    )["burner_active"] is True
+    assert decode_boiler_telemetry(
+        response((0x201A, b"\x00"), (0x2023, b"\x32"))
+    )["burner_active"] is False
+    assert decode_boiler_telemetry(
+        response((0x2023, b"\x00"))
+    )["burner_active"] is False
+    assert decode_boiler_telemetry(
+        response((0x2023, b"\x32"))
+    )["burner_active"] is True
+
+
+def test_dhw_activity_uses_positive_water_rate():
+    def response(rate):
+        return (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                bytes.fromhex("2026") + len(rate).to_bytes(2, "big") + rate)
+
+    assert decode_boiler_telemetry(response(b"\x00\x00"))["dhw_active"] is False
+    assert decode_boiler_telemetry(response(b"\x00\x01"))["dhw_active"] is True
+
+
 def test_thermostat_point_hex_vectors_and_invalid_values():
     assert parse_thermostat_points({"1000": "010a", "1001": "00d7"}) == {
         "room_temperature": 26.6, "room_base_target_temperature": 21.5}
@@ -308,6 +337,9 @@ if __name__ == "__main__":
     test_info_length_controls_tlv_offset()
     test_binary_telemetry_vector()
     test_heating_active_flag_values_and_validation()
+    test_heating_modulation_percentage_vectors()
+    test_burner_status_prefers_flame_flag_and_falls_back_to_modulation()
+    test_dhw_activity_uses_positive_water_rate()
     test_heating_and_dhw_water_temperatures_preserve_tenths()
     test_thermostat_point_hex_vectors_and_invalid_values()
     print("Ferroli codec checks passed")

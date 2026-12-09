@@ -76,6 +76,12 @@
     "binary_sensor": {
       "heating_active": {
         "name": "Riscaldamento attivo"
+      },
+      "burner_active": {
+        "name": "Bruciatore attivo"
+      },
+      "domestic_hot_water_active": {
+        "name": "ACS attiva"
       }
     },
     "sensor": {

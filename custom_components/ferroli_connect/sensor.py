@@ -174,4 +174,4 @@ class FerroliDeviceMetadataSensor(SensorEntity):
         self._attr_available = value is not None
         self._attr_extra_state_attributes = _device_metadata_attributes(device)
         self._attr_unique_id = f"{device.get('slug')}_device_metadata_raw"
-        self._attr_device_info = domestic_hot_water_device_info(device)
+        self._attr_device_info = boiler_device_info(device)
