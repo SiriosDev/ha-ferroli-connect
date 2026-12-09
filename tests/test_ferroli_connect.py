@@ -209,7 +209,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert translation["entity"]["binary_sensor"]["burner_active"]["name"]
         assert translation["entity"]["binary_sensor"]["domestic_hot_water_active"]["name"]
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
-        for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
+        for key in ("device_error_raw", "error_info_raw", "combined_error_code",
+                    "raw_tlv_fields",
                     "device_metadata_raw"):
             assert translation["entity"]["sensor"][key]["name"]
     for translation in translations[:2]:
@@ -245,9 +246,34 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         "Temperatura Target Acqua"
     assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
         "Temperatura Target Acqua"
-    for key in ("device_error_raw", "error_info_raw", "raw_tlv_fields",
-                "device_metadata_raw"):
+    for key in ("device_error_raw", "error_info_raw", "combined_error_code",
+                "raw_tlv_fields", "device_metadata_raw"):
         assert italian["entity"]["sensor"][key]["name"]
+
+
+def test_combined_error_code_strips_only_one_leading_zero():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    function = next(node for node in sensor_tree.body
+                    if isinstance(node, ast.FunctionDef) and
+                    node.name == "_combined_error_code")
+    namespace = {}
+    exec(compile(ast.Module(body=[function], type_ignores=[]),
+                 str(ROOT / "sensor.py"), "exec"), namespace)
+    combine = namespace["_combined_error_code"]
+    assert combine({"error_info_raw": "0x00", "device_error_raw": "0x00"}) == "000"
+    assert combine({"error_info_raw": "0x0001", "device_error_raw": "0x02"}) == "00102"
+    assert combine({"error_info_raw": "0x12", "device_error_raw": "0x34"}) == "1234"
+    assert combine({"error_info_raw": "0x12"}) is None
+
+
+def test_boiler_error_values_remain_in_state_when_omitted_from_later_packets():
+    runtime = (ROOT / "runtime.py").read_text()
+    start = runtime.index("async def _record_boiler_packet")
+    end = runtime.index("async def control_boiler_setpoint", start)
+    record_packet = runtime[start:end]
+    assert "self.state.update(update)" in record_packet
+    assert 'self.state.pop("device_error_raw"' not in record_packet
+    assert 'self.state.pop("error_info_raw"' not in record_packet
 
 
 def test_raw_device_metadata_exposes_only_selected_values():

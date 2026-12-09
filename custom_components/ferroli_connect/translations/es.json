@@ -112,6 +112,9 @@
       "error_info_raw": {
         "name": "ErrorInfo (sin procesar)"
       },
+      "combined_error_code": {
+        "name": "Código de error combinado"
+      },
       "raw_tlv_fields": {
         "name": "Campos TLV de caldera (sin procesar)"
       },

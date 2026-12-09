@@ -112,6 +112,9 @@
       "error_info_raw": {
         "name": "ErrorInfo (grezzo)"
       },
+      "combined_error_code": {
+        "name": "Codice errore combinato"
+      },
       "raw_tlv_fields": {
         "name": "Campi TLV caldaia (grezzi)"
       },

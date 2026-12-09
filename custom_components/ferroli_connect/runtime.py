@@ -180,8 +180,6 @@ class FerroliRuntime:
     async def _record_boiler_packet(self, payload: bytes) -> dict:
         """Update telemetry and notify only for a decoded type-3 response."""
         update = decode_boiler_telemetry(payload)
-        self.state.pop("device_error_raw", None)
-        self.state.pop("error_info_raw", None)
         self.state.update(update)
         waiter = self._boiler_control_waiter
         if waiter and update.get(waiter[0]) == waiter[1]:

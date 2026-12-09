@@ -112,6 +112,9 @@
       "error_info_raw": {
         "name": "ErrorInfo (raw)"
       },
+      "combined_error_code": {
+        "name": "Combined error code"
+      },
       "raw_tlv_fields": {
         "name": "Boiler TLV fields (raw)"
       },

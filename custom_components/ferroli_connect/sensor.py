@@ -26,6 +26,7 @@ SENSORS = (
 RAW_DIAGNOSTIC_SENSORS = (
     ("device_error_raw", "device_error_raw", "device_error_raw"),
     ("error_info_raw", "error_info_raw", "error_info_raw"),
+    ("combined_error_code", "combined_error_code", "combined_error_code"),
     ("raw_tlv_fields", "raw_tlv_fields", "raw_tlv_fields"),
 )
 
@@ -62,6 +63,18 @@ def _device_metadata_attributes(device):
                 if value is not None and isinstance(value, (str, int, float, bool)):
                     attributes[f"{prefix}{key}"] = value
     return attributes
+
+
+def _combined_error_code(state):
+    error_info = state.get("error_info_raw")
+    device_error = state.get("device_error_raw")
+    if (not isinstance(error_info, str) or not error_info.startswith("0x") or
+            not isinstance(device_error, str) or not device_error.startswith("0x")):
+        return None
+    combined = error_info[2:] + device_error[2:]
+    if not combined:
+        return None
+    return combined[1:] if combined.startswith("0") else combined
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -146,13 +159,18 @@ class FerroliRawDiagnosticSensor(SensorEntity):
 
     @callback
     def _handle_update(self, state):
-        value = state.get(self.state_key)
-        if self.state_key == "raw_tlv_fields":
+        if self.state_key == "combined_error_code":
+            value = _combined_error_code(state)
+            self._attr_available = value is not None
+            self._attr_native_value = value
+        elif self.state_key == "raw_tlv_fields":
+            value = state.get(self.state_key)
             fields = value if isinstance(value, dict) and value else None
             self._attr_available = fields is not None
             self._attr_native_value = len(fields) if fields is not None else None
             self._attr_extra_state_attributes = fields
         else:
+            value = state.get(self.state_key)
             self._attr_available = isinstance(value, str)
             self._attr_native_value = value if self._attr_available else None
         self.async_write_ha_state()
