@@ -69,6 +69,12 @@
               "vacation": "Vacanza",
               "programming": "Programmazione"
             }
+          },
+          "effective_room_target_temperature": {
+            "name": "Temperatura target stanza effettiva"
+          },
+          "overridden_room_target_temperature": {
+            "name": "Temperatura target stanza sovrascritta"
           }
         }
       }
@@ -96,9 +102,6 @@
       },
       "room_temperature": {
         "name": "Temperatura Stanza"
-      },
-      "room_target_temperature": {
-        "name": "Temperatura Target Stanza"
       },
       "room_base_target_temperature": {
         "name": "Temperatura Target Stanza Effettiva"

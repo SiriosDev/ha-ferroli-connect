@@ -151,8 +151,8 @@ class FerroliRuntime:
                     str(self.entry.data["device"]["device_code"]), self._thermostat_sdid)
                 update = parse_thermostat_points(
                     result, manual_temp_flag=self._thermostat_manual_temp_flag)
-                for key in ("room_temperature", "room_target_temperature",
-                            "room_base_target_temperature", "room_override_target_temperature",
+                for key in ("room_temperature", "room_base_target_temperature",
+                            "room_override_target_temperature",
                             "room_override_active", "room_mode",
                             "room_manual_target_temperature"):
                     if key in update:
@@ -164,8 +164,8 @@ class FerroliRuntime:
             except asyncio.CancelledError:
                 raise
             except Exception as err:
-                for key in ("room_temperature", "room_target_temperature",
-                            "room_base_target_temperature", "room_override_target_temperature",
+                for key in ("room_temperature", "room_base_target_temperature",
+                            "room_override_target_temperature",
                             "room_override_active", "room_mode",
                             "room_manual_target_temperature"):
                     self.state.pop(key, None)
@@ -261,7 +261,7 @@ class FerroliRuntime:
                     confirmed = (confirmed and points.get("room_override_active") ==
                                  expected_override_active)
                 if confirmed:
-                    for key in ("room_temperature", "room_target_temperature", "room_base_target_temperature",
+                    for key in ("room_temperature", "room_base_target_temperature",
                                 "room_override_target_temperature", "room_override_active", "room_mode",
                                 "room_manual_target_temperature"):
                         self.state.pop(key, None)

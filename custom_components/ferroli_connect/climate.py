@@ -85,6 +85,11 @@ class FerroliHeating(ClimateEntity):
                 self._attr_native_target_temperature = state.get("room_base_target_temperature")
         else:
             self._attr_native_target_temperature = None
+        self._attr_extra_state_attributes = {
+            "effective_room_target_temperature": self._attr_native_target_temperature,
+            "overridden_room_target_temperature":
+                state.get("room_override_target_temperature"),
+        }
         self._attr_hvac_mode = (
             HVACMode.OFF if mode == THERMOSTAT_MODE_OFF
             else HVACMode.HEAT if mode in ACTIVE_MODES else None)

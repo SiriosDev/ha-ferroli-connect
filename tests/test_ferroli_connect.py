@@ -76,6 +76,8 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "_attr_native_temperature_unit = UnitOfTemperature.CELSIUS" in climate
     assert "_attr_native_current_temperature" in climate
     assert "_attr_current_temperature" not in climate
+    assert '"effective_room_target_temperature"' in climate
+    assert '"overridden_room_target_temperature"' in climate
     assert "_attr_native_target_temperature" in climate
     assert "_attr_target_temperature" not in climate
     assert "_attr_temperature_unit" not in climate
@@ -108,6 +110,59 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "thermostat_override_state_command" in climate
     assert '"room_override_target_temperature"' in climate
     assert '"room_override_active"' in climate
+
+
+def test_climate_target_attributes_follow_effective_and_override_telemetry():
+    climate_tree = ast.parse((ROOT / "climate.py").read_text())
+    climate_class = next(node for node in climate_tree.body
+                         if isinstance(node, ast.ClassDef) and
+                         node.name == "FerroliHeating")
+    update = next(node for node in climate_class.body
+                  if isinstance(node, ast.FunctionDef) and
+                  node.name == "_handle_update")
+    namespace = {
+        "callback": lambda function: function,
+        "THERMOSTAT_MODE_MANUAL": 1,
+        "THERMOSTAT_MODE_OFF": 4,
+        "THERMOSTAT_MODE_PROGRAMMING": 0,
+        "ACTIVE_MODES": (0, 1, 2),
+        "MODE_TO_PRESET": {},
+        "HVACMode": types.SimpleNamespace(OFF="off", HEAT="heat"),
+    }
+    exec(compile(ast.Module(body=[update], type_ignores=[]),
+                 str(ROOT / "climate.py"), "exec"), namespace)
+
+    class Entity:
+        def async_write_ha_state(self):
+            pass
+
+    entity = Entity()
+    update_state = namespace["_handle_update"]
+    update_state(entity, {
+        "room_mode": 0,
+        "room_temperature": 20.5,
+        "room_base_target_temperature": 19.0,
+        "room_override_target_temperature": 22.0,
+        "room_override_active": False,
+    })
+    assert entity._attr_extra_state_attributes == {
+        "effective_room_target_temperature": 19.0,
+        "overridden_room_target_temperature": 22.0,
+    }
+    update_state(entity, {
+        "room_mode": 0,
+        "room_temperature": 20.5,
+        "room_base_target_temperature": 19.0,
+        "room_override_target_temperature": 22.0,
+        "room_override_active": True,
+    })
+    assert entity._attr_extra_state_attributes["effective_room_target_temperature"] == 22.0
+    update_state(entity, {
+        "room_mode": 1,
+        "room_manual_target_temperature": 21.5,
+        "room_override_target_temperature": 22.0,
+    })
+    assert entity._attr_extra_state_attributes["effective_room_target_temperature"] == 21.5
 
 
 def test_programming_temperature_setter_activates_override_before_writing():
@@ -318,6 +373,14 @@ def test_initial_control_values_are_fallbacks_but_options_take_precedence():
     assert get_entry_option(overridden, "confirm_control") is False
 
 
+def test_climate_target_attribute_translations_exist_for_all_locales():
+    for locale in ("en", "es", "it"):
+        translation = json.loads((ROOT / "translations" / f"{locale}.json").read_text())
+        attributes = translation["entity"]["climate"]["room_thermostat"]["state_attributes"]
+        assert attributes["effective_room_target_temperature"]["name"]
+        assert attributes["overridden_room_target_temperature"]["name"]
+
+
 def test_translation_keys_match_and_only_confirmed_writes_are_described():
     translations = [json.loads((ROOT / path).read_text()) for path in
                     ("strings.json", "translations/en.json", "translations/es.json")]
@@ -483,7 +546,7 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert "thermostat_points" in api and "thermostat_points" in (ROOT / "runtime.py").read_text()
     sensor = (ROOT / "sensor.py").read_text()
     assert '"room_temperature"' in sensor
-    assert '"room_target_temperature"' in sensor
+    assert '"room_target_temperature"' not in sensor
     assert '"room_base_target_temperature"' in sensor
     runtime = (ROOT / "runtime.py").read_text()
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime

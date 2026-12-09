@@ -259,7 +259,7 @@ def test_thermostat_point_hex_vectors_and_invalid_values():
     assert parse_thermostat_points({"1000": "03e9"}) == {}
     assert parse_thermostat_points(None) == {}
     manual = parse_thermostat_points({"100F": "01", "1010": "00d7", "1001": "0078"})
-    assert manual["room_target_temperature"] == 21.5
+    assert manual["room_manual_target_temperature"] == 21.5
     assert manual["room_base_target_temperature"] == 12.0
     standby = parse_thermostat_points({"1000": "010a", "1001": "0078", "100F": "04",
                                        "1010": "00d2", "1016": "00", "1017": "00d7"})
@@ -283,7 +283,7 @@ def test_thermostat_firmware_profiles_and_unknown_fallback():
     assert thermostat_manual_temperature_flag(unknown) == 0x1010
     assert parse_thermostat_points(
         {"100F": "01", "1004": "00d2", "1001": "0078"},
-        manual_temp_flag=0x1004)["room_target_temperature"] == 21.0
+        manual_temp_flag=0x1004)["room_manual_target_temperature"] == 21.0
 
 
 def test_room_thermostat_control_vectors_and_validation():

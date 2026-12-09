@@ -95,10 +95,6 @@ def parse_thermostat_points(
     manual_target = temperature(manual_point)
     if manual_target is not None:
         parsed["room_manual_target_temperature"] = manual_target
-    if mode == THERMOSTAT_MODE_MANUAL:
-        effective = temperature(manual_point)
-        if effective is not None:
-            parsed["room_target_temperature"] = effective
     return parsed
 
 
