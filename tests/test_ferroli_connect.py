@@ -100,6 +100,8 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert "thermostat_mode_command" in climate
     assert "NotImplementedError" not in climate
     assert "thermostat_temperature_command" in climate
+    assert "thermostat_override_temperature_command" in climate
+    assert '"room_override_target_temperature"' in climate
 
 
 def test_water_sensor_platform_is_distinct_and_read_only():
@@ -344,6 +346,7 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert '"room_base_target_temperature"' in sensor
     runtime = (ROOT / "runtime.py").read_text()
     assert "control_thermostat" in runtime and "readback did not confirm" in runtime
+    assert "expected_temperature_key" in runtime
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
     assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 3

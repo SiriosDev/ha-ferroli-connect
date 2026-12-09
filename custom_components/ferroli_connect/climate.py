@@ -13,6 +13,7 @@ from .codec import (
     THERMOSTAT_MODE_VACATION,
     thermostat_manual_temperature_flag,
     thermostat_mode_command,
+    thermostat_override_temperature_command,
     thermostat_temperature_command,
 )
 from .const import CONFIRM_CONTROL, DOMAIN, get_entry_option
@@ -76,6 +77,10 @@ class FerroliHeating(ClimateEntity):
         self._attr_current_temperature = state.get("room_temperature")
         if mode in (THERMOSTAT_MODE_MANUAL, THERMOSTAT_MODE_OFF):
             self._attr_target_temperature = state.get("room_manual_target_temperature")
+        elif mode == THERMOSTAT_MODE_PROGRAMMING:
+            self._attr_target_temperature = state.get(
+                "room_override_target_temperature",
+                state.get("room_base_target_temperature"))
         else:
             self._attr_target_temperature = None
         self._attr_hvac_mode = (
@@ -96,15 +101,26 @@ class FerroliHeating(ClimateEntity):
 
     async def async_set_temperature(self, **kwargs):
         await self._control_allowed()
-        if self._state.get("room_mode") not in (THERMOSTAT_MODE_MANUAL, THERMOSTAT_MODE_OFF):
-            raise RuntimeError("Temperature changes require known OFF or manual mode")
-        if self._state.get("room_manual_target_temperature") is None:
-            raise RuntimeError("A valid saved manual target is required before changing temperature")
+        mode = self._state.get("room_mode")
+        if mode == THERMOSTAT_MODE_PROGRAMMING:
+            expected_temperature_key = "room_override_target_temperature"
+        elif mode in (THERMOSTAT_MODE_MANUAL, THERMOSTAT_MODE_OFF):
+            if self._state.get("room_manual_target_temperature") is None:
+                raise RuntimeError("A valid saved manual target is required before changing temperature")
+            expected_temperature_key = "room_manual_target_temperature"
+        else:
+            raise RuntimeError("Temperature changes require known OFF, manual, or programming mode")
         value = kwargs.get("temperature")
+        if mode == THERMOSTAT_MODE_PROGRAMMING:
+            packet = thermostat_override_temperature_command(
+                self.sdid, value, **self._header())
+        else:
+            packet = thermostat_temperature_command(
+                self.sdid, value, manual_temp_flag=self.manual_temp_flag,
+                **self._header())
         await self.runtime.control_thermostat(
-            thermostat_temperature_command(
-                self.sdid, value, manual_temp_flag=self.manual_temp_flag, **self._header()),
-            expected_mode=self._state["room_mode"], expected_temperature=float(value))
+            packet, expected_mode=mode, expected_temperature=float(value),
+            expected_temperature_key=expected_temperature_key)
 
     async def async_set_hvac_mode(self, hvac_mode):
         await self._control_allowed()

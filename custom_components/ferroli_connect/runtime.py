@@ -209,7 +209,9 @@ class FerroliRuntime:
                 self._boiler_control_waiter = None
 
     async def control_thermostat(self, payload: bytes, *, expected_mode: int,
-                                 expected_temperature: float | None = None) -> None:
+                                 expected_temperature: float | None = None,
+                                 expected_temperature_key: str =
+                                 "room_manual_target_temperature") -> None:
         """Publish one explicit command, then require REST readback without optimistic state."""
         async with self._thermostat_control_lock:
             await self.publish(payload)
@@ -222,7 +224,8 @@ class FerroliRuntime:
                     manual_temp_flag=self._thermostat_manual_temp_flag)
                 confirmed = points.get("room_mode") == expected_mode
                 if expected_temperature is not None:
-                    confirmed = confirmed and points.get("room_manual_target_temperature") == expected_temperature
+                    confirmed = (confirmed and points.get(expected_temperature_key) ==
+                                 expected_temperature)
                 if confirmed:
                     for key in ("room_temperature", "room_target_temperature", "room_base_target_temperature",
                                 "room_override_target_temperature", "room_mode",

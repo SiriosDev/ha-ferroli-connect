@@ -25,6 +25,7 @@ ACS_MIN_FLAG = 0x200A
 ACS_MAX_FLAG = 0x2009
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
 THERMOSTAT_MANUAL_TEMP_FLAG = 0x1010
+THERMOSTAT_OVERRIDE_TEMP_FLAG = 0x1017
 THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE = {
     "0000001f": 0x1004,
     "0000002e": 0x1010,
@@ -104,9 +105,8 @@ def thermostat_id(sdid: str) -> bytes:
     return bytes.fromhex(sdid)
 
 
-def thermostat_temperature_command(
-    sdid: str, temperature: float, *,
-    manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG, **header
+def _thermostat_temperature_command(
+    sdid: str, temperature: float, temperature_flag: int, **header
 ) -> bytes:
     try:
         value = float(temperature)
@@ -117,10 +117,24 @@ def thermostat_temperature_command(
     deci = round(value * 10)
     if abs(value * 10 - deci) > 1e-7:
         raise ValueError("Temperature must be a finite 0.1 °C step from 5 to 35 °C")
-    # APK ThermostatActivity chains the point before thermostat(therid); the SDK
-    # appends TLVs in call order (MessagePacket.java:84-85,154-156).
-    return control_packet([(manual_temp_flag, deci.to_bytes(2, "big")),
+    # APK ThermostatActivity chains the temperature point before thermostat(therid).
+    return control_packet([(temperature_flag, deci.to_bytes(2, "big")),
                            (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
+
+
+def thermostat_temperature_command(
+    sdid: str, temperature: float, *,
+    manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG, **header
+) -> bytes:
+    return _thermostat_temperature_command(
+        sdid, temperature, manual_temp_flag, **header)
+
+
+def thermostat_override_temperature_command(
+    sdid: str, temperature: float, **header
+) -> bytes:
+    return _thermostat_temperature_command(
+        sdid, temperature, THERMOSTAT_OVERRIDE_TEMP_FLAG, **header)
 
 
 def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:

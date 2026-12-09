@@ -7,7 +7,7 @@ from codec import (parse_packet, query_packet, relay_command,
                    relay_is_open, target_temperature,
                    decode_boiler_telemetry, parse_thermostat_points,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
-                   thermostat_temperature_command)
+                   thermostat_override_temperature_command, thermostat_temperature_command)
 
 
 def test_relay_vectors():
@@ -291,6 +291,9 @@ def test_room_thermostat_control_vectors_and_validation():
     assert thermostat_temperature_command(
         "1234abcd", 21.5, manual_temp_flag=0x1004, timestamp_ms=0
     ) == prefix + bytes.fromhex("1004000200d7001700041234abcd")
+    assert thermostat_override_temperature_command(
+        "1234abcd", 21.5, timestamp_ms=0
+    ) == prefix + bytes.fromhex("1017000200d7001700041234abcd")
     for value in (4.9, 35.1, float("nan"), float("inf"), 21.55):
         try:
             thermostat_temperature_command("1234abcd", value, timestamp_ms=0)
