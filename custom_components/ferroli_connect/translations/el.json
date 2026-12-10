@@ -85,12 +85,6 @@
       },
       "burner_active": {
         "name": "Καυστήρας ενεργός"
-      },
-      "domestic_hot_water_active": {
-        "name": "Ζεστό νερό χρήσης ενεργό"
-      },
-      "boiler_error": {
-        "name": "Σφάλμα λέβητα"
       }
     },
     "sensor": {

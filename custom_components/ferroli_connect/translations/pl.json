@@ -85,12 +85,6 @@
       },
       "burner_active": {
         "name": "Palnik aktywny"
-      },
-      "domestic_hot_water_active": {
-        "name": "Ciepła woda użytkowa aktywna"
-      },
-      "boiler_error": {
-        "name": "Błąd kotła"
       }
     },
     "sensor": {

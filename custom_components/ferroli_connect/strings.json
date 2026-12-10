@@ -85,12 +85,6 @@
       },
       "burner_active": {
         "name": "Burner active"
-      },
-      "domestic_hot_water_active": {
-        "name": "Domestic hot water active"
-      },
-      "boiler_error": {
-        "name": "Boiler error"
       }
     },
     "sensor": {

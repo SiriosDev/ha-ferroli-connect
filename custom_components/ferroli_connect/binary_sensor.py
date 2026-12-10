@@ -22,7 +22,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
             boiler_device_info(device)),
         FerroliActivitySensor(
             hass, entry, "dhw_active", "domestic_hot_water_active",
-            "domestic_hot_water_active", domestic_hot_water_device_info(hass, device)),
+            None, domestic_hot_water_device_info(hass, device)),
         FerroliBoilerErrorSensor(hass, entry),
     ])
 
@@ -49,6 +49,9 @@ class FerroliActivitySensor(BinarySensorEntity):
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         self.state_key = state_key
         self._attr_translation_key = translation_key
+        if translation_key is None:
+            self._attr_name = None
+            self._attr_icon = "mdi:water-boiler"
         self._attr_unique_id = f"{entry.data['device'].get('slug')}_{unique_suffix}"
         self._attr_device_info = device_info
         self._attr_is_on = None
@@ -71,7 +74,7 @@ class FerroliActivitySensor(BinarySensorEntity):
 class FerroliBoilerErrorSensor(BinarySensorEntity):
     _attr_has_entity_name = True
     _attr_device_class = BinarySensorDeviceClass.PROBLEM
-    _attr_translation_key = "boiler_error"
+    _attr_name = None
 
     def __init__(self, hass, entry):
         self.hass = hass

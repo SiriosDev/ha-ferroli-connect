@@ -85,12 +85,6 @@
       },
       "burner_active": {
         "name": "Bruciatore attivo"
-      },
-      "domestic_hot_water_active": {
-        "name": "Acqua Calda Sanitaria attiva"
-      },
-      "boiler_error": {
-        "name": "Errore caldaia"
       }
     },
     "sensor": {

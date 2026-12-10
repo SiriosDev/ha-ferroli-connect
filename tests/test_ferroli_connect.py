@@ -406,8 +406,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
         assert translation["entity"]["binary_sensor"]["burner_active"]["name"]
-        assert translation["entity"]["binary_sensor"]["domestic_hot_water_active"]["name"]
-        assert translation["entity"]["binary_sensor"]["boiler_error"]["name"]
+        assert set(translation["entity"]["binary_sensor"]) == {
+            "heating_active", "burner_active"}
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                     "raw_tlv_fields",
@@ -436,10 +436,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
     assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
     assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
         "Bruciatore attivo"
-    assert italian["entity"]["binary_sensor"]["domestic_hot_water_active"]["name"] == \
-        "Acqua Calda Sanitaria attiva"
-    assert italian["entity"]["binary_sensor"]["boiler_error"]["name"] == \
-        "Errore caldaia"
+    assert italian["device"]["domestic_hot_water"]["name"] == \
+        "Acqua Calda Sanitaria"
     assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
         "Temperatura Acqua"
     assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
@@ -730,7 +728,10 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert "BinarySensorDeviceClass.PROBLEM" in binary
     assert '"burner_active"' in binary
     assert '"dhw_active"' in binary
-    assert '"boiler_error"' in binary
+    assert "_boiler_error" in binary
+    assert "None, domestic_hot_water_device_info" in binary
+    assert "_attr_name = None" in binary
+    assert '_attr_icon = "mdi:water-boiler"' in binary
     assert '"translation_key": "heating"' in device_info
     assert '_attr_translation_key = "room_thermostat"' in climate
     assert "heating_device_info(hass, device)" in binary
@@ -742,8 +743,7 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert 'f"{entry.data[\'device\'].get(\'slug\')}_{unique_suffix}"' in binary
     icons = json.loads((ROOT / "icons.json").read_text())
     assert icons["entity"]["binary_sensor"]["heating_active"]["default"] == "mdi:radiator"
-    assert icons["entity"]["binary_sensor"]["domestic_hot_water_active"]["default"] == \
-        "mdi:water-boiler"
+    assert "domestic_hot_water_active" not in icons["entity"]["binary_sensor"]
     assert "burner_active" not in icons["entity"]["binary_sensor"]
     assert '"via_device_id"' in device_info
 
