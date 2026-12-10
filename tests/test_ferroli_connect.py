@@ -508,7 +508,8 @@ def test_combined_error_code_strips_only_one_leading_zero():
 
 
 def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
-    catalogues = json.loads((ROOT / "error_codes.json").read_text(encoding="utf-8"))
+    catalogue_path = ROOT / "error_codes" / "bluehelix_hitech_rrt_c.json"
+    catalogues = json.loads(catalogue_path.read_text(encoding="utf-8"))
     assert set(catalogues) == {"en", "es", "it", "el", "pl"}
     expected_codes = set(catalogues["en"]["codes"])
     assert len(expected_codes) == 50
@@ -532,23 +533,50 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         node for node in sensor_tree.body
         if isinstance(node, ast.FunctionDef) and node.name == "_combined_error_code"
     )
+    attribution = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name)
+                and target.id == "ERROR_CODE_ATTRIBUTION"
+                for target in node.targets)
+    )
+    attribution_helper = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_localized_error_code_attribution"
+    )
     sensor_class = next(
         node for node in sensor_tree.body
         if isinstance(node, ast.ClassDef)
         and node.name == "FerroliRawDiagnosticSensor"
+    )
+    initializer = next(
+        node for node in sensor_class.body
+        if isinstance(node, ast.FunctionDef) and node.name == "__init__"
     )
     update = next(
         node for node in sensor_class.body
         if isinstance(node, ast.FunctionDef) and node.name == "_handle_update"
     )
     namespace = {
-        "ERROR_CODES": catalogues,
+        "DOMAIN": "ferroli_connect",
+        "boiler_device_info": lambda device: {},
         "_combined_error_code": None,
         "_combined_error_attributes": None,
+        "_localized_error_code_attribution": None,
     }
     exec(
         compile(
-            ast.Module(body=[error_code_helper, attribute_helper], type_ignores=[]),
+            ast.Module(
+                body=[
+                    attribution,
+                    error_code_helper,
+                    attribution_helper,
+                    attribute_helper,
+                    initializer,
+                ],
+                type_ignores=[],
+            ),
             str(ROOT / "sensor.py"),
             "exec",
         ),
@@ -568,6 +596,34 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
             pass
 
     entity = Entity()
+    hass = types.SimpleNamespace(
+        data={"ferroli_connect": {"entry": object()}},
+        config=types.SimpleNamespace(language="it-IT"),
+    )
+    entry = types.SimpleNamespace(
+        entry_id="entry", data={"device": {"slug": "boiler"}}
+    )
+    namespace["__init__"](
+        entity, hass, entry, "combined_error_code", "combined_error_code",
+        "combined_error_code", catalogues,
+    )
+    assert entity._attr_attribution == "Informazioni fornite da Ferroli.com"
+    expected_attribution = {
+        "en": "Information provided by Ferroli.com",
+        "es": "Información proporcionada por Ferroli.com",
+        "it": "Informazioni fornite da Ferroli.com",
+        "el": "Πληροφορίες παρέχονται από το Ferroli.com",
+        "pl": "Informacje udostępnione przez Ferroli.com",
+    }
+    get_attribution = namespace["_localized_error_code_attribution"]
+    for locale, expected in expected_attribution.items():
+        assert get_attribution(locale) == expected
+    raw_entity = types.SimpleNamespace()
+    namespace["__init__"](
+        raw_entity, hass, entry, "device_error_raw", "device_error_raw",
+        "device_error_raw", catalogues,
+    )
+    assert not hasattr(raw_entity, "_attr_attribution")
     namespace["_handle_update"](
         entity, {"error_info_raw": "0x0", "device_error_raw": "0xA01"}
     )
@@ -590,7 +646,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
 
     get_attributes = namespace["_combined_error_attributes"]
     for locale in ("en", "es", "it", "el", "pl", "ell", "pol"):
-        details = get_attributes("A01", locale)
+        details = get_attributes("A01", locale, catalogues)
         catalogue_locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
         catalogue = catalogues[catalogue_locale]
         code = catalogue["codes"]["A01"]
@@ -605,8 +661,10 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         ]
         assert [details[f"extra_{index}"] for index in (1, 2, 3)] == \
             code["extras"]
-    assert get_attributes("A01", "fr") == get_attributes("A01", "en")
-    assert get_attributes("UNKNOWN", "it") is None
+    assert get_attributes("A01", "fr", catalogues) == get_attributes(
+        "A01", "en", catalogues
+    )
+    assert get_attributes("UNKNOWN", "it", catalogues) is None
 
     labels = {
         "en": ("Fault", "Cause / Solution"),

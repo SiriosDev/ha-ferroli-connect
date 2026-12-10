@@ -11,9 +11,10 @@
       },
       "device": {
         "title": "Select device",
-        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water.",
+        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "device": "Device",
+          "error_code_model": "Boiler model for error codes",
           "confirm_control": "I Understand, Enable Thermostat Control",
           "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control"
         }
@@ -39,8 +40,9 @@
     "step": {
       "init": {
         "title": "Safety Control",
-        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water.",
+        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
+          "error_code_model": "Boiler model for error codes",
           "confirm_control": "I Understand, Enable Thermostat Control",
           "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control"
         }

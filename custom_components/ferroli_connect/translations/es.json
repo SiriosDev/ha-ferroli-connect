@@ -11,9 +11,10 @@
       },
       "device": {
         "title": "Selecciona el dispositivo",
-        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Controls permanece desactivado a menos que se seleccione. El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria.",
+        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Los controles permanecen desactivados hasta que se seleccionan. El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
         "data": {
           "device": "Dispositivo",
+          "error_code_model": "Modelo de caldera para los códigos de error",
           "confirm_control": "Entendido, activar el control del termostato",
           "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera"
         }
@@ -39,8 +40,9 @@
     "step": {
       "init": {
         "title": "Seguridad del control",
-        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria.",
+        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
         "data": {
+          "error_code_model": "Modelo de caldera para los códigos de error",
           "confirm_control": "Entendido, activar el control del termostato",
           "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera"
         }

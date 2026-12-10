@@ -11,9 +11,10 @@
       },
       "device": {
         "title": "Wybierz urządzenie",
-        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej.",
+        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "device": "Urządzenie",
+          "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",
           "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła"
         }
@@ -39,8 +40,9 @@
     "step": {
       "init": {
         "title": "Bezpieczne sterowanie",
-        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej.",
+        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
+          "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",
           "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła"
         }

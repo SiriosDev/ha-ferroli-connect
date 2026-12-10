@@ -11,9 +11,10 @@
       },
       "device": {
         "title": "Seleziona Dispositivo",
-        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il Controllo del Termostato permette di interagire con Temperatura e le Modalità del Termostato. Non è possibile interagire con la programmazione impostata in APP. Il Controllo della Caldaia consente di impostare i Setpoint del Riscaldamento e Acqua Calda Sanitaria.",
+        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il Controllo del Termostato permette di interagire con Temperatura e le Modalità del Termostato. Non è possibile interagire con la programmazione impostata in APP. Il Controllo della Caldaia consente di impostare i Setpoint del Riscaldamento e Acqua Calda Sanitaria. Seleziona il modello di caldaia da usare per i codici di errore; potrai modificarlo in seguito nelle opzioni dell'integrazione.",
         "data": {
           "device": "Dispositivo",
+          "error_code_model": "Modello caldaia per i codici di errore",
           "confirm_control": "Ho capito, abilita il controllo tramite termostato",
           "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia"
         }
@@ -39,8 +40,9 @@
     "step": {
       "init": {
         "title": "Controllo di sicurezza",
-        "description": "Il Controllo del Termostato permette di interagire con Temperatura e le Modalità del Termostato. Non è possibile interagire con la programmazione impostata in APP. Il Controllo della Caldaia consente di impostare i Setpoint del Riscaldamento e Acqua Calda Sanitaria.",
+        "description": "Il Controllo del Termostato permette di interagire con Temperatura e le Modalità del Termostato. Non è possibile interagire con la programmazione impostata in APP. Il Controllo della Caldaia consente di impostare i Setpoint del Riscaldamento e Acqua Calda Sanitaria. Seleziona il modello di caldaia da usare per i codici di errore; potrai modificarlo in seguito nelle opzioni dell'integrazione.",
         "data": {
+          "error_code_model": "Modello caldaia per i codici di errore",
           "confirm_control": "Ho capito, abilita il controllo tramite termostato",
           "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia"
         }

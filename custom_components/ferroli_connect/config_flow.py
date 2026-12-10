@@ -13,9 +13,12 @@ from typing import Any
 from .api import FerroliApi
 from .const import (
     CONF_DEVICE,
+    CONF_ERROR_CODE_MODEL,
     CONFIRM_BOILER_SETPOINTS,
     CONFIRM_CONTROL,
+    DEFAULT_ERROR_CODE_MODEL,
     DOMAIN,
+    ERROR_CODE_MODELS,
     get_entry_option,
 )
 
@@ -73,11 +76,16 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                                                  "token": self._api_data["token"],
                                                  "user_slug": self._api_data["user_slug"],
                                                  CONF_DEVICE: device,
+                                                 CONF_ERROR_CODE_MODEL:
+                                                     user_input[CONF_ERROR_CODE_MODEL],
                                                  CONFIRM_CONTROL: user_input[CONFIRM_CONTROL],
                                                  CONFIRM_BOILER_SETPOINTS:
                                                      user_input[CONFIRM_BOILER_SETPOINTS]})
         return self.async_show_form(step_id="device", data_schema=vol.Schema({
             vol.Required(CONF_DEVICE): vol.In(options),
+            vol.Required(
+                CONF_ERROR_CODE_MODEL,
+                default=DEFAULT_ERROR_CODE_MODEL): vol.In(ERROR_CODE_MODELS),
             vol.Required(CONFIRM_CONTROL, default=False): bool,
             vol.Required(CONFIRM_BOILER_SETPOINTS, default=False): bool}))
 
@@ -97,4 +105,9 @@ class FerroliOptionsFlow(config_entries.OptionsFlow):
                 default=get_entry_option(self.config_entry, CONFIRM_CONTROL)): bool,
             vol.Required(
                 CONFIRM_BOILER_SETPOINTS,
-                default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)): bool}))
+                default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)): bool,
+            vol.Required(
+                CONF_ERROR_CODE_MODEL,
+                default=get_entry_option(
+                    self.config_entry, CONF_ERROR_CODE_MODEL, DEFAULT_ERROR_CODE_MODEL
+                )): vol.In(ERROR_CODE_MODELS)}))

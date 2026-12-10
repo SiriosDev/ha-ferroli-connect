@@ -8,15 +8,26 @@ from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
 
-from .const import DOMAIN
+from .const import (
+    CONF_ERROR_CODE_MODEL,
+    DEFAULT_ERROR_CODE_MODEL,
+    DOMAIN,
+    ERROR_CODE_MODELS,
+    get_entry_option,
+)
 from .device_info import (
     boiler_device_info,
     domestic_hot_water_device_info,
     heating_device_info,
 )
 
-with Path(__file__).with_name("error_codes.json").open(encoding="utf-8") as file:
-    ERROR_CODES = json.load(file)
+ERROR_CODE_ATTRIBUTION = {
+    "en": "Information provided by Ferroli.com",
+    "es": "Información proporcionada por Ferroli.com",
+    "it": "Informazioni fornite da Ferroli.com",
+    "el": "Πληροφορίες παρέχονται από το Ferroli.com",
+    "pl": "Informacje udostępnione przez Ferroli.com",
+}
 
 
 SENSORS = (
@@ -80,10 +91,24 @@ def _combined_error_code(state):
     return combined[1:] if combined.startswith("0") else combined
 
 
-def _combined_error_attributes(error_code, language):
+def _localized_error_code_attribution(language):
     locale = (language or "en").split("-", maxsplit=1)[0].lower()
     locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
-    localized_catalogue = ERROR_CODES.get(locale, ERROR_CODES["en"])
+    return ERROR_CODE_ATTRIBUTION.get(locale, ERROR_CODE_ATTRIBUTION["en"])
+
+
+def _load_error_code_catalogue(model):
+    if model not in ERROR_CODE_MODELS:
+        raise ValueError(f"Unsupported error-code model: {model}")
+    path = Path(__file__).parent / "error_codes" / f"{model}.json"
+    with path.open(encoding="utf-8") as file:
+        return json.load(file)
+
+
+def _combined_error_attributes(error_code, language, error_codes):
+    locale = (language or "en").split("-", maxsplit=1)[0].lower()
+    locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
+    localized_catalogue = error_codes.get(locale, error_codes["en"])
     details = localized_catalogue["codes"].get(error_code.upper())
     if details is None:
         return None
@@ -104,10 +129,14 @@ def _combined_error_attributes(error_code, language):
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
+    error_code_model = get_entry_option(
+        entry, CONF_ERROR_CODE_MODEL, DEFAULT_ERROR_CODE_MODEL
+    )
+    error_codes = _load_error_code_catalogue(error_code_model)
     entities = [FerroliWaterSensor(hass, entry, *description)
                 for description in SENSORS
                 if description[0] != "room_override_active"]
-    entities.extend(FerroliRawDiagnosticSensor(hass, entry, *description)
+    entities.extend(FerroliRawDiagnosticSensor(hass, entry, *description, error_codes)
                     for description in RAW_DIAGNOSTIC_SENSORS)
     entities.append(FerroliDeviceMetadataSensor(hass, entry))
     async_add_entities(entities)
@@ -164,17 +193,22 @@ class FerroliRawDiagnosticSensor(SensorEntity):
     _attr_native_unit_of_measurement = None
     _attr_has_entity_name = True
 
-    def __init__(self, hass, entry, state_key, unique_suffix, translation_key):
+    def __init__(self, hass, entry, state_key, unique_suffix, translation_key, error_codes):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         self.state_key = state_key
+        self.error_codes = error_codes
         self._attr_translation_key = translation_key
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         self._attr_device_info = boiler_device_info(device)
         self._attr_native_value = None
         self._attr_extra_state_attributes = None
+        if state_key == "combined_error_code":
+            self._attr_attribution = _localized_error_code_attribution(
+                hass.config.language
+            )
         self._attr_available = False
 
     async def async_added_to_hass(self):
@@ -190,7 +224,9 @@ class FerroliRawDiagnosticSensor(SensorEntity):
             self._attr_available = value is not None
             self._attr_native_value = value
             self._attr_extra_state_attributes = (
-                _combined_error_attributes(value, self.hass.config.language)
+                _combined_error_attributes(
+                    value, self.hass.config.language, self.error_codes
+                )
                 if value is not None else None
             )
         elif self.state_key == "raw_tlv_fields":
