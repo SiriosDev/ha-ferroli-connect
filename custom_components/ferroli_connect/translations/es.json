@@ -86,7 +86,7 @@
         "name": "Calefacción activa"
       },
       "burner_active": {
-        "name": "Quemador activo"
+        "name": "Quemador"
       }
     },
     "sensor": {

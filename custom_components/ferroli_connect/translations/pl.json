@@ -86,7 +86,7 @@
         "name": "Ogrzewanie aktywne"
       },
       "burner_active": {
-        "name": "Palnik aktywny"
+        "name": "Palnik"
       }
     },
     "sensor": {

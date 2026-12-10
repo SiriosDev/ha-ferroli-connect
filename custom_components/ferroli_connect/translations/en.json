@@ -86,7 +86,7 @@
         "name": "Heating active"
       },
       "burner_active": {
-        "name": "Burner active"
+        "name": "Burner"
       }
     },
     "sensor": {

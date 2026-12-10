@@ -86,7 +86,7 @@
         "name": "Riscaldamento attivo"
       },
       "burner_active": {
-        "name": "Bruciatore attivo"
+        "name": "Bruciatore"
       }
     },
     "sensor": {
