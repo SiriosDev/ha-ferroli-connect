@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="custom_components/ferroli_connect/brand/logo.png" alt="Ferroli Connect" width="300">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/ferroli_connect/brand/dark_logo.png">
+    <img alt="Ferroli Connect" src="custom_components/ferroli_connect/brand/logo.png" width="300">
+  </picture>
 </p>
 
 <p align="center">Connect Home Assistant to your Ferroli Connect cloud account for live telemetry and carefully gated thermostat and boiler water setpoint controls.</p>
