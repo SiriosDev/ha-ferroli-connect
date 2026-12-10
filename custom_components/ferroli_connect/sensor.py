@@ -12,6 +12,7 @@ from .const import (
     CONF_ERROR_CODE_MODEL,
     DEFAULT_ERROR_CODE_MODEL,
     DOMAIN,
+    ERROR_CODE_MODEL_NONE,
     ERROR_CODE_MODELS,
     get_entry_option,
 )
@@ -106,6 +107,8 @@ def _load_error_code_catalogue(model):
 
 
 def _combined_error_attributes(error_code, language, error_codes):
+    if error_codes is None:
+        return None
     locale = (language or "en").split("-", maxsplit=1)[0].lower()
     locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
     localized_catalogue = error_codes.get(locale, error_codes["en"])
@@ -132,7 +135,11 @@ async def async_setup_entry(hass, entry, async_add_entities):
     error_code_model = get_entry_option(
         entry, CONF_ERROR_CODE_MODEL, DEFAULT_ERROR_CODE_MODEL
     )
-    error_codes = _load_error_code_catalogue(error_code_model)
+    error_codes = (
+        None
+        if error_code_model == ERROR_CODE_MODEL_NONE
+        else _load_error_code_catalogue(error_code_model)
+    )
     entities = [FerroliWaterSensor(hass, entry, *description)
                 for description in SENSORS
                 if description[0] != "room_override_active"]

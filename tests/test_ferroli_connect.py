@@ -665,6 +665,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         "A01", "en", catalogues
     )
     assert get_attributes("UNKNOWN", "it", catalogues) is None
+    assert get_attributes("A01", "it", None) is None
 
     labels = {
         "en": ("Fault", "Cause / Solution"),
