@@ -1,0 +1,147 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ferroli Connect",
+        "description": "Conectați-vă la contul dvs. Ferroli Connect.",
+        "data": {
+          "username": "Nume de utilizator",
+          "password": "Parolă"
+        }
+      },
+      "device": {
+        "title": "Selectați dispozitivul",
+        "description": "Alegeți un dispozitiv și, opțional, activați comenzile. Comenzile rămân dezactivate dacă nu sunt selectate. Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Nu puteți modifica programul setat în aplicație. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
+        "data": {
+          "device": "Dispozitiv",
+          "error_code_model": "Modelul centralei pentru codurile de eroare",
+          "confirm_control": "Am înțeles, activează controlul termostatului",
+          "confirm_boiler_setpoints": "Am înțeles, activează controlul temperaturilor țintă ale centralei"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautentificare",
+        "data": {
+          "username": "Nume de utilizator",
+          "password": "Parolă"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nu s-a putut autentifica sau prelua dispozitivele.",
+      "no_devices": "Nu s-au găsit dispozitive.",
+      "invalid_auth": "Numele de utilizator sau parola sunt incorecte."
+    },
+    "abort": {
+      "reauth_successful": "Reautentificare reușită"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Control de siguranță",
+        "description": "Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Nu puteți modifica programul setat în aplicație. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
+        "data": {
+          "error_code_model": "Modelul centralei pentru codurile de eroare",
+          "confirm_control": "Am înțeles, activează controlul termostatului",
+          "confirm_boiler_setpoints": "Am înțeles, activează controlul temperaturilor țintă ale centralei"
+        }
+      }
+    }
+  },
+  "device": {
+    "boiler": {
+      "name": "Centrală"
+    },
+    "heating": {
+      "name": "Încălzire"
+    },
+    "domestic_hot_water": {
+      "name": "Apă caldă menajeră"
+    }
+  },
+  "entity": {
+    "climate": {
+      "room_thermostat": {
+        "name": "Termostat de cameră",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Încălzire",
+              "vacation": "Vacanță",
+              "programming": "Programare"
+            }
+          },
+          "effective_room_target_temperature": {
+            "name": "Temperatura țintă efectivă a camerei"
+          },
+          "overridden_room_target_temperature": {
+            "name": "Temperatura țintă modificată a camerei"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "heating_active": {
+        "name": "Încălzire activă"
+      },
+      "burner_active": {
+        "name": "Arzător"
+      }
+    },
+    "sensor": {
+      "heating_water_temperature": {
+        "name": "Temperatura apei"
+      },
+      "domestic_hot_water_temperature": {
+        "name": "Temperatura apei"
+      },
+      "room_temperature": {
+        "name": "Temperatura camerei"
+      },
+      "heating_modulation": {
+        "name": "Modulația arzătorului"
+      },
+      "device_error_raw": {
+        "name": "deviceError (brut)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (brut)"
+      },
+      "combined_error_code": {
+        "name": "Cod de eroare",
+        "state_attributes": {
+          "anomaly": {
+            "name": "Anomalie"
+          },
+          "extra_1": {
+            "name": "Extra (*)"
+          },
+          "extra_2": {
+            "name": "Extra (**)"
+          },
+          "extra_3": {
+            "name": "Extra (***)"
+          },
+          "causes": {
+            "name": "Cauză / Soluţie"
+          }
+        }
+      },
+      "raw_tlv_fields": {
+        "name": "Câmpuri TLV ale centralei (brute)"
+      },
+      "device_metadata_raw": {
+        "name": "Metadatele dispozitivului și numărul de serie (brute)"
+      }
+    },
+    "number": {
+      "heating_water_target": {
+        "name": "Temperatura țintă a apei"
+      },
+      "domestic_hot_water_target": {
+        "name": "Temperatura țintă a apei"
+      }
+    }
+  }
+}
