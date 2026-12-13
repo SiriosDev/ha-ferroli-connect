@@ -205,6 +205,12 @@ def test_heating_and_dhw_water_temperatures_preserve_tenths():
             raise AssertionError("invalid-length water TLV accepted")
 
 
+def test_mqtt_water_pressure_uses_documented_point_and_scale():
+    response = (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                bytes.fromhex("2019000112"))
+    assert decode_boiler_telemetry(response)["water_pressure"] == 1.8
+
+
 def test_heating_modulation_percentage_vectors():
     response = (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
                 bytes.fromhex("202300011e"))
@@ -226,7 +232,6 @@ def test_rest_boiler_points_hex_vectors():
         "2002": "019C",
         "2003": "00B9",
         "200B": "00D7",
-        "200C": "01F4",
         "2019": "12",
         "2014": "0C",
         "2018": "01",
@@ -243,7 +248,6 @@ def test_rest_boiler_points_hex_vectors():
         "dhw_target_temperature": 18.5,
         "target_temperature": 21.5,
         "heating_water_target_temperature": 21.5,
-        "outdoor_temperature": 10.0,
         "water_pressure": 1.8,
         "winter_summer_mode": 1,
         "burner_active": True,

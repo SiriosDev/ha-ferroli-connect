@@ -99,9 +99,6 @@
       "room_temperature": {
         "name": "Temperatura Stanza"
       },
-      "outdoor_temperature": {
-        "name": "Temperatura Esterna"
-      },
       "water_pressure": {
         "name": "Pressione Acqua"
       },
@@ -204,9 +201,6 @@
       },
       "boiler_serial_number": {
         "name": "Numero seriale caldaia"
-      },
-      "boiler_location": {
-        "name": "Posizione caldaia"
       },
       "boiler_installation_date": {
         "name": "Data di installazione caldaia"

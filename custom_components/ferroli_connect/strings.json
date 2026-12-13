@@ -99,9 +99,6 @@
       "room_temperature": {
         "name": "Room Temperature"
       },
-      "outdoor_temperature": {
-        "name": "Outdoor Temperature"
-      },
       "water_pressure": {
         "name": "Water Pressure"
       },
@@ -204,9 +201,6 @@
       },
       "boiler_serial_number": {
         "name": "Boiler serial number"
-      },
-      "boiler_location": {
-        "name": "Boiler location"
       },
       "boiler_installation_date": {
         "name": "Boiler installation date"

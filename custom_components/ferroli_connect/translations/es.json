@@ -99,9 +99,6 @@
       "room_temperature": {
         "name": "Temperatura de ambiente"
       },
-      "outdoor_temperature": {
-        "name": "Temperatura exterior"
-      },
       "water_pressure": {
         "name": "Presión del agua"
       },
@@ -204,9 +201,6 @@
       },
       "boiler_serial_number": {
         "name": "Número de serie de la caldera"
-      },
-      "boiler_location": {
-        "name": "Ubicación de la caldera"
       },
       "boiler_installation_date": {
         "name": "Fecha de instalación de la caldera"

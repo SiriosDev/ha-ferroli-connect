@@ -22,6 +22,7 @@ HEATING_MODULATION_FLAG = 0x2023  # Boiler heating modulation percentage
 FLAME_STATUS_FLAG = 0x201A
 DHW_STATE_FLAG = 0x2014
 DHW_STATE_VALUES = {0x00: False, 0x0A: False, 0x0C: True}
+WATER_PRESSURE_FLAG = 0x2019
 ACS_MIN_FLAG = 0x200A
 ACS_MAX_FLAG = 0x2009
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
@@ -273,6 +274,12 @@ def target_temperature(payload: bytes) -> float | None:
     return int.from_bytes(payload, "big") / 10
 
 
+def water_pressure(payload: bytes) -> float | None:
+    if len(payload) != 1:
+        return None
+    return payload[0] / 10
+
+
 def _boiler_target_command(flag: int, temp_c: float, **header) -> bytes:
     if isinstance(temp_c, bool) or not isinstance(temp_c, (int, float)):
         raise ValueError("temperature must be a finite whole number of Celsius")
@@ -350,12 +357,11 @@ def parse_boiler_points(payload) -> dict:
         if value is not None:
             state[key] = value
 
-    raw = point(0x200C)
-    if raw is not None and len(raw) == 2:
-        state["outdoor_temperature"] = (int.from_bytes(raw, "big") - 400) / 10
-    raw = point(0x2019)
-    if raw is not None and len(raw) == 1:
-        state["water_pressure"] = raw[0] / 10
+    raw = point(WATER_PRESSURE_FLAG)
+    if raw is not None:
+        value = water_pressure(raw)
+        if value is not None:
+            state["water_pressure"] = value
 
     mode = byte(0x2018)
     if mode in (0, 1, 2):
@@ -416,6 +422,11 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
     if HEATING_CURRENT_FLAG in fields and len(fields[HEATING_CURRENT_FLAG]) == 2:
         state["current_temperature"] = int.from_bytes(
             fields[HEATING_CURRENT_FLAG], "big") / 10
+    raw = fields.get(WATER_PRESSURE_FLAG)
+    if raw is not None:
+        value = water_pressure(raw)
+        if value is not None:
+            state["water_pressure"] = value
     for flag, key in ((HEATING_DHW_CURRENT_FLAG, "dhw_current_temperature"),
                       (HEATING_DHW_TARGET_FLAG, "dhw_target_temperature")):
         raw = fields.get(flag)

@@ -92,6 +92,13 @@ class FerroliApi:
                 raise ValueError("Device pagination exceeded 1000 pages")
         return {"results": all_rows, "count": len(all_rows)}
 
+    async def gateway_info(self, user_slug: str, device_slug: str):
+        if not user_slug or not device_slug:
+            raise ValueError("Gateway user and device slugs are required")
+        path = (f"api/users/{quote(str(user_slug), safe='')}/devices/"
+                f"{quote(str(device_slug), safe='')}")
+        return await self.request("GET", path)
+
     async def mqtt_config(self):
         params = {"app_slug": APP_SLUG}
         token = await self.request("GET", "api/mqtt/token", params=params)

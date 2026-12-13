@@ -1,9 +1,15 @@
 """Read-only boiler water temperature sensors."""
 import json
+import math
 from pathlib import Path
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, UnitOfPressure, UnitOfTemperature
+from homeassistant.const import (
+    PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+    UnitOfPressure,
+    UnitOfTemperature,
+)
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
@@ -36,7 +42,6 @@ SENSORS = (
     ("current_temperature", "heating_water_temperature", "heating_water_temperature"),
     ("dhw_current_temperature", "domestic_hot_water_temperature", "domestic_hot_water_temperature"),
     ("room_temperature", "room_temperature", "room_temperature"),
-    ("outdoor_temperature", "outdoor_temperature", "outdoor_temperature"),
     ("water_pressure", "water_pressure", "water_pressure"),
     ("winter_summer_mode", "winter_summer_mode", "winter_summer_mode"),
     ("heating_modulation", "heating_modulation", "heating_modulation"),
@@ -81,7 +86,6 @@ BOILER_INFO_SENSORS = (
     ("brand", "boiler_brand"),
     ("model", "boiler_model"),
     ("sn", "boiler_serial_number"),
-    ("location", "boiler_location"),
     ("installation_date", "boiler_installation_date"),
     ("wifi_box_code", "boiler_wifi_box_code"),
     ("wifi_box_slug", "boiler_wifi_box_slug"),
@@ -95,6 +99,18 @@ BOILER_INFO_SENSORS = (
 
 def _metadata_sensor_value(source, field):
     value = source.get(field)
+    if field == "wifiSignal":
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)):
+            return value if not isinstance(value, float) or math.isfinite(value) else None
+        if isinstance(value, str):
+            try:
+                value = float(value.strip())
+            except ValueError:
+                return None
+            return value if math.isfinite(value) else None
+        return None
     if field == "extra_info":
         if not isinstance(value, dict):
             return None
@@ -183,7 +199,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
             hass, entry, "gateway", field, translation_key, device
         )
         for field, translation_key in GATEWAY_METADATA_SENSORS
-        if _metadata_sensor_value(device, field) is not None
+        if field == "wifiSignal" or _metadata_sensor_value(device, field) is not None
     )
     children = device.get("child_devices")
     if isinstance(children, list):
@@ -220,8 +236,6 @@ class FerroliWaterSensor(SensorEntity):
         self._attr_translation_key = translation_key
         if state_key == "room_temperature":
             self._attr_entity_category = None
-        elif state_key == "outdoor_temperature":
-            self._attr_state_class = SensorStateClass.MEASUREMENT
         elif state_key == "water_pressure":
             self._attr_native_unit_of_measurement = UnitOfPressure.BAR
             self._attr_device_class = SensorDeviceClass.PRESSURE
@@ -342,6 +356,10 @@ class FerroliMetadataSensor(SensorEntity):
         self._attr_translation_key = translation_key
         self._attr_native_value = None
         self._attr_available = False
+        if source_key == "gateway" and field == "wifiSignal":
+            self._attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
+            self._attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
+            self._attr_state_class = SensorStateClass.MEASUREMENT
         self._attr_unique_id = (
             f"{entry.data['device'].get('slug')}_metadata_{source_key}_{field}"
         )
@@ -355,11 +373,15 @@ class FerroliMetadataSensor(SensorEntity):
 
     @callback
     def _handle_update(self, state):
-        source = (
-            state.get("boiler_info")
-            if self.source_key == "boiler_info"
-            else self.source
-        )
+        if (self.source_key == "gateway" and self.field == "wifiSignal" and
+                "gateway_wifi_signal" in state):
+            source = {"wifiSignal": state["gateway_wifi_signal"]}
+        else:
+            source = (
+                state.get("boiler_info")
+                if self.source_key == "boiler_info"
+                else self.source
+            )
         value = (
             _metadata_sensor_value(source, self.field)
             if isinstance(source, dict) else None

@@ -45,7 +45,7 @@ The integration provides `climate`, `binary_sensor`, and `sensor` platforms. The
 | Room target | Sensor | Read-only effective room target; may be empty if no target applies. |
 | Room base target | Sensor | Read-only thermostat base target point. |
 | Room saved override target | Sensor | Read-only saved override target; it is not necessarily the active target. |
-| Device metadata | Diagnostic sensors | Separate sensors expose gateway identity/status, the Wi-Fi signal as returned by the API, child-device details, and available boiler information (including model and serial). The Wi-Fi signal unit is not normalized. |
+| Device metadata | Diagnostic sensors | Separate sensors expose gateway identity/status, Wi-Fi signal in dBm refreshed from the device API with measurement statistics, child-device details, and available boiler information (including model and serial). |
 
 Room thermostat values are polled over HTTPS. Boiler telemetry is received over MQTT using TLS. The integration does not expose battery entities in the current implementation.
 

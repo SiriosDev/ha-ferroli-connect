@@ -3,11 +3,13 @@ import ast
 import asyncio
 import json
 import importlib
+import math
 import re
 import sys
 import types
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 from unittest.mock import AsyncMock
 
 ROOT = Path(__file__).parents[1] / "custom_components" / "ferroli_connect"
@@ -25,12 +27,14 @@ def test_manifest_and_api_contract():
     assert "boiler_info" in api and "boiler_points" in api
     assert "apps/topiot_ferroli_temperature_controller/boiler_info/" in api
     assert "apps/topiot_ferroli_temperature_controller/boiler_points/" in api
+    assert "api/users/" in api and "/devices/" in api
     assert "asyncio.Lock()" in api
     assert "page += 1" in api
     assert "expired_token" in api
     assert "access_token" in api
     sensor = (ROOT / "sensor.py").read_text()
-    assert '"outdoor_temperature"' in sensor
+    assert "SIGNAL_STRENGTH_DECIBELS_MILLIWATT" in sensor
+    assert '"outdoor_temperature"' not in sensor
     assert '"water_pressure"' in sensor
     assert '"winter_summer_mode"' in sensor
     assert "UnitOfPressure.BAR" in sensor
@@ -858,6 +862,57 @@ def test_boiler_error_values_remain_in_state_when_omitted_from_later_packets():
     assert 'self.state.pop("error_info_raw"' not in record_packet
 
 
+def test_rest_pressure_fallback_does_not_overwrite_mqtt_pressure():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    methods = [
+        node for node in runtime_class.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name in {"_record_boiler_packet", "_poll_boiler"}
+    ]
+
+    async def stop_poll(_delay):
+        runtime._stopped = True
+
+    namespace = {
+        "asyncio": types.SimpleNamespace(sleep=stop_poll),
+        "decode_boiler_telemetry": lambda _payload: {"water_pressure": 1.8},
+        "parse_boiler_points": lambda _payload: {"water_pressure": 0.0},
+    }
+    exec(
+        compile(ast.Module(body=methods, type_ignores=[]),
+                str(ROOT / "runtime.py"), "exec"),
+        namespace,
+    )
+
+    class Api:
+        async def boiler_info(self, _slug):
+            return {}
+
+        async def boiler_points(self, _slug):
+            return {}
+
+    runtime = types.SimpleNamespace(
+        entry=types.SimpleNamespace(data={"device": {"slug": "gateway"}}),
+        _api=Api(),
+        _boiler_info={},
+        _boiler_control_waiter=None,
+        _mqtt_water_pressure_seen=False,
+        _stopped=False,
+        state={},
+        on_update=lambda _state: None,
+    )
+    async_lib = asyncio
+    async_lib.run(namespace["_record_boiler_packet"](runtime, b"packet"))
+    assert runtime.state["water_pressure"] == 1.8
+    assert runtime._mqtt_water_pressure_seen
+    async_lib.run(namespace["_poll_boiler"](runtime))
+    assert runtime.state["water_pressure"] == 1.8
+
+
 def test_documented_metadata_values_are_separate_sensor_sources():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     declarations = [node for node in sensor_tree.body
@@ -869,7 +924,7 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     function = next(node for node in sensor_tree.body
                     if isinstance(node, ast.FunctionDef) and
                     node.name == "_metadata_sensor_value")
-    namespace = {}
+    namespace = {"math": math}
     exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
                  str(ROOT / "sensor.py"), "exec"), namespace)
     gateway_fields = {field for field, _ in namespace["GATEWAY_METADATA_SENSORS"]}
@@ -881,7 +936,7 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     } <= gateway_fields
     assert {"code", "sdid", "slug", "name", "online", "version"} <= child_fields
     assert {
-        "brand", "model", "sn", "location", "installation_date", "wifi_box_code",
+        "brand", "model", "sn", "installation_date", "wifi_box_code",
         "wifi_box_slug", "owner_slug", "slug", "city_id", "timezone", "create_time",
     } <= boiler_fields
 
@@ -903,12 +958,121 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     get_value = namespace["_metadata_sensor_value"]
     assert get_value({"name": "Gateway"}, "name") == "Gateway"
     assert get_value({"wifiSignal": -62}, "wifiSignal") == -62
+    assert get_value({"wifiSignal": "-62"}, "wifiSignal") == -62.0
+    assert get_value({"wifiSignal": "unknown"}, "wifiSignal") is None
+    assert get_value({"wifiSignal": True}, "wifiSignal") is None
     assert get_value({"online": True}, "online") == "true"
     assert get_value({"extra_info": {"region": "eu"}}, "extra_info") == "region"
     assert get_value({"extra_info": {"site_id": "private value"}}, "extra_info") == "site_id"
     assert "private value" not in get_value(
         {"extra_info": {"site_id": "private value"}}, "extra_info")
     assert get_value({"sn": "boiler-serial"}, "sn") == "boiler-serial"
+
+
+def test_gateway_info_uses_the_documented_device_endpoint():
+    api_tree = ast.parse((ROOT / "api.py").read_text())
+    api_class = next(
+        node for node in api_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliApi"
+    )
+    method = next(
+        node for node in api_class.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "gateway_info"
+    )
+    namespace = {"quote": quote}
+    exec(
+        compile(ast.Module(body=[method], type_ignores=[]),
+                str(ROOT / "api.py"), "exec"),
+        namespace,
+    )
+    client = types.SimpleNamespace(request=AsyncMock(return_value={"wifiSignal": "-48"}))
+    result = asyncio.run(namespace["gateway_info"](client, "user/slug", "gateway 1"))
+    assert result == {"wifiSignal": "-48"}
+    client.request.assert_awaited_once_with(
+        "GET", "api/users/user%2Fslug/devices/gateway%201"
+    )
+
+
+def test_gateway_wifi_poll_updates_metadata_state():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    method = next(
+        node for node in runtime_class.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name == "_poll_gateway_metadata"
+    )
+
+    async def stop_poll(_delay):
+        runtime._stopped = True
+
+    namespace = {"asyncio": types.SimpleNamespace(sleep=stop_poll)}
+    exec(
+        compile(ast.Module(body=[method], type_ignores=[]),
+                str(ROOT / "runtime.py"), "exec"),
+        namespace,
+    )
+
+    class Api:
+        async def gateway_info(self, _user_slug, _device_slug):
+            return {"wifiSignal": "-48"}
+
+    updates = []
+    runtime = types.SimpleNamespace(
+        entry=types.SimpleNamespace(
+            data={"user_slug": "user", "device": {"slug": "gateway"}}
+        ),
+        _api=Api(),
+        _stopped=False,
+        state={},
+        on_update=lambda state: updates.append(state),
+    )
+    asyncio.run(namespace["_poll_gateway_metadata"](runtime))
+    assert runtime.state["gateway_wifi_signal"] == "-48"
+    assert updates[-1]["gateway_wifi_signal"] == "-48"
+
+
+def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    metadata_sensor = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliMetadataSensor"
+    )
+    helper = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_metadata_sensor_value"
+    )
+    namespace = {
+        "SensorEntity": object,
+        "EntityCategory": types.SimpleNamespace(DIAGNOSTIC="diagnostic"),
+        "SensorDeviceClass": types.SimpleNamespace(SIGNAL_STRENGTH="signal_strength"),
+        "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
+        "SIGNAL_STRENGTH_DECIBELS_MILLIWATT": "dBm",
+        "DOMAIN": "ferroli_connect",
+        "callback": lambda function: function,
+        "boiler_device_info": lambda _device: {},
+        "json": json,
+        "math": math,
+    }
+    exec(
+        compile(ast.Module(body=[helper, metadata_sensor], type_ignores=[]),
+                str(ROOT / "sensor.py"), "exec"),
+        namespace,
+    )
+    hass = types.SimpleNamespace(data={"ferroli_connect": {"entry": object()}})
+    entry = types.SimpleNamespace(entry_id="entry", data={"device": {"slug": "gateway"}})
+    entity = namespace["FerroliMetadataSensor"](
+        hass, entry, "gateway", "wifiSignal", "gateway_wifi_signal", {}
+    )
+    entity.async_write_ha_state = lambda: None
+    assert entity._attr_device_class == "signal_strength"
+    assert entity._attr_native_unit_of_measurement == "dBm"
+    assert entity._attr_state_class == "measurement"
+    entity._handle_update({"gateway_wifi_signal": "-48"})
+    assert entity._attr_available
+    assert entity._attr_native_value == -48.0
 
 
 def test_heating_and_acs_devices_are_children_of_boiler():

@@ -99,9 +99,6 @@
       "room_temperature": {
         "name": "Θερμοκρασία χώρου"
       },
-      "outdoor_temperature": {
-        "name": "Εξωτερική θερμοκρασία"
-      },
       "water_pressure": {
         "name": "Πίεση νερού"
       },
@@ -204,9 +201,6 @@
       },
       "boiler_serial_number": {
         "name": "Σειριακός αριθμός λέβητα"
-      },
-      "boiler_location": {
-        "name": "Τοποθεσία λέβητα"
       },
       "boiler_installation_date": {
         "name": "Ημερομηνία εγκατάστασης λέβητα"

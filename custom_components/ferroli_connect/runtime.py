@@ -90,6 +90,7 @@ class FerroliRuntime:
         self._message_id = 0
         self._client = None
         self._thermostat_task: asyncio.Task | None = None
+        self._gateway_task: asyncio.Task | None = None
         self._api = FerroliApi(async_get_clientsession(hass), entry.data["token"])
         self._thermostat_control_lock = asyncio.Lock()
         self._thermostat_manual_temp_flag = thermostat_manual_temperature_flag(
@@ -98,6 +99,7 @@ class FerroliRuntime:
         self._boiler_control_waiter: tuple[str, float, asyncio.Event] | None = None
         self._boiler_task: asyncio.Task | None = None
         self._boiler_info = None
+        self._mqtt_water_pressure_seen = False
 
     async def start(self) -> None:
         await self._api.current_user()
@@ -138,6 +140,11 @@ class FerroliRuntime:
             self._boiler_task = asyncio.create_task(
                 self._poll_boiler(), name=f"ferroli-boiler-{self.entry.entry_id}")
             self._boiler_task.add_done_callback(self._log_unexpected_task_exit)
+            if self.entry.data.get("user_slug"):
+                self._gateway_task = asyncio.create_task(
+                    self._poll_gateway_metadata(),
+                    name=f"ferroli-gateway-{self.entry.entry_id}")
+                self._gateway_task.add_done_callback(self._log_unexpected_task_exit)
         self._task = asyncio.create_task(self._listen(), name=f"ferroli-{self.entry.entry_id}")
         self._task.add_done_callback(self._log_unexpected_task_exit)
 
@@ -244,6 +251,8 @@ class FerroliRuntime:
                     self.on_update(dict(self.state))
                 raw_points = await self._api.boiler_points(slug)
                 update = parse_boiler_points(raw_points)
+                if self._mqtt_water_pressure_seen:
+                    update.pop("water_pressure", None)
                 if update:
                     self.state.update(update)
                     self.on_update(dict(self.state))
@@ -255,6 +264,28 @@ class FerroliRuntime:
                 delay = min(max(delay * 2, 60), 300)
             await asyncio.sleep(delay)
 
+    async def _poll_gateway_metadata(self) -> None:
+        """Refresh gateway metadata such as Wi-Fi signal."""
+        user_slug = str(self.entry.data["user_slug"])
+        device_slug = str(self.entry.data["device"]["slug"])
+        delay = 300
+        while not self._stopped:
+            try:
+                metadata = await self._api.gateway_info(user_slug, device_slug)
+                if not isinstance(metadata, dict):
+                    raise ValueError("Gateway info response is not an object")
+                if "wifiSignal" in metadata:
+                    self.state["gateway_wifi_signal"] = metadata["wifiSignal"]
+                    self.on_update(dict(self.state))
+                delay = 300
+            except asyncio.CancelledError:
+                raise
+            except Exception as err:
+                _LOGGER.warning(
+                    "Ferroli gateway metadata poll failed (%s)", type(err).__name__)
+                delay = min(max(delay * 2, 300), 1800)
+            await asyncio.sleep(delay)
+
     async def publish(self, payload: bytes) -> None:
         if self._client is None:
             raise RuntimeError("Ferroli MQTT is not connected")
@@ -263,6 +294,8 @@ class FerroliRuntime:
     async def _record_boiler_packet(self, payload: bytes) -> dict:
         """Update telemetry and notify only for a decoded type-3 response."""
         update = decode_boiler_telemetry(payload)
+        if "water_pressure" in update:
+            self._mqtt_water_pressure_seen = True
         self.state.update(update)
         waiter = self._boiler_control_waiter
         if waiter and update.get(waiter[0]) == waiter[1]:
@@ -371,4 +404,7 @@ class FerroliRuntime:
         if self._boiler_task:
             self._boiler_task.cancel()
             await asyncio.gather(self._boiler_task, return_exceptions=True)
+        if self._gateway_task:
+            self._gateway_task.cancel()
+            await asyncio.gather(self._gateway_task, return_exceptions=True)
         self._client = None

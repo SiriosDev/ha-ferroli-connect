@@ -99,9 +99,6 @@
       "room_temperature": {
         "name": "Temperatura camerei"
       },
-      "outdoor_temperature": {
-        "name": "Temperatura exterioară"
-      },
       "water_pressure": {
         "name": "Presiunea apei"
       },
@@ -204,9 +201,6 @@
       },
       "boiler_serial_number": {
         "name": "Număr de serie centrală"
-      },
-      "boiler_location": {
-        "name": "Locație centrală"
       },
       "boiler_installation_date": {
         "name": "Data instalării centralei"

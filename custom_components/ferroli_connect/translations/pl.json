@@ -99,9 +99,6 @@
       "room_temperature": {
         "name": "Temperatura w pomieszczeniu"
       },
-      "outdoor_temperature": {
-        "name": "Temperatura zewnętrzna"
-      },
       "water_pressure": {
         "name": "Ciśnienie wody"
       },
@@ -204,9 +201,6 @@
       },
       "boiler_serial_number": {
         "name": "Numer seryjny kotła"
-      },
-      "boiler_location": {
-        "name": "Lokalizacja kotła"
       },
       "boiler_installation_date": {
         "name": "Data instalacji kotła"
