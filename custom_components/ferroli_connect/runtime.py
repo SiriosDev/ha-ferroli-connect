@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import re
 import time
 from collections.abc import Callable
+from datetime import datetime, timezone
 
 import aiomqtt
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -18,9 +21,59 @@ from .codec import (
     query_packet,
     thermostat_manual_temperature_flag,
 )
-from .const import DOMAIN
+from .const import (
+    CONF_RAW_BOILER_POINTS_DEBUG,
+    CONF_RAW_BOILER_POINTS_PHASE,
+    DEFAULT_RAW_BOILER_POINTS_PHASE,
+    DOMAIN,
+    get_entry_option,
+)
 
 _LOGGER = logging.getLogger(__name__)
+_BOILER_POINT_WRAPPERS = frozenset(
+    ("boiler_points", "points", "results", "data", "values")
+)
+_BOILER_POINT_KEY = re.compile(r"(?:0x)?[0-9a-fA-F]{4}\Z")
+
+
+def _safe_boiler_points_payload(value):
+    if isinstance(value, dict):
+        safe = {}
+        for key, item in value.items():
+            if not isinstance(key, str):
+                continue
+            lowered = key.lower()
+            if lowered in _BOILER_POINT_WRAPPERS:
+                if isinstance(item, (dict, list)):
+                    safe[key] = _safe_boiler_points_payload(item)
+            elif _BOILER_POINT_KEY.fullmatch(key):
+                flag = lowered.removeprefix("0x")
+                if flag != "2024" and isinstance(
+                    item, (str, int, float, bool, type(None))
+                ):
+                    safe[key] = item
+        return safe
+    if isinstance(value, list):
+        return [
+            _safe_boiler_points_payload(item)
+            for item in value
+            if isinstance(item, (dict, list))
+        ]
+    return {}
+
+
+def _format_raw_boiler_points_log(payload, phase):
+    timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    pretty_json = json.dumps(
+        _safe_boiler_points_payload(payload),
+        ensure_ascii=False,
+        indent=2,
+        sort_keys=True,
+    )
+    return (
+        f"FERROLI_RAW_BOILER_POINTS timestamp={timestamp} phase={phase}\n"
+        f"{pretty_json}"
+    )
 
 
 def _render(template: str, product: str, device: str, client_id: str) -> str:
@@ -50,6 +103,7 @@ class FerroliRuntime:
         self._boiler_control_waiter: tuple[str, float, asyncio.Event] | None = None
         self._boiler_task: asyncio.Task | None = None
         self._boiler_info = None
+        self._raw_boiler_points_captured = False
 
     async def start(self) -> None:
         await self._api.current_user()
@@ -194,7 +248,21 @@ class FerroliRuntime:
                     self._boiler_info = boiler_info
                     self.state["boiler_info"] = self._boiler_info
                     self.on_update(dict(self.state))
-                update = parse_boiler_points(await self._api.boiler_points(slug))
+                raw_points = await self._api.boiler_points(slug)
+                if (
+                    not self._raw_boiler_points_captured
+                    and get_entry_option(
+                        self.entry, CONF_RAW_BOILER_POINTS_DEBUG, False
+                    )
+                ):
+                    phase = get_entry_option(
+                        self.entry,
+                        CONF_RAW_BOILER_POINTS_PHASE,
+                        DEFAULT_RAW_BOILER_POINTS_PHASE,
+                    )
+                    _LOGGER.warning("%s", _format_raw_boiler_points_log(raw_points, phase))
+                    self._raw_boiler_points_captured = True
+                update = parse_boiler_points(raw_points)
                 if update:
                     self.state.update(update)
                     self.on_update(dict(self.state))

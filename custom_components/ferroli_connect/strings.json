@@ -40,11 +40,13 @@
     "step": {
       "init": {
         "title": "Safety Control",
-        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options. Raw boiler-points capture logs one sanitized response after each integration reload while enabled. Turn it off when the captures are complete.",
         "data": {
           "error_code_model": "Boiler model for error codes",
           "confirm_control": "I Understand, Enable Thermostat Control",
-          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control"
+          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control",
+          "raw_boiler_points_debug": "Temporarily log one boiler_points response",
+          "raw_boiler_points_phase": "ACS capture phase"
         }
       }
     }

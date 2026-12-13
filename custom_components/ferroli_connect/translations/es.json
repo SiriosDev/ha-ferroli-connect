@@ -40,11 +40,13 @@
     "step": {
       "init": {
         "title": "Seguridad del control",
-        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
+        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. No es posible modificar la programación establecida en la aplicación. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración. La captura registra una respuesta filtrada de boiler_points después de cada recarga de la integración mientras esté activada. Desactívala al terminar.",
         "data": {
           "error_code_model": "Modelo de caldera para los códigos de error",
           "confirm_control": "Entendido, activar el control del termostato",
-          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera"
+          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera",
+          "raw_boiler_points_debug": "Registrar temporalmente una respuesta de boiler_points",
+          "raw_boiler_points_phase": "Fase de captura de ACS"
         }
       }
     }
