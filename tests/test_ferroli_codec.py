@@ -8,7 +8,7 @@ from codec import (parse_packet, query_packet, relay_command,
                    decode_boiler_telemetry, parse_thermostat_points,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
                    thermostat_override_state_command, thermostat_override_temperature_command,
-                   thermostat_temperature_command)
+                   thermostat_temperature_command, parse_boiler_points)
 
 
 def test_relay_vectors():
@@ -220,6 +220,58 @@ def test_heating_modulation_percentage_vectors():
             raise AssertionError("invalid heating modulation accepted")
 
 
+def test_rest_boiler_points_hex_vectors():
+    state = parse_boiler_points({
+        "2000": "01FE",
+        "2002": "019C",
+        "2003": "00B9",
+        "200B": "00D7",
+        "200C": "01F4",
+        "2019": "12",
+        "2018": "01",
+        "201A": "01",
+        "2020": "00",
+        "2023": "1E",
+        "2026": "0001",
+        "200E": "FF",
+        "200D": "0102",
+    })
+    assert state == {
+        "current_temperature": 51.0,
+        "dhw_current_temperature": 41.2,
+        "dhw_target_temperature": 18.5,
+        "target_temperature": 21.5,
+        "heating_water_target_temperature": 21.5,
+        "outdoor_temperature": 10.0,
+        "water_pressure": 1.8,
+        "winter_summer_mode": 1,
+        "burner_active": True,
+        "heating_active": True,
+        "heating_modulation": 30,
+        "dhw_active": True,
+        "device_error_raw": "0xFF",
+        "error_info_raw": "0x0102",
+    }
+    assert parse_boiler_points({
+        "2000": "xyz!",
+        "200B": "00",
+        "2019": "0001",
+        "2018": "03",
+        "201A": "02",
+        "2020": "02",
+        "2023": "65",
+        "2026": "00",
+    }) == {}
+    nested = parse_boiler_points({
+        "points": {"2000": "01F4", "2019": "12"},
+        "extra": {"ignored": True},
+    })
+    assert nested == {
+        "current_temperature": 50.0,
+        "water_pressure": 1.8,
+    }
+
+
 def test_burner_status_prefers_flame_flag_and_falls_back_to_modulation():
     def response(*fields):
         return (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
@@ -351,4 +403,5 @@ if __name__ == "__main__":
     test_dhw_activity_uses_positive_water_rate()
     test_heating_and_dhw_water_temperatures_preserve_tenths()
     test_thermostat_point_hex_vectors_and_invalid_values()
+    test_rest_boiler_points_hex_vectors()
     print("Ferroli codec checks passed")

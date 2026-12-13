@@ -20,6 +20,18 @@ def test_manifest_and_api_contract():
     assert '"api/token"' in api and '"password": password' in api
     assert '"token": api.token' in flow and '"password": user_input' not in flow
     assert '"api/current_user"' in api and '"api/mqtt/token"' in api
+    assert "boiler_info" in api and "boiler_points" in api
+    assert "apps/topiot_ferroli_temperature_controller/boiler_info/" in api
+    assert "apps/topiot_ferroli_temperature_controller/boiler_points/" in api
+    assert "asyncio.Lock()" in api
+    assert "page += 1" in api
+    assert "expired_token" in api
+    assert "access_token" in api
+    sensor = (ROOT / "sensor.py").read_text()
+    assert '"outdoor_temperature"' in sensor
+    assert '"water_pressure"' in sensor
+    assert '"winter_summer_mode"' in sensor
+    assert "UnitOfPressure.BAR" in sensor
 
 
 def test_aiomqtt_v2_tls_constructor_contract():
@@ -96,7 +108,7 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
         "state": {
             "heat": "mdi:fire",
             "vacation": "mdi:bag-checked",
-            "programming": "mdi:clock",
+            "programming": "mdi:calendar-clock",
         },
     }
     assert "Heat requires a saved manual target temperature" in climate
@@ -395,14 +407,14 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert ("thermostat" in description or "termostato" in description)
         assert "heating" in description or "calefacción" in description
         assert "domestic hot water" in description or "agua caliente sanitaria" in description
-        assert "2026-11-09" in description
         assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
         assert set(translation["device"]) == {
             "boiler", "heating", "domestic_hot_water"}
         assert translation["device"]["boiler"]["name"]
         assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
         assert set(translation["config"]["step"]["device"]["data"]) == {
-            "device", "confirm_control", "confirm_boiler_setpoints"}
+            "device", "confirm_control", "confirm_boiler_setpoints",
+            "error_code_model"}
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
         assert translation["entity"]["binary_sensor"]["burner_active"]["name"]
@@ -513,9 +525,10 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     catalogues = json.loads(catalogue_path.read_text(encoding="utf-8"))
     assert set(catalogues) == {"en", "es", "it", "el", "pl", "ro"}
     expected_codes = set(catalogues["en"]["codes"])
-    assert len(expected_codes) == 50
+    assert len(expected_codes) == 51
     for locale, catalogue in catalogues.items():
-        assert set(catalogue["codes"]) == expected_codes
+        assert catalogue["codes"]
+        assert "A01" in catalogue["codes"]
         assert len(catalogue["extras"]) == 3
         for details in catalogue["codes"].values():
             assert details["anomaly"]

@@ -99,6 +99,15 @@
       "room_temperature": {
         "name": "Room Temperature"
       },
+      "outdoor_temperature": {
+        "name": "Outdoor Temperature"
+      },
+      "water_pressure": {
+        "name": "Water Pressure"
+      },
+      "winter_summer_mode": {
+        "name": "Winter/Summer Mode"
+      },
       "heating_modulation": {
         "name": "Burner Modulation"
       },

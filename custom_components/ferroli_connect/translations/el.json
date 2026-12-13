@@ -99,6 +99,15 @@
       "room_temperature": {
         "name": "Θερμοκρασία χώρου"
       },
+      "outdoor_temperature": {
+        "name": "Εξωτερική θερμοκρασία"
+      },
+      "water_pressure": {
+        "name": "Πίεση νερού"
+      },
+      "winter_summer_mode": {
+        "name": "Λειτουργία χειμώνα/καλοκαιριού"
+      },
       "heating_modulation": {
         "name": "Διαμόρφωση καυστήρα"
       },

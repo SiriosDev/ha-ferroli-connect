@@ -292,6 +292,104 @@ def dhw_target_command(temp_c: float, **header) -> bytes:
     return _boiler_target_command(HEATING_DHW_TARGET_FLAG, temp_c, **header)
 
 
+def parse_boiler_points(payload) -> dict:
+    """Parse the source-mapped hexadecimal REST boiler_points payload."""
+    if not isinstance(payload, dict):
+        return {}
+    for wrapper in ("boiler_points", "points", "results", "data", "values"):
+        candidate = payload.get(wrapper)
+        if isinstance(candidate, dict):
+            payload = candidate
+            break
+
+    def point(flag: int):
+        raw = payload.get(f"{flag:04X}")
+        if raw is None:
+            raw = payload.get(f"{flag:04x}")
+        if raw is None:
+            raw = payload.get(f"0x{flag:04X}")
+        if raw is None:
+            raw = payload.get(f"0x{flag:04x}")
+        if not isinstance(raw, str):
+            return None
+        value = raw.strip().replace(" ", "")
+        if not value or any(character not in "0123456789abcdefABCDEF" for character in value):
+            return None
+        try:
+            return bytes.fromhex(value)
+        except ValueError:
+            return None
+
+    def temperature(flag: int) -> float | None:
+        raw = point(flag)
+        if raw is None or len(raw) != 2:
+            return None
+        return int.from_bytes(raw, "big") / 10
+
+    def byte(flag: int) -> int | None:
+        raw = point(flag)
+        if raw is None or len(raw) != 1:
+            return None
+        return raw[0]
+
+    state = {}
+    for flag, key in (
+        (HEATING_CURRENT_FLAG, "current_temperature"),
+        (HEATING_DHW_CURRENT_FLAG, "dhw_current_temperature"),
+        (HEATING_DHW_TARGET_FLAG, "dhw_target_temperature"),
+    ):
+        value = temperature(flag)
+        if value is not None:
+            state[key] = value
+    for flag, key in (
+        (HEATING_TARGET_FLAG, "target_temperature"),
+        (HEATING_TARGET_FLAG, "heating_water_target_temperature"),
+    ):
+        value = temperature(flag)
+        if value is not None:
+            state[key] = value
+
+    raw = point(0x200C)
+    if raw is not None and len(raw) == 2:
+        state["outdoor_temperature"] = (int.from_bytes(raw, "big") - 400) / 10
+    raw = point(0x2019)
+    if raw is not None and len(raw) == 1:
+        state["water_pressure"] = raw[0] / 10
+
+    mode = byte(0x2018)
+    if mode in (0, 1, 2):
+        state["winter_summer_mode"] = mode
+
+    flame = byte(FLAME_STATUS_FLAG)
+    if flame in (0, 1):
+        state["burner_active"] = flame == 1
+
+    heating = byte(HEATING_ACTIVE_FLAG)
+    if heating in (0, 1):
+        state["heating_active"] = heating == 0
+
+    relay = point(RELAY_FLAG)
+    if relay is not None:
+        value = relay_is_open(relay)
+        if value is not None:
+            state["relay_open"] = value
+
+    modulation = byte(HEATING_MODULATION_FLAG)
+    if modulation is not None and modulation <= 100:
+        state["heating_modulation"] = modulation
+
+    water_rate = point(WATER_RATE_FLAG)
+    if water_rate is not None and len(water_rate) == 2:
+        state["dhw_active"] = int.from_bytes(water_rate, "big") / 10 > 0
+
+    for flag, key in ((0x200E, "device_error_raw"), (0x200D, "error_info_raw")):
+        raw = point(flag)
+        if raw is not None:
+            state[key] = f"0x{raw.hex().upper()}"
+
+    return state
+
+
 def decode_boiler_telemetry(packet: bytes) -> dict:
     """Decode source-mapped BoilerBean TLVs from response or push frames."""
     kind, fields = parse_packet(packet)

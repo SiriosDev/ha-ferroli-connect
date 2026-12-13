@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, UnitOfTemperature
+from homeassistant.const import PERCENTAGE, UnitOfPressure, UnitOfTemperature
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
@@ -36,6 +36,9 @@ SENSORS = (
     ("current_temperature", "heating_water_temperature", "heating_water_temperature"),
     ("dhw_current_temperature", "domestic_hot_water_temperature", "domestic_hot_water_temperature"),
     ("room_temperature", "room_temperature", "room_temperature"),
+    ("outdoor_temperature", "outdoor_temperature", "outdoor_temperature"),
+    ("water_pressure", "water_pressure", "water_pressure"),
+    ("winter_summer_mode", "winter_summer_mode", "winter_summer_mode"),
     ("heating_modulation", "heating_modulation", "heating_modulation"),
 )
 
@@ -165,6 +168,15 @@ class FerroliWaterSensor(SensorEntity):
         self._attr_translation_key = translation_key
         if state_key == "room_temperature":
             self._attr_entity_category = None
+        elif state_key == "outdoor_temperature":
+            self._attr_state_class = SensorStateClass.MEASUREMENT
+        elif state_key == "water_pressure":
+            self._attr_native_unit_of_measurement = UnitOfPressure.BAR
+            self._attr_device_class = SensorDeviceClass.PRESSURE
+            self._attr_state_class = SensorStateClass.MEASUREMENT
+        elif state_key == "winter_summer_mode":
+            self._attr_native_unit_of_measurement = None
+            self._attr_device_class = None
         elif state_key == "heating_modulation":
             self._attr_native_unit_of_measurement = PERCENTAGE
             self._attr_device_class = None

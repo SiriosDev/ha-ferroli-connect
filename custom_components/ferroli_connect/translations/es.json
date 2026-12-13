@@ -99,6 +99,15 @@
       "room_temperature": {
         "name": "Temperatura de ambiente"
       },
+      "outdoor_temperature": {
+        "name": "Temperatura exterior"
+      },
+      "water_pressure": {
+        "name": "Presión del agua"
+      },
+      "winter_summer_mode": {
+        "name": "Modo invierno/verano"
+      },
       "heating_modulation": {
         "name": "Modulación del quemador"
       },

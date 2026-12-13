@@ -99,6 +99,15 @@
       "room_temperature": {
         "name": "Temperatura camerei"
       },
+      "outdoor_temperature": {
+        "name": "Temperatura exterioară"
+      },
+      "water_pressure": {
+        "name": "Presiunea apei"
+      },
+      "winter_summer_mode": {
+        "name": "Mod iarnă/vară"
+      },
       "heating_modulation": {
         "name": "Modulația arzătorului"
       },

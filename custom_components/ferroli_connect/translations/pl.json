@@ -99,6 +99,15 @@
       "room_temperature": {
         "name": "Temperatura w pomieszczeniu"
       },
+      "outdoor_temperature": {
+        "name": "Temperatura zewnętrzna"
+      },
+      "water_pressure": {
+        "name": "Ciśnienie wody"
+      },
+      "winter_summer_mode": {
+        "name": "Tryb zimowy/letni"
+      },
       "heating_modulation": {
         "name": "Modulacja palnika"
       },

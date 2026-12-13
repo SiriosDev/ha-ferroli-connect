@@ -57,7 +57,7 @@
       "name": "Riscaldamento"
     },
     "domestic_hot_water": {
-      "name": "Acqua Calda Sanitaria (ACS)"
+      "name": "Acqua Calda Sanitaria"
     }
   },
   "entity": {
@@ -86,7 +86,7 @@
         "name": "Riscaldamento attivo"
       },
       "burner_active": {
-        "name": "Bruciatore"
+        "name": "Bruciatore attivo"
       }
     },
     "sensor": {
@@ -98,6 +98,15 @@
       },
       "room_temperature": {
         "name": "Temperatura Stanza"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura Esterna"
+      },
+      "water_pressure": {
+        "name": "Pressione Acqua"
+      },
+      "winter_summer_mode": {
+        "name": "Modalità Inverno/Estate"
       },
       "heating_modulation": {
         "name": "Modulazione Bruciatore"

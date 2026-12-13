@@ -13,6 +13,7 @@ from homeassistant.util.ssl import client_context
 from .api import FerroliApi
 from .codec import (
     decode_boiler_telemetry,
+    parse_boiler_points,
     parse_thermostat_points,
     query_packet,
     thermostat_manual_temperature_flag,
@@ -47,6 +48,8 @@ class FerroliRuntime:
             entry.data.get("device"))
         self._boiler_control_lock = asyncio.Lock()
         self._boiler_control_waiter: tuple[str, float, asyncio.Event] | None = None
+        self._boiler_task: asyncio.Task | None = None
+        self._boiler_info = None
 
     async def start(self) -> None:
         await self._api.current_user()
@@ -83,6 +86,10 @@ class FerroliRuntime:
             self._thermostat_task = asyncio.create_task(
                 self._poll_thermostat(), name=f"ferroli-thermostat-{self.entry.entry_id}")
             self._thermostat_task.add_done_callback(self._log_unexpected_task_exit)
+        if device.get("slug"):
+            self._boiler_task = asyncio.create_task(
+                self._poll_boiler(), name=f"ferroli-boiler-{self.entry.entry_id}")
+            self._boiler_task.add_done_callback(self._log_unexpected_task_exit)
         self._task = asyncio.create_task(self._listen(), name=f"ferroli-{self.entry.entry_id}")
         self._task.add_done_callback(self._log_unexpected_task_exit)
 
@@ -172,6 +179,26 @@ class FerroliRuntime:
                 self.on_update(dict(self.state))
                 _LOGGER.warning("Ferroli thermostat poll failed (%s)", type(err).__name__)
                 delay = min(max(delay * 2, 2), 60)
+            await asyncio.sleep(delay)
+
+    async def _poll_boiler(self) -> None:
+        """Periodically read boiler_points as a REST telemetry fallback."""
+        slug = str(self.entry.data["device"].get("slug"))
+        delay = 60
+        while not self._stopped:
+            try:
+                if self._boiler_info is None:
+                    self._boiler_info = await self._api.boiler_info(slug)
+                update = parse_boiler_points(await self._api.boiler_points(slug))
+                if update:
+                    self.state.update(update)
+                    self.on_update(dict(self.state))
+                delay = 60
+            except asyncio.CancelledError:
+                raise
+            except Exception as err:
+                _LOGGER.warning("Ferroli boiler REST poll failed (%s)", type(err).__name__)
+                delay = min(max(delay * 2, 60), 300)
             await asyncio.sleep(delay)
 
     async def publish(self, payload: bytes) -> None:
@@ -287,4 +314,7 @@ class FerroliRuntime:
         if self._thermostat_task:
             self._thermostat_task.cancel()
             await asyncio.gather(self._thermostat_task, return_exceptions=True)
+        if self._boiler_task:
+            self._boiler_task.cancel()
+            await asyncio.gather(self._boiler_task, return_exceptions=True)
         self._client = None
