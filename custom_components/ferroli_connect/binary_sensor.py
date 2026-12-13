@@ -3,6 +3,7 @@ from homeassistant.components.binary_sensor import BinarySensorDeviceClass, Bina
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
+from .codec import parse_boiler_error
 from .const import DOMAIN
 from .device_info import (
     boiler_device_info,
@@ -28,15 +29,10 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 def _boiler_error_active(state):
-    error_info = state.get("error_info_raw")
-    device_error = state.get("device_error_raw")
-    if (not isinstance(error_info, str) or not error_info.startswith("0x") or
-            not isinstance(device_error, str) or not device_error.startswith("0x")):
-        return None
-    combined = error_info[2:] + device_error[2:]
-    if not combined:
-        return None
-    return combined != "0000"
+    error = parse_boiler_error(
+        state.get("device_error_raw"), state.get("error_info_raw")
+    )
+    return error["code"] != 0 if error else None
 
 
 class FerroliActivitySensor(BinarySensorEntity):

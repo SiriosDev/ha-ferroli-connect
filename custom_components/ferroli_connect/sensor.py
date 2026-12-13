@@ -22,6 +22,7 @@ from .const import (
     ERROR_CODE_MODELS,
     get_entry_option,
 )
+from .codec import parse_boiler_error
 from .device_info import (
     boiler_device_info,
     domestic_hot_water_device_info,
@@ -127,16 +128,11 @@ def _metadata_sensor_value(source, field):
     return None
 
 
-def _combined_error_code(state):
-    error_info = state.get("error_info_raw")
-    device_error = state.get("device_error_raw")
-    if (not isinstance(error_info, str) or not error_info.startswith("0x") or
-            not isinstance(device_error, str) or not device_error.startswith("0x")):
-        return None
-    combined = error_info[2:] + device_error[2:]
-    if not combined:
-        return None
-    return combined[1:] if combined.startswith("0") else combined
+def _boiler_error_code(state):
+    error = parse_boiler_error(
+        state.get("device_error_raw"), state.get("error_info_raw")
+    )
+    return error["display"] if error else None
 
 
 def _localized_error_code_attribution(language):
@@ -153,7 +149,7 @@ def _load_error_code_catalogue(model):
         return json.load(file)
 
 
-def _combined_error_attributes(error_code, language, error_codes):
+def _boiler_error_attributes(error_code, language, error_codes):
     if error_codes is None:
         return None
     locale = (language or "en").split("-", maxsplit=1)[0].lower()
@@ -318,13 +314,12 @@ class FerroliRawDiagnosticSensor(SensorEntity):
     @callback
     def _handle_update(self, state):
         if self.state_key == "combined_error_code":
-            value = _combined_error_code(state)
+            value = _boiler_error_code(state)
             self._attr_available = value is not None
             self._attr_native_value = value
             self._attr_extra_state_attributes = (
-                _combined_error_attributes(
-                    value, self.hass.config.language, self.error_codes
-                )
+                _boiler_error_attributes(value, self.hass.config.language,
+                                         self.error_codes)
                 if value is not None else None
             )
         elif self.state_key == "raw_tlv_fields":

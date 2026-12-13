@@ -8,7 +8,8 @@ from codec import (parse_packet, query_packet, relay_command,
                    decode_boiler_telemetry, parse_thermostat_points,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
                    thermostat_override_state_command, thermostat_override_temperature_command,
-                   thermostat_temperature_command, parse_boiler_points)
+                   thermostat_temperature_command, parse_boiler_points,
+                   parse_boiler_error)
 
 
 def test_relay_vectors():
@@ -286,6 +287,21 @@ def test_rest_boiler_points_hex_vectors():
         "current_temperature": 50.0,
         "water_pressure": 1.8,
     }
+
+
+def test_boiler_error_code_uses_error_code_and_error_info_bit():
+    assert parse_boiler_error("0x01", "0x02") == {
+        "code": 1, "type": 1, "display": "A01",
+    }
+    assert parse_boiler_error("0x01", "0x00") == {
+        "code": 1, "type": 0, "display": "F01",
+    }
+    assert parse_boiler_error("0x00", "0x02") == {
+        "code": 0, "type": None, "display": "0",
+    }
+    assert parse_boiler_error("0xFF", "0x00")["display"] == "F255"
+    assert parse_boiler_error("0x01", None)["display"] is None
+    assert parse_boiler_error("0xGG", "0x02") is None
 
 
 def test_burner_status_prefers_flame_flag_and_falls_back_to_modulation():

@@ -655,19 +655,24 @@ def test_error_code_name_and_new_locale_strings_are_translated():
         assert untranslated_values(english, translations[locale]) == []
 
 
-def test_combined_error_code_strips_only_one_leading_zero():
+def test_boiler_error_code_uses_raw_error_fields_and_info_bit():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     function = next(node for node in sensor_tree.body
                     if isinstance(node, ast.FunctionDef) and
-                    node.name == "_combined_error_code")
+                    node.name == "_boiler_error_code")
+    codec_tree = ast.parse((ROOT / "codec.py").read_text())
+    error_parser = next(node for node in codec_tree.body
+                        if isinstance(node, ast.FunctionDef)
+                        and node.name == "parse_boiler_error")
     namespace = {}
-    exec(compile(ast.Module(body=[function], type_ignores=[]),
+    exec(compile(ast.Module(body=[error_parser, function], type_ignores=[]),
                  str(ROOT / "sensor.py"), "exec"), namespace)
-    combine = namespace["_combined_error_code"]
-    assert combine({"error_info_raw": "0x00", "device_error_raw": "0x00"}) == "000"
-    assert combine({"error_info_raw": "0x0001", "device_error_raw": "0x02"}) == "00102"
-    assert combine({"error_info_raw": "0x12", "device_error_raw": "0x34"}) == "1234"
-    assert combine({"error_info_raw": "0x12"}) is None
+    get_code = namespace["_boiler_error_code"]
+    assert get_code({"error_info_raw": "0x02", "device_error_raw": "0x01"}) == "A01"
+    assert get_code({"error_info_raw": "0x00", "device_error_raw": "0x01"}) == "F01"
+    assert get_code({"error_info_raw": "0x02", "device_error_raw": "0x00"}) == "0"
+    assert get_code({"device_error_raw": "0x01"}) is None
+    assert get_code({"error_info_raw": "0x02"}) is None
 
 
 def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
@@ -692,11 +697,16 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     attribute_helper = next(
         node for node in sensor_tree.body
         if isinstance(node, ast.FunctionDef)
-        and node.name == "_combined_error_attributes"
+        and node.name == "_boiler_error_attributes"
     )
     error_code_helper = next(
         node for node in sensor_tree.body
-        if isinstance(node, ast.FunctionDef) and node.name == "_combined_error_code"
+        if isinstance(node, ast.FunctionDef) and node.name == "_boiler_error_code"
+    )
+    codec_tree = ast.parse((ROOT / "codec.py").read_text())
+    error_parser = next(
+        node for node in codec_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "parse_boiler_error"
     )
     attribution = next(
         node for node in sensor_tree.body
@@ -726,8 +736,8 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     namespace = {
         "DOMAIN": "ferroli_connect",
         "boiler_device_info": lambda device: {},
-        "_combined_error_code": None,
-        "_combined_error_attributes": None,
+        "_boiler_error_code": None,
+        "_boiler_error_attributes": None,
         "_localized_error_code_attribution": None,
     }
     exec(
@@ -735,6 +745,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
             ast.Module(
                 body=[
                     attribution,
+                    error_parser,
                     error_code_helper,
                     attribution_helper,
                     attribute_helper,
@@ -791,7 +802,13 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     )
     assert not hasattr(raw_entity, "_attr_attribution")
     namespace["_handle_update"](
-        entity, {"error_info_raw": "0x0", "device_error_raw": "0xA01"}
+        entity, {"error_info_raw": "0x02", "device_error_raw": "0x00"}
+    )
+    assert entity._attr_native_value == "0"
+    assert entity._attr_available
+    assert entity._attr_extra_state_attributes is None
+    namespace["_handle_update"](
+        entity, {"error_info_raw": "0x02", "device_error_raw": "0x01"}
     )
     assert entity._attr_native_value == "A01"
     italian_code = catalogues["it"]["codes"]["A01"]
@@ -810,7 +827,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         "extra_3": catalogues["it"]["extras"][2],
     }
 
-    get_attributes = namespace["_combined_error_attributes"]
+    get_attributes = namespace["_boiler_error_attributes"]
     for locale in ("en", "es", "it", "el", "pl", "ro", "ell", "pol"):
         details = get_attributes("A01", locale, catalogues)
         catalogue_locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
@@ -1166,12 +1183,16 @@ def test_boiler_error_binary_compares_untrimmed_code_to_zero_code():
     function = next(node for node in binary_tree.body
                     if isinstance(node, ast.FunctionDef) and
                     node.name == "_boiler_error_active")
+    codec_tree = ast.parse((ROOT / "codec.py").read_text())
+    error_parser = next(node for node in codec_tree.body
+                        if isinstance(node, ast.FunctionDef)
+                        and node.name == "parse_boiler_error")
     namespace = {}
-    exec(compile(ast.Module(body=[function], type_ignores=[]),
+    exec(compile(ast.Module(body=[error_parser, function], type_ignores=[]),
                  str(ROOT / "binary_sensor.py"), "exec"), namespace)
     is_error = namespace["_boiler_error_active"]
     assert is_error({"error_info_raw": "0x00", "device_error_raw": "0x00"}) is False
-    assert is_error({"error_info_raw": "0x01", "device_error_raw": "0x00"}) is True
+    assert is_error({"error_info_raw": "0x02", "device_error_raw": "0x01"}) is True
     assert is_error({"error_info_raw": "0x00"}) is None
 
 

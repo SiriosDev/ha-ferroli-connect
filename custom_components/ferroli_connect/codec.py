@@ -280,6 +280,31 @@ def water_pressure(payload: bytes) -> float | None:
     return payload[0] / 10
 
 
+def parse_boiler_error(device_error_raw, error_info_raw=None) -> dict | None:
+    """Derive Ferroli's displayed error code from the two raw error fields."""
+    if not isinstance(device_error_raw, str) or not device_error_raw.lower().startswith("0x"):
+        return None
+    try:
+        error_code = int(device_error_raw[2:], 16)
+    except ValueError:
+        return None
+    if error_code == 0:
+        return {"code": 0, "type": None, "display": "0"}
+
+    error_type = None
+    if isinstance(error_info_raw, str) and error_info_raw.lower().startswith("0x"):
+        try:
+            error_type = (int(error_info_raw[2:], 16) >> 1) & 1
+        except ValueError:
+            pass
+    prefix = "A" if error_type == 1 else "F"
+    return {
+        "code": error_code,
+        "type": error_type,
+        "display": f"{prefix}{error_code:02d}" if error_type is not None else None,
+    }
+
+
 def _boiler_target_command(flag: int, temp_c: float, **header) -> bytes:
     if isinstance(temp_c, bool) or not isinstance(temp_c, (int, float)):
         raise ValueError("temperature must be a finite whole number of Celsius")
