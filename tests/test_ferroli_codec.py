@@ -228,11 +228,12 @@ def test_rest_boiler_points_hex_vectors():
         "200B": "00D7",
         "200C": "01F4",
         "2019": "12",
+        "2014": "0C",
         "2018": "01",
         "201A": "01",
         "2020": "00",
         "2023": "1E",
-        "2026": "0001",
+        "2026": "0000",
         "200E": "FF",
         "200D": "0102",
     })
@@ -262,6 +263,13 @@ def test_rest_boiler_points_hex_vectors():
         "2023": "65",
         "2026": "00",
     }) == {}
+    assert parse_boiler_points({"2014": "00", "2026": "0001"}) == {
+        "dhw_active": False,
+    }
+    assert parse_boiler_points({"2014": "0C", "2026": "0000"}) == {
+        "dhw_active": True,
+    }
+    assert parse_boiler_points({"2014": "0A"}) == {"dhw_active": None}
     nested = parse_boiler_points({
         "points": {"2000": "01F4", "2019": "12"},
         "extra": {"ignored": True},
@@ -292,13 +300,16 @@ def test_burner_status_prefers_flame_flag_and_falls_back_to_modulation():
     )["burner_active"] is True
 
 
-def test_dhw_activity_uses_positive_water_rate():
-    def response(rate):
+def test_dhw_activity_uses_2014_state_and_ignores_water_rate():
+    def response(dhw_state, rate):
         return (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
+                bytes.fromhex("2000000201902014") +
+                b"\x00\x01" + bytes((dhw_state,)) +
                 bytes.fromhex("2026") + len(rate).to_bytes(2, "big") + rate)
 
-    assert decode_boiler_telemetry(response(b"\x00\x00"))["dhw_active"] is False
-    assert decode_boiler_telemetry(response(b"\x00\x01"))["dhw_active"] is True
+    assert decode_boiler_telemetry(response(0x00, b"\x00\x01"))["dhw_active"] is False
+    assert decode_boiler_telemetry(response(0x0C, b"\x00\x00"))["dhw_active"] is True
+    assert decode_boiler_telemetry(response(0x0A, b"\x00\x01"))["dhw_active"] is None
 
 
 def test_thermostat_point_hex_vectors_and_invalid_values():
@@ -400,7 +411,7 @@ if __name__ == "__main__":
     test_heating_active_flag_values_and_validation()
     test_heating_modulation_percentage_vectors()
     test_burner_status_prefers_flame_flag_and_falls_back_to_modulation()
-    test_dhw_activity_uses_positive_water_rate()
+    test_dhw_activity_uses_2014_state_and_ignores_water_rate()
     test_heating_and_dhw_water_temperatures_preserve_tenths()
     test_thermostat_point_hex_vectors_and_invalid_values()
     test_rest_boiler_points_hex_vectors()

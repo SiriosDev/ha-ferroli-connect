@@ -40,13 +40,11 @@
     "step": {
       "init": {
         "title": "Control de siguranță",
-        "description": "Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Nu puteți modifica programul setat în aplicație. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării. Captura înregistrează un răspuns boiler_points filtrat după fiecare reîncărcare a integrării cât timp este activată. Dezactivați-o după finalizarea capturilor.",
+        "description": "Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Nu puteți modifica programul setat în aplicație. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
         "data": {
           "error_code_model": "Modelul centralei pentru codurile de eroare",
           "confirm_control": "Am înțeles, activează controlul termostatului",
-          "confirm_boiler_setpoints": "Am înțeles, activează controlul temperaturilor țintă ale centralei",
-          "raw_boiler_points_debug": "Înregistrează temporar un răspuns boiler_points",
-          "raw_boiler_points_phase": "Faza capturii ACS"
+          "confirm_boiler_setpoints": "Am înțeles, activează controlul temperaturilor țintă ale centralei"
         }
       }
     }

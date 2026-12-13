@@ -14,15 +14,11 @@ from .api import FerroliApi
 from .const import (
     CONF_DEVICE,
     CONF_ERROR_CODE_MODEL,
-    CONF_RAW_BOILER_POINTS_DEBUG,
-    CONF_RAW_BOILER_POINTS_PHASE,
     CONFIRM_BOILER_SETPOINTS,
     CONFIRM_CONTROL,
     DEFAULT_ERROR_CODE_MODEL,
-    DEFAULT_RAW_BOILER_POINTS_PHASE,
     DOMAIN,
     ERROR_CODE_MODELS,
-    RAW_BOILER_POINTS_PHASES,
     get_entry_option,
 )
 
@@ -114,16 +110,4 @@ class FerroliOptionsFlow(config_entries.OptionsFlow):
                 CONF_ERROR_CODE_MODEL,
                 default=get_entry_option(
                     self.config_entry, CONF_ERROR_CODE_MODEL, DEFAULT_ERROR_CODE_MODEL
-                )): vol.In(ERROR_CODE_MODELS),
-            vol.Required(
-                CONF_RAW_BOILER_POINTS_DEBUG,
-                default=get_entry_option(
-                    self.config_entry, CONF_RAW_BOILER_POINTS_DEBUG, False
-                )): bool,
-            vol.Required(
-                CONF_RAW_BOILER_POINTS_PHASE,
-                default=get_entry_option(
-                    self.config_entry,
-                    CONF_RAW_BOILER_POINTS_PHASE,
-                    DEFAULT_RAW_BOILER_POINTS_PHASE,
-                )): vol.In(RAW_BOILER_POINTS_PHASES)}))
+                )): vol.In(ERROR_CODE_MODELS)}))

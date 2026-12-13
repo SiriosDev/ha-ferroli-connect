@@ -21,13 +21,7 @@ from .codec import (
     query_packet,
     thermostat_manual_temperature_flag,
 )
-from .const import (
-    CONF_RAW_BOILER_POINTS_DEBUG,
-    CONF_RAW_BOILER_POINTS_PHASE,
-    DEFAULT_RAW_BOILER_POINTS_PHASE,
-    DOMAIN,
-    get_entry_option,
-)
+from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 _BOILER_POINT_WRAPPERS = frozenset(
@@ -36,6 +30,7 @@ _BOILER_POINT_WRAPPERS = frozenset(
 _BOILER_POINT_KEY = re.compile(r"(?:0x)?[0-9a-fA-F]{4}\Z")
 
 
+# Dormant capture helpers: log the formatted raw_points immediately before parsing.
 def _safe_boiler_points_payload(value):
     if isinstance(value, dict):
         safe = {}
@@ -103,7 +98,6 @@ class FerroliRuntime:
         self._boiler_control_waiter: tuple[str, float, asyncio.Event] | None = None
         self._boiler_task: asyncio.Task | None = None
         self._boiler_info = None
-        self._raw_boiler_points_captured = False
 
     async def start(self) -> None:
         await self._api.current_user()
@@ -249,19 +243,6 @@ class FerroliRuntime:
                     self.state["boiler_info"] = self._boiler_info
                     self.on_update(dict(self.state))
                 raw_points = await self._api.boiler_points(slug)
-                if (
-                    not self._raw_boiler_points_captured
-                    and get_entry_option(
-                        self.entry, CONF_RAW_BOILER_POINTS_DEBUG, False
-                    )
-                ):
-                    phase = get_entry_option(
-                        self.entry,
-                        CONF_RAW_BOILER_POINTS_PHASE,
-                        DEFAULT_RAW_BOILER_POINTS_PHASE,
-                    )
-                    _LOGGER.warning("%s", _format_raw_boiler_points_log(raw_points, phase))
-                    self._raw_boiler_points_captured = True
                 update = parse_boiler_points(raw_points)
                 if update:
                     self.state.update(update)

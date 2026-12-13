@@ -40,13 +40,11 @@
     "step": {
       "init": {
         "title": "Bezpieczne sterowanie",
-        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji. Po włączeniu rejestrowanie zapisuje jedną przefiltrowaną odpowiedź boiler_points po każdym ponownym załadowaniu integracji. Wyłącz je po zakończeniu pobierania danych.",
+        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",
-          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła",
-          "raw_boiler_points_debug": "Tymczasowo rejestruj jedną odpowiedź boiler_points",
-          "raw_boiler_points_phase": "Faza pobierania ACS"
+          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła"
         }
       }
     }

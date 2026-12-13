@@ -105,14 +105,9 @@ def test_winter_summer_mode_sensor_maps_enum_states():
         )
         states = translations["entity"]["sensor"]["winter_summer_mode"]["state"]
         assert set(states) == {"summer", "winter", "off"}
-        option_fields = translations["options"]["step"]["init"]["data"]
-        assert {
-            "raw_boiler_points_debug",
-            "raw_boiler_points_phase",
-        } <= set(option_fields)
 
 
-def test_raw_boiler_points_capture_is_sanitized_and_does_not_change_poll():
+def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     assignments = [
         node for node in runtime_tree.body
@@ -141,24 +136,22 @@ def test_raw_boiler_points_capture_is_sanitized_and_does_not_change_poll():
         node for node in runtime_class.body
         if isinstance(node, ast.AsyncFunctionDef) and node.name == "_poll_boiler"
     )
+    namespace = {
+        "json": json,
+        "re": re,
+        "datetime": datetime,
+        "timezone": timezone,
+    }
+    exec(
+        compile(
+            ast.Module(body=[*assignments, safe_payload, format_log], type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
+        namespace,
+    )
 
-    class StopAfterPoll:
-        CancelledError = asyncio.CancelledError
-
-        @staticmethod
-        async def sleep(_delay):
-            raise asyncio.CancelledError
-
-    class CaptureLogger:
-        messages = []
-
-        def warning(self, message, *args):
-            self.messages.append(message % args)
-
-    logger = CaptureLogger()
-    parsed_payloads = []
-    updates = []
-    original_payload = {
+    payload = {
         "results": {
             "2018": "01",
             "2002": "0190",
@@ -168,90 +161,22 @@ def test_raw_boiler_points_capture_is_sanitized_and_does_not_change_poll():
         },
         "token": "secret-token",
     }
-
-    def parse_payload(payload):
-        parsed_payloads.append(payload)
-        return {"parser_update": True}
-
-    namespace = {
-        "asyncio": StopAfterPoll,
-        "json": json,
-        "re": re,
-        "datetime": datetime,
-        "timezone": timezone,
-        "_LOGGER": logger,
-        "parse_boiler_points": parse_payload,
-        "CONF_RAW_BOILER_POINTS_DEBUG": "raw_boiler_points_debug",
-        "CONF_RAW_BOILER_POINTS_PHASE": "raw_boiler_points_phase",
-        "DEFAULT_RAW_BOILER_POINTS_PHASE": "ACS_CLOSED_BEFORE",
-        "get_entry_option": lambda entry, key, default=False: entry.options.get(
-            key, default
-        ),
-    }
-    exec(
-        compile(
-            ast.Module(
-                body=[*assignments, safe_payload, format_log, poll_boiler],
-                type_ignores=[],
-            ),
-            str(ROOT / "runtime.py"),
-            "exec",
-        ),
-        namespace,
+    sanitized = namespace["_safe_boiler_points_payload"](payload)
+    assert sanitized == {"results": {"2002": "0190", "2018": "01"}}
+    formatted = namespace["_format_raw_boiler_points_log"](payload, "ACS_OPEN")
+    assert formatted.startswith("FERROLI_RAW_BOILER_POINTS timestamp=")
+    assert "phase=ACS_OPEN" in formatted
+    assert re.search(r"timestamp=\d{4}-\d\d-\d\dT[^ ]+\+00:00", formatted)
+    assert json.loads(formatted.split("\n", maxsplit=1)[1]) == sanitized
+    assert "secret-token" not in formatted
+    assert "private-owner" not in formatted
+    assert payload["results"]["2024"] == "12345678"
+    assert not any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_format_raw_boiler_points_log"
+        for node in ast.walk(poll_boiler)
     )
-
-    class Api:
-        async def boiler_points(self, _slug):
-            return original_payload
-
-    def make_runtime(debug_enabled):
-        entry = types.SimpleNamespace(
-            data={"device": {"slug": "gateway-id"}},
-            options={
-                "raw_boiler_points_debug": debug_enabled,
-                "raw_boiler_points_phase": "ACS_OPEN",
-            },
-        )
-        return types.SimpleNamespace(
-            _stopped=False,
-            _boiler_info={},
-            _raw_boiler_points_captured=False,
-            _api=Api(),
-            entry=entry,
-            state={"existing_state": True},
-            on_update=updates.append,
-        )
-
-    async def run_one_poll(runtime):
-        try:
-            await namespace["_poll_boiler"](runtime)
-        except asyncio.CancelledError:
-            return
-        raise AssertionError("poll loop did not reach the test stop")
-
-    runtime = make_runtime(True)
-    asyncio.run(run_one_poll(runtime))
-    asyncio.run(run_one_poll(runtime))
-    assert len(logger.messages) == 1
-    log_message = logger.messages[0]
-    assert log_message.startswith("FERROLI_RAW_BOILER_POINTS timestamp=")
-    assert "phase=ACS_OPEN" in log_message
-    assert re.search(r"timestamp=\d{4}-\d\d-\d\dT[^ ]+\+00:00", log_message)
-    logged_json = json.loads(log_message.split("\n", maxsplit=1)[1])
-    assert logged_json == {"results": {"2002": "0190", "2018": "01"}}
-    assert "secret-token" not in log_message
-    assert "private-owner" not in log_message
-    assert parsed_payloads == [original_payload, original_payload]
-    assert original_payload["results"]["2024"] == "12345678"
-    assert runtime.state == {"existing_state": True, "parser_update": True}
-    assert runtime._raw_boiler_points_captured
-    assert len(updates) == 2
-
-    disabled_runtime = make_runtime(False)
-    asyncio.run(run_one_poll(disabled_runtime))
-    assert len(logger.messages) == 1
-    assert parsed_payloads[-1] is original_payload
-    assert disabled_runtime.state == {"existing_state": True, "parser_update": True}
 
 
 def test_aiomqtt_v2_tls_constructor_contract():

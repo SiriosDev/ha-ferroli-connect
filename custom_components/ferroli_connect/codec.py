@@ -20,7 +20,8 @@ HEATING_DHW_CURRENT_FLAG = 0x2002
 HEATING_DHW_TARGET_FLAG = 0x2003  # Read-only telemetry flag
 HEATING_MODULATION_FLAG = 0x2023  # Boiler heating modulation percentage
 FLAME_STATUS_FLAG = 0x201A
-WATER_RATE_FLAG = 0x2026  # DHW flow rate in liters per minute
+DHW_STATE_FLAG = 0x2014
+DHW_STATE_VALUES = {0x00: False, 0x0C: True}
 ACS_MIN_FLAG = 0x200A
 ACS_MAX_FLAG = 0x2009
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
@@ -378,9 +379,9 @@ def parse_boiler_points(payload) -> dict:
     if modulation is not None and modulation <= 100:
         state["heating_modulation"] = modulation
 
-    water_rate = point(WATER_RATE_FLAG)
-    if water_rate is not None and len(water_rate) == 2:
-        state["dhw_active"] = int.from_bytes(water_rate, "big") / 10 > 0
+    dhw_state = byte(DHW_STATE_FLAG)
+    if dhw_state is not None:
+        state["dhw_active"] = DHW_STATE_VALUES.get(dhw_state)
 
     for flag, key in ((0x200E, "device_error_raw"), (0x200D, "error_info_raw")):
         raw = point(flag)
@@ -435,11 +436,10 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
     raw = fields.get(FLAME_STATUS_FLAG)
     if raw is not None and len(raw) == 1 and raw[0] in (0, 1):
         state["burner_active"] = raw[0] == 1
-    raw = fields.get(WATER_RATE_FLAG)
-    if raw is not None and len(raw) == 2:
-        water_rate = int.from_bytes(raw, "big") / 10
-        # TODO: Replace this proxy if a dedicated DHW-active telemetry flag is identified.
-        state["dhw_active"] = water_rate > 0
+    if DHW_STATE_FLAG in fields:
+        raw = fields[DHW_STATE_FLAG]
+        dhw_state = raw[0] if len(raw) == 1 else None
+        state["dhw_active"] = DHW_STATE_VALUES.get(dhw_state)
     for flag, key in ((0x2008, "min_temperature"), (0x2007, "max_temperature")):
         raw = fields.get(flag)
         if raw is not None and len(raw) == 1 and raw[0] > 0:
