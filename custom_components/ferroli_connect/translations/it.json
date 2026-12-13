@@ -106,7 +106,12 @@
         "name": "Pressione Acqua"
       },
       "winter_summer_mode": {
-        "name": "Modalità Inverno/Estate"
+        "name": "Modalità Inverno/Estate",
+        "state": {
+          "summer": "Estate",
+          "winter": "Inverno",
+          "off": "Spento"
+        }
       },
       "heating_modulation": {
         "name": "Modulazione Bruciatore"

@@ -34,6 +34,77 @@ def test_manifest_and_api_contract():
     assert "UnitOfPressure.BAR" in sensor
 
 
+def test_winter_summer_mode_sensor_maps_enum_states():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    state_mapping = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id == "WINTER_SUMMER_MODE_STATES"
+            for target in node.targets
+        )
+    )
+    sensor_class = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliWaterSensor"
+    )
+    namespace = {
+        "SensorEntity": object,
+        "EntityCategory": types.SimpleNamespace(DIAGNOSTIC="diagnostic"),
+        "UnitOfTemperature": types.SimpleNamespace(CELSIUS="°C"),
+        "SensorDeviceClass": types.SimpleNamespace(TEMPERATURE="temperature", ENUM="enum"),
+        "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
+        "UnitOfPressure": types.SimpleNamespace(BAR="bar"),
+        "PERCENTAGE": "%",
+        "DOMAIN": "ferroli_connect",
+        "WINTER_SUMMER_MODE_STATES": None,
+        "callback": lambda function: function,
+        "heating_device_info": lambda hass, device: {},
+        "domestic_hot_water_device_info": lambda hass, device: {},
+        "boiler_device_info": lambda device: {},
+    }
+    exec(
+        compile(
+            ast.Module(body=[state_mapping, sensor_class], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
+
+    hass = types.SimpleNamespace(
+        data={"ferroli_connect": {"entry": types.SimpleNamespace(state={})}}
+    )
+    entry = types.SimpleNamespace(
+        entry_id="entry",
+        data={"device": {"slug": "boiler"}},
+    )
+    entity = namespace["FerroliWaterSensor"](
+        hass, entry, "winter_summer_mode", "winter_summer_mode",
+        "winter_summer_mode",
+    )
+    entity.async_write_ha_state = lambda: None
+    assert entity._attr_device_class == "enum"
+    assert entity._attr_options == ["summer", "winter", "off"]
+    for wire_value, expected in ((0, "summer"), (1, "winter"), (2, "off")):
+        entity._handle_update({"winter_summer_mode": wire_value})
+        assert entity._attr_available
+        assert entity._attr_native_value == expected
+
+    for invalid_value in (3, True, None, "1"):
+        entity._handle_update({"winter_summer_mode": invalid_value})
+        assert not entity._attr_available
+        assert entity._attr_native_value is None
+
+    for locale in ("en", "es", "it", "el", "pl", "ro"):
+        translations = json.loads(
+            (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
+        )
+        states = translations["entity"]["sensor"]["winter_summer_mode"]["state"]
+        assert set(states) == {"summer", "winter", "off"}
+
+
 def test_aiomqtt_v2_tls_constructor_contract():
     manifest = json.loads((ROOT / "manifest.json").read_text())
     requirement = next(r for r in manifest["requirements"] if r.startswith("aiomqtt"))

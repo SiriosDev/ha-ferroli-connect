@@ -106,7 +106,12 @@
         "name": "Ciśnienie wody"
       },
       "winter_summer_mode": {
-        "name": "Tryb zimowy/letni"
+        "name": "Tryb zimowy/letni",
+        "state": {
+          "summer": "Lato",
+          "winter": "Zima",
+          "off": "Wyłączony"
+        }
       },
       "heating_modulation": {
         "name": "Modulacja palnika"

@@ -106,7 +106,12 @@
         "name": "Water Pressure"
       },
       "winter_summer_mode": {
-        "name": "Winter/Summer Mode"
+        "name": "Winter/Summer Mode",
+        "state": {
+          "summer": "Summer",
+          "winter": "Winter",
+          "off": "Off"
+        }
       },
       "heating_modulation": {
         "name": "Burner Modulation"

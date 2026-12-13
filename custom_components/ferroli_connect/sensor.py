@@ -49,6 +49,13 @@ RAW_DIAGNOSTIC_SENSORS = (
     ("raw_tlv_fields", "raw_tlv_fields", "raw_tlv_fields"),
 )
 
+WINTER_SUMMER_MODE_STATES = {
+    0: "summer",
+    1: "winter",
+    2: "off",
+}
+
+
 GATEWAY_METADATA_SENSORS = (
     ("slug", "gateway_slug"),
     ("name", "gateway_name"),
@@ -221,7 +228,8 @@ class FerroliWaterSensor(SensorEntity):
             self._attr_state_class = SensorStateClass.MEASUREMENT
         elif state_key == "winter_summer_mode":
             self._attr_native_unit_of_measurement = None
-            self._attr_device_class = None
+            self._attr_device_class = SensorDeviceClass.ENUM
+            self._attr_options = list(WINTER_SUMMER_MODE_STATES.values())
         elif state_key == "heating_modulation":
             self._attr_native_unit_of_measurement = PERCENTAGE
             self._attr_device_class = None
@@ -248,7 +256,17 @@ class FerroliWaterSensor(SensorEntity):
     @callback
     def _handle_update(self, state):
         value = state.get(self.state_key)
-        self._attr_available = isinstance(value, (int, float)) and not isinstance(value, bool)
+        if self.state_key == "winter_summer_mode":
+            value = (
+                WINTER_SUMMER_MODE_STATES.get(value)
+                if isinstance(value, int) and not isinstance(value, bool)
+                else None
+            )
+            self._attr_available = value is not None
+        else:
+            self._attr_available = (
+                isinstance(value, (int, float)) and not isinstance(value, bool)
+            )
         self._attr_native_value = value if self._attr_available else None
         self.async_write_ha_state()
 

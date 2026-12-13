@@ -106,7 +106,12 @@
         "name": "Presión del agua"
       },
       "winter_summer_mode": {
-        "name": "Modo invierno/verano"
+        "name": "Modo invierno/verano",
+        "state": {
+          "summer": "Verano",
+          "winter": "Invierno",
+          "off": "Apagado"
+        }
       },
       "heating_modulation": {
         "name": "Modulación del quemador"

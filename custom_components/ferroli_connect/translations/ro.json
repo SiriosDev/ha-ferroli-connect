@@ -106,7 +106,12 @@
         "name": "Presiunea apei"
       },
       "winter_summer_mode": {
-        "name": "Mod iarnă/vară"
+        "name": "Mod iarnă/vară",
+        "state": {
+          "summer": "Vară",
+          "winter": "Iarnă",
+          "off": "Oprit"
+        }
       },
       "heating_modulation": {
         "name": "Modulația arzătorului"
