@@ -269,7 +269,10 @@ def test_rest_boiler_points_hex_vectors():
     assert parse_boiler_points({"2014": "0C", "2026": "0000"}) == {
         "dhw_active": True,
     }
-    assert parse_boiler_points({"2014": "0A"}) == {"dhw_active": None}
+    assert parse_boiler_points({"2014": "0A"}) == {}
+    state = {"dhw_active": False}
+    state.update(parse_boiler_points({"2014": "0A"}))
+    assert state["dhw_active"] is False
     nested = parse_boiler_points({
         "points": {"2000": "01F4", "2019": "12"},
         "extra": {"ignored": True},
@@ -309,7 +312,8 @@ def test_dhw_activity_uses_2014_state_and_ignores_water_rate():
 
     assert decode_boiler_telemetry(response(0x00, b"\x00\x01"))["dhw_active"] is False
     assert decode_boiler_telemetry(response(0x0C, b"\x00\x00"))["dhw_active"] is True
-    assert decode_boiler_telemetry(response(0x0A, b"\x00\x01"))["dhw_active"] is None
+    unknown_state = decode_boiler_telemetry(response(0x0A, b"\x00\x01"))
+    assert "dhw_active" not in unknown_state
 
 
 def test_thermostat_point_hex_vectors_and_invalid_values():

@@ -380,8 +380,8 @@ def parse_boiler_points(payload) -> dict:
         state["heating_modulation"] = modulation
 
     dhw_state = byte(DHW_STATE_FLAG)
-    if dhw_state is not None:
-        state["dhw_active"] = DHW_STATE_VALUES.get(dhw_state)
+    if dhw_state in DHW_STATE_VALUES:
+        state["dhw_active"] = DHW_STATE_VALUES[dhw_state]
 
     for flag, key in ((0x200E, "device_error_raw"), (0x200D, "error_info_raw")):
         raw = point(flag)
@@ -438,8 +438,8 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
         state["burner_active"] = raw[0] == 1
     if DHW_STATE_FLAG in fields:
         raw = fields[DHW_STATE_FLAG]
-        dhw_state = raw[0] if len(raw) == 1 else None
-        state["dhw_active"] = DHW_STATE_VALUES.get(dhw_state)
+        if len(raw) == 1 and raw[0] in DHW_STATE_VALUES:
+            state["dhw_active"] = DHW_STATE_VALUES[raw[0]]
     for flag, key in ((0x2008, "min_temperature"), (0x2007, "max_temperature")):
         raw = fields.get(flag)
         if raw is not None and len(raw) == 1 and raw[0] > 0:
