@@ -28,6 +28,7 @@ ERROR_CODE_ATTRIBUTION = {
     "it": "Informazioni fornite da Ferroli.com",
     "el": "Πληροφορίες παρέχονται από το Ferroli.com",
     "pl": "Informacje udostępnione przez Ferroli.com",
+    "ro": "Informații furnizate de Ferroli.com",
 }
 
 
@@ -116,6 +117,7 @@ def _combined_error_attributes(error_code, language, error_codes):
     if details is None:
         return None
     definitions = localized_catalogue["definitions"]
+    extras = localized_catalogue["extras"]
     return {
         "anomaly": details["anomaly"],
         "causes": [
@@ -125,9 +127,9 @@ def _combined_error_attributes(error_code, language, error_codes):
             }
             for cause in details["causes"]
         ],
-        "extra_1": details["extras"][0],
-        "extra_2": details["extras"][1],
-        "extra_3": details["extras"][2],
+        "extra_1": extras[0],
+        "extra_2": extras[1],
+        "extra_3": extras[2],
     }
 
 

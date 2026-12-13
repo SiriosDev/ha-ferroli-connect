@@ -458,6 +458,7 @@ def test_error_code_name_and_new_locale_strings_are_translated():
         "it": "Codice errore",
         "el": "Κωδικός σφάλματος",
         "pl": "Kod błędu",
+        "ro": "Cod de eroare",
     }
     translations = {
         locale: json.loads(
@@ -510,18 +511,19 @@ def test_combined_error_code_strips_only_one_leading_zero():
 def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     catalogue_path = ROOT / "error_codes" / "bluehelix_hitech_rrt_c.json"
     catalogues = json.loads(catalogue_path.read_text(encoding="utf-8"))
-    assert set(catalogues) == {"en", "es", "it", "el", "pl"}
+    assert set(catalogues) == {"en", "es", "it", "el", "pl", "ro"}
     expected_codes = set(catalogues["en"]["codes"])
     assert len(expected_codes) == 50
     for locale, catalogue in catalogues.items():
         assert set(catalogue["codes"]) == expected_codes
+        assert len(catalogue["extras"]) == 3
         for details in catalogue["codes"].values():
             assert details["anomaly"]
             assert details["causes"]
+            assert "extras" not in details
             for cause in details["causes"]:
                 assert cause["cause"]
                 assert isinstance(cause["solutions"], list)
-            assert len(details["extras"]) == 3
 
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     attribute_helper = next(
@@ -614,6 +616,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         "it": "Informazioni fornite da Ferroli.com",
         "el": "Πληροφορίες παρέχονται από το Ferroli.com",
         "pl": "Informacje udostępnione przez Ferroli.com",
+        "ro": "Informații furnizate de Ferroli.com",
     }
     get_attribution = namespace["_localized_error_code_attribution"]
     for locale, expected in expected_attribution.items():
@@ -639,13 +642,13 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
             }
             for cause in italian_code["causes"]
         ],
-        "extra_1": italian_code["extras"][0],
-        "extra_2": italian_code["extras"][1],
-        "extra_3": italian_code["extras"][2],
+        "extra_1": catalogues["it"]["extras"][0],
+        "extra_2": catalogues["it"]["extras"][1],
+        "extra_3": catalogues["it"]["extras"][2],
     }
 
     get_attributes = namespace["_combined_error_attributes"]
-    for locale in ("en", "es", "it", "el", "pl", "ell", "pol"):
+    for locale in ("en", "es", "it", "el", "pl", "ro", "ell", "pol"):
         details = get_attributes("A01", locale, catalogues)
         catalogue_locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
         catalogue = catalogues[catalogue_locale]
@@ -660,7 +663,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
             for cause in code["causes"]
         ]
         assert [details[f"extra_{index}"] for index in (1, 2, 3)] == \
-            code["extras"]
+            catalogue["extras"]
     assert get_attributes("A01", "fr", catalogues) == get_attributes(
         "A01", "en", catalogues
     )
@@ -673,6 +676,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         "it": ("Anomalia", "Causa / Soluzione"),
         "el": ("Βλάβη", "Αιτία / Λύση"),
         "pl": ("Usterka", "Przyczyna / Rozwiązanie"),
+        "ro": ("Anomalie", "Cauză / Soluţie"),
     }
     for locale, expected in labels.items():
         translation = json.loads(
