@@ -140,8 +140,92 @@
       "raw_tlv_fields": {
         "name": "Boiler TLV fields (raw)"
       },
-      "device_metadata_raw": {
-        "name": "Device metadata and serial number (raw)"
+      "gateway_slug": {
+        "name": "Gateway slug"
+      },
+      "gateway_name": {
+        "name": "Gateway name"
+      },
+      "gateway_device_code": {
+        "name": "Gateway device code"
+      },
+      "gateway_mac_address": {
+        "name": "Gateway MAC address"
+      },
+      "gateway_product_code": {
+        "name": "Gateway product code"
+      },
+      "gateway_owner_slug": {
+        "name": "Gateway owner slug"
+      },
+      "gateway_online": {
+        "name": "Gateway online"
+      },
+      "gateway_is_active": {
+        "name": "Gateway active"
+      },
+      "gateway_wifi_signal": {
+        "name": "Gateway Wi-Fi signal"
+      },
+      "gateway_version": {
+        "name": "Gateway firmware version"
+      },
+      "gateway_extra_info": {
+        "name": "Gateway extra-info fields"
+      },
+      "child_device_code": {
+        "name": "Child device code"
+      },
+      "child_device_sdid": {
+        "name": "Child device ID"
+      },
+      "child_device_slug": {
+        "name": "Child device slug"
+      },
+      "child_device_name": {
+        "name": "Child device name"
+      },
+      "child_device_online": {
+        "name": "Child device online"
+      },
+      "child_device_version": {
+        "name": "Child device firmware version"
+      },
+      "boiler_brand": {
+        "name": "Boiler brand"
+      },
+      "boiler_model": {
+        "name": "Boiler model"
+      },
+      "boiler_serial_number": {
+        "name": "Boiler serial number"
+      },
+      "boiler_location": {
+        "name": "Boiler location"
+      },
+      "boiler_installation_date": {
+        "name": "Boiler installation date"
+      },
+      "boiler_wifi_box_code": {
+        "name": "Wi-Fi module code"
+      },
+      "boiler_wifi_box_slug": {
+        "name": "Wi-Fi module slug"
+      },
+      "boiler_owner_slug": {
+        "name": "Boiler owner slug"
+      },
+      "boiler_slug": {
+        "name": "Boiler slug"
+      },
+      "boiler_city_id": {
+        "name": "Boiler city ID"
+      },
+      "boiler_timezone": {
+        "name": "Boiler time zone"
+      },
+      "boiler_create_time": {
+        "name": "Boiler registration time"
       }
     },
     "number": {

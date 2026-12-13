@@ -140,8 +140,92 @@
       "raw_tlv_fields": {
         "name": "Câmpuri TLV ale centralei (brute)"
       },
-      "device_metadata_raw": {
-        "name": "Metadatele dispozitivului și numărul de serie (brute)"
+      "gateway_slug": {
+        "name": "Identificator gateway"
+      },
+      "gateway_name": {
+        "name": "Nume gateway"
+      },
+      "gateway_device_code": {
+        "name": "Cod dispozitiv gateway"
+      },
+      "gateway_mac_address": {
+        "name": "Adresă MAC gateway"
+      },
+      "gateway_product_code": {
+        "name": "Cod produs gateway"
+      },
+      "gateway_owner_slug": {
+        "name": "Identificator proprietar gateway"
+      },
+      "gateway_online": {
+        "name": "Gateway conectat"
+      },
+      "gateway_is_active": {
+        "name": "Gateway activ"
+      },
+      "gateway_wifi_signal": {
+        "name": "Semnal Wi-Fi gateway"
+      },
+      "gateway_version": {
+        "name": "Versiune firmware gateway"
+      },
+      "gateway_extra_info": {
+        "name": "Câmpuri de informații suplimentare gateway"
+      },
+      "child_device_code": {
+        "name": "Cod dispozitiv secundar"
+      },
+      "child_device_sdid": {
+        "name": "ID dispozitiv secundar"
+      },
+      "child_device_slug": {
+        "name": "Identificator dispozitiv secundar"
+      },
+      "child_device_name": {
+        "name": "Nume dispozitiv secundar"
+      },
+      "child_device_online": {
+        "name": "Dispozitiv secundar online"
+      },
+      "child_device_version": {
+        "name": "Versiune firmware dispozitiv secundar"
+      },
+      "boiler_brand": {
+        "name": "Marcă centrală"
+      },
+      "boiler_model": {
+        "name": "Model centrală"
+      },
+      "boiler_serial_number": {
+        "name": "Număr de serie centrală"
+      },
+      "boiler_location": {
+        "name": "Locație centrală"
+      },
+      "boiler_installation_date": {
+        "name": "Data instalării centralei"
+      },
+      "boiler_wifi_box_code": {
+        "name": "Cod modul Wi-Fi"
+      },
+      "boiler_wifi_box_slug": {
+        "name": "Identificator modul Wi-Fi"
+      },
+      "boiler_owner_slug": {
+        "name": "Identificator proprietar centrală"
+      },
+      "boiler_slug": {
+        "name": "Identificator centrală"
+      },
+      "boiler_city_id": {
+        "name": "ID oraș centrală"
+      },
+      "boiler_timezone": {
+        "name": "Fus orar centrală"
+      },
+      "boiler_create_time": {
+        "name": "Ora înregistrării centralei"
       }
     },
     "number": {

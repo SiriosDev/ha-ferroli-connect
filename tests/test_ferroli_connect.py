@@ -422,8 +422,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
             "heating_active", "burner_active"}
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
-                    "raw_tlv_fields",
-                    "device_metadata_raw"):
+                    "raw_tlv_fields", "gateway_name", "gateway_wifi_signal",
+                    "boiler_serial_number"):
             assert translation["entity"]["sensor"][key]["name"]
     for translation in translations[:2]:
         assert translation["entity"]["sensor"]["heating_water_temperature"]["name"] == \
@@ -459,7 +459,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
     assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
         "Temperatura Target Acqua"
     for key in ("device_error_raw", "error_info_raw", "combined_error_code",
-                "raw_tlv_fields", "device_metadata_raw"):
+                "raw_tlv_fields", "gateway_name", "gateway_wifi_signal",
+                "boiler_serial_number"):
         assert italian["entity"]["sensor"][key]["name"]
 
 
@@ -712,34 +713,57 @@ def test_boiler_error_values_remain_in_state_when_omitted_from_later_packets():
     assert 'self.state.pop("error_info_raw"' not in record_packet
 
 
-def test_raw_device_metadata_exposes_only_selected_values():
+def test_documented_metadata_values_are_separate_sensor_sources():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     declarations = [node for node in sensor_tree.body
                     if isinstance(node, ast.Assign) and
                     any(isinstance(target, ast.Name) and target.id in {
-                        "DEVICE_METADATA_FIELDS", "CHILD_METADATA_FIELDS"}
+                        "GATEWAY_METADATA_SENSORS", "CHILD_METADATA_SENSORS",
+                        "BOILER_INFO_SENSORS"}
                         for target in node.targets)]
     function = next(node for node in sensor_tree.body
                     if isinstance(node, ast.FunctionDef) and
-                    node.name == "_device_metadata_attributes")
+                    node.name == "_metadata_sensor_value")
     namespace = {}
     exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
                  str(ROOT / "sensor.py"), "exec"), namespace)
-    attributes = namespace["_device_metadata_attributes"]({
-        "model_name": "sample model",
-        "serial_number": "sample serial",
-        "api_token": "must not be exposed",
-        "child_devices": [{
-            "sdid": "thermostat-id",
-            "version": "0000002e",
-            "password": "must not be exposed",
-        }],
-    })
-    assert attributes["model_name"] == "sample model"
-    assert attributes["serial_number"] == "sample serial"
-    assert attributes["child_devices.0.sdid"] == "thermostat-id"
-    assert attributes["child_devices.0.version"] == "0000002e"
-    assert "must not be exposed" not in repr(attributes)
+    gateway_fields = {field for field, _ in namespace["GATEWAY_METADATA_SENSORS"]}
+    child_fields = {field for field, _ in namespace["CHILD_METADATA_SENSORS"]}
+    boiler_fields = {field for field, _ in namespace["BOILER_INFO_SENSORS"]}
+    assert {
+        "slug", "name", "device_code", "mac_address", "product_code",
+        "owner_slug", "online", "is_active", "wifiSignal", "version", "extra_info",
+    } <= gateway_fields
+    assert {"code", "sdid", "slug", "name", "online", "version"} <= child_fields
+    assert {
+        "brand", "model", "sn", "location", "installation_date", "wifi_box_code",
+        "wifi_box_slug", "owner_slug", "slug", "city_id", "timezone", "create_time",
+    } <= boiler_fields
+
+    translation_keys = {
+        translation_key
+        for field_group in (
+            namespace["GATEWAY_METADATA_SENSORS"],
+            namespace["CHILD_METADATA_SENSORS"],
+            namespace["BOILER_INFO_SENSORS"],
+        )
+        for _, translation_key in field_group
+    }
+    for locale in ("en", "es", "it", "el", "pl", "ro"):
+        translations = json.loads(
+            (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
+        )
+        assert translation_keys <= set(translations["entity"]["sensor"])
+
+    get_value = namespace["_metadata_sensor_value"]
+    assert get_value({"name": "Gateway"}, "name") == "Gateway"
+    assert get_value({"wifiSignal": -62}, "wifiSignal") == -62
+    assert get_value({"online": True}, "online") == "true"
+    assert get_value({"extra_info": {"region": "eu"}}, "extra_info") == "region"
+    assert get_value({"extra_info": {"site_id": "private value"}}, "extra_info") == "site_id"
+    assert "private value" not in get_value(
+        {"extra_info": {"site_id": "private value"}}, "extra_info")
+    assert get_value({"sn": "boiler-serial"}, "sn") == "boiler-serial"
 
 
 def test_heating_and_acs_devices_are_children_of_boiler():
@@ -789,7 +813,11 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert "expected_override_active" in runtime
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
-    assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 3
+    assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 2
+    assert "class FerroliMetadataSensor(SensorEntity)" in sensor
+    assert "GATEWAY_METADATA_SENSORS" in sensor
+    assert "CHILD_METADATA_SENSORS" in sensor
+    assert "BOILER_INFO_SENSORS" in sensor
     assert "self._attr_device_info = heating_device_info(hass, device)" in sensor
     assert "self._attr_device_info = domestic_hot_water_device_info(hass, device)" in sensor
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()

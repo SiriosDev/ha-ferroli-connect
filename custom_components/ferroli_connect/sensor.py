@@ -49,39 +49,59 @@ RAW_DIAGNOSTIC_SENSORS = (
     ("raw_tlv_fields", "raw_tlv_fields", "raw_tlv_fields"),
 )
 
-DEVICE_METADATA_FIELDS = (
-    "name", "type", "device_type", "product_code", "device_code",
-    "model", "model_name", "device_model", "modelName", "modelNo",
-    "serial", "serial_number", "serial_no", "serialNumber", "serialNo", "sn",
-    "firmware_version", "firmwareVersion", "software_version", "sw_version",
-    "hardware_version", "hardwareVersion", "hw_version",
+GATEWAY_METADATA_SENSORS = (
+    ("slug", "gateway_slug"),
+    ("name", "gateway_name"),
+    ("device_code", "gateway_device_code"),
+    ("mac_address", "gateway_mac_address"),
+    ("product_code", "gateway_product_code"),
+    ("owner_slug", "gateway_owner_slug"),
+    ("online", "gateway_online"),
+    ("is_active", "gateway_is_active"),
+    ("wifiSignal", "gateway_wifi_signal"),
+    ("version", "gateway_version"),
+    ("extra_info", "gateway_extra_info"),
 )
-CHILD_METADATA_FIELDS = (
-    "sdid", "version", "model", "model_name", "device_model", "modelName", "modelNo",
-    "serial", "serial_number", "serial_no", "serialNumber", "serialNo", "sn",
-    "firmware_version", "firmwareVersion", "software_version", "sw_version",
-    "hardware_version", "hardwareVersion", "hw_version",
+CHILD_METADATA_SENSORS = (
+    ("code", "child_device_code"),
+    ("sdid", "child_device_sdid"),
+    ("slug", "child_device_slug"),
+    ("name", "child_device_name"),
+    ("online", "child_device_online"),
+    ("version", "child_device_version"),
+)
+BOILER_INFO_SENSORS = (
+    ("brand", "boiler_brand"),
+    ("model", "boiler_model"),
+    ("sn", "boiler_serial_number"),
+    ("location", "boiler_location"),
+    ("installation_date", "boiler_installation_date"),
+    ("wifi_box_code", "boiler_wifi_box_code"),
+    ("wifi_box_slug", "boiler_wifi_box_slug"),
+    ("owner_slug", "boiler_owner_slug"),
+    ("slug", "boiler_slug"),
+    ("city_id", "boiler_city_id"),
+    ("timezone", "boiler_timezone"),
+    ("create_time", "boiler_create_time"),
 )
 
 
-def _device_metadata_attributes(device):
-    attributes = {"api_field_names": sorted(str(key) for key in device)}
-    for key in DEVICE_METADATA_FIELDS:
-        value = device.get(key)
-        if value is not None and isinstance(value, (str, int, float, bool)):
-            attributes[key] = value
-    children = device.get("child_devices")
-    if isinstance(children, list):
-        for index, child in enumerate(children):
-            if not isinstance(child, dict):
-                continue
-            prefix = f"child_devices.{index}."
-            attributes[f"{prefix}api_field_names"] = sorted(str(key) for key in child)
-            for key in CHILD_METADATA_FIELDS:
-                value = child.get(key)
-                if value is not None and isinstance(value, (str, int, float, bool)):
-                    attributes[f"{prefix}{key}"] = value
-    return attributes
+def _metadata_sensor_value(source, field):
+    value = source.get(field)
+    if field == "extra_info":
+        if not isinstance(value, dict):
+            return None
+        value = ", ".join(sorted(str(key) for key in value))
+        return value or None
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+    if isinstance(value, (str, int, float)):
+        return value
+    return None
 
 
 def _combined_error_code(state):
@@ -150,7 +170,32 @@ async def async_setup_entry(hass, entry, async_add_entities):
                 if description[0] != "room_override_active"]
     entities.extend(FerroliRawDiagnosticSensor(hass, entry, *description, error_codes)
                     for description in RAW_DIAGNOSTIC_SENSORS)
-    entities.append(FerroliDeviceMetadataSensor(hass, entry))
+    device = entry.data["device"]
+    entities.extend(
+        FerroliMetadataSensor(
+            hass, entry, "gateway", field, translation_key, device
+        )
+        for field, translation_key in GATEWAY_METADATA_SENSORS
+        if _metadata_sensor_value(device, field) is not None
+    )
+    children = device.get("child_devices")
+    if isinstance(children, list):
+        for index, child in enumerate(children):
+            if not isinstance(child, dict):
+                continue
+            entities.extend(
+                FerroliMetadataSensor(
+                    hass, entry, f"child_{index}", field, translation_key, child
+                )
+                for field, translation_key in CHILD_METADATA_SENSORS
+                if _metadata_sensor_value(child, field) is not None
+            )
+    entities.extend(
+        FerroliMetadataSensor(
+            hass, entry, "boiler_info", field, translation_key, None
+        )
+        for field, translation_key in BOILER_INFO_SENSORS
+    )
     async_add_entities(entities)
 
 
@@ -263,20 +308,44 @@ class FerroliRawDiagnosticSensor(SensorEntity):
         self.async_write_ha_state()
 
 
-class FerroliDeviceMetadataSensor(SensorEntity):
+class FerroliMetadataSensor(SensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_device_class = None
     _attr_native_unit_of_measurement = None
     _attr_has_entity_name = True
-    _attr_translation_key = "device_metadata_raw"
 
-    def __init__(self, hass, entry):
-        device = entry.data["device"]
-        value = device.get("type")
-        if value is None:
-            value = device.get("name")
-        self._attr_native_value = str(value) if value is not None else None
+    def __init__(self, hass, entry, source_key, field, translation_key, source):
+        self.hass = hass
+        self.entry = entry
+        self.runtime = hass.data[DOMAIN][entry.entry_id]
+        self.source_key = source_key
+        self.field = field
+        self.source = source
+        self._attr_translation_key = translation_key
+        self._attr_native_value = None
+        self._attr_available = False
+        self._attr_unique_id = (
+            f"{entry.data['device'].get('slug')}_metadata_{source_key}_{field}"
+        )
+        self._attr_device_info = boiler_device_info(entry.data["device"])
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.async_on_remove(async_dispatcher_connect(
+            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self._handle_update(self.runtime.state)
+
+    @callback
+    def _handle_update(self, state):
+        source = (
+            state.get("boiler_info")
+            if self.source_key == "boiler_info"
+            else self.source
+        )
+        value = (
+            _metadata_sensor_value(source, self.field)
+            if isinstance(source, dict) else None
+        )
         self._attr_available = value is not None
-        self._attr_extra_state_attributes = _device_metadata_attributes(device)
-        self._attr_unique_id = f"{device.get('slug')}_device_metadata_raw"
-        self._attr_device_info = boiler_device_info(device)
+        self._attr_native_value = value
+        self.async_write_ha_state()

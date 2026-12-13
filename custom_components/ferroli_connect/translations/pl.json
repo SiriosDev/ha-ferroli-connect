@@ -140,8 +140,92 @@
       "raw_tlv_fields": {
         "name": "Pola TLV kotła (surowe)"
       },
-      "device_metadata_raw": {
-        "name": "Metadane i numer seryjny urządzenia (surowe)"
+      "gateway_slug": {
+        "name": "Identyfikator bramy"
+      },
+      "gateway_name": {
+        "name": "Nazwa bramy"
+      },
+      "gateway_device_code": {
+        "name": "Kod urządzenia bramy"
+      },
+      "gateway_mac_address": {
+        "name": "Adres MAC bramy"
+      },
+      "gateway_product_code": {
+        "name": "Kod produktu bramy"
+      },
+      "gateway_owner_slug": {
+        "name": "Identyfikator właściciela bramy"
+      },
+      "gateway_online": {
+        "name": "Brama online"
+      },
+      "gateway_is_active": {
+        "name": "Brama aktywna"
+      },
+      "gateway_wifi_signal": {
+        "name": "Sygnał Wi-Fi bramy"
+      },
+      "gateway_version": {
+        "name": "Wersja oprogramowania bramy"
+      },
+      "gateway_extra_info": {
+        "name": "Pola dodatkowych informacji bramy"
+      },
+      "child_device_code": {
+        "name": "Kod urządzenia podrzędnego"
+      },
+      "child_device_sdid": {
+        "name": "ID urządzenia podrzędnego"
+      },
+      "child_device_slug": {
+        "name": "Identyfikator urządzenia podrzędnego"
+      },
+      "child_device_name": {
+        "name": "Nazwa urządzenia podrzędnego"
+      },
+      "child_device_online": {
+        "name": "Urządzenie podrzędne online"
+      },
+      "child_device_version": {
+        "name": "Wersja oprogramowania urządzenia podrzędnego"
+      },
+      "boiler_brand": {
+        "name": "Marka kotła"
+      },
+      "boiler_model": {
+        "name": "Model kotła"
+      },
+      "boiler_serial_number": {
+        "name": "Numer seryjny kotła"
+      },
+      "boiler_location": {
+        "name": "Lokalizacja kotła"
+      },
+      "boiler_installation_date": {
+        "name": "Data instalacji kotła"
+      },
+      "boiler_wifi_box_code": {
+        "name": "Kod modułu Wi-Fi"
+      },
+      "boiler_wifi_box_slug": {
+        "name": "Identyfikator modułu Wi-Fi"
+      },
+      "boiler_owner_slug": {
+        "name": "Identyfikator właściciela kotła"
+      },
+      "boiler_slug": {
+        "name": "Identyfikator kotła"
+      },
+      "boiler_city_id": {
+        "name": "ID miasta kotła"
+      },
+      "boiler_timezone": {
+        "name": "Strefa czasowa kotła"
+      },
+      "boiler_create_time": {
+        "name": "Czas rejestracji kotła"
       }
     },
     "number": {

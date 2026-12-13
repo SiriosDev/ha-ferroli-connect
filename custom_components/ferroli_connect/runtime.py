@@ -188,7 +188,12 @@ class FerroliRuntime:
         while not self._stopped:
             try:
                 if self._boiler_info is None:
-                    self._boiler_info = await self._api.boiler_info(slug)
+                    boiler_info = await self._api.boiler_info(slug)
+                    if not isinstance(boiler_info, dict):
+                        raise ValueError("Boiler info response is not an object")
+                    self._boiler_info = boiler_info
+                    self.state["boiler_info"] = self._boiler_info
+                    self.on_update(dict(self.state))
                 update = parse_boiler_points(await self._api.boiler_points(slug))
                 if update:
                     self.state.update(update)

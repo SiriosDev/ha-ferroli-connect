@@ -140,8 +140,92 @@
       "raw_tlv_fields": {
         "name": "Πεδία TLV λέβητα (ακατέργαστα)"
       },
-      "device_metadata_raw": {
-        "name": "Μεταδεδομένα και σειριακός αριθμός συσκευής (ακατέργαστα)"
+      "gateway_slug": {
+        "name": "Αναγνωριστικό gateway"
+      },
+      "gateway_name": {
+        "name": "Όνομα gateway"
+      },
+      "gateway_device_code": {
+        "name": "Κωδικός συσκευής gateway"
+      },
+      "gateway_mac_address": {
+        "name": "Διεύθυνση MAC gateway"
+      },
+      "gateway_product_code": {
+        "name": "Κωδικός προϊόντος gateway"
+      },
+      "gateway_owner_slug": {
+        "name": "Αναγνωριστικό ιδιοκτήτη gateway"
+      },
+      "gateway_online": {
+        "name": "Gateway σε σύνδεση"
+      },
+      "gateway_is_active": {
+        "name": "Gateway ενεργό"
+      },
+      "gateway_wifi_signal": {
+        "name": "Σήμα Wi-Fi gateway"
+      },
+      "gateway_version": {
+        "name": "Έκδοση υλικολογισμικού gateway"
+      },
+      "gateway_extra_info": {
+        "name": "Πεδία πρόσθετων πληροφοριών gateway"
+      },
+      "child_device_code": {
+        "name": "Κωδικός θυγατρικής συσκευής"
+      },
+      "child_device_sdid": {
+        "name": "ID θυγατρικής συσκευής"
+      },
+      "child_device_slug": {
+        "name": "Αναγνωριστικό θυγατρικής συσκευής"
+      },
+      "child_device_name": {
+        "name": "Όνομα θυγατρικής συσκευής"
+      },
+      "child_device_online": {
+        "name": "Θυγατρική συσκευή σε σύνδεση"
+      },
+      "child_device_version": {
+        "name": "Έκδοση υλικολογισμικού θυγατρικής συσκευής"
+      },
+      "boiler_brand": {
+        "name": "Μάρκα λέβητα"
+      },
+      "boiler_model": {
+        "name": "Μοντέλο λέβητα"
+      },
+      "boiler_serial_number": {
+        "name": "Σειριακός αριθμός λέβητα"
+      },
+      "boiler_location": {
+        "name": "Τοποθεσία λέβητα"
+      },
+      "boiler_installation_date": {
+        "name": "Ημερομηνία εγκατάστασης λέβητα"
+      },
+      "boiler_wifi_box_code": {
+        "name": "Κωδικός μονάδας Wi-Fi"
+      },
+      "boiler_wifi_box_slug": {
+        "name": "Αναγνωριστικό μονάδας Wi-Fi"
+      },
+      "boiler_owner_slug": {
+        "name": "Αναγνωριστικό ιδιοκτήτη λέβητα"
+      },
+      "boiler_slug": {
+        "name": "Αναγνωριστικό λέβητα"
+      },
+      "boiler_city_id": {
+        "name": "ID πόλης λέβητα"
+      },
+      "boiler_timezone": {
+        "name": "Ζώνη ώρας λέβητα"
+      },
+      "boiler_create_time": {
+        "name": "Ώρα καταχώρισης λέβητα"
       }
     },
     "number": {
