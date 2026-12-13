@@ -34,7 +34,7 @@ The integration provides `climate`, `binary_sensor`, and `sensor` platforms. The
 | --- | --- | --- |
 | Room thermostat | Climate | Reports room temperature, target and thermostat state. Heat/Off and heat/vacation/programming presets are gated by the control-safety option and require telemetry readback. Wire mode `0` selects programming, mode `2` selects vacation, and mode `3` is intentionally ignored. Unknown modes do not block Heat/Off commands; Heat requires a saved manual target. Program schedule bands are not decoded. |
 | Heating active | Binary sensor | Read-only boiler heating-active status from MQTT telemetry. |
-| Domestic hot water active | Binary sensor | ACS state from boiler point `2014`: `00` inactive, `0C` active; other values are unknown. |
+| Domestic hot water active | Binary sensor | ACS state from boiler point `2014`: `00` and `0A` inactive, `0C` active; other values retain the last recognized state. |
 | Winter/Summer mode | Sensor | Read-only enum from REST boiler points: Summer, Winter, or Off. |
 | Heating modulation | Sensor | Read-only boiler heating modulation percentage from MQTT telemetry (`0–100%`). |
 | Heating water temperature | Sensor | Read-only current heating-water temperature from MQTT telemetry. |
