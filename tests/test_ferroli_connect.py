@@ -1001,7 +1001,13 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     function = next(node for node in sensor_tree.body
                     if isinstance(node, ast.FunctionDef) and
                     node.name == "_metadata_sensor_value")
+    device_info_tree = ast.parse((ROOT / "device_info.py").read_text())
+    normalize_mac = next(node for node in device_info_tree.body
+                         if isinstance(node, ast.FunctionDef)
+                         and node.name == "normalize_mac_address")
     namespace = {"math": math}
+    exec(compile(ast.Module(body=[normalize_mac], type_ignores=[]),
+                 str(ROOT / "device_info.py"), "exec"), namespace)
     exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
                  str(ROOT / "sensor.py"), "exec"), namespace)
     gateway_fields = {field for field, _ in namespace["GATEWAY_METADATA_SENSORS"]}
@@ -1011,9 +1017,8 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     child_fields = {field for field, _ in namespace["CHILD_METADATA_SENSORS"]}
     boiler_fields = {field for field, _ in namespace["BOILER_INFO_SENSORS"]}
     assert {
-        "slug", "device_code", "mac_address", "product_code",
-        "owner_slug", "wifiSignal", "extra_info",
-    } <= gateway_fields
+        "slug", "owner_slug", "wifiSignal", "extra_info",
+    } == gateway_fields
     assert not {"name", "online", "version"} & gateway_fields
     assert gateway_version_fields == {
         "mcu_hardware", "mcu_protocol", "mcu_software",
@@ -1048,6 +1053,9 @@ def test_documented_metadata_values_are_separate_sensor_sources():
         )
         assert "gateway_name" not in translations["entity"]["sensor"]
         assert "gateway_version" not in translations["entity"]["sensor"]
+        assert not {
+            "gateway_device_code", "gateway_mac_address", "gateway_product_code",
+        } & set(translations["entity"]["sensor"])
 
     get_value = namespace["_metadata_sensor_value"]
     assert get_value({"name": "Gateway"}, "name") == "Gateway"
@@ -1069,13 +1077,17 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     assert get_value({"sn": "boiler-serial"}, "sn") == "boiler-serial"
 
 
-def test_child_identifiers_are_disabled_by_default():
+def test_selected_metadata_sensors_are_disabled_by_default():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     declarations = [
         node for node in sensor_tree.body
         if isinstance(node, ast.Assign)
         and any(isinstance(target, ast.Name)
-                and target.id == "CHILD_METADATA_SENSORS"
+                and target.id in {
+                    "CHILD_METADATA_SENSORS", "GATEWAY_METADATA_SENSORS",
+                    "GATEWAY_VERSION_SENSORS", "BOILER_INFO_SENSORS",
+                    "DISABLED_BY_DEFAULT_METADATA_SENSORS",
+                }
                 for target in node.targets)
     ]
     sensor_class = next(node for node in sensor_tree.body
@@ -1100,12 +1112,32 @@ def test_child_identifiers_are_disabled_by_default():
     entry = types.SimpleNamespace(
         entry_id="entry", data={"device": {"slug": "gateway"}}
     )
-    for field, translation_key in namespace["CHILD_METADATA_SENSORS"]:
+    sensor_descriptions = [
+        (field, translation_key, "child")
+        for field, translation_key in namespace["CHILD_METADATA_SENSORS"]
+    ] + [
+        (field, translation_key, source_key)
+        for field_group, source_key in (
+            (namespace["GATEWAY_METADATA_SENSORS"], "gateway"),
+            (namespace["GATEWAY_VERSION_SENSORS"], "gateway_version"),
+            (namespace["BOILER_INFO_SENSORS"], "boiler_info"),
+        )
+        for field, translation_key in field_group
+    ]
+    disabled = {
+        "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
+        "gateway_mcu_software", "gateway_wifi_hardware", "gateway_wifi_software",
+        "gateway_extra_info", "boiler_owner_slug", "boiler_slug",
+        "child_device_sdid", "child_device_slug",
+    }
+    for field, translation_key, source_key in sensor_descriptions:
         entity = namespace["FerroliMetadataSensor"](
-            hass, entry, "child", field, translation_key,
+            hass, entry, source_key, field, translation_key,
             {"sdid": "id", "slug": "slug"},
         )
-        assert entity._attr_entity_registry_enabled_default is False
+        assert getattr(entity, "_attr_entity_registry_enabled_default", True) == (
+            translation_key not in disabled
+        )
 
 
 def test_gateway_info_uses_the_documented_device_endpoint():
@@ -1190,6 +1222,12 @@ def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
         "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
         "SIGNAL_STRENGTH_DECIBELS_MILLIWATT": "dBm",
         "DOMAIN": "ferroli_connect",
+        "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset({
+            "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
+            "gateway_mcu_software", "gateway_wifi_hardware",
+            "gateway_wifi_software", "gateway_extra_info", "boiler_owner_slug",
+            "boiler_slug",
+        }),
         "callback": lambda function: function,
         "boiler_device_info": lambda hass, device: {},
         "gateway_device_info": lambda device: {},
@@ -1238,6 +1276,12 @@ def test_gateway_version_fields_are_exposed_as_individual_sensors():
         "SIGNAL_STRENGTH_DECIBELS_MILLIWATT": "dBm",
         "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
         "DOMAIN": "ferroli_connect",
+        "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset({
+            "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
+            "gateway_mcu_software", "gateway_wifi_hardware",
+            "gateway_wifi_software", "gateway_extra_info", "boiler_owner_slug",
+            "boiler_slug",
+        }),
         "callback": lambda function: function,
         "gateway_device_info": lambda device: {},
         "boiler_device_info": lambda hass, device: {},
@@ -1326,11 +1370,20 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     hass = object()
     namespace = {
         "DOMAIN": "ferroli_connect",
-        "dr": types.SimpleNamespace(async_get=lambda actual_hass: registry),
+        "dr": types.SimpleNamespace(
+            CONNECTION_NETWORK_MAC="mac",
+            async_get=lambda actual_hass: registry,
+        ),
     }
     exec(compile(ast.Module(body=functions, type_ignores=[]),
                  str(ROOT / "device_info.py"), "exec"), namespace)
-    device = {"slug": "sample", "name": "Ferroli Gateway"}
+    device = {
+        "slug": "sample",
+        "name": "Ferroli Gateway",
+        "device_code": "gateway-serial",
+        "product_code": "gateway-model",
+        "mac_address": "aabbccddeeff",
+    }
     gateway = namespace["gateway_device_info"](device)
     boiler = namespace["boiler_device_info"](hass, device)
     boiler_with_api_info = namespace["boiler_device_info"](
@@ -1350,6 +1403,9 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
         "identifiers": {gateway_identifier},
         "manufacturer": "Ferroli",
         "translation_key": "gateway",
+        "serial_number": "gateway-serial",
+        "model": "gateway-model",
+        "connections": {("mac", "AA:BB:CC:DD:EE:FF")},
     }
     assert "name" not in gateway
     assert boiler == {

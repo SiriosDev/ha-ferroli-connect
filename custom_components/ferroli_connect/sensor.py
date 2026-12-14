@@ -28,6 +28,7 @@ from .device_info import (
     domestic_hot_water_device_info,
     gateway_device_info,
     heating_device_info,
+    normalize_mac_address,
     secondary_device_identifier,
     secondary_device_info,
     secondary_devices,
@@ -68,9 +69,6 @@ WINTER_SUMMER_MODE_STATES = {
 
 GATEWAY_METADATA_SENSORS = (
     ("slug", "gateway_slug"),
-    ("device_code", "gateway_device_code"),
-    ("mac_address", "gateway_mac_address"),
-    ("product_code", "gateway_product_code"),
     ("owner_slug", "gateway_owner_slug"),
     ("wifiSignal", "gateway_wifi_signal"),
     ("extra_info", "gateway_extra_info"),
@@ -94,21 +92,23 @@ BOILER_INFO_SENSORS = (
     ("slug", "boiler_slug"),
     ("create_time", "boiler_create_time"),
 )
+DISABLED_BY_DEFAULT_METADATA_SENSORS = frozenset({
+    "gateway_wifi_signal",
+    "gateway_mcu_hardware",
+    "gateway_mcu_protocol",
+    "gateway_mcu_software",
+    "gateway_wifi_hardware",
+    "gateway_wifi_software",
+    "gateway_extra_info",
+    "boiler_owner_slug",
+    "boiler_slug",
+})
 
 
 def _metadata_sensor_value(source, field):
     value = source.get(field)
     if field == "mac_address":
-        if not isinstance(value, str):
-            return None
-        compact = value.strip().replace(":", "").replace("-", "")
-        if len(compact) != 12 or any(
-            char not in "0123456789abcdefABCDEF" for char in compact
-        ):
-            return None
-        return ":".join(
-            compact[index:index + 2].upper() for index in range(0, 12, 2)
-        )
+        return normalize_mac_address(value)
     if field == "wifiSignal":
         if isinstance(value, bool):
             return None
@@ -396,7 +396,8 @@ class FerroliMetadataSensor(SensorEntity):
         self._attr_translation_key = translation_key
         self._attr_native_value = None
         self._attr_available = False
-        if source_key == "child" and field in ("sdid", "slug"):
+        if (translation_key in DISABLED_BY_DEFAULT_METADATA_SENSORS
+                or source_key == "child" and field in ("sdid", "slug")):
             self._attr_entity_registry_enabled_default = False
         if source_key == "gateway" and field == "wifiSignal":
             self._attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH

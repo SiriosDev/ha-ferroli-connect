@@ -157,15 +157,6 @@
       "gateway_slug": {
         "name": "Αναγνωριστικό"
       },
-      "gateway_device_code": {
-        "name": "Κωδικός συσκευής"
-      },
-      "gateway_mac_address": {
-        "name": "Διεύθυνση MAC"
-      },
-      "gateway_product_code": {
-        "name": "Κωδικός προϊόντος"
-      },
       "gateway_owner_slug": {
         "name": "Αναγνωριστικό ιδιοκτήτη"
       },
@@ -188,7 +179,7 @@
         "name": "Λογισμικό Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Πεδία πρόσθετων πληροφοριών"
+        "name": "Πρόσθετες πληροφορίες"
       },
       "child_device_sdid": {
         "name": "ID συσκευής"

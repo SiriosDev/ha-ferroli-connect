@@ -157,15 +157,6 @@
       "gateway_slug": {
         "name": "Identificativo"
       },
-      "gateway_device_code": {
-        "name": "Codice dispositivo"
-      },
-      "gateway_mac_address": {
-        "name": "Indirizzo MAC"
-      },
-      "gateway_product_code": {
-        "name": "Codice prodotto"
-      },
       "gateway_owner_slug": {
         "name": "Identificativo proprietario"
       },
@@ -188,7 +179,7 @@
         "name": "Software Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Campi informazioni aggiuntive"
+        "name": "Informazioni aggiuntive"
       },
       "child_device_sdid": {
         "name": "ID dispositivo"

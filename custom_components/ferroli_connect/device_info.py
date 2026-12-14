@@ -5,11 +5,21 @@ from .const import DOMAIN
 
 
 def gateway_device_info(device):
-    return {
+    info = {
         "identifiers": {(DOMAIN, f"{device.get('slug')}_gateway")},
         "translation_key": "gateway",
         "manufacturer": "Ferroli",
     }
+    serial_number = _device_info_text(device.get("device_code"))
+    if serial_number is not None:
+        info["serial_number"] = serial_number
+    model = _device_info_text(device.get("product_code"))
+    if model is not None:
+        info["model"] = model
+    mac_address = normalize_mac_address(device.get("mac_address"))
+    if mac_address is not None:
+        info["connections"] = {(dr.CONNECTION_NETWORK_MAC, mac_address)}
+    return info
 
 
 def _parent_device_id(hass, device_info):
@@ -28,6 +38,19 @@ def _device_info_text(value):
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return str(value)
     return None
+
+
+def normalize_mac_address(value):
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    compact = text.replace(":", "").replace("-", "")
+    if (len(compact) != 12
+            or any(char not in "0123456789abcdefABCDEF" for char in compact)):
+        return None
+    return ":".join(
+        compact[index:index + 2].upper() for index in range(0, 12, 2)
+    )
 
 
 def boiler_device_info(hass, device, boiler_info=None):

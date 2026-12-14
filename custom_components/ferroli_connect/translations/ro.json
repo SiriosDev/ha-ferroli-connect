@@ -157,15 +157,6 @@
       "gateway_slug": {
         "name": "Identificator"
       },
-      "gateway_device_code": {
-        "name": "Cod dispozitiv"
-      },
-      "gateway_mac_address": {
-        "name": "Adresă MAC"
-      },
-      "gateway_product_code": {
-        "name": "Cod produs"
-      },
       "gateway_owner_slug": {
         "name": "Identificator proprietar"
       },
@@ -188,7 +179,7 @@
         "name": "Software Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Câmpuri de informații suplimentare"
+        "name": "Informații suplimentare"
       },
       "child_device_sdid": {
         "name": "ID dispozitiv"
