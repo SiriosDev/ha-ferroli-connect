@@ -30,10 +30,12 @@ This is an unofficial community integration; it is not an official Ferroli produ
 
 The integration provides `climate`, `binary_sensor`, and `sensor` platforms. The `number` platform is added only when boiler setpoint control is explicitly enabled. Entity names below are their Home Assistant names; entity IDs depend on your naming settings.
 
+Devices are organized under the gateway: the boiler, domestic-hot-water device, and a virtual heating device are its children. Each thermostat secondary device is a child of virtual heating and has its own thermostat and room-temperature sensor. Shared heating-circuit telemetry and the heating-active status remain on virtual heating.
+
 | Entity | Platform | Behaviour |
 | --- | --- | --- |
 | Room thermostat | Climate | Reports room temperature, target and thermostat state. Heat/Off and heat/vacation/programming presets are gated by the control-safety option and require telemetry readback. Wire mode `0` selects programming, mode `2` selects vacation, and mode `3` is intentionally ignored. Unknown modes do not block Heat/Off commands; Heat requires a saved manual target. Program schedule bands are not decoded. |
-| Heating active | Binary sensor | Read-only boiler heating-active status from MQTT telemetry. |
+| Heating active | Binary sensor | Read-only heating-active status from MQTT telemetry. |
 | Domestic hot water active | Binary sensor | ACS state from boiler point `2014`: `00` and `0A` inactive, `0C` active; other values retain the last recognized state. |
 | Boiler error | Binary sensor / diagnostic sensor | Error presence comes from raw `deviceError` (`200E`) being nonzero. The diagnostic sensor shows `0` when there is no error; otherwise, the displayed `A`/`F` prefix is selected from bit 1 of raw `ErrorInfo` (`200D`). |
 | Winter/Summer mode | Sensor | Read-only enum from REST boiler points: Summer, Winter, or Off. |
@@ -48,7 +50,7 @@ The integration provides `climate`, `binary_sensor`, and `sensor` platforms. The
 | Room saved override target | Sensor | Read-only saved override target; it is not necessarily the active target. |
 | Device metadata | Diagnostic sensors | Separate sensors expose gateway identity/status, Wi-Fi signal in dBm refreshed from the device API with measurement statistics, child-device details, and available boiler information (including model and serial). |
 
-Room thermostat values are polled over HTTPS. Boiler telemetry is received over MQTT using TLS. The integration does not expose battery entities in the current implementation.
+Each thermostat's values are polled independently over HTTPS. Boiler telemetry is received over MQTT using TLS. The integration does not expose battery entities in the current implementation.
 
 ## Requirements
 

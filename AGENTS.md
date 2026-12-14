@@ -103,6 +103,18 @@ uv tool run pytest tests/test_ferroli_connect.py
 
 Run pytest through `uv tool run`; do not invoke it as `python -m pytest` or
 install it with base `pip`.
+On Windows PowerShell, set UTF-8 mode and the repository import path before
+running pytest:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+$env:PYTHONPATH = "."
+uv tool run pytest tests/test_ferroli_connect.py
+```
+
+`PYTHONUTF8` prevents the system's default Windows code page from failing to
+read UTF-8 source files; `PYTHONPATH` makes the repository's namespace-package
+imports available to the tests.
 Add focused offline tests for protocol parsing, validation, entity contracts,
 or control gating/readback when changing those behaviours. Do not make unit
 tests depend on real Ferroli credentials or cloud services.
