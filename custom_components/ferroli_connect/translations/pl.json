@@ -49,6 +49,14 @@
       }
     }
   },
+  "selector": {
+    "error_code_model": {
+      "options": {
+        "none": "Brak / urządzenie innej firmy",
+        "bluehelix_hitech_rrt_c": "Model BLUEHELIX HITECH RRT C"
+      }
+    }
+  },
   "device": {
     "gateway": {
       "name": "Brama"

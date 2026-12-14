@@ -8,6 +8,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import callback
+from homeassistant.helpers import selector
 from typing import Any
 
 from .api import FerroliApi
@@ -18,6 +19,7 @@ from .const import (
     CONFIRM_CONTROL,
     DEFAULT_ERROR_CODE_MODEL,
     DOMAIN,
+    ERROR_CODE_MODEL_NONE,
     ERROR_CODE_MODELS,
     get_entry_option,
 )
@@ -85,7 +87,13 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             vol.Required(CONF_DEVICE): vol.In(options),
             vol.Required(
                 CONF_ERROR_CODE_MODEL,
-                default=DEFAULT_ERROR_CODE_MODEL): vol.In(ERROR_CODE_MODELS),
+                default=ERROR_CODE_MODEL_NONE): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=list(ERROR_CODE_MODELS),
+                        mode=selector.SelectSelectorMode.DROPDOWN,
+                        translation_key=CONF_ERROR_CODE_MODEL,
+                    )
+                ),
             vol.Required(CONFIRM_CONTROL, default=False): bool,
             vol.Required(CONFIRM_BOILER_SETPOINTS, default=False): bool}))
 
@@ -110,4 +118,10 @@ class FerroliOptionsFlow(config_entries.OptionsFlow):
                 CONF_ERROR_CODE_MODEL,
                 default=get_entry_option(
                     self.config_entry, CONF_ERROR_CODE_MODEL, DEFAULT_ERROR_CODE_MODEL
-                )): vol.In(ERROR_CODE_MODELS)}))
+                )): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=list(ERROR_CODE_MODELS),
+                        mode=selector.SelectSelectorMode.DROPDOWN,
+                        translation_key=CONF_ERROR_CODE_MODEL,
+                    )
+                )}))

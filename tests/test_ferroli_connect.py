@@ -59,7 +59,9 @@ def test_winter_summer_mode_sensor_maps_enum_states():
         "SensorEntity": object,
         "EntityCategory": types.SimpleNamespace(DIAGNOSTIC="diagnostic"),
         "UnitOfTemperature": types.SimpleNamespace(CELSIUS="°C"),
-        "SensorDeviceClass": types.SimpleNamespace(TEMPERATURE="temperature", ENUM="enum"),
+        "SensorDeviceClass": types.SimpleNamespace(
+            TEMPERATURE="temperature", PRESSURE="pressure", ENUM="enum"
+        ),
         "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
         "UnitOfPressure": types.SimpleNamespace(BAR="bar"),
         "PERCENTAGE": "%",
@@ -90,6 +92,10 @@ def test_winter_summer_mode_sensor_maps_enum_states():
         hass, entry, "winter_summer_mode", "winter_summer_mode",
         "winter_summer_mode",
     )
+    pressure_entity = namespace["FerroliWaterSensor"](
+        hass, entry, "water_pressure", "water_pressure", "water_pressure",
+    )
+    assert pressure_entity._attr_entity_registry_enabled_default is False
     entity.async_write_ha_state = lambda: None
     assert entity._attr_device_class == "enum"
     assert entity._attr_options == ["summer", "winter", "off"]
@@ -552,6 +558,24 @@ def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     assert "CONFIRM_BOILER_SETPOINTS:" in flow
     assert "default=get_entry_option(self.config_entry, CONFIRM_CONTROL)" in flow
     assert "default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)" in flow
+
+
+def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
+    flow = (ROOT / "config_flow.py").read_text()
+    const = (ROOT / "const.py").read_text()
+    assert "default=ERROR_CODE_MODEL_NONE" in flow
+    assert flow.count("SelectSelectorMode.DROPDOWN") == 2
+    assert "translation_key=CONF_ERROR_CODE_MODEL" in flow
+    assert const.index('ERROR_CODE_MODEL_NONE: "None/Third party"') < const.index(
+        'DEFAULT_ERROR_CODE_MODEL: "BLUEHELIX HITECH RRT C"'
+    )
+    for locale in ("en", "es", "it", "pl", "ro", "el"):
+        translation = json.loads(
+            (ROOT / "translations" / f"{locale}.json").read_text()
+        )
+        options = translation["selector"]["error_code_model"]["options"]
+        assert options["none"]
+        assert options["bluehelix_hitech_rrt_c"]
 
 
 def test_initial_control_values_are_fallbacks_but_options_take_precedence():

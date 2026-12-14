@@ -49,6 +49,14 @@
       }
     }
   },
+  "selector": {
+    "error_code_model": {
+      "options": {
+        "none": "None/Third party",
+        "bluehelix_hitech_rrt_c": "BLUEHELIX HITECH RRT C"
+      }
+    }
+  },
   "device": {
     "gateway": {
       "name": "Gateway"

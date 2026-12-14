@@ -6,8 +6,8 @@ CONF_ERROR_CODE_MODEL = "error_code_model"
 ERROR_CODE_MODEL_NONE = "none"
 DEFAULT_ERROR_CODE_MODEL = "bluehelix_hitech_rrt_c"
 ERROR_CODE_MODELS = {
+    ERROR_CODE_MODEL_NONE: "None/Third party",
     DEFAULT_ERROR_CODE_MODEL: "BLUEHELIX HITECH RRT C",
-    ERROR_CODE_MODEL_NONE: "None",
 }
 CONFIRM_CONTROL = "confirm_control"
 CONFIRM_BOILER_SETPOINTS = "confirm_boiler_setpoints"

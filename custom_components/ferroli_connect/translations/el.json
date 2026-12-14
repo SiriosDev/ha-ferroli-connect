@@ -49,6 +49,14 @@
       }
     }
   },
+  "selector": {
+    "error_code_model": {
+      "options": {
+        "none": "Κανένα / συσκευή τρίτου κατασκευαστή",
+        "bluehelix_hitech_rrt_c": "Μοντέλο BLUEHELIX HITECH RRT C"
+      }
+    }
+  },
   "device": {
     "gateway": {
       "name": "Πύλη"

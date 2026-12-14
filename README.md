@@ -42,6 +42,7 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Secondary online | Binary sensor | Boolean status for each thermostat secondary device. |
 | Winter/Summer mode | Sensor | Read-only enum from REST boiler points: Summer, Winter, or Off. |
 | Heating modulation | Sensor | Read-only boiler heating modulation percentage from MQTT telemetry (`0–100%`). |
+| Water pressure | Sensor | Read-only boiler pressure in bar; disabled by default and optionally enabled by the user. |
 | Heating water temperature | Sensor | Read-only current heating-water temperature from MQTT telemetry. |
 | Heating water target | Sensor / Number (opt-in) | Target telemetry; a gated Number control writes integer °C and requires matching MQTT telemetry readback. |
 | Domestic hot water temperature | Sensor | Read-only current DHW temperature from MQTT telemetry. |

@@ -273,6 +273,7 @@ class FerroliWaterSensor(SensorEntity):
             self._attr_native_unit_of_measurement = UnitOfPressure.BAR
             self._attr_device_class = SensorDeviceClass.PRESSURE
             self._attr_state_class = SensorStateClass.MEASUREMENT
+            self._attr_entity_registry_enabled_default = False
         elif state_key == "winter_summer_mode":
             self._attr_native_unit_of_measurement = None
             self._attr_device_class = SensorDeviceClass.ENUM
