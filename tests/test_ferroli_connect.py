@@ -1127,7 +1127,8 @@ def test_selected_metadata_sensors_are_disabled_by_default():
     disabled = {
         "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
         "gateway_mcu_software", "gateway_wifi_hardware", "gateway_wifi_software",
-        "gateway_extra_info", "boiler_owner_slug", "boiler_slug",
+        "gateway_extra_info", "gateway_slug", "gateway_owner_slug",
+        "boiler_owner_slug", "boiler_slug", "boiler_wifi_box_slug",
         "child_device_sdid", "child_device_slug",
     }
     for field, translation_key, source_key in sensor_descriptions:
@@ -1225,8 +1226,9 @@ def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
         "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset({
             "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
             "gateway_mcu_software", "gateway_wifi_hardware",
-            "gateway_wifi_software", "gateway_extra_info", "boiler_owner_slug",
-            "boiler_slug",
+            "gateway_wifi_software", "gateway_extra_info", "gateway_slug",
+            "gateway_owner_slug", "boiler_owner_slug", "boiler_slug",
+            "boiler_wifi_box_slug", "child_device_sdid", "child_device_slug",
         }),
         "callback": lambda function: function,
         "boiler_device_info": lambda hass, device: {},
@@ -1279,8 +1281,9 @@ def test_gateway_version_fields_are_exposed_as_individual_sensors():
         "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset({
             "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
             "gateway_mcu_software", "gateway_wifi_hardware",
-            "gateway_wifi_software", "gateway_extra_info", "boiler_owner_slug",
-            "boiler_slug",
+            "gateway_wifi_software", "gateway_extra_info", "gateway_slug",
+            "gateway_owner_slug", "boiler_owner_slug", "boiler_slug",
+            "boiler_wifi_box_slug", "child_device_sdid", "child_device_slug",
         }),
         "callback": lambda function: function,
         "gateway_device_info": lambda device: {},

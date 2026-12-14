@@ -100,8 +100,13 @@ DISABLED_BY_DEFAULT_METADATA_SENSORS = frozenset({
     "gateway_wifi_hardware",
     "gateway_wifi_software",
     "gateway_extra_info",
+    "gateway_slug",
+    "gateway_owner_slug",
     "boiler_owner_slug",
     "boiler_slug",
+    "boiler_wifi_box_slug",
+    "child_device_sdid",
+    "child_device_slug",
 })
 
 
@@ -396,8 +401,7 @@ class FerroliMetadataSensor(SensorEntity):
         self._attr_translation_key = translation_key
         self._attr_native_value = None
         self._attr_available = False
-        if (translation_key in DISABLED_BY_DEFAULT_METADATA_SENSORS
-                or source_key == "child" and field in ("sdid", "slug")):
+        if translation_key in DISABLED_BY_DEFAULT_METADATA_SENSORS:
             self._attr_entity_registry_enabled_default = False
         if source_key == "gateway" and field == "wifiSignal":
             self._attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
