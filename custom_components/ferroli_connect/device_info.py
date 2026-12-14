@@ -7,11 +7,14 @@ from .const import DOMAIN
 def gateway_device_info(device):
     info = {
         "identifiers": {(DOMAIN, f"{device.get('slug')}_gateway")},
-        "translation_key": "gateway",
         "manufacturer": "Ferroli",
     }
-    if isinstance(device.get("name"), str) and device["name"]:
-        info["name"] = device["name"]
+    name = device.get("name")
+    if isinstance(name, str) and name.strip():
+        info["name"] = name.strip()
+        info["translation_key"] = None
+    else:
+        info["translation_key"] = "gateway"
     return info
 
 
