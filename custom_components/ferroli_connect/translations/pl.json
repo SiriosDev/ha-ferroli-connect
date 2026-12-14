@@ -151,9 +151,6 @@
           }
         }
       },
-      "raw_tlv_fields": {
-        "name": "Pola TLV (surowe)"
-      },
       "gateway_slug": {
         "name": "Identyfikator"
       },

@@ -23,8 +23,6 @@ FLAME_STATUS_FLAG = 0x201A
 DHW_STATE_FLAG = 0x2014
 DHW_STATE_VALUES = {0x00: False, 0x0A: False, 0x0C: True}
 WATER_PRESSURE_FLAG = 0x2019
-ACS_MIN_FLAG = 0x200A
-ACS_MAX_FLAG = 0x2009
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
 THERMOSTAT_MANUAL_TEMP_FLAG = 0x1010
 THERMOSTAT_OVERRIDE_TEMP_FLAG = 0x1017
@@ -479,19 +477,6 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
         raw = fields[DHW_STATE_FLAG]
         if len(raw) == 1 and raw[0] in DHW_STATE_VALUES:
             state["dhw_active"] = DHW_STATE_VALUES[raw[0]]
-    for flag, key in ((0x2008, "min_temperature"), (0x2007, "max_temperature")):
-        raw = fields.get(flag)
-        if raw is not None and len(raw) == 1 and raw[0] > 0:
-            state[key] = raw[0]
-    for flag, key in ((ACS_MIN_FLAG, "dhw_min_temperature"),
-                      (ACS_MAX_FLAG, "dhw_max_temperature")):
-        raw = fields.get(flag)
-        if raw is not None and len(raw) == 1 and raw[0] > 0:
-            state[key] = raw[0]
     if not state:
         raise ValueError("response has no recognized boiler telemetry")
-    state["raw_tlv_fields"] = {
-        f"0x{flag:04X}": f"0x{raw.hex().upper()}"
-        for flag, raw in fields.items()
-    }
     return state

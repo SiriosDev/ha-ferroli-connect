@@ -151,9 +151,6 @@
           }
         }
       },
-      "raw_tlv_fields": {
-        "name": "TLV fields (raw)"
-      },
       "gateway_slug": {
         "name": "ID"
       },

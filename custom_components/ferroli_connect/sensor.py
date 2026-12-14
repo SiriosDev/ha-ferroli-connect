@@ -57,7 +57,6 @@ RAW_DIAGNOSTIC_SENSORS = (
     ("device_error_raw", "device_error_raw", "device_error_raw"),
     ("error_info_raw", "error_info_raw", "error_info_raw"),
     ("combined_error_code", "combined_error_code", "combined_error_code"),
-    ("raw_tlv_fields", "raw_tlv_fields", "raw_tlv_fields"),
 )
 
 WINTER_SUMMER_MODE_STATES = {
@@ -104,6 +103,8 @@ DISABLED_BY_DEFAULT_METADATA_SENSORS = frozenset({
     "boiler_owner_slug",
     "boiler_slug",
     "boiler_wifi_box_slug",
+    "boiler_installation_date",
+    "boiler_create_time",
     "child_device_sdid",
     "child_device_slug",
 })
@@ -371,12 +372,6 @@ class FerroliRawDiagnosticSensor(SensorEntity):
                                          self.error_codes)
                 if value is not None else None
             )
-        elif self.state_key == "raw_tlv_fields":
-            value = state.get(self.state_key)
-            fields = value if isinstance(value, dict) and value else None
-            self._attr_available = fields is not None
-            self._attr_native_value = len(fields) if fields is not None else None
-            self._attr_extra_state_attributes = fields
         else:
             value = state.get(self.state_key)
             self._attr_available = isinstance(value, str)

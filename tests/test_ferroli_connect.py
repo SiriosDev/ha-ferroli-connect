@@ -610,9 +610,10 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
             "gateway_is_active", "child_device_online"}
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
-                    "raw_tlv_fields", "gateway_wifi_signal",
-                    "gateway_mcu_software", "gateway_wifi_software"):
+                    "gateway_wifi_signal", "gateway_mcu_software",
+                    "gateway_wifi_software"):
             assert translation["entity"]["sensor"][key]["name"]
+        assert "raw_tlv_fields" not in translation["entity"]["sensor"]
     for translation in translations[:2]:
         assert translation["entity"]["sensor"]["heating_water_temperature"]["name"] == \
             "Water Temperature"
@@ -647,9 +648,10 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
     assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
         "Temperatura Target Acqua"
     for key in ("device_error_raw", "error_info_raw", "combined_error_code",
-                "raw_tlv_fields", "gateway_wifi_signal",
-                "gateway_mcu_software", "gateway_wifi_software"):
+                "gateway_wifi_signal", "gateway_mcu_software",
+                "gateway_wifi_software"):
         assert italian["entity"]["sensor"][key]["name"]
+    assert "raw_tlv_fields" not in italian["entity"]["sensor"]
 
 
 def test_error_code_name_and_new_locale_strings_are_translated():
@@ -1129,6 +1131,7 @@ def test_selected_metadata_sensors_are_disabled_by_default():
         "gateway_mcu_software", "gateway_wifi_hardware", "gateway_wifi_software",
         "gateway_extra_info", "gateway_slug", "gateway_owner_slug",
         "boiler_owner_slug", "boiler_slug", "boiler_wifi_box_slug",
+        "boiler_installation_date", "boiler_create_time",
         "child_device_sdid", "child_device_slug",
     }
     for field, translation_key, source_key in sensor_descriptions:

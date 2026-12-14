@@ -151,9 +151,6 @@
           }
         }
       },
-      "raw_tlv_fields": {
-        "name": "Câmpuri TLV (brute)"
-      },
       "gateway_slug": {
         "name": "Identificator"
       },
