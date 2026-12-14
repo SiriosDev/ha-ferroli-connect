@@ -13,6 +13,13 @@ CONFIRM_CONTROL = "confirm_control"
 CONFIRM_BOILER_SETPOINTS = "confirm_boiler_setpoints"
 PLATFORMS = ["climate", "binary_sensor", "sensor"]
 NUMBER_PLATFORM = "number"
+GATEWAY_BOOLEAN_METADATA = (
+    ("online", "gateway_online"),
+    ("is_active", "gateway_is_active"),
+)
+CHILD_BOOLEAN_METADATA = (
+    ("online", "child_device_online"),
+)
 
 
 def get_entry_option(entry, key, default=False):

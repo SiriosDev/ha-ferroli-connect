@@ -90,6 +90,15 @@
       },
       "burner_active": {
         "name": "Palnik"
+      },
+      "gateway_online": {
+        "name": "Połączona"
+      },
+      "gateway_is_active": {
+        "name": "Aktywna"
+      },
+      "child_device_online": {
+        "name": "Połączone"
       }
     },
     "sensor": {
@@ -148,9 +157,6 @@
       "gateway_slug": {
         "name": "Identyfikator"
       },
-      "gateway_name": {
-        "name": "Nazwa"
-      },
       "gateway_device_code": {
         "name": "Kod urządzenia"
       },
@@ -163,17 +169,23 @@
       "gateway_owner_slug": {
         "name": "Identyfikator właściciela"
       },
-      "gateway_online": {
-        "name": "Połączona"
-      },
-      "gateway_is_active": {
-        "name": "Aktywna"
-      },
       "gateway_wifi_signal": {
         "name": "Sygnał Wi-Fi"
       },
-      "gateway_version": {
-        "name": "Wersja oprogramowania"
+      "gateway_mcu_hardware": {
+        "name": "Sprzęt MCU"
+      },
+      "gateway_mcu_protocol": {
+        "name": "Protokół MCU"
+      },
+      "gateway_mcu_software": {
+        "name": "Oprogramowanie MCU"
+      },
+      "gateway_wifi_hardware": {
+        "name": "Sprzęt Wi-Fi"
+      },
+      "gateway_wifi_software": {
+        "name": "Oprogramowanie Wi-Fi"
       },
       "gateway_extra_info": {
         "name": "Pola dodatkowych informacji"
@@ -189,9 +201,6 @@
       },
       "child_device_name": {
         "name": "Nazwa"
-      },
-      "child_device_online": {
-        "name": "Dostępne"
       },
       "child_device_version": {
         "name": "Wersja oprogramowania"

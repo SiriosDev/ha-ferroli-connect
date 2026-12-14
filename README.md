@@ -38,6 +38,8 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Heating active | Binary sensor | Read-only heating-active status from MQTT telemetry. |
 | Domestic hot water active | Binary sensor | ACS state from boiler point `2014`: `00` and `0A` inactive, `0C` active; other values retain the last recognized state. |
 | Boiler error | Binary sensor / diagnostic sensor | Error presence comes from raw `deviceError` (`200E`) being nonzero. The diagnostic sensor shows `0` when there is no error; otherwise, the displayed `A`/`F` prefix is selected from bit 1 of raw `ErrorInfo` (`200D`). |
+| Gateway online / active | Binary sensor | Boolean gateway metadata exposed as binary sensors. |
+| Secondary online | Binary sensor | Boolean status for each thermostat secondary device. |
 | Winter/Summer mode | Sensor | Read-only enum from REST boiler points: Summer, Winter, or Off. |
 | Heating modulation | Sensor | Read-only boiler heating modulation percentage from MQTT telemetry (`0–100%`). |
 | Heating water temperature | Sensor | Read-only current heating-water temperature from MQTT telemetry. |
@@ -48,7 +50,7 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Room target | Sensor | Read-only effective room target; may be empty if no target applies. |
 | Room base target | Sensor | Read-only thermostat base target point. |
 | Room saved override target | Sensor | Read-only saved override target; it is not necessarily the active target. |
-| Device metadata | Diagnostic sensors | Separate sensors expose gateway identity/status, Wi-Fi signal in dBm refreshed from the device API with measurement statistics, child-device details, and available boiler information (including model and serial). |
+| Device metadata | Diagnostic sensors | Gateway name comes from its device name. Sensors expose gateway identity, Wi-Fi signal in dBm, separate MCU/Wi-Fi hardware and software versions, child-device details, and boiler information (including model and serial). Boolean statuses are binary sensors. |
 
 Each thermostat's values are polled independently over HTTPS. Boiler telemetry is received over MQTT using TLS. The integration does not expose battery entities in the current implementation.
 

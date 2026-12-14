@@ -90,6 +90,15 @@
       },
       "burner_active": {
         "name": "Arzător"
+      },
+      "gateway_online": {
+        "name": "Conectat"
+      },
+      "gateway_is_active": {
+        "name": "Activ"
+      },
+      "child_device_online": {
+        "name": "Conectat"
       }
     },
     "sensor": {
@@ -148,9 +157,6 @@
       "gateway_slug": {
         "name": "Identificator"
       },
-      "gateway_name": {
-        "name": "Nume"
-      },
       "gateway_device_code": {
         "name": "Cod dispozitiv"
       },
@@ -163,17 +169,23 @@
       "gateway_owner_slug": {
         "name": "Identificator proprietar"
       },
-      "gateway_online": {
-        "name": "Conectat"
-      },
-      "gateway_is_active": {
-        "name": "Activ"
-      },
       "gateway_wifi_signal": {
         "name": "Semnal Wi-Fi"
       },
-      "gateway_version": {
-        "name": "Versiune firmware"
+      "gateway_mcu_hardware": {
+        "name": "Hardware MCU"
+      },
+      "gateway_mcu_protocol": {
+        "name": "Protocol MCU"
+      },
+      "gateway_mcu_software": {
+        "name": "Software MCU"
+      },
+      "gateway_wifi_hardware": {
+        "name": "Hardware Wi-Fi"
+      },
+      "gateway_wifi_software": {
+        "name": "Software Wi-Fi"
       },
       "gateway_extra_info": {
         "name": "Câmpuri de informații suplimentare"
@@ -189,9 +201,6 @@
       },
       "child_device_name": {
         "name": "Nume"
-      },
-      "child_device_online": {
-        "name": "Conectat"
       },
       "child_device_version": {
         "name": "Versiune firmware"

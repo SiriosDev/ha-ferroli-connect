@@ -68,23 +68,25 @@ WINTER_SUMMER_MODE_STATES = {
 
 GATEWAY_METADATA_SENSORS = (
     ("slug", "gateway_slug"),
-    ("name", "gateway_name"),
     ("device_code", "gateway_device_code"),
     ("mac_address", "gateway_mac_address"),
     ("product_code", "gateway_product_code"),
     ("owner_slug", "gateway_owner_slug"),
-    ("online", "gateway_online"),
-    ("is_active", "gateway_is_active"),
     ("wifiSignal", "gateway_wifi_signal"),
-    ("version", "gateway_version"),
     ("extra_info", "gateway_extra_info"),
+)
+GATEWAY_VERSION_SENSORS = (
+    ("mcu_hardware", "gateway_mcu_hardware"),
+    ("mcu_protocol", "gateway_mcu_protocol"),
+    ("mcu_software", "gateway_mcu_software"),
+    ("wifi_hardware", "gateway_wifi_hardware"),
+    ("wifi_software", "gateway_wifi_software"),
 )
 CHILD_METADATA_SENSORS = (
     ("code", "child_device_code"),
     ("sdid", "child_device_sdid"),
     ("slug", "child_device_slug"),
     ("name", "child_device_name"),
-    ("online", "child_device_online"),
     ("version", "child_device_version"),
 )
 BOILER_INFO_SENSORS = (
@@ -220,6 +222,16 @@ async def async_setup_entry(hass, entry, async_add_entities):
         for field, translation_key in GATEWAY_METADATA_SENSORS
         if field == "wifiSignal" or _metadata_sensor_value(device, field) is not None
     )
+    gateway_version = device.get("version")
+    if isinstance(gateway_version, dict):
+        entities.extend(
+            FerroliMetadataSensor(
+                hass, entry, "gateway_version", field, translation_key,
+                gateway_version,
+            )
+            for field, translation_key in GATEWAY_VERSION_SENSORS
+            if _metadata_sensor_value(gateway_version, field) is not None
+        )
     raw_children = device.get("child_devices")
     if isinstance(raw_children, list):
         for index, child in enumerate(raw_children):
@@ -398,7 +410,7 @@ class FerroliMetadataSensor(SensorEntity):
             f"{entry.data['device'].get('slug')}_metadata_{source_key}_{field}"
         )
         device = entry.data["device"]
-        if source_key == "gateway":
+        if source_key in ("gateway", "gateway_version"):
             self._attr_device_info = gateway_device_info(device)
         elif source_key == "boiler_info":
             self._attr_device_info = boiler_device_info(hass, device)
@@ -417,11 +429,10 @@ class FerroliMetadataSensor(SensorEntity):
                 "gateway_wifi_signal" in state):
             source = {"wifiSignal": state["gateway_wifi_signal"]}
         else:
-            source = (
-                state.get("boiler_info")
-                if self.source_key == "boiler_info"
-                else self.source
-            )
+            if self.source_key == "boiler_info":
+                source = state.get("boiler_info")
+            else:
+                source = self.source
         value = (
             _metadata_sensor_value(source, self.field)
             if isinstance(source, dict) else None

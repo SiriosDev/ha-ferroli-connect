@@ -5,11 +5,14 @@ from .const import DOMAIN
 
 
 def gateway_device_info(device):
-    return {
+    info = {
         "identifiers": {(DOMAIN, f"{device.get('slug')}_gateway")},
         "translation_key": "gateway",
         "manufacturer": "Ferroli",
     }
+    if isinstance(device.get("name"), str) and device["name"]:
+        info["name"] = device["name"]
+    return info
 
 
 def _parent_device_id(hass, device_info):

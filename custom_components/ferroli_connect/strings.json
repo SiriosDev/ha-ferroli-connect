@@ -90,6 +90,15 @@
       },
       "burner_active": {
         "name": "Burner"
+      },
+      "gateway_online": {
+        "name": "Online"
+      },
+      "gateway_is_active": {
+        "name": "Active"
+      },
+      "child_device_online": {
+        "name": "Online"
       }
     },
     "sensor": {
@@ -148,9 +157,6 @@
       "gateway_slug": {
         "name": "ID"
       },
-      "gateway_name": {
-        "name": "Name"
-      },
       "gateway_device_code": {
         "name": "Device code"
       },
@@ -163,17 +169,23 @@
       "gateway_owner_slug": {
         "name": "Owner ID"
       },
-      "gateway_online": {
-        "name": "Online"
-      },
-      "gateway_is_active": {
-        "name": "Active"
-      },
       "gateway_wifi_signal": {
         "name": "Wi-Fi signal"
       },
-      "gateway_version": {
-        "name": "Firmware version"
+      "gateway_mcu_hardware": {
+        "name": "MCU hardware"
+      },
+      "gateway_mcu_protocol": {
+        "name": "MCU protocol"
+      },
+      "gateway_mcu_software": {
+        "name": "MCU software"
+      },
+      "gateway_wifi_hardware": {
+        "name": "Wi-Fi hardware"
+      },
+      "gateway_wifi_software": {
+        "name": "Wi-Fi software"
       },
       "gateway_extra_info": {
         "name": "Extra-info fields"
@@ -189,9 +201,6 @@
       },
       "child_device_name": {
         "name": "Name"
-      },
-      "child_device_online": {
-        "name": "Online"
       },
       "child_device_version": {
         "name": "Firmware version"

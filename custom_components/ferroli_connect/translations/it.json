@@ -90,6 +90,15 @@
       },
       "burner_active": {
         "name": "Bruciatore attivo"
+      },
+      "gateway_online": {
+        "name": "Online"
+      },
+      "gateway_is_active": {
+        "name": "Attivo"
+      },
+      "child_device_online": {
+        "name": "Online"
       }
     },
     "sensor": {
@@ -148,9 +157,6 @@
       "gateway_slug": {
         "name": "Identificativo"
       },
-      "gateway_name": {
-        "name": "Nome"
-      },
       "gateway_device_code": {
         "name": "Codice dispositivo"
       },
@@ -163,17 +169,23 @@
       "gateway_owner_slug": {
         "name": "Identificativo proprietario"
       },
-      "gateway_online": {
-        "name": "Online"
-      },
-      "gateway_is_active": {
-        "name": "Attivo"
-      },
       "gateway_wifi_signal": {
         "name": "Segnale Wi-Fi"
       },
-      "gateway_version": {
-        "name": "Versione firmware"
+      "gateway_mcu_hardware": {
+        "name": "Hardware MCU"
+      },
+      "gateway_mcu_protocol": {
+        "name": "Protocollo MCU"
+      },
+      "gateway_mcu_software": {
+        "name": "Software MCU"
+      },
+      "gateway_wifi_hardware": {
+        "name": "Hardware Wi-Fi"
+      },
+      "gateway_wifi_software": {
+        "name": "Software Wi-Fi"
       },
       "gateway_extra_info": {
         "name": "Campi informazioni aggiuntive"
@@ -189,9 +201,6 @@
       },
       "child_device_name": {
         "name": "Nome"
-      },
-      "child_device_online": {
-        "name": "Online"
       },
       "child_device_version": {
         "name": "Versione firmware"

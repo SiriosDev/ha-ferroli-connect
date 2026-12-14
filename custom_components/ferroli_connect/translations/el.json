@@ -90,6 +90,15 @@
       },
       "burner_active": {
         "name": "Καυστήρας"
+      },
+      "gateway_online": {
+        "name": "Σε σύνδεση"
+      },
+      "gateway_is_active": {
+        "name": "Ενεργό"
+      },
+      "child_device_online": {
+        "name": "Σε σύνδεση"
       }
     },
     "sensor": {
@@ -148,9 +157,6 @@
       "gateway_slug": {
         "name": "Αναγνωριστικό"
       },
-      "gateway_name": {
-        "name": "Όνομα"
-      },
       "gateway_device_code": {
         "name": "Κωδικός συσκευής"
       },
@@ -163,17 +169,23 @@
       "gateway_owner_slug": {
         "name": "Αναγνωριστικό ιδιοκτήτη"
       },
-      "gateway_online": {
-        "name": "Συνδεδεμένο"
-      },
-      "gateway_is_active": {
-        "name": "Ενεργό"
-      },
       "gateway_wifi_signal": {
         "name": "Σήμα Wi-Fi"
       },
-      "gateway_version": {
-        "name": "Έκδοση υλικολογισμικού"
+      "gateway_mcu_hardware": {
+        "name": "Υλικό MCU"
+      },
+      "gateway_mcu_protocol": {
+        "name": "Πρωτόκολλο MCU"
+      },
+      "gateway_mcu_software": {
+        "name": "Λογισμικό MCU"
+      },
+      "gateway_wifi_hardware": {
+        "name": "Υλικό Wi-Fi"
+      },
+      "gateway_wifi_software": {
+        "name": "Λογισμικό Wi-Fi"
       },
       "gateway_extra_info": {
         "name": "Πεδία πρόσθετων πληροφοριών"
@@ -189,9 +201,6 @@
       },
       "child_device_name": {
         "name": "Όνομα"
-      },
-      "child_device_online": {
-        "name": "Σε σύνδεση"
       },
       "child_device_version": {
         "name": "Έκδοση υλικολογισμικού"
