@@ -611,8 +611,7 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                     "raw_tlv_fields", "gateway_wifi_signal",
-                    "gateway_mcu_software", "gateway_wifi_software",
-                    "boiler_serial_number"):
+                    "gateway_mcu_software", "gateway_wifi_software"):
             assert translation["entity"]["sensor"][key]["name"]
     for translation in translations[:2]:
         assert translation["entity"]["sensor"]["heating_water_temperature"]["name"] == \
@@ -649,8 +648,7 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         "Temperatura Target Acqua"
     for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                 "raw_tlv_fields", "gateway_wifi_signal",
-                "gateway_mcu_software", "gateway_wifi_software",
-                "boiler_serial_number"):
+                "gateway_mcu_software", "gateway_wifi_software"):
         assert italian["entity"]["sensor"][key]["name"]
 
 
@@ -939,7 +937,18 @@ def test_rest_pressure_fallback_does_not_overwrite_mqtt_pressure():
         "asyncio": types.SimpleNamespace(sleep=stop_poll),
         "decode_boiler_telemetry": lambda _payload: {"water_pressure": 1.8},
         "parse_boiler_points": lambda _payload: {"water_pressure": 0.0},
+        "dr": types.SimpleNamespace(
+            async_get=lambda _hass: types.SimpleNamespace(
+                async_get_or_create=lambda **kwargs: device_updates.append(kwargs)
+            )
+        ),
+        "boiler_device_info": lambda _hass, _device, boiler_info: {
+            "model": boiler_info["model"],
+            "serial_number": boiler_info["sn"],
+            "manufacturer": boiler_info["brand"],
+        },
     }
+    device_updates = []
     exec(
         compile(ast.Module(body=methods, type_ignores=[]),
                 str(ROOT / "runtime.py"), "exec"),
@@ -948,15 +957,19 @@ def test_rest_pressure_fallback_does_not_overwrite_mqtt_pressure():
 
     class Api:
         async def boiler_info(self, _slug):
-            return {}
+            return {"brand": "Ferroli", "model": "Bluehelix", "sn": "SN-1"}
 
         async def boiler_points(self, _slug):
             return {}
 
     runtime = types.SimpleNamespace(
-        entry=types.SimpleNamespace(data={"device": {"slug": "gateway"}}),
+        hass=object(),
+        entry=types.SimpleNamespace(
+            entry_id="entry",
+            data={"device": {"slug": "gateway"}},
+        ),
         _api=Api(),
-        _boiler_info={},
+        _boiler_info=None,
         _boiler_control_waiter=None,
         _mqtt_water_pressure_seen=False,
         _stopped=False,
@@ -969,6 +982,12 @@ def test_rest_pressure_fallback_does_not_overwrite_mqtt_pressure():
     assert runtime._mqtt_water_pressure_seen
     async_lib.run(namespace["_poll_boiler"](runtime))
     assert runtime.state["water_pressure"] == 1.8
+    assert device_updates == [{
+        "config_entry_id": "entry",
+        "model": "Bluehelix",
+        "serial_number": "SN-1",
+        "manufacturer": "Ferroli",
+    }]
 
 
 def test_documented_metadata_values_are_separate_sensor_sources():
@@ -1003,9 +1022,10 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     assert {"code", "sdid", "slug", "name", "version"} <= child_fields
     assert "online" not in child_fields
     assert {
-        "brand", "model", "sn", "installation_date", "wifi_box_code",
+        "installation_date", "wifi_box_code",
         "wifi_box_slug", "owner_slug", "slug", "create_time",
     } <= boiler_fields
+    assert not {"brand", "model", "sn"} & boiler_fields
     assert not {"city_id", "timezone"} & boiler_fields
 
     translation_keys = {
@@ -1274,6 +1294,9 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     device = {"slug": "sample", "name": "Ferroli Gateway"}
     gateway = namespace["gateway_device_info"](device)
     boiler = namespace["boiler_device_info"](hass, device)
+    boiler_with_api_info = namespace["boiler_device_info"](
+        hass, device, {"brand": "Ferroli", "model": "Bluehelix", "sn": "SN-1"}
+    )
     heating = namespace["heating_device_info"](hass, device)
     acs = namespace["domestic_hot_water_device_info"](hass, device)
     secondary = namespace["secondary_device_info"](
@@ -1290,6 +1313,12 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
         "translation_key": "boiler",
         "manufacturer": "Ferroli",
         "via_device_id": "gateway-id",
+    }
+    assert boiler_with_api_info == {
+        **boiler,
+        "manufacturer": "Ferroli",
+        "model": "Bluehelix",
+        "serial_number": "SN-1",
     }
     assert heating["identifiers"] == {("ferroli_connect", "sample")}
     assert heating["via_device_id"] == "gateway-id"

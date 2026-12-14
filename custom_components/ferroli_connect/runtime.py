@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 
 import aiomqtt
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers import device_registry as dr
 from homeassistant.util.ssl import client_context
 
 from .api import FerroliApi
@@ -22,6 +23,7 @@ from .codec import (
     thermostat_manual_temperature_flag,
 )
 from .const import DOMAIN
+from .device_info import boiler_device_info
 
 _LOGGER = logging.getLogger(__name__)
 _BOILER_POINT_WRAPPERS = frozenset(
@@ -255,6 +257,12 @@ class FerroliRuntime:
                     boiler_info = await self._api.boiler_info(slug)
                     if not isinstance(boiler_info, dict):
                         raise ValueError("Boiler info response is not an object")
+                    dr.async_get(self.hass).async_get_or_create(
+                        config_entry_id=self.entry.entry_id,
+                        **boiler_device_info(
+                            self.hass, self.entry.data["device"], boiler_info
+                        ),
+                    )
                     self._boiler_info = boiler_info
                     self.state["boiler_info"] = self._boiler_info
                     self.on_update(dict(self.state))

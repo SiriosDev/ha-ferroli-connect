@@ -205,15 +205,6 @@
       "child_device_version": {
         "name": "Έκδοση υλικολογισμικού"
       },
-      "boiler_brand": {
-        "name": "Μάρκα"
-      },
-      "boiler_model": {
-        "name": "Μοντέλο συσκευής"
-      },
-      "boiler_serial_number": {
-        "name": "Σειριακός αριθμός"
-      },
       "boiler_installation_date": {
         "name": "Ημερομηνία εγκατάστασης"
       },

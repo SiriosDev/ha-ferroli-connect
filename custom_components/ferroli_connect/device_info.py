@@ -22,13 +22,31 @@ def _parent_device_id(hass, device_info):
     return parent.id
 
 
-def boiler_device_info(hass, device):
-    return {
+def _device_info_text(value):
+    if isinstance(value, str):
+        return value.strip() or None
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return str(value)
+    return None
+
+
+def boiler_device_info(hass, device, boiler_info=None):
+    info = {
         "identifiers": {(DOMAIN, f"{device.get('slug')}_boiler")},
         "translation_key": "boiler",
-        "manufacturer": "Ferroli",
+        "manufacturer": _device_info_text(
+            boiler_info.get("brand") if isinstance(boiler_info, dict) else None
+        ) or "Ferroli",
         "via_device_id": _parent_device_id(hass, gateway_device_info(device)),
     }
+    if isinstance(boiler_info, dict):
+        model = _device_info_text(boiler_info.get("model"))
+        serial_number = _device_info_text(boiler_info.get("sn"))
+        if model is not None:
+            info["model"] = model
+        if serial_number is not None:
+            info["serial_number"] = serial_number
+    return info
 
 
 def heating_device_info(hass, device):

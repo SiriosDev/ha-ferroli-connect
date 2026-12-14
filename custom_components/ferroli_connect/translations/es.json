@@ -205,15 +205,6 @@
       "child_device_version": {
         "name": "Versión del firmware"
       },
-      "boiler_brand": {
-        "name": "Marca"
-      },
-      "boiler_model": {
-        "name": "Modelo"
-      },
-      "boiler_serial_number": {
-        "name": "Número de serie"
-      },
       "boiler_installation_date": {
         "name": "Fecha de instalación"
       },

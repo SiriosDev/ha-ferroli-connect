@@ -50,7 +50,7 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Room target | Sensor | Read-only effective room target; may be empty if no target applies. |
 | Room base target | Sensor | Read-only thermostat base target point. |
 | Room saved override target | Sensor | Read-only saved override target; it is not necessarily the active target. |
-| Device metadata | Diagnostic sensors | Gateway name comes from its device name. Sensors expose gateway identity, Wi-Fi signal in dBm, separate MCU/Wi-Fi hardware and software versions, child-device details, and boiler information (including model and serial). Boolean statuses are binary sensors. |
+| Device metadata | Device details / diagnostic sensors | Boiler manufacturer, model, and serial number appear as device details. Diagnostic sensors expose the remaining installation, Wi-Fi module, owner, and identifier metadata. Gateway sensors include Wi-Fi signal in dBm, separate MCU/Wi-Fi hardware and software versions, and child-device details. Boolean statuses are binary sensors. |
 
 Each thermostat's values are polled independently over HTTPS. Boiler telemetry is received over MQTT using TLS. The integration does not expose battery entities in the current implementation.
 

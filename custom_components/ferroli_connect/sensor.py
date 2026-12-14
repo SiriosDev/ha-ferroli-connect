@@ -90,9 +90,6 @@ CHILD_METADATA_SENSORS = (
     ("version", "child_device_version"),
 )
 BOILER_INFO_SENSORS = (
-    ("brand", "boiler_brand"),
-    ("model", "boiler_model"),
-    ("sn", "boiler_serial_number"),
     ("installation_date", "boiler_installation_date"),
     ("wifi_box_code", "boiler_wifi_box_code"),
     ("wifi_box_slug", "boiler_wifi_box_slug"),
