@@ -190,20 +190,11 @@
       "gateway_extra_info": {
         "name": "Campi informazioni aggiuntive"
       },
-      "child_device_code": {
-        "name": "Codice"
-      },
       "child_device_sdid": {
         "name": "ID dispositivo"
       },
       "child_device_slug": {
         "name": "Identificativo"
-      },
-      "child_device_name": {
-        "name": "Nome"
-      },
-      "child_device_version": {
-        "name": "Versione firmware"
       },
       "boiler_installation_date": {
         "name": "Data di installazione"

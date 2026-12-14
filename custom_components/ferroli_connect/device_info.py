@@ -78,6 +78,12 @@ def secondary_device_info(hass, device, child):
     }
     if isinstance(child.get("name"), str) and child["name"]:
         info["name"] = child["name"]
+    serial_number = _device_info_text(child.get("code"))
+    if serial_number is not None:
+        info["serial_number"] = serial_number
+    sw_version = _device_info_text(child.get("version"))
+    if sw_version is not None:
+        info["sw_version"] = sw_version
     return info
 
 

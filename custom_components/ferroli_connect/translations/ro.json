@@ -190,20 +190,11 @@
       "gateway_extra_info": {
         "name": "Câmpuri de informații suplimentare"
       },
-      "child_device_code": {
-        "name": "Cod"
-      },
       "child_device_sdid": {
         "name": "ID dispozitiv"
       },
       "child_device_slug": {
         "name": "Identificator"
-      },
-      "child_device_name": {
-        "name": "Nume"
-      },
-      "child_device_version": {
-        "name": "Versiune firmware"
       },
       "boiler_installation_date": {
         "name": "Data instalării"

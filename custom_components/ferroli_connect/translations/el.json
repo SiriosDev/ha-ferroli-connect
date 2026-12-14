@@ -190,20 +190,11 @@
       "gateway_extra_info": {
         "name": "Πεδία πρόσθετων πληροφοριών"
       },
-      "child_device_code": {
-        "name": "Κωδικός"
-      },
       "child_device_sdid": {
         "name": "ID συσκευής"
       },
       "child_device_slug": {
         "name": "Αναγνωριστικό"
-      },
-      "child_device_name": {
-        "name": "Όνομα"
-      },
-      "child_device_version": {
-        "name": "Έκδοση υλικολογισμικού"
       },
       "boiler_installation_date": {
         "name": "Ημερομηνία εγκατάστασης"

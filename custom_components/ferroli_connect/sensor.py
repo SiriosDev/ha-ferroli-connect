@@ -83,11 +83,8 @@ GATEWAY_VERSION_SENSORS = (
     ("wifi_software", "gateway_wifi_software"),
 )
 CHILD_METADATA_SENSORS = (
-    ("code", "child_device_code"),
     ("sdid", "child_device_sdid"),
     ("slug", "child_device_slug"),
-    ("name", "child_device_name"),
-    ("version", "child_device_version"),
 )
 BOILER_INFO_SENSORS = (
     ("installation_date", "boiler_installation_date"),
@@ -399,6 +396,8 @@ class FerroliMetadataSensor(SensorEntity):
         self._attr_translation_key = translation_key
         self._attr_native_value = None
         self._attr_available = False
+        if source_key == "child" and field in ("sdid", "slug"):
+            self._attr_entity_registry_enabled_default = False
         if source_key == "gateway" and field == "wifiSignal":
             self._attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
             self._attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT

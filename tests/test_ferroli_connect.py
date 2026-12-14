@@ -1019,7 +1019,7 @@ def test_documented_metadata_values_are_separate_sensor_sources():
         "mcu_hardware", "mcu_protocol", "mcu_software",
         "wifi_hardware", "wifi_software",
     }
-    assert {"code", "sdid", "slug", "name", "version"} <= child_fields
+    assert child_fields == {"sdid", "slug"}
     assert "online" not in child_fields
     assert {
         "installation_date", "wifi_box_code",
@@ -1067,6 +1067,45 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     assert "private value" not in get_value(
         {"extra_info": {"site_id": "private value"}}, "extra_info")
     assert get_value({"sn": "boiler-serial"}, "sn") == "boiler-serial"
+
+
+def test_child_identifiers_are_disabled_by_default():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    declarations = [
+        node for node in sensor_tree.body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name)
+                and target.id == "CHILD_METADATA_SENSORS"
+                for target in node.targets)
+    ]
+    sensor_class = next(node for node in sensor_tree.body
+                        if isinstance(node, ast.ClassDef)
+                        and node.name == "FerroliMetadataSensor")
+    namespace = {
+        "SensorEntity": object,
+        "EntityCategory": types.SimpleNamespace(DIAGNOSTIC="diagnostic"),
+        "SensorDeviceClass": types.SimpleNamespace(SIGNAL_STRENGTH="signal_strength"),
+        "SIGNAL_STRENGTH_DECIBELS_MILLIWATT": "dBm",
+        "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
+        "DOMAIN": "ferroli_connect",
+        "callback": lambda function: function,
+        "gateway_device_info": lambda device: {},
+        "boiler_device_info": lambda hass, device: {},
+        "secondary_device_info": lambda hass, device, child: {},
+    }
+    exec(compile(ast.Module(body=declarations + [sensor_class],
+                            type_ignores=[]), str(ROOT / "sensor.py"), "exec"),
+         namespace)
+    hass = types.SimpleNamespace(data={"ferroli_connect": {"entry": object()}})
+    entry = types.SimpleNamespace(
+        entry_id="entry", data={"device": {"slug": "gateway"}}
+    )
+    for field, translation_key in namespace["CHILD_METADATA_SENSORS"]:
+        entity = namespace["FerroliMetadataSensor"](
+            hass, entry, "child", field, translation_key,
+            {"sdid": "id", "slug": "slug"},
+        )
+        assert entity._attr_entity_registry_enabled_default is False
 
 
 def test_gateway_info_uses_the_documented_device_endpoint():
@@ -1300,7 +1339,12 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     heating = namespace["heating_device_info"](hass, device)
     acs = namespace["domestic_hot_water_device_info"](hass, device)
     secondary = namespace["secondary_device_info"](
-        hass, device, {"sdid": "thermostat-1", "name": "Living room"}
+        hass, device, {
+            "sdid": "thermostat-1",
+            "name": "Living room",
+            "code": "CHILD-1",
+            "version": "1.2.3",
+        }
     )
     assert gateway == {
         "identifiers": {gateway_identifier},
@@ -1331,6 +1375,8 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     }
     assert secondary["via_device_id"] == "heating-id"
     assert secondary["name"] == "Living room"
+    assert secondary["serial_number"] == "CHILD-1"
+    assert secondary["sw_version"] == "1.2.3"
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
