@@ -217,12 +217,6 @@
       "boiler_slug": {
         "name": "Identyfikator kotła"
       },
-      "boiler_city_id": {
-        "name": "ID miasta kotła"
-      },
-      "boiler_timezone": {
-        "name": "Strefa czasowa kotła"
-      },
       "boiler_create_time": {
         "name": "Czas rejestracji kotła"
       }

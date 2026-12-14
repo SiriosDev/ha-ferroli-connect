@@ -954,8 +954,9 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     assert {"code", "sdid", "slug", "name", "online", "version"} <= child_fields
     assert {
         "brand", "model", "sn", "installation_date", "wifi_box_code",
-        "wifi_box_slug", "owner_slug", "slug", "city_id", "timezone", "create_time",
+        "wifi_box_slug", "owner_slug", "slug", "create_time",
     } <= boiler_fields
+    assert not {"city_id", "timezone"} & boiler_fields
 
     translation_keys = {
         translation_key
@@ -974,6 +975,13 @@ def test_documented_metadata_values_are_separate_sensor_sources():
 
     get_value = namespace["_metadata_sensor_value"]
     assert get_value({"name": "Gateway"}, "name") == "Gateway"
+    assert get_value(
+        {"mac_address": "aabbccddeeff"}, "mac_address"
+    ) == "AA:BB:CC:DD:EE:FF"
+    assert get_value(
+        {"mac_address": "aa:bb:cc:dd:ee:ff"}, "mac_address"
+    ) == "AA:BB:CC:DD:EE:FF"
+    assert get_value({"mac_address": "not-a-mac"}, "mac_address") is None
     assert get_value({"wifiSignal": -62}, "wifiSignal") == -62
     assert get_value({"wifiSignal": "-62"}, "wifiSignal") == -62.0
     assert get_value({"wifiSignal": "unknown"}, "wifiSignal") is None

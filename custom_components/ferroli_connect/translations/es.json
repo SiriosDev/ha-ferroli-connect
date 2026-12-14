@@ -217,12 +217,6 @@
       "boiler_slug": {
         "name": "Identificador de la caldera"
       },
-      "boiler_city_id": {
-        "name": "ID de ciudad de la caldera"
-      },
-      "boiler_timezone": {
-        "name": "Zona horaria de la caldera"
-      },
       "boiler_create_time": {
         "name": "Fecha de registro de la caldera"
       }

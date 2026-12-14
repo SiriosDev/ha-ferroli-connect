@@ -217,12 +217,6 @@
       "boiler_slug": {
         "name": "Identificativo caldaia"
       },
-      "boiler_city_id": {
-        "name": "ID città caldaia"
-      },
-      "boiler_timezone": {
-        "name": "Fuso orario caldaia"
-      },
       "boiler_create_time": {
         "name": "Data registrazione caldaia"
       }

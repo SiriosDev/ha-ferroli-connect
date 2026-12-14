@@ -92,14 +92,23 @@ BOILER_INFO_SENSORS = (
     ("wifi_box_slug", "boiler_wifi_box_slug"),
     ("owner_slug", "boiler_owner_slug"),
     ("slug", "boiler_slug"),
-    ("city_id", "boiler_city_id"),
-    ("timezone", "boiler_timezone"),
     ("create_time", "boiler_create_time"),
 )
 
 
 def _metadata_sensor_value(source, field):
     value = source.get(field)
+    if field == "mac_address":
+        if not isinstance(value, str):
+            return None
+        compact = value.strip().replace(":", "").replace("-", "")
+        if len(compact) != 12 or any(
+            char not in "0123456789abcdefABCDEF" for char in compact
+        ):
+            return None
+        return ":".join(
+            compact[index:index + 2].upper() for index in range(0, 12, 2)
+        )
     if field == "wifiSignal":
         if isinstance(value, bool):
             return None
