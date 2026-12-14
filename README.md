@@ -176,6 +176,8 @@ The tests run without Home Assistant or a network connection:
 python3 -m compileall -q custom_components tests
 python3 tests/test_ferroli_codec.py
 python3 -m pytest tests/test_ferroli_connect.py
+# or
+uv tool run pytest tests/test_ferroli_connect.py
 ```
 
 ## License

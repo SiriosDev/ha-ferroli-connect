@@ -98,9 +98,11 @@ README:
 ```bash
 python3 -m compileall -q custom_components tests
 python3 tests/test_ferroli_codec.py
-python3 -m pytest tests/test_ferroli_connect.py
+uv tool run pytest tests/test_ferroli_connect.py
 ```
 
+Run pytest through `uv tool run`; do not invoke it as `python -m pytest` or
+install it with base `pip`.
 Add focused offline tests for protocol parsing, validation, entity contracts,
 or control gating/readback when changing those behaviours. Do not make unit
 tests depend on real Ferroli credentials or cloud services.
