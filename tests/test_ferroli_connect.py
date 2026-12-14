@@ -1027,9 +1027,9 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     assert child_fields == {"sdid", "slug"}
     assert "online" not in child_fields
     assert {
-        "installation_date", "wifi_box_code",
-        "wifi_box_slug", "owner_slug", "slug", "create_time",
+        "installation_date", "wifi_box_slug", "owner_slug", "slug", "create_time",
     } <= boiler_fields
+    assert "wifi_box_code" not in boiler_fields
     assert not {"brand", "model", "sn"} & boiler_fields
     assert not {"city_id", "timezone"} & boiler_fields
 

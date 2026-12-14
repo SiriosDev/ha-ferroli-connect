@@ -190,9 +190,6 @@
       "boiler_installation_date": {
         "name": "Data instalacji"
       },
-      "boiler_wifi_box_code": {
-        "name": "Kod modułu Wi-Fi"
-      },
       "boiler_wifi_box_slug": {
         "name": "Identyfikator modułu Wi-Fi"
       },

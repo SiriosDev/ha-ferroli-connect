@@ -86,7 +86,6 @@ CHILD_METADATA_SENSORS = (
 )
 BOILER_INFO_SENSORS = (
     ("installation_date", "boiler_installation_date"),
-    ("wifi_box_code", "boiler_wifi_box_code"),
     ("wifi_box_slug", "boiler_wifi_box_slug"),
     ("owner_slug", "boiler_owner_slug"),
     ("slug", "boiler_slug"),

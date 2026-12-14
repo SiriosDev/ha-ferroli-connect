@@ -190,9 +190,6 @@
       "boiler_installation_date": {
         "name": "Ημερομηνία εγκατάστασης"
       },
-      "boiler_wifi_box_code": {
-        "name": "Κωδικός μονάδας Wi-Fi"
-      },
       "boiler_wifi_box_slug": {
         "name": "Αναγνωριστικό μονάδας Wi-Fi"
       },
