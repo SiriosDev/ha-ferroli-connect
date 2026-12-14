@@ -370,6 +370,12 @@ def test_thermostat_firmware_profiles_and_unknown_fallback():
     assert thermostat_manual_temperature_flag(legacy) == 0x1010
     assert thermostat_manual_temperature_flag(alternate) == 0x1004
     assert thermostat_manual_temperature_flag(unknown) == 0x1010
+    multiple = {"child_devices": [
+        {"sdid": "one", "version": "0000002e"},
+        {"sdid": "two", "version": "0000001f"},
+    ]}
+    assert thermostat_manual_temperature_flag(multiple, multiple["child_devices"][0]) == 0x1010
+    assert thermostat_manual_temperature_flag(multiple, multiple["child_devices"][1]) == 0x1004
     assert parse_thermostat_points(
         {"100F": "01", "1004": "00d2", "1001": "0078"},
         manual_temp_flag=0x1004)["room_manual_target_temperature"] == 21.0

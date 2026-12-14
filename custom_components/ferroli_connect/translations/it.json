@@ -50,6 +50,9 @@
     }
   },
   "device": {
+    "gateway": {
+      "name": "Gateway"
+    },
     "boiler": {
       "name": "Caldaia"
     },
@@ -140,70 +143,70 @@
         }
       },
       "raw_tlv_fields": {
-        "name": "Campi TLV caldaia (grezzi)"
+        "name": "Campi TLV (grezzi)"
       },
       "gateway_slug": {
-        "name": "Identificativo gateway"
+        "name": "Identificativo"
       },
       "gateway_name": {
-        "name": "Nome gateway"
+        "name": "Nome"
       },
       "gateway_device_code": {
-        "name": "Codice dispositivo gateway"
+        "name": "Codice dispositivo"
       },
       "gateway_mac_address": {
-        "name": "Indirizzo MAC gateway"
+        "name": "Indirizzo MAC"
       },
       "gateway_product_code": {
-        "name": "Codice prodotto gateway"
+        "name": "Codice prodotto"
       },
       "gateway_owner_slug": {
-        "name": "Identificativo proprietario gateway"
+        "name": "Identificativo proprietario"
       },
       "gateway_online": {
-        "name": "Gateway online"
+        "name": "Online"
       },
       "gateway_is_active": {
-        "name": "Gateway attivo"
+        "name": "Attivo"
       },
       "gateway_wifi_signal": {
-        "name": "Segnale Wi-Fi gateway"
+        "name": "Segnale Wi-Fi"
       },
       "gateway_version": {
-        "name": "Versione firmware gateway"
+        "name": "Versione firmware"
       },
       "gateway_extra_info": {
-        "name": "Campi informazioni aggiuntive gateway"
+        "name": "Campi informazioni aggiuntive"
       },
       "child_device_code": {
-        "name": "Codice dispositivo secondario"
+        "name": "Codice"
       },
       "child_device_sdid": {
-        "name": "ID dispositivo secondario"
+        "name": "ID dispositivo"
       },
       "child_device_slug": {
-        "name": "Identificativo dispositivo secondario"
+        "name": "Identificativo"
       },
       "child_device_name": {
-        "name": "Nome dispositivo secondario"
+        "name": "Nome"
       },
       "child_device_online": {
-        "name": "Dispositivo secondario online"
+        "name": "Online"
       },
       "child_device_version": {
-        "name": "Versione firmware dispositivo secondario"
+        "name": "Versione firmware"
       },
       "boiler_brand": {
-        "name": "Marca caldaia"
+        "name": "Marca"
       },
       "boiler_model": {
-        "name": "Modello caldaia"
+        "name": "Modello"
       },
       "boiler_serial_number": {
-        "name": "Numero seriale caldaia"
+        "name": "Numero seriale"
       },
       "boiler_installation_date": {
-        "name": "Data di installazione caldaia"
+        "name": "Data di installazione"
       },
       "boiler_wifi_box_code": {
         "name": "Codice modulo Wi-Fi"
@@ -212,13 +215,13 @@
         "name": "Identificativo modulo Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identificativo proprietario caldaia"
+        "name": "Identificativo proprietario"
       },
       "boiler_slug": {
-        "name": "Identificativo caldaia"
+        "name": "Identificativo"
       },
       "boiler_create_time": {
-        "name": "Data registrazione caldaia"
+        "name": "Data registrazione"
       }
     },
     "number": {

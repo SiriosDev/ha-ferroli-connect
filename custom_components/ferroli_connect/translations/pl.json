@@ -50,6 +50,9 @@
     }
   },
   "device": {
+    "gateway": {
+      "name": "Brama"
+    },
     "boiler": {
       "name": "Kocioł"
     },
@@ -140,70 +143,70 @@
         }
       },
       "raw_tlv_fields": {
-        "name": "Pola TLV kotła (surowe)"
+        "name": "Pola TLV (surowe)"
       },
       "gateway_slug": {
-        "name": "Identyfikator bramy"
+        "name": "Identyfikator"
       },
       "gateway_name": {
-        "name": "Nazwa bramy"
+        "name": "Nazwa"
       },
       "gateway_device_code": {
-        "name": "Kod urządzenia bramy"
+        "name": "Kod urządzenia"
       },
       "gateway_mac_address": {
-        "name": "Adres MAC bramy"
+        "name": "Adres MAC"
       },
       "gateway_product_code": {
-        "name": "Kod produktu bramy"
+        "name": "Kod produktu"
       },
       "gateway_owner_slug": {
-        "name": "Identyfikator właściciela bramy"
+        "name": "Identyfikator właściciela"
       },
       "gateway_online": {
-        "name": "Brama online"
+        "name": "Połączona"
       },
       "gateway_is_active": {
-        "name": "Brama aktywna"
+        "name": "Aktywna"
       },
       "gateway_wifi_signal": {
-        "name": "Sygnał Wi-Fi bramy"
+        "name": "Sygnał Wi-Fi"
       },
       "gateway_version": {
-        "name": "Wersja oprogramowania bramy"
+        "name": "Wersja oprogramowania"
       },
       "gateway_extra_info": {
-        "name": "Pola dodatkowych informacji bramy"
+        "name": "Pola dodatkowych informacji"
       },
       "child_device_code": {
-        "name": "Kod urządzenia podrzędnego"
+        "name": "Kod"
       },
       "child_device_sdid": {
-        "name": "ID urządzenia podrzędnego"
+        "name": "ID urządzenia"
       },
       "child_device_slug": {
-        "name": "Identyfikator urządzenia podrzędnego"
+        "name": "Identyfikator"
       },
       "child_device_name": {
-        "name": "Nazwa urządzenia podrzędnego"
+        "name": "Nazwa"
       },
       "child_device_online": {
-        "name": "Urządzenie podrzędne online"
+        "name": "Dostępne"
       },
       "child_device_version": {
-        "name": "Wersja oprogramowania urządzenia podrzędnego"
+        "name": "Wersja oprogramowania"
       },
       "boiler_brand": {
-        "name": "Marka kotła"
+        "name": "Marka"
       },
       "boiler_model": {
-        "name": "Model kotła"
+        "name": "Model urządzenia"
       },
       "boiler_serial_number": {
-        "name": "Numer seryjny kotła"
+        "name": "Numer seryjny"
       },
       "boiler_installation_date": {
-        "name": "Data instalacji kotła"
+        "name": "Data instalacji"
       },
       "boiler_wifi_box_code": {
         "name": "Kod modułu Wi-Fi"
@@ -212,13 +215,13 @@
         "name": "Identyfikator modułu Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identyfikator właściciela kotła"
+        "name": "Identyfikator właściciela"
       },
       "boiler_slug": {
-        "name": "Identyfikator kotła"
+        "name": "Identyfikator"
       },
       "boiler_create_time": {
-        "name": "Czas rejestracji kotła"
+        "name": "Czas rejestracji"
       }
     },
     "number": {

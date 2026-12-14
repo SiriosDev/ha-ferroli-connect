@@ -68,7 +68,7 @@ def test_winter_summer_mode_sensor_maps_enum_states():
         "callback": lambda function: function,
         "heating_device_info": lambda hass, device: {},
         "domestic_hot_water_device_info": lambda hass, device: {},
-        "boiler_device_info": lambda device: {},
+        "boiler_device_info": lambda hass, device: {},
     }
     exec(
         compile(
@@ -365,7 +365,8 @@ def test_programming_temperature_setter_activates_override_before_writing():
     entity = Entity()
     asyncio.run(namespace["async_set_temperature"](entity, temperature=21.5))
     entity.runtime.control_thermostat.assert_awaited_once_with(
-        ("override_temperature", 21.5), expected_mode=0, expected_temperature=21.5,
+        ("override_temperature", 21.5), sdid="1234abcd",
+        expected_mode=0, expected_temperature=21.5,
         expected_temperature_key="room_override_target_temperature",
         before_payload=("override_state", True), expected_override_active=True)
 
@@ -373,7 +374,8 @@ def test_programming_temperature_setter_activates_override_before_writing():
     entity.runtime.control_thermostat.reset_mock()
     asyncio.run(namespace["async_set_temperature"](entity, temperature=22))
     entity.runtime.control_thermostat.assert_awaited_once_with(
-        ("override_temperature", 22), expected_mode=0, expected_temperature=22.0,
+        ("override_temperature", 22), sdid="1234abcd",
+        expected_mode=0, expected_temperature=22.0,
         expected_temperature_key="room_override_target_temperature",
         before_payload=None, expected_override_active=True)
 
@@ -386,6 +388,9 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
     control = next(node for node in runtime_class.body
                    if isinstance(node, ast.AsyncFunctionDef) and
                    node.name == "control_thermostat")
+    set_state = next(node for node in runtime_class.body
+                     if isinstance(node, ast.FunctionDef) and
+                     node.name == "_set_thermostat_state")
     events = []
     responses = iter((
         {"room_mode": 0, "room_override_active": False},
@@ -408,7 +413,7 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         "asyncio": types.SimpleNamespace(sleep=sleep),
         "parse_thermostat_points": lambda points, manual_temp_flag: points,
     }
-    exec(compile(ast.Module(body=[control], type_ignores=[]),
+    exec(compile(ast.Module(body=[control, set_state], type_ignores=[]),
                  str(ROOT / "runtime.py"), "exec"), namespace)
 
     runtime = types.SimpleNamespace(
@@ -420,6 +425,9 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         _thermostat_manual_temp_flag=0x1010,
         state={},
         on_update=lambda state: None,
+    )
+    runtime._set_thermostat_state = types.MethodType(
+        namespace["_set_thermostat_state"], runtime
     )
     asyncio.run(namespace["control_thermostat"](
         runtime, b"temperature", expected_mode=0, expected_temperature=21.0,
@@ -452,6 +460,35 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         assert "21.0" in str(err) and "20.0" in str(err)
     else:
         raise AssertionError("unconfirmed thermostat target was accepted")
+
+
+def test_thermostat_state_is_isolated_for_each_secondary_device():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(node for node in runtime_tree.body
+                         if isinstance(node, ast.ClassDef) and
+                         node.name == "FerroliRuntime")
+    set_state = next(node for node in runtime_class.body
+                     if isinstance(node, ast.FunctionDef) and
+                     node.name == "_set_thermostat_state")
+    namespace = {}
+    exec(compile(ast.Module(body=[set_state], type_ignores=[]),
+                 str(ROOT / "runtime.py"), "exec"), namespace)
+    runtime = types.SimpleNamespace(state={})
+    runtime._set_thermostat_state = types.MethodType(
+        namespace["_set_thermostat_state"], runtime
+    )
+
+    runtime._set_thermostat_state("sdid-1", {"room_temperature": 19.5})
+    runtime._set_thermostat_state("sdid-2", {"room_temperature": 21.0})
+    assert runtime.state["thermostats"] == {
+        "sdid-1": {"room_temperature": 19.5},
+        "sdid-2": {"room_temperature": 21.0},
+    }
+
+    runtime._set_thermostat_state("sdid-1", None)
+    assert runtime.state["thermostats"] == {
+        "sdid-2": {"room_temperature": 21.0},
+    }
 
 
 def test_water_sensor_platform_is_distinct_and_read_only():
@@ -558,7 +595,8 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert "domestic hot water" in description or "agua caliente sanitaria" in description
         assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
         assert set(translation["device"]) == {
-            "boiler", "heating", "domestic_hot_water"}
+            "gateway", "boiler", "heating", "domestic_hot_water"}
+        assert translation["device"]["gateway"]["name"]
         assert translation["device"]["boiler"]["name"]
         assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
         assert set(translation["config"]["step"]["device"]["data"]) == {
@@ -735,7 +773,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     )
     namespace = {
         "DOMAIN": "ferroli_connect",
-        "boiler_device_info": lambda device: {},
+        "boiler_device_info": lambda hass, device: {},
         "_boiler_error_code": None,
         "_boiler_error_attributes": None,
         "_localized_error_code_attribution": None,
@@ -1077,7 +1115,9 @@ def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
         "SIGNAL_STRENGTH_DECIBELS_MILLIWATT": "dBm",
         "DOMAIN": "ferroli_connect",
         "callback": lambda function: function,
-        "boiler_device_info": lambda _device: {},
+        "boiler_device_info": lambda hass, device: {},
+        "gateway_device_info": lambda device: {},
+        "secondary_device_info": lambda hass, device, child: {},
         "json": json,
         "math": math,
     }
@@ -1100,13 +1140,15 @@ def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
     assert entity._attr_native_value == -48.0
 
 
-def test_heating_and_acs_devices_are_children_of_boiler():
+def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     device_info_tree = ast.parse((ROOT / "device_info.py").read_text())
     functions = [node for node in device_info_tree.body
                  if isinstance(node, ast.FunctionDef)]
-    parent = ("ferroli_connect", "sample_boiler")
+    gateway_identifier = ("ferroli_connect", "sample_gateway")
+    heating_identifier = ("ferroli_connect", "sample")
     registry = types.SimpleNamespace(devices=[
-        types.SimpleNamespace(id="boiler-id", identifiers={parent})
+        types.SimpleNamespace(id="gateway-id", identifiers={gateway_identifier}),
+        types.SimpleNamespace(id="heating-id", identifiers={heating_identifier}),
     ])
     hass = object()
     namespace = {
@@ -1116,20 +1158,35 @@ def test_heating_and_acs_devices_are_children_of_boiler():
     exec(compile(ast.Module(body=functions, type_ignores=[]),
                  str(ROOT / "device_info.py"), "exec"), namespace)
     device = {"slug": "sample"}
-    boiler = namespace["boiler_device_info"](device)
+    gateway = namespace["gateway_device_info"](device)
+    boiler = namespace["boiler_device_info"](hass, device)
     heating = namespace["heating_device_info"](hass, device)
     acs = namespace["domestic_hot_water_device_info"](hass, device)
-    assert boiler == {
-        "identifiers": {parent},
-        "translation_key": "boiler",
+    secondary = namespace["secondary_device_info"](
+        hass, device, {"sdid": "thermostat-1", "name": "Living room"}
+    )
+    assert gateway == {
+        "identifiers": {gateway_identifier},
+        "translation_key": "gateway",
         "manufacturer": "Ferroli",
     }
+    assert boiler == {
+        "identifiers": {("ferroli_connect", "sample_boiler")},
+        "translation_key": "boiler",
+        "manufacturer": "Ferroli",
+        "via_device_id": "gateway-id",
+    }
     assert heating["identifiers"] == {("ferroli_connect", "sample")}
-    assert heating["via_device_id"] == "boiler-id"
+    assert heating["via_device_id"] == "gateway-id"
     assert heating["translation_key"] == "heating"
     assert acs["identifiers"] == {("ferroli_connect", "sample_dhw")}
-    assert acs["via_device_id"] == "boiler-id"
+    assert acs["via_device_id"] == "gateway-id"
     assert acs["translation_key"] == "domestic_hot_water"
+    assert secondary["identifiers"] == {
+        ("ferroli_connect", "sample_thermostat-1")
+    }
+    assert secondary["via_device_id"] == "heating-id"
+    assert secondary["name"] == "Living room"
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
@@ -1147,13 +1204,17 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert "expected_override_active" in runtime
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
-    assert sensor.count("self._attr_device_info = boiler_device_info(device)") == 2
+    assert sensor.count("self._attr_device_info = boiler_device_info(hass, device)") == 4
+    assert 'elif state_key == "current_temperature"' in sensor
+    assert 'child_state = thermostats.get(self.child_sdid, {})' in sensor
     assert "class FerroliMetadataSensor(SensorEntity)" in sensor
     assert "GATEWAY_METADATA_SENSORS" in sensor
     assert "CHILD_METADATA_SENSORS" in sensor
     assert "BOILER_INFO_SENSORS" in sensor
     assert "self._attr_device_info = heating_device_info(hass, device)" in sensor
     assert "self._attr_device_info = domestic_hot_water_device_info(hass, device)" in sensor
+    assert 'self._attr_device_info = gateway_device_info(device)' in sensor
+    assert 'self._attr_device_info = secondary_device_info(hass, device, source)' in sensor
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()
 
 
@@ -1177,7 +1238,8 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert "domestic_hot_water_device_info(hass, device)" in sensor
     assert 'f"{device.get(\'slug\')}_dhw"' in device_info
     assert 'f"{device.get(\'slug\')}_{unique_suffix}"' in sensor
-    assert 'str(device.get("slug")) + "_heating"' in climate
+    assert 'if child_count == 1' in climate
+    assert 'f"{device.get(\'slug\')}_{self.sdid}_heating"' in climate
     assert 'f"{entry.data[\'device\'].get(\'slug\')}_{unique_suffix}"' in binary
     icons = json.loads((ROOT / "icons.json").read_text())
     assert icons["entity"]["binary_sensor"]["heating_active"]["default"] == "mdi:radiator"
@@ -1229,7 +1291,8 @@ def test_saved_override_sensor_is_read_only_and_cleared_on_poll_failure():
     runtime = (ROOT / "runtime.py").read_text()
     assert '"room_override_target_temperature"' not in sensor
     assert '.publish(' not in sensor
-    assert runtime.count('"room_override_target_temperature"') >= 2
+    assert "self._set_thermostat_state(sdid, None)" in runtime
+    assert '"thermostats"' in runtime
 
 
 def test_legacy_thermostat_cleanup_behavior():

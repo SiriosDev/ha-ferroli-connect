@@ -26,7 +26,11 @@ from .codec import parse_boiler_error
 from .device_info import (
     boiler_device_info,
     domestic_hot_water_device_info,
+    gateway_device_info,
     heating_device_info,
+    secondary_device_identifier,
+    secondary_device_info,
+    secondary_devices,
 )
 
 ERROR_CODE_ATTRIBUTION = {
@@ -193,12 +197,22 @@ async def async_setup_entry(hass, entry, async_add_entities):
         if error_code_model == ERROR_CODE_MODEL_NONE
         else _load_error_code_catalogue(error_code_model)
     )
+    device = entry.data["device"]
+    children = secondary_devices(device)
     entities = [FerroliWaterSensor(hass, entry, *description)
                 for description in SENSORS
-                if description[0] != "room_override_active"]
+                if description[0] != "room_temperature"]
+    entities.extend(
+        FerroliWaterSensor(
+            hass, entry, "room_temperature",
+            "room_temperature" if len(children) == 1
+            else f"room_temperature_{child['sdid']}",
+            "room_temperature", child["sdid"],
+        )
+        for child in children
+    )
     entities.extend(FerroliRawDiagnosticSensor(hass, entry, *description, error_codes)
                     for description in RAW_DIAGNOSTIC_SENSORS)
-    device = entry.data["device"]
     entities.extend(
         FerroliMetadataSensor(
             hass, entry, "gateway", field, translation_key, device
@@ -206,9 +220,9 @@ async def async_setup_entry(hass, entry, async_add_entities):
         for field, translation_key in GATEWAY_METADATA_SENSORS
         if field == "wifiSignal" or _metadata_sensor_value(device, field) is not None
     )
-    children = device.get("child_devices")
-    if isinstance(children, list):
-        for index, child in enumerate(children):
+    raw_children = device.get("child_devices")
+    if isinstance(raw_children, list):
+        for index, child in enumerate(raw_children):
             if not isinstance(child, dict):
                 continue
             entities.extend(
@@ -216,7 +230,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
                     hass, entry, f"child_{index}", field, translation_key, child
                 )
                 for field, translation_key in CHILD_METADATA_SENSORS
-                if _metadata_sensor_value(child, field) is not None
+                if (secondary_device_identifier(child) is not None
+                    and _metadata_sensor_value(child, field) is not None)
             )
     entities.extend(
         FerroliMetadataSensor(
@@ -233,11 +248,13 @@ class FerroliWaterSensor(SensorEntity):
     _attr_device_class = SensorDeviceClass.TEMPERATURE
     _attr_has_entity_name = True
 
-    def __init__(self, hass, entry, state_key, unique_suffix, translation_key):
+    def __init__(self, hass, entry, state_key, unique_suffix, translation_key,
+                 child_sdid=None):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         self.state_key = state_key
+        self.child_sdid = child_sdid
         self._attr_translation_key = translation_key
         if state_key == "room_temperature":
             self._attr_entity_category = None
@@ -259,10 +276,18 @@ class FerroliWaterSensor(SensorEntity):
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
         if state_key.startswith("dhw_"):
             self._attr_device_info = domestic_hot_water_device_info(hass, device)
+        elif child_sdid is not None:
+            child = next(
+                child for child in secondary_devices(device)
+                if child["sdid"] == child_sdid
+            )
+            self._attr_device_info = secondary_device_info(hass, device, child)
         elif state_key == "heating_modulation":
-            self._attr_device_info = boiler_device_info(device)
-        else:
+            self._attr_device_info = boiler_device_info(hass, device)
+        elif state_key == "current_temperature":
             self._attr_device_info = heating_device_info(hass, device)
+        else:
+            self._attr_device_info = boiler_device_info(hass, device)
         self._attr_native_value = None
         self._attr_available = False
 
@@ -274,7 +299,12 @@ class FerroliWaterSensor(SensorEntity):
 
     @callback
     def _handle_update(self, state):
-        value = state.get(self.state_key)
+        if self.child_sdid is not None:
+            thermostats = state.get("thermostats", {})
+            child_state = thermostats.get(self.child_sdid, {})
+            value = child_state.get(self.state_key)
+        else:
+            value = state.get(self.state_key)
         if self.state_key == "winter_summer_mode":
             value = (
                 WINTER_SUMMER_MODE_STATES.get(value)
@@ -305,7 +335,7 @@ class FerroliRawDiagnosticSensor(SensorEntity):
         self._attr_translation_key = translation_key
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
-        self._attr_device_info = boiler_device_info(device)
+        self._attr_device_info = boiler_device_info(hass, device)
         self._attr_native_value = None
         self._attr_extra_state_attributes = None
         if state_key == "combined_error_code":
@@ -367,7 +397,13 @@ class FerroliMetadataSensor(SensorEntity):
         self._attr_unique_id = (
             f"{entry.data['device'].get('slug')}_metadata_{source_key}_{field}"
         )
-        self._attr_device_info = boiler_device_info(entry.data["device"])
+        device = entry.data["device"]
+        if source_key == "gateway":
+            self._attr_device_info = gateway_device_info(device)
+        elif source_key == "boiler_info":
+            self._attr_device_info = boiler_device_info(hass, device)
+        else:
+            self._attr_device_info = secondary_device_info(hass, device, source)
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()

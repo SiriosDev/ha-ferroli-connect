@@ -18,7 +18,7 @@ from .codec import (
     thermostat_temperature_command,
 )
 from .const import CONFIRM_CONTROL, DOMAIN, get_entry_option
-from .device_info import heating_device_info
+from .device_info import secondary_device_info, secondary_devices
 
 PRESET_TO_MODE = {
     "heat": THERMOSTAT_MODE_MANUAL,
@@ -34,7 +34,11 @@ ACTIVE_MODES = (
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities([FerroliHeating(hass, entry)])
+    children = secondary_devices(entry.data["device"])
+    async_add_entities([
+        FerroliHeating(hass, entry, child, len(children))
+        for child in children
+    ])
 
 
 class FerroliHeating(ClimateEntity):
@@ -47,7 +51,7 @@ class FerroliHeating(ClimateEntity):
     _attr_supported_features = ClimateEntityFeature(0)
     _attr_available = False
 
-    def __init__(self, hass, entry):
+    def __init__(self, hass, entry, child, child_count):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
@@ -58,11 +62,14 @@ class FerroliHeating(ClimateEntity):
             self._attr_supported_features = (
                 ClimateEntityFeature.TARGET_TEMPERATURE | ClimateEntityFeature.PRESET_MODE)
         device = entry.data["device"]
-        children = device.get("child_devices", [])
-        self.sdid = children[0].get("sdid") if len(children) == 1 and isinstance(children[0], dict) else None
-        self.manual_temp_flag = thermostat_manual_temperature_flag(device)
-        self._attr_unique_id = str(device.get("slug")) + "_heating"
-        self._attr_device_info = heating_device_info(hass, device)
+        self.sdid = child["sdid"]
+        self.manual_temp_flag = thermostat_manual_temperature_flag(device, child)
+        self._attr_unique_id = (
+            f"{device.get('slug')}_heating"
+            if child_count == 1
+            else f"{device.get('slug')}_{self.sdid}_heating"
+        )
+        self._attr_device_info = secondary_device_info(hass, device, child)
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
@@ -72,23 +79,28 @@ class FerroliHeating(ClimateEntity):
 
     @callback
     def _handle_update(self, state):
-        self._state = dict(state)
-        mode = state.get("room_mode")
-        self._attr_available = "room_temperature" in state
-        self._attr_native_current_temperature = state.get("room_temperature")
+        thermostats = state.get("thermostats")
+        if isinstance(thermostats, dict):
+            room_state = thermostats.get(self.sdid, {})
+        else:
+            room_state = state
+        self._state = dict(room_state) if isinstance(room_state, dict) else {}
+        mode = self._state.get("room_mode")
+        self._attr_available = "room_temperature" in self._state
+        self._attr_native_current_temperature = self._state.get("room_temperature")
         if mode in (THERMOSTAT_MODE_MANUAL, THERMOSTAT_MODE_OFF):
-            self._attr_native_target_temperature = state.get("room_manual_target_temperature")
+            self._attr_native_target_temperature = self._state.get("room_manual_target_temperature")
         elif mode == THERMOSTAT_MODE_PROGRAMMING:
-            if state.get("room_override_active") is True:
-                self._attr_native_target_temperature = state.get("room_override_target_temperature")
+            if self._state.get("room_override_active") is True:
+                self._attr_native_target_temperature = self._state.get("room_override_target_temperature")
             else:
-                self._attr_native_target_temperature = state.get("room_base_target_temperature")
+                self._attr_native_target_temperature = self._state.get("room_base_target_temperature")
         else:
             self._attr_native_target_temperature = None
         self._attr_extra_state_attributes = {
             "effective_room_target_temperature": self._attr_native_target_temperature,
             "overridden_room_target_temperature":
-                state.get("room_override_target_temperature"),
+                self._state.get("room_override_target_temperature"),
         }
         self._attr_hvac_mode = (
             HVACMode.OFF if mode == THERMOSTAT_MODE_OFF
@@ -104,7 +116,7 @@ class FerroliHeating(ClimateEntity):
         if not get_entry_option(self.entry, CONFIRM_CONTROL):
             raise RuntimeError("Enable thermostat control during setup or in integration options")
         if self.sdid is None:
-            raise RuntimeError("A single thermostat child device is required")
+            raise RuntimeError("A thermostat child device is required")
 
     async def async_set_temperature(self, **kwargs):
         await self._control_allowed()
@@ -132,7 +144,8 @@ class FerroliHeating(ClimateEntity):
                 self.sdid, value, manual_temp_flag=self.manual_temp_flag,
                 **self._header())
         await self.runtime.control_thermostat(
-            packet, expected_mode=mode, expected_temperature=float(value),
+            packet, sdid=self.sdid, expected_mode=mode,
+            expected_temperature=float(value),
             expected_temperature_key=expected_temperature_key,
             before_payload=before_payload,
             expected_override_active=expected_override_active)
@@ -166,5 +179,5 @@ class FerroliHeating(ClimateEntity):
     async def _set_mode(self, mode):
         await self.runtime.control_thermostat(
             thermostat_mode_command(self.sdid, mode, **self._header()),
-            expected_mode=mode,
+            sdid=self.sdid, expected_mode=mode,
         )

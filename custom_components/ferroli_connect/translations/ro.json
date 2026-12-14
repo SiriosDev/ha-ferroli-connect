@@ -50,6 +50,9 @@
     }
   },
   "device": {
+    "gateway": {
+      "name": "Gateway"
+    },
     "boiler": {
       "name": "Centrală"
     },
@@ -140,70 +143,70 @@
         }
       },
       "raw_tlv_fields": {
-        "name": "Câmpuri TLV ale centralei (brute)"
+        "name": "Câmpuri TLV (brute)"
       },
       "gateway_slug": {
-        "name": "Identificator gateway"
+        "name": "Identificator"
       },
       "gateway_name": {
-        "name": "Nume gateway"
+        "name": "Nume"
       },
       "gateway_device_code": {
-        "name": "Cod dispozitiv gateway"
+        "name": "Cod dispozitiv"
       },
       "gateway_mac_address": {
-        "name": "Adresă MAC gateway"
+        "name": "Adresă MAC"
       },
       "gateway_product_code": {
-        "name": "Cod produs gateway"
+        "name": "Cod produs"
       },
       "gateway_owner_slug": {
-        "name": "Identificator proprietar gateway"
+        "name": "Identificator proprietar"
       },
       "gateway_online": {
-        "name": "Gateway conectat"
+        "name": "Conectat"
       },
       "gateway_is_active": {
-        "name": "Gateway activ"
+        "name": "Activ"
       },
       "gateway_wifi_signal": {
-        "name": "Semnal Wi-Fi gateway"
+        "name": "Semnal Wi-Fi"
       },
       "gateway_version": {
-        "name": "Versiune firmware gateway"
+        "name": "Versiune firmware"
       },
       "gateway_extra_info": {
-        "name": "Câmpuri de informații suplimentare gateway"
+        "name": "Câmpuri de informații suplimentare"
       },
       "child_device_code": {
-        "name": "Cod dispozitiv secundar"
+        "name": "Cod"
       },
       "child_device_sdid": {
-        "name": "ID dispozitiv secundar"
+        "name": "ID dispozitiv"
       },
       "child_device_slug": {
-        "name": "Identificator dispozitiv secundar"
+        "name": "Identificator"
       },
       "child_device_name": {
-        "name": "Nume dispozitiv secundar"
+        "name": "Nume"
       },
       "child_device_online": {
-        "name": "Dispozitiv secundar online"
+        "name": "Conectat"
       },
       "child_device_version": {
-        "name": "Versiune firmware dispozitiv secundar"
+        "name": "Versiune firmware"
       },
       "boiler_brand": {
-        "name": "Marcă centrală"
+        "name": "Marcă"
       },
       "boiler_model": {
-        "name": "Model centrală"
+        "name": "Model"
       },
       "boiler_serial_number": {
-        "name": "Număr de serie centrală"
+        "name": "Număr de serie"
       },
       "boiler_installation_date": {
-        "name": "Data instalării centralei"
+        "name": "Data instalării"
       },
       "boiler_wifi_box_code": {
         "name": "Cod modul Wi-Fi"
@@ -212,13 +215,13 @@
         "name": "Identificator modul Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identificator proprietar centrală"
+        "name": "Identificator proprietar"
       },
       "boiler_slug": {
-        "name": "Identificator centrală"
+        "name": "Identificator"
       },
       "boiler_create_time": {
-        "name": "Ora înregistrării centralei"
+        "name": "Ora înregistrării"
       }
     },
     "number": {

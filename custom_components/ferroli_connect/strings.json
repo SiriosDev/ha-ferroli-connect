@@ -50,6 +50,9 @@
     }
   },
   "device": {
+    "gateway": {
+      "name": "Gateway"
+    },
     "boiler": {
       "name": "Boiler"
     },
@@ -140,70 +143,70 @@
         }
       },
       "raw_tlv_fields": {
-        "name": "Boiler TLV fields (raw)"
+        "name": "TLV fields (raw)"
       },
       "gateway_slug": {
-        "name": "Gateway slug"
+        "name": "ID"
       },
       "gateway_name": {
-        "name": "Gateway name"
+        "name": "Name"
       },
       "gateway_device_code": {
-        "name": "Gateway device code"
+        "name": "Device code"
       },
       "gateway_mac_address": {
-        "name": "Gateway MAC address"
+        "name": "MAC address"
       },
       "gateway_product_code": {
-        "name": "Gateway product code"
+        "name": "Product code"
       },
       "gateway_owner_slug": {
-        "name": "Gateway owner slug"
+        "name": "Owner ID"
       },
       "gateway_online": {
-        "name": "Gateway online"
+        "name": "Online"
       },
       "gateway_is_active": {
-        "name": "Gateway active"
+        "name": "Active"
       },
       "gateway_wifi_signal": {
-        "name": "Gateway Wi-Fi signal"
+        "name": "Wi-Fi signal"
       },
       "gateway_version": {
-        "name": "Gateway firmware version"
+        "name": "Firmware version"
       },
       "gateway_extra_info": {
-        "name": "Gateway extra-info fields"
+        "name": "Extra-info fields"
       },
       "child_device_code": {
-        "name": "Child device code"
+        "name": "Code"
       },
       "child_device_sdid": {
-        "name": "Child device ID"
+        "name": "Device ID"
       },
       "child_device_slug": {
-        "name": "Child device slug"
+        "name": "ID"
       },
       "child_device_name": {
-        "name": "Child device name"
+        "name": "Name"
       },
       "child_device_online": {
-        "name": "Child device online"
+        "name": "Online"
       },
       "child_device_version": {
-        "name": "Child device firmware version"
+        "name": "Firmware version"
       },
       "boiler_brand": {
-        "name": "Boiler brand"
+        "name": "Brand"
       },
       "boiler_model": {
-        "name": "Boiler model"
+        "name": "Model"
       },
       "boiler_serial_number": {
-        "name": "Boiler serial number"
+        "name": "Serial number"
       },
       "boiler_installation_date": {
-        "name": "Boiler installation date"
+        "name": "Installation date"
       },
       "boiler_wifi_box_code": {
         "name": "Wi-Fi module code"
@@ -212,13 +215,13 @@
         "name": "Wi-Fi module slug"
       },
       "boiler_owner_slug": {
-        "name": "Boiler owner slug"
+        "name": "Owner ID"
       },
       "boiler_slug": {
-        "name": "Boiler slug"
+        "name": "ID"
       },
       "boiler_create_time": {
-        "name": "Boiler registration time"
+        "name": "Registration time"
       }
     },
     "number": {

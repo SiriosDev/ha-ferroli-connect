@@ -41,11 +41,14 @@ THERMOSTAT_MODE_VACATION = 2
 THERMOSTAT_MODE_OFF = 4
 
 
-def thermostat_manual_temperature_flag(device: dict | None) -> int:
+def thermostat_manual_temperature_flag(
+    device: dict | None, child: dict | None = None
+) -> int:
     """Select the manual setpoint point from the thermostat firmware profile."""
     children = device.get("child_devices", []) if isinstance(device, dict) else []
-    firmware = children[0].get("version") if (
-        len(children) == 1 and isinstance(children[0], dict)) else None
+    if child is None and len(children) == 1 and isinstance(children[0], dict):
+        child = children[0]
+    firmware = child.get("version") if isinstance(child, dict) else None
     if isinstance(firmware, str):
         return THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE.get(
             firmware.lower(), THERMOSTAT_MANUAL_TEMP_FLAG)

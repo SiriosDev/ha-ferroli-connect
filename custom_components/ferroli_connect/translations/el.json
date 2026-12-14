@@ -50,6 +50,9 @@
     }
   },
   "device": {
+    "gateway": {
+      "name": "Πύλη"
+    },
     "boiler": {
       "name": "Λέβητας"
     },
@@ -140,70 +143,70 @@
         }
       },
       "raw_tlv_fields": {
-        "name": "Πεδία TLV λέβητα (ακατέργαστα)"
+        "name": "Πεδία TLV (ακατέργαστα)"
       },
       "gateway_slug": {
-        "name": "Αναγνωριστικό gateway"
+        "name": "Αναγνωριστικό"
       },
       "gateway_name": {
-        "name": "Όνομα gateway"
+        "name": "Όνομα"
       },
       "gateway_device_code": {
-        "name": "Κωδικός συσκευής gateway"
+        "name": "Κωδικός συσκευής"
       },
       "gateway_mac_address": {
-        "name": "Διεύθυνση MAC gateway"
+        "name": "Διεύθυνση MAC"
       },
       "gateway_product_code": {
-        "name": "Κωδικός προϊόντος gateway"
+        "name": "Κωδικός προϊόντος"
       },
       "gateway_owner_slug": {
-        "name": "Αναγνωριστικό ιδιοκτήτη gateway"
+        "name": "Αναγνωριστικό ιδιοκτήτη"
       },
       "gateway_online": {
-        "name": "Gateway σε σύνδεση"
+        "name": "Συνδεδεμένο"
       },
       "gateway_is_active": {
-        "name": "Gateway ενεργό"
+        "name": "Ενεργό"
       },
       "gateway_wifi_signal": {
-        "name": "Σήμα Wi-Fi gateway"
+        "name": "Σήμα Wi-Fi"
       },
       "gateway_version": {
-        "name": "Έκδοση υλικολογισμικού gateway"
+        "name": "Έκδοση υλικολογισμικού"
       },
       "gateway_extra_info": {
-        "name": "Πεδία πρόσθετων πληροφοριών gateway"
+        "name": "Πεδία πρόσθετων πληροφοριών"
       },
       "child_device_code": {
-        "name": "Κωδικός θυγατρικής συσκευής"
+        "name": "Κωδικός"
       },
       "child_device_sdid": {
-        "name": "ID θυγατρικής συσκευής"
+        "name": "ID συσκευής"
       },
       "child_device_slug": {
-        "name": "Αναγνωριστικό θυγατρικής συσκευής"
+        "name": "Αναγνωριστικό"
       },
       "child_device_name": {
-        "name": "Όνομα θυγατρικής συσκευής"
+        "name": "Όνομα"
       },
       "child_device_online": {
-        "name": "Θυγατρική συσκευή σε σύνδεση"
+        "name": "Σε σύνδεση"
       },
       "child_device_version": {
-        "name": "Έκδοση υλικολογισμικού θυγατρικής συσκευής"
+        "name": "Έκδοση υλικολογισμικού"
       },
       "boiler_brand": {
-        "name": "Μάρκα λέβητα"
+        "name": "Μάρκα"
       },
       "boiler_model": {
-        "name": "Μοντέλο λέβητα"
+        "name": "Μοντέλο συσκευής"
       },
       "boiler_serial_number": {
-        "name": "Σειριακός αριθμός λέβητα"
+        "name": "Σειριακός αριθμός"
       },
       "boiler_installation_date": {
-        "name": "Ημερομηνία εγκατάστασης λέβητα"
+        "name": "Ημερομηνία εγκατάστασης"
       },
       "boiler_wifi_box_code": {
         "name": "Κωδικός μονάδας Wi-Fi"
@@ -212,13 +215,13 @@
         "name": "Αναγνωριστικό μονάδας Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Αναγνωριστικό ιδιοκτήτη λέβητα"
+        "name": "Αναγνωριστικό ιδιοκτήτη"
       },
       "boiler_slug": {
-        "name": "Αναγνωριστικό λέβητα"
+        "name": "Αναγνωριστικό"
       },
       "boiler_create_time": {
-        "name": "Ώρα καταχώρισης λέβητα"
+        "name": "Ώρα καταχώρισης"
       }
     },
     "number": {

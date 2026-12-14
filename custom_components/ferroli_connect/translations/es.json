@@ -50,6 +50,9 @@
     }
   },
   "device": {
+    "gateway": {
+      "name": "Gateway"
+    },
     "boiler": {
       "name": "Caldera"
     },
@@ -140,70 +143,70 @@
         }
       },
       "raw_tlv_fields": {
-        "name": "Campos TLV de caldera (sin procesar)"
+        "name": "Campos TLV (sin procesar)"
       },
       "gateway_slug": {
-        "name": "Identificador del gateway"
+        "name": "Identificador"
       },
       "gateway_name": {
-        "name": "Nombre del gateway"
+        "name": "Nombre"
       },
       "gateway_device_code": {
-        "name": "Código del dispositivo gateway"
+        "name": "Código del dispositivo"
       },
       "gateway_mac_address": {
-        "name": "Dirección MAC del gateway"
+        "name": "Dirección MAC"
       },
       "gateway_product_code": {
-        "name": "Código de producto del gateway"
+        "name": "Código de producto"
       },
       "gateway_owner_slug": {
-        "name": "Identificador del propietario del gateway"
+        "name": "Identificador del propietario"
       },
       "gateway_online": {
-        "name": "Gateway conectado"
+        "name": "Conectado"
       },
       "gateway_is_active": {
-        "name": "Gateway activo"
+        "name": "Activo"
       },
       "gateway_wifi_signal": {
-        "name": "Señal Wi-Fi del gateway"
+        "name": "Señal Wi-Fi"
       },
       "gateway_version": {
-        "name": "Versión del firmware del gateway"
+        "name": "Versión del firmware"
       },
       "gateway_extra_info": {
-        "name": "Campos de información adicional del gateway"
+        "name": "Campos de información adicional"
       },
       "child_device_code": {
-        "name": "Código del dispositivo secundario"
+        "name": "Código"
       },
       "child_device_sdid": {
-        "name": "ID del dispositivo secundario"
+        "name": "ID del dispositivo"
       },
       "child_device_slug": {
-        "name": "Identificador del dispositivo secundario"
+        "name": "Identificador"
       },
       "child_device_name": {
-        "name": "Nombre del dispositivo secundario"
+        "name": "Nombre"
       },
       "child_device_online": {
-        "name": "Dispositivo secundario conectado"
+        "name": "Conectado"
       },
       "child_device_version": {
-        "name": "Versión del firmware del dispositivo secundario"
+        "name": "Versión del firmware"
       },
       "boiler_brand": {
-        "name": "Marca de la caldera"
+        "name": "Marca"
       },
       "boiler_model": {
-        "name": "Modelo de la caldera"
+        "name": "Modelo"
       },
       "boiler_serial_number": {
-        "name": "Número de serie de la caldera"
+        "name": "Número de serie"
       },
       "boiler_installation_date": {
-        "name": "Fecha de instalación de la caldera"
+        "name": "Fecha de instalación"
       },
       "boiler_wifi_box_code": {
         "name": "Código del módulo Wi-Fi"
@@ -212,13 +215,13 @@
         "name": "Identificador del módulo Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identificador del propietario de la caldera"
+        "name": "Identificador del propietario"
       },
       "boiler_slug": {
-        "name": "Identificador de la caldera"
+        "name": "Identificador"
       },
       "boiler_create_time": {
-        "name": "Fecha de registro de la caldera"
+        "name": "Fecha de registro"
       }
     },
     "number": {

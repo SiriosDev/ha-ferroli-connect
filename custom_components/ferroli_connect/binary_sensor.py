@@ -20,7 +20,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
             heating_device_info(hass, device)),
         FerroliActivitySensor(
             hass, entry, "burner_active", "burner_active", "burner_active",
-            boiler_device_info(device)),
+            boiler_device_info(hass, device)),
         FerroliActivitySensor(
             hass, entry, "dhw_active", "domestic_hot_water_active",
             None, domestic_hot_water_device_info(hass, device)),
@@ -78,7 +78,7 @@ class FerroliBoilerErrorSensor(BinarySensorEntity):
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_boiler_error"
-        self._attr_device_info = boiler_device_info(device)
+        self._attr_device_info = boiler_device_info(hass, device)
         self._attr_is_on = None
         self._attr_available = False
 

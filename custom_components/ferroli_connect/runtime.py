@@ -89,12 +89,11 @@ class FerroliRuntime:
         self._stopped = False
         self._message_id = 0
         self._client = None
-        self._thermostat_task: asyncio.Task | None = None
+        self._thermostat_tasks: dict[str, asyncio.Task] = {}
         self._gateway_task: asyncio.Task | None = None
         self._api = FerroliApi(async_get_clientsession(hass), entry.data["token"])
-        self._thermostat_control_lock = asyncio.Lock()
-        self._thermostat_manual_temp_flag = thermostat_manual_temperature_flag(
-            entry.data.get("device"))
+        self._thermostat_control_locks: dict[str, asyncio.Lock] = {}
+        self._thermostat_manual_temp_flags: dict[str, int] = {}
         self._boiler_control_lock = asyncio.Lock()
         self._boiler_control_waiter: tuple[str, float, asyncio.Event] | None = None
         self._boiler_task: asyncio.Task | None = None
@@ -129,13 +128,23 @@ class FerroliRuntime:
         children = device.get("child_devices", [])
         if not isinstance(children, list):
             children = []
-        if (len(children) == 1 and isinstance(children[0], dict) and
-                isinstance(children[0].get("sdid"), str) and children[0]["sdid"] and
-                device.get("device_code")):
-            self._thermostat_sdid = children[0]["sdid"]
-            self._thermostat_task = asyncio.create_task(
-                self._poll_thermostat(), name=f"ferroli-thermostat-{self.entry.entry_id}")
-            self._thermostat_task.add_done_callback(self._log_unexpected_task_exit)
+        if device.get("device_code"):
+            for child in children:
+                if (not isinstance(child, dict)
+                        or not isinstance(child.get("sdid"), str)
+                        or not child["sdid"]
+                        or child["sdid"] in self._thermostat_tasks):
+                    continue
+                sdid = child["sdid"]
+                self._thermostat_manual_temp_flags[sdid] = (
+                    thermostat_manual_temperature_flag(device, child)
+                )
+                task = asyncio.create_task(
+                    self._poll_thermostat(sdid),
+                    name=f"ferroli-thermostat-{self.entry.entry_id}-{sdid}",
+                )
+                task.add_done_callback(self._log_unexpected_task_exit)
+                self._thermostat_tasks[sdid] = task
         if device.get("slug"):
             self._boiler_task = asyncio.create_task(
                 self._poll_boiler(), name=f"ferroli-boiler-{self.entry.entry_id}")
@@ -205,36 +214,36 @@ class FerroliRuntime:
                 await asyncio.sleep(delay)
                 delay = min(delay * 2, 60)
 
-    async def _poll_thermostat(self) -> None:
+    async def _poll_thermostat(self, sdid: str) -> None:
         delay = 1
         while not self._stopped:
             try:
                 result = await self._api.thermostat_points(
-                    str(self.entry.data["device"]["device_code"]), self._thermostat_sdid)
+                    str(self.entry.data["device"]["device_code"]), sdid)
                 update = parse_thermostat_points(
-                    result, manual_temp_flag=self._thermostat_manual_temp_flag)
-                for key in ("room_temperature", "room_base_target_temperature",
-                            "room_override_target_temperature",
-                            "room_override_active", "room_mode",
-                            "room_manual_target_temperature"):
-                    if key in update:
-                        self.state[key] = update[key]
-                    else:
-                        self.state.pop(key, None)
+                    result, manual_temp_flag=self._thermostat_manual_temp_flags[sdid])
+                self._set_thermostat_state(sdid, update)
                 self.on_update(dict(self.state))
                 delay = 60
             except asyncio.CancelledError:
                 raise
             except Exception as err:
-                for key in ("room_temperature", "room_base_target_temperature",
-                            "room_override_target_temperature",
-                            "room_override_active", "room_mode",
-                            "room_manual_target_temperature"):
-                    self.state.pop(key, None)
+                self._set_thermostat_state(sdid, None)
                 self.on_update(dict(self.state))
                 _LOGGER.warning("Ferroli thermostat poll failed (%s)", type(err).__name__)
                 delay = min(max(delay * 2, 2), 60)
             await asyncio.sleep(delay)
+
+    def _set_thermostat_state(self, sdid: str, points: dict | None) -> None:
+        thermostats = dict(self.state.get("thermostats", {}))
+        if points is None:
+            thermostats.pop(sdid, None)
+        else:
+            thermostats[sdid] = points
+        if thermostats:
+            self.state["thermostats"] = thermostats
+        else:
+            self.state.pop("thermostats", None)
 
     async def _poll_boiler(self) -> None:
         """Periodically read boiler_points as a REST telemetry fallback."""
@@ -325,13 +334,30 @@ class FerroliRuntime:
                 self._boiler_control_waiter = None
 
     async def control_thermostat(self, payload: bytes, *, expected_mode: int,
+                                 sdid: str | None = None,
                                  expected_temperature: float | None = None,
                                  expected_temperature_key: str =
                                  "room_manual_target_temperature",
                                  before_payload: bytes | None = None,
                                  expected_override_active: bool | None = None) -> None:
         """Publish a command sequence, then require REST readback without optimistic state."""
-        async with self._thermostat_control_lock:
+        manual_temp_flags = getattr(self, "_thermostat_manual_temp_flags", {})
+        if sdid is None:
+            sdid = getattr(self, "_thermostat_sdid", None)
+            if sdid is None and len(manual_temp_flags) == 1:
+                sdid = next(iter(manual_temp_flags))
+        if not sdid:
+            raise RuntimeError("A thermostat child device is required")
+        locks = getattr(self, "_thermostat_control_locks", None)
+        if locks is None:
+            lock = self._thermostat_control_lock
+        else:
+            lock = locks.setdefault(sdid, asyncio.Lock())
+        manual_temp_flag = manual_temp_flags.get(
+            sdid, getattr(self, "_thermostat_manual_temp_flag", None))
+        if manual_temp_flag is None:
+            raise RuntimeError("Thermostat firmware profile is unavailable")
+        async with lock:
             if before_payload is not None:
                 if expected_override_active is not True:
                     raise ValueError("Override activation requires an active-state readback")
@@ -343,8 +369,8 @@ class FerroliRuntime:
                     points = parse_thermostat_points(
                         await self._api.thermostat_points(
                             str(self.entry.data["device"]["device_code"]),
-                            self._thermostat_sdid),
-                        manual_temp_flag=self._thermostat_manual_temp_flag)
+                            sdid),
+                        manual_temp_flag=manual_temp_flag)
                     if (points.get("room_mode") == expected_mode and
                             points.get("room_override_active") is True):
                         override_confirmed = True
@@ -360,8 +386,8 @@ class FerroliRuntime:
                     await asyncio.sleep(1)
                 points = parse_thermostat_points(
                     await self._api.thermostat_points(
-                        str(self.entry.data["device"]["device_code"]), self._thermostat_sdid),
-                    manual_temp_flag=self._thermostat_manual_temp_flag)
+                        str(self.entry.data["device"]["device_code"]), sdid),
+                    manual_temp_flag=manual_temp_flag)
                 last_readback = {
                     "room_mode": points.get("room_mode"),
                     expected_temperature_key: points.get(expected_temperature_key),
@@ -375,11 +401,7 @@ class FerroliRuntime:
                     confirmed = (confirmed and points.get("room_override_active") ==
                                  expected_override_active)
                 if confirmed:
-                    for key in ("room_temperature", "room_base_target_temperature",
-                                "room_override_target_temperature", "room_override_active", "room_mode",
-                                "room_manual_target_temperature"):
-                        self.state.pop(key, None)
-                    self.state.update(points)
+                    self._set_thermostat_state(sdid, points)
                     self.on_update(dict(self.state))
                     return
             raise RuntimeError(
@@ -398,9 +420,10 @@ class FerroliRuntime:
         if self._task:
             self._task.cancel()
             await asyncio.gather(self._task, return_exceptions=True)
-        if self._thermostat_task:
-            self._thermostat_task.cancel()
-            await asyncio.gather(self._thermostat_task, return_exceptions=True)
+        for task in self._thermostat_tasks.values():
+            task.cancel()
+        if self._thermostat_tasks:
+            await asyncio.gather(*self._thermostat_tasks.values(), return_exceptions=True)
         if self._boiler_task:
             self._boiler_task.cancel()
             await asyncio.gather(self._boiler_task, return_exceptions=True)

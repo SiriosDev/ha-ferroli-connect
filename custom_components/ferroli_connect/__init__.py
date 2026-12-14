@@ -18,7 +18,12 @@ from .const import (
     PLATFORMS,
     get_entry_option,
 )
-from .device_info import boiler_device_info
+from .device_info import (
+    boiler_device_info,
+    domestic_hot_water_device_info,
+    gateway_device_info,
+    heating_device_info,
+)
 from .runtime import FerroliRuntime
 
 _LOGGER = logging.getLogger(__name__)
@@ -90,9 +95,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         platforms = [*PLATFORMS]
         if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS):
             platforms.append(NUMBER_PLATFORM)
-        dr.async_get(hass).async_get_or_create(
+        device_registry = dr.async_get(hass)
+        device = entry.data["device"]
+        device_registry.async_get_or_create(
+            config_entry_id=entry.entry_id, **gateway_device_info(device)
+        )
+        device_registry.async_get_or_create(
             config_entry_id=entry.entry_id,
-            **boiler_device_info(entry.data["device"]),
+            **boiler_device_info(hass, device),
+        )
+        device_registry.async_get_or_create(
+            config_entry_id=entry.entry_id,
+            **heating_device_info(hass, device),
+        )
+        device_registry.async_get_or_create(
+            config_entry_id=entry.entry_id,
+            **domestic_hot_water_device_info(hass, device),
         )
         await hass.config_entries.async_forward_entry_setups(entry, platforms)
     except Exception:
