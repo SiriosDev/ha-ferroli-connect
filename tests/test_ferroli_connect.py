@@ -1282,12 +1282,9 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     assert gateway == {
         "identifiers": {gateway_identifier},
         "manufacturer": "Ferroli",
-        "name": "Ferroli Gateway",
-        "translation_key": None,
+        "translation_key": "gateway",
     }
-    assert namespace["gateway_device_info"]({"slug": "sample"})[
-        "translation_key"
-    ] == "gateway"
+    assert "name" not in gateway
     assert boiler == {
         "identifiers": {("ferroli_connect", "sample_boiler")},
         "translation_key": "boiler",
