@@ -70,34 +70,71 @@ followed by the README. Do not copy unverified assumptions or old TODOs forward.
   implemented and tested, including MQTT telemetry and opt-in setpoint/mode
   controls. Use the README and current tests to determine what is supported.
 
-## Unverified weekly-program research
+## Weekly-program protocol research
 
-The reverse-engineering notes report the following candidate SDK format for
-the thermostat's weekly schedule. These details come from decompiled SDK
-analysis, have not been verified against live device behaviour, and are not an
-implementation contract:
+The following format and caller flow have been reported from analysis of the
+decompiled Ferroli Connect 1.5.2 / Topband SDK. Treat them as evidence of the
+SDK serialization, not as proof of compatibility with every device firmware;
+live-device behaviour still needs validation before exposing schedule controls.
 
-- A week appears to contain seven daily programs with 48 half-hour slots each.
-  Candidate slot values are `0` (T1/Frost), `1` (T2/Economy), and `2`
-  (T3/Comfort); the three temperatures are separate from the daily schedules.
-- The candidate `Program` payload is 26 bytes: 24 schedule bytes in reverse
-  chronological byte order, two slots per byte (even slot in the high nibble,
-  odd slot in the low nibble), followed by length `24` and a `type` byte.
-- Candidate day flags are Sunday `0x101D`, Monday `0x101E`, Tuesday `0x101F`,
+- A week has seven daily programs, Sunday first, each with 48 half-hour slots.
+  Slot values are `0` (T1/Frost), `1` (T2/Economy), or `2` (T3/Comfort).
+  Temperatures for T1/T2/T3 are separate values, not encoded in the daily
+  schedule.
+- The SDK's `FrostTemp`, `EconTemp`, and `ComfortTemp` messages use a
+  big-endian unsigned 16-bit value in tenths of a degree Celsius; the
+  inspected write path converts with integer truncation of `temperature * 10`.
+  The inspected `MsgBean` applies Comfort/Economy values only above 4, while
+  Frost has no such threshold. Preserve this distinction if implementing the
+  SDK parsing, and validate ranges against supported hardware before exposing
+  controls.
+- Each `Program` data payload is 26 bytes: 24 packed schedule bytes, internal
+  length byte `24` (`0x18`), and type byte. `Program` initializes type to `0`;
+  the inspected save caller does not set it.
+- The 48 slots are packed two per byte. Byte order is reversed:
+  `data[23]` contains slots 0 and 1, through `data[0]` containing slots 46 and
+  47. The even slot is the high nibble; the odd slot is the low nibble. Accept
+  only slot values 0, 1, and 2; reject invalid values rather than truncating
+  them into nibbles.
+- Day message flags are Sunday `0x101D`, Monday `0x101E`, Tuesday `0x101F`,
   Wednesday `0x1020`, Thursday `0x1021`, Friday `0x1022`, and Saturday
-  `0x1023`. Verify their use and the meaning of the `type` byte against the
-  actual caller before relying on them.
-- The SDK reportedly publishes binary messages to the cloud-configured
-  `TO_DEV` topic at QoS 1 using gateway `product_code` and `device_code`.
-  This does not establish that a 26-byte `Program` is a complete MQTT command:
-  the caller's packet framing and any required message envelope remain
-  unverified.
+  `0x1023`.
+- An SDK `Message` wraps the Program payload with a big-endian 16-bit flag and
+  a big-endian 16-bit payload length (26); the resulting message is 30 bytes.
+  `MessagePacket` has a 22-byte header followed by concatenated messages.
+  Control packet type is `2`, query type is `1`, info length is `19`, and
+  version code is `1`. The inspected packet builder uses a zero Wi-Fi timestamp,
+  incrementing message ID, current millisecond app timestamp, and timezone
+  value based on raw local offset in hours plus 12 (not DST-adjusted).
+- The SDK `MessagePacket.toBytes()` analysis found no checksum or CRC. Do not
+  add one without new protocol evidence.
+- The save caller builds with `.thermostat(therid)`, adds one or more
+  day-specific Program messages, calls `.control()`, and sends the resulting
+  binary packet using the cloud-configured `TO_DEV` topic at QoS 1. The
+  `.thermostat(therid)` call appends a separate `ThermostatID2` message to the
+  packet; `MessagePacket.toBytes()` preserves insertion order, so this message
+  precedes the Program message(s). `ThermostatID2` uses flag `0x0017`, a
+  four-byte payload, and standard `Message.toBytes()` framing: big-endian flag,
+  big-endian payload length `4`, then the four ID bytes. `onGetData()` obtains
+  those bytes with `FormatUtil.getHexData(id)`. The exact string syntax that
+  helper accepts has not been established; use the integration's strict
+  thermostat-ID validation and do not accept speculative formats. The topic
+  placeholders use gateway `product_code`, `device_code`, and MQTT client ID;
+  do not hardcode a topic or substitute boiler/child identifiers.
+- Querying a day uses a Query packet and also adds `DaylightTime` and
+  `InDaylightTime` messages. Do not treat query framing as the save format.
+- A 52-byte packet is only the 22-byte header plus one 30-byte Program message;
+  it excludes the separate eight-byte `ThermostatID2` message and is not the
+  complete packet emitted by the app's save flow. The full structure is the
+  22-byte header, the eight-byte `ThermostatID2` message, then Program
+  message(s): one day is 60 bytes total; N days are `22 + 8 + (30 * N)` bytes.
 
-Do not add schedule entities, decode schedule payloads, or publish schedule
-commands based on these notes alone. First verify the SDK caller's complete
-message framing and type semantics, then validate behaviour with protocol
-evidence and focused tests. `BarViewBeSmart196` display data is not itself the
-wire-format payload.
+`BarViewBeSmart196` is a UI representation, not the wire payload; its
+`getData()` result must not be used as the Program encoding. The separate
+`BarView48` is not the T1/T2/T3 protocol representation.
+
+Use focused codec vectors for the reported formats, and keep protocol encoding
+separate from MQTT transport.
 
 - Current code and tests define boiler point `2014` values `00` and `0A` as
   inactive and `0C` as active for the DHW activity sensor; unknown values are
