@@ -70,6 +70,42 @@ followed by the README. Do not copy unverified assumptions or old TODOs forward.
   implemented and tested, including MQTT telemetry and opt-in setpoint/mode
   controls. Use the README and current tests to determine what is supported.
 
+## Unverified weekly-program research
+
+The reverse-engineering notes report the following candidate SDK format for
+the thermostat's weekly schedule. These details come from decompiled SDK
+analysis, have not been verified against live device behaviour, and are not an
+implementation contract:
+
+- A week appears to contain seven daily programs with 48 half-hour slots each.
+  Candidate slot values are `0` (T1/Frost), `1` (T2/Economy), and `2`
+  (T3/Comfort); the three temperatures are separate from the daily schedules.
+- The candidate `Program` payload is 26 bytes: 24 schedule bytes in reverse
+  chronological byte order, two slots per byte (even slot in the high nibble,
+  odd slot in the low nibble), followed by length `24` and a `type` byte.
+- Candidate day flags are Sunday `0x101D`, Monday `0x101E`, Tuesday `0x101F`,
+  Wednesday `0x1020`, Thursday `0x1021`, Friday `0x1022`, and Saturday
+  `0x1023`. Verify their use and the meaning of the `type` byte against the
+  actual caller before relying on them.
+- The SDK reportedly publishes binary messages to the cloud-configured
+  `TO_DEV` topic at QoS 1 using gateway `product_code` and `device_code`.
+  This does not establish that a 26-byte `Program` is a complete MQTT command:
+  the caller's packet framing and any required message envelope remain
+  unverified.
+
+Do not add schedule entities, decode schedule payloads, or publish schedule
+commands based on these notes alone. First verify the SDK caller's complete
+message framing and type semantics, then validate behaviour with protocol
+evidence and focused tests. `BarViewBeSmart196` display data is not itself the
+wire-format payload.
+
+- Current code and tests define boiler point `2014` values `00` and `0A` as
+  inactive and `0C` as active for the DHW activity sensor; unknown values are
+  ignored. Separate decompiled-SDK getters reportedly derive heating-mode and
+  DHW-mode booleans from `2014`, but the underlying bit mapping has not been
+  inspected or verified. Do not infer bit masks, alter the tested DHW mapping,
+  or add mode booleans from getter names alone.
+
 ## Behaviour and safety invariants
 
 - All controls are opt-in and disabled by default. Keep thermostat control and
