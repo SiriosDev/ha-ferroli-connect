@@ -75,7 +75,10 @@ followed by the README. Do not copy unverified assumptions or old TODOs forward.
 The following format and caller flow have been reported from analysis of the
 decompiled Ferroli Connect 1.5.2 / Topband SDK. Treat them as evidence of the
 SDK serialization, not as proof of compatibility with every device firmware;
-live-device behaviour still needs validation before exposing schedule controls.
+schedule writes are opt-in and write-only, and must report only that a packet
+was sent. Do not claim that a program was saved or verified. The query details
+below are based on the reported SDK request flow; hardware compatibility should
+still be checked when possible.
 
 - A week has seven daily programs, Sunday first, each with 48 half-hour slots.
   Slot values are `0` (T1/Frost), `1` (T2/Economy), or `2` (T3/Comfort).
@@ -88,6 +91,8 @@ live-device behaviour still needs validation before exposing schedule controls.
   Frost has no such threshold. Preserve this distinction if implementing the
   SDK parsing, and validate ranges against supported hardware before exposing
   controls.
+- Temperature message flags are `FrostTemp` `0x0000`, `EconTemp` `0x0001`, and
+  `ComfortTemp` `0x0002`.
 - Each `Program` data payload is 26 bytes: 24 packed schedule bytes, internal
   length byte `24` (`0x18`), and type byte. `Program` initializes type to `0`;
   the inspected save caller does not set it.
@@ -121,8 +126,25 @@ live-device behaviour still needs validation before exposing schedule controls.
   thermostat-ID validation and do not accept speculative formats. The topic
   placeholders use gateway `product_code`, `device_code`, and MQTT client ID;
   do not hardcode a topic or substitute boiler/child identifiers.
-- Querying a day uses a Query packet and also adds `DaylightTime` and
-  `InDaylightTime` messages. Do not treat query framing as the save format.
+- The integration's T1/T2/T3 Number entities and scheduled-temperature sensor
+  use only values sent during the current runtime session. Update that local
+  shadow only after MQTT publication completes, label it `sent`/unconfirmed,
+  and do not treat it as device readback; it is lost on reload.
+- The custom schedule UI reads the thermostat on selection and can explicitly
+  refresh. It may show readback only for days actually returned. When no
+  readback or sent schedule exists, a local draft starts with all 336 slots set
+  to T2/Economy and remains unsent until an explicit action.
+- A day Query uses packet type `1` and contains `ThermostatID2`, a day-specific
+  Program placeholder, `DaylightTime` (`0x0005`, payload `0x01`), and
+  `InDaylightTime` (`0x0006`, payload `0x00`), in that order. The complete
+  one-day request is 70 bytes. Do not treat query framing as the save format.
+- A Query response contains day-specific Program messages using the day flags
+  above; the shared parser validates the 22-byte packet header and each message
+  length before decoding the requested day's 26-byte payload. Only received
+  days enter the device-readback state; absent responses are per-day errors,
+  never empty schedules. After a schedule write, confirmation still requires a
+  new Query of each modified day and comparison of all 48 returned slots; MQTT
+  QoS 1 delivery alone is not application-level confirmation.
 - A 52-byte packet is only the 22-byte header plus one 30-byte Program message;
   it excludes the separate eight-byte `ThermostatID2` message and is not the
   complete packet emitted by the app's save flow. The full structure is the
@@ -148,9 +170,10 @@ separate from MQTT transport.
 - All controls are opt-in and disabled by default. Keep thermostat control and
   boiler setpoint control separately gated by their existing config/options
   flags.
-- Never report a successful write optimistically. Thermostat commands require
-  REST readback; boiler setpoint writes require matching MQTT telemetry. A
-  missing or mismatched confirmation must remain an explicit failure.
+- Thermostat and boiler controls that claim a verified write require their
+  existing REST/MQTT readback. Schedule and T1/T2/T3 writes are the explicit
+  send-only exception: report only `sent`, update a session-local shadow only
+  after publication completes, and never describe it as saved or verified.
 - Validate current state and supported values before publishing. Preserve the
   supported temperature ranges, units, firmware-specific thermostat point
   selection, and unsupported-mode handling documented in the README and tested
@@ -172,6 +195,7 @@ README:
 python3 -m compileall -q custom_components tests
 python3 tests/test_ferroli_codec.py
 uv tool run pytest tests/test_ferroli_connect.py
+node --test tests/test_ferroli_weekly_schedule_ui.cjs
 ```
 
 Run pytest through `uv tool run`; do not invoke it as `python -m pytest` or
