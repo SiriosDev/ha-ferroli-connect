@@ -32,6 +32,16 @@ THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE = {
 }
 THERMOSTAT_OVERRIDE_STATE_FLAG = 0x1016
 THERMOSTAT_MODE_FLAG = 0x100F
+THERMOSTAT_PROGRAM_FLAGS = (
+    0x101D,  # Sunday
+    0x101E,  # Monday
+    0x101F,  # Tuesday
+    0x1020,  # Wednesday
+    0x1021,  # Thursday
+    0x1022,  # Friday
+    0x1023,  # Saturday
+)
+THERMOSTAT_PROGRAM_SLOT_COUNT = 48
 
 THERMOSTAT_MODE_PROGRAMMING = 0
 THERMOSTAT_MODE_MANUAL = 1
@@ -159,6 +169,48 @@ def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:
         raise ValueError("Unsupported thermostat mode")
     return control_packet([(THERMOSTAT_MODE_FLAG, bytes((mode,))),
                            (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
+
+
+def _thermostat_program_data(slots: list[int] | tuple[int, ...]) -> bytes:
+    if not isinstance(slots, (list, tuple)) or len(slots) != THERMOSTAT_PROGRAM_SLOT_COUNT:
+        raise ValueError("Thermostat day program must contain exactly 48 slots")
+    packed = bytearray(26)
+    for index, value in enumerate(slots):
+        if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
+            raise ValueError("Thermostat program slots must be 0, 1, or 2")
+        byte_index = 23 - index // 2
+        if index % 2 == 0:
+            packed[byte_index] = value << 4
+        else:
+            packed[byte_index] |= value
+    packed[24] = 24
+    packed[25] = 0
+    return bytes(packed)
+
+
+def thermostat_program_command(
+    sdid: str, programs: dict[int, list[int] | tuple[int, ...]], **header
+) -> bytes:
+    """Build a schedule write for one or more days; Sunday is day zero."""
+    if not isinstance(programs, dict) or not programs:
+        raise ValueError("At least one thermostat day program is required")
+    if any(
+        isinstance(day, bool) or not isinstance(day, int)
+        or not 0 <= day < len(THERMOSTAT_PROGRAM_FLAGS)
+        for day in programs
+    ):
+        raise ValueError("Thermostat program day must be an integer from 0 to 6")
+
+    messages = [(THERMOSTAT_ID_FLAG, thermostat_id(sdid))]
+    messages.extend(
+        (
+            THERMOSTAT_PROGRAM_FLAGS[day],
+            _thermostat_program_data(programs[day]),
+        )
+        for day in range(len(THERMOSTAT_PROGRAM_FLAGS))
+        if day in programs
+    )
+    return control_packet(messages, **header)
 
 
 def tlv(flag: int, payload: bytes) -> bytes:

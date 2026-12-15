@@ -8,7 +8,8 @@ from codec import (parse_packet, query_packet, relay_command,
                    decode_boiler_telemetry, parse_thermostat_points,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
                    thermostat_override_state_command, thermostat_override_temperature_command,
-                   thermostat_temperature_command, parse_boiler_points,
+                   thermostat_temperature_command, thermostat_program_command,
+                   parse_boiler_points,
                    parse_boiler_error)
 
 
@@ -410,6 +411,56 @@ def test_room_thermostat_control_vectors_and_validation():
             raise AssertionError("invalid thermostat mode accepted")
 
 
+def test_thermostat_program_packet_vector():
+    slots = [0] * 48
+    slots[0:4] = [1, 2, 0, 1]
+    slots[46:48] = [2, 1]
+    prefix = bytes.fromhex("0002130701") + bytes(16) + bytes.fromhex("0c")
+    expected_program = bytes.fromhex(
+        "21" + "00" * 21 + "01" + "12" + "18" + "00"
+    )
+    packet = thermostat_program_command(
+        "1234abcd", {0: slots}, msg_id=7, timestamp_ms=0,
+        timezone_offset_hours=12)
+    assert packet == prefix + bytes.fromhex("001700041234abcd101d001a") + expected_program
+    assert len(packet) == 60
+
+
+def test_thermostat_program_command_validates_days_and_slots():
+    valid_day = [0] * 48
+    valid_day[0] = 2
+    packet = thermostat_program_command(
+        "1234abcd", {1: valid_day, 0: valid_day},
+        msg_id=1, timestamp_ms=0)
+    assert packet.index(bytes.fromhex("101d001a")) < packet.index(
+        bytes.fromhex("101e001a"))
+
+    invalid_programs = (
+        {},
+        {-1: valid_day},
+        {7: valid_day},
+        {True: valid_day},
+        {0: valid_day[:-1]},
+        {0: [0] * 47 + [3]},
+        {0: [0] * 47 + [True]},
+        {0: "0" * 48},
+    )
+    for programs in invalid_programs:
+        try:
+            thermostat_program_command("1234abcd", programs, timestamp_ms=0)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"invalid thermostat program accepted: {programs!r}")
+
+    try:
+        thermostat_program_command("invalid", {0: valid_day}, timestamp_ms=0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid thermostat ID accepted")
+
+
 def test_thermostat_parser_maps_programming_and_vacation_modes():
     programming = parse_thermostat_points(
         {"100F": "00", "1016": "01", "1017": "00d7"})
@@ -439,4 +490,6 @@ if __name__ == "__main__":
     test_heating_and_dhw_water_temperatures_preserve_tenths()
     test_thermostat_point_hex_vectors_and_invalid_values()
     test_rest_boiler_points_hex_vectors()
+    test_thermostat_program_packet_vector()
+    test_thermostat_program_command_validates_days_and_slots()
     print("Ferroli codec checks passed")
