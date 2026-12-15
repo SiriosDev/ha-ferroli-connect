@@ -574,14 +574,22 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
         "bluehelix_hitech_rrt_k_50",
         "bluehelix_theta_24_c",
     }
+    model_names = {
+        model: model.upper().replace("_", " ")
+        for model in (
+            "bluehelix_hitech_rrt_c",
+            *expected_models,
+        )
+    }
     for locale in ("en", "es", "it", "pl", "ro", "el"):
         translation = json.loads(
             (ROOT / "translations" / f"{locale}.json").read_text()
         )
         options = translation["selector"]["error_code_model"]["options"]
-        assert options["none"]
-        assert options["bluehelix_hitech_rrt_c"]
+        assert options["none"].split("/")[-1].strip()[0].isupper()
         assert expected_models <= options.keys()
+        for model, name in model_names.items():
+            assert options[model] == name
 
 
 def test_initial_control_values_are_fallbacks_but_options_take_precedence():
@@ -718,6 +726,9 @@ def test_error_code_name_and_new_locale_strings_are_translated():
                 for index, value in enumerate(source)
                 for result in untranslated_values(value, translated[index], f"{path}[{index}]")
             ]
+        if path.startswith(".selector.error_code_model.options.") \
+                and path.rsplit(".", maxsplit=1)[-1] != "none":
+            return []
         if isinstance(source, str) and source == translated and source != "Ferroli Connect":
             return [path]
         return []

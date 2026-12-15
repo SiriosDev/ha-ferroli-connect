@@ -52,7 +52,7 @@
   "selector": {
     "error_code_model": {
       "options": {
-        "none": "None/Third party",
+        "none": "None / Third Party",
         "bluehelix_hitech_rrt_c": "BLUEHELIX HITECH RRT C",
         "bluehelix_alpha_c": "BLUEHELIX ALPHA C",
         "bluehelix_hitech_rrt_k_50": "BLUEHELIX HITECH RRT K 50",

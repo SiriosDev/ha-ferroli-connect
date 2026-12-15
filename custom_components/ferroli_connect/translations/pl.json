@@ -52,11 +52,11 @@
   "selector": {
     "error_code_model": {
       "options": {
-        "none": "Brak / urządzenie innej firmy",
-        "bluehelix_hitech_rrt_c": "Model BLUEHELIX HITECH RRT C",
-        "bluehelix_alpha_c": "Model BLUEHELIX ALPHA C",
-        "bluehelix_hitech_rrt_k_50": "Model BLUEHELIX HITECH RRT K 50",
-        "bluehelix_theta_24_c": "Model BLUEHELIX THETA 24 C"
+        "none": "Brak / Innej Firmy",
+        "bluehelix_hitech_rrt_c": "BLUEHELIX HITECH RRT C",
+        "bluehelix_alpha_c": "BLUEHELIX ALPHA C",
+        "bluehelix_hitech_rrt_k_50": "BLUEHELIX HITECH RRT K 50",
+        "bluehelix_theta_24_c": "BLUEHELIX THETA 24 C"
       }
     }
   },
