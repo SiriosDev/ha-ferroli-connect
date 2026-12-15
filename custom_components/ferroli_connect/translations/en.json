@@ -11,12 +11,13 @@
       },
       "device": {
         "title": "Select device",
-        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1/T2/T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "device": "Device",
           "error_code_model": "Boiler model for error codes",
           "confirm_control": "I Understand, Enable Thermostat Control",
-          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control"
+          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control",
+          "confirm_weekly_schedule": "I Understand, Enable Weekly Program and T1/T2/T3 Sends"
         }
       },
       "reauth_confirm": {
@@ -40,11 +41,12 @@
     "step": {
       "init": {
         "title": "Safety Control",
-        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. You cannot modify the schedule set in the APP. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1/T2/T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "error_code_model": "Boiler model for error codes",
           "confirm_control": "I Understand, Enable Thermostat Control",
-          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control"
+          "confirm_boiler_setpoints": "I Understand, Enable Boiler Setpoints Control",
+          "confirm_weekly_schedule": "I Understand, Enable Weekly Program and T1/T2/T3 Sends"
         }
       }
     }
@@ -121,6 +123,22 @@
       },
       "room_temperature": {
         "name": "Room Temperature"
+      },
+      "program_temperature": {
+        "name": "Scheduled Room Temperature",
+        "state_attributes": {
+          "sunday": {"name": "Sunday schedule"},
+          "monday": {"name": "Monday schedule"},
+          "tuesday": {"name": "Tuesday schedule"},
+          "wednesday": {"name": "Wednesday schedule"},
+          "thursday": {"name": "Thursday schedule"},
+          "friday": {"name": "Friday schedule"},
+          "saturday": {"name": "Saturday schedule"},
+          "program_temperatures": {"name": "Program temperatures"},
+          "thermostat_device_id": {"name": "Thermostat device ID"},
+          "schedule_source": {"name": "Schedule source"},
+          "write_status": {"name": "Last write status"}
+        }
       },
       "water_pressure": {
         "name": "Water Pressure"
@@ -211,6 +229,15 @@
       },
       "domestic_hot_water_target": {
         "name": "Water Target Temperature"
+      },
+      "program_temperature_t1": {
+        "name": "T1/Frost Temperature"
+      },
+      "program_temperature_t2": {
+        "name": "T2/Economy Temperature"
+      },
+      "program_temperature_t3": {
+        "name": "T3/Comfort Temperature"
       }
     }
   }

@@ -13,6 +13,7 @@ from homeassistant.helpers import entity_registry as er
 
 from .const import (
     CONFIRM_BOILER_SETPOINTS,
+    CONFIRM_WEEKLY_SCHEDULE,
     DOMAIN,
     NUMBER_PLATFORM,
     PLATFORMS,
@@ -23,6 +24,8 @@ from .device_info import (
     domestic_hot_water_device_info,
     gateway_device_info,
     heating_device_info,
+    secondary_device_info,
+    secondary_devices,
 )
 from .runtime import FerroliRuntime
 
@@ -91,9 +94,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass.config_entries.async_update_entry(entry, data={**entry.data, "token": runtime._api.token})
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = runtime
     entry.async_on_unload(entry.add_update_listener(_async_reload_entry))
+    services_registered = False
     try:
         platforms = [*PLATFORMS]
-        if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS):
+        if (
+            get_entry_option(entry, CONFIRM_BOILER_SETPOINTS)
+            or get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE)
+        ):
             platforms.append(NUMBER_PLATFORM)
         device_registry = dr.async_get(hass)
         device = entry.data["device"]
@@ -112,10 +119,33 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             config_entry_id=entry.entry_id,
             **domestic_hot_water_device_info(hass, device),
         )
+        for child in secondary_devices(device):
+            device_registry.async_get_or_create(
+                config_entry_id=entry.entry_id,
+                **secondary_device_info(hass, device, child),
+            )
+        from .services import async_register_services
+        async_register_services(hass)
+        services_registered = True
+        if get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE):
+            from .frontend import async_register_frontend
+
+            await async_register_frontend(hass)
         await hass.config_entries.async_forward_entry_setups(entry, platforms)
     except Exception:
         hass.data[DOMAIN].pop(entry.entry_id, None)
         await runtime.close()
+        if not any(
+            get_entry_option(active.entry, CONFIRM_WEEKLY_SCHEDULE)
+            for active in hass.data[DOMAIN].values()
+        ):
+            from .frontend import async_remove_frontend
+
+            async_remove_frontend(hass)
+        if services_registered and not hass.data[DOMAIN]:
+            from .services import async_remove_services
+
+            async_remove_services(hass)
         raise
     _async_remove_legacy_thermostat(hass, entry)
     return True
@@ -128,6 +158,17 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         runtime = hass.data[DOMAIN].pop(entry.entry_id, None)
         if runtime:
             await runtime.close()
+        if not any(
+            get_entry_option(active.entry, CONFIRM_WEEKLY_SCHEDULE)
+            for active in hass.data[DOMAIN].values()
+        ):
+            from .frontend import async_remove_frontend
+
+            async_remove_frontend(hass)
+        if not hass.data[DOMAIN]:
+            from .services import async_remove_services
+
+            async_remove_services(hass)
     return unloaded
 
 

@@ -18,6 +18,22 @@
           }
         }
       }
+    },
+    "sensor": {
+      "program_temperature": {
+        "default": "mdi:thermometer-auto"
+      }
+    },
+    "number": {
+      "program_temperature_t1": {
+        "default": "mdi:thermometer"
+      },
+      "program_temperature_t2": {
+        "default": "mdi:thermometer"
+      },
+      "program_temperature_t3": {
+        "default": "mdi:thermometer"
+      }
     }
   }
 }

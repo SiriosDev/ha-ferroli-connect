@@ -1,0 +1,187 @@
+"""Home Assistant services for sending thermostat schedules."""
+import voluptuous as vol
+
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import device_registry as dr
+
+from .const import CONFIRM_WEEKLY_SCHEDULE, DOMAIN, get_entry_option
+from .device_info import secondary_device_identifier, secondary_devices
+
+SERVICE_SEND_WEEKLY_PROGRAM = "send_weekly_program"
+SERVICE_SET_PROGRAM_SLOT = "set_program_slot"
+SERVICE_READ_WEEKLY_PROGRAM = "read_weekly_program"
+
+DAY_NAMES = (
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+)
+
+
+def _slot_value(value):
+    if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
+        raise vol.Invalid("Slot value must be 0, 1, or 2")
+    return value
+
+
+def _day_program(value):
+    if not isinstance(value, list) or len(value) != 48:
+        raise vol.Invalid("Each day must contain exactly 48 slots")
+    return [_slot_value(slot) for slot in value]
+
+
+def _slot_index(value):
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value < 48:
+        raise vol.Invalid("Slot must be an integer from 0 to 47")
+    return value
+
+
+_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
+    vol.Required(day): _day_program for day in DAY_NAMES
+})
+_SEND_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
+    vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
+    vol.Required("program"): _WEEKLY_PROGRAM_SCHEMA,
+})
+_SET_PROGRAM_SLOT_SCHEMA = vol.Schema({
+    vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
+    vol.Required("day"): vol.In(DAY_NAMES),
+    vol.Required("slot"): _slot_index,
+    vol.Required("value"): _slot_value,
+})
+_READ_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
+    vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
+    vol.Optional("day"): vol.In(DAY_NAMES),
+    vol.Optional("timeout", default=10): vol.All(
+        vol.Coerce(int), vol.Range(min=1, max=120)
+    ),
+})
+
+
+def _runtime_for_device(hass: HomeAssistant, device_id: str):
+    registered_device = dr.async_get(hass).async_get(device_id)
+    if registered_device is None:
+        raise HomeAssistantError("Selected device is not registered")
+
+    matches = []
+    runtimes = hass.data.get(DOMAIN, {})
+    for runtime in runtimes.values():
+        entry = runtime.entry
+        if entry.entry_id not in registered_device.config_entries:
+            continue
+        device = entry.data.get("device", {})
+        if not isinstance(device, dict):
+            continue
+        gateway_slug = device.get("slug")
+        if not isinstance(gateway_slug, str) or not gateway_slug:
+            continue
+        for child in secondary_devices(device):
+            sdid = child.get("sdid")
+            identifier = secondary_device_identifier(child)
+            if not isinstance(sdid, str) or not sdid or not identifier:
+                continue
+            expected_identifier = (DOMAIN, f"{gateway_slug}_{identifier}")
+            if expected_identifier in registered_device.identifiers:
+                matches.append((runtime, sdid))
+
+    if len(matches) != 1:
+        raise HomeAssistantError(
+            "Selected device must identify exactly one configured thermostat"
+        )
+    return matches[0]
+
+
+def _require_enabled(runtime) -> None:
+    if not get_entry_option(runtime.entry, CONFIRM_WEEKLY_SCHEDULE):
+        raise HomeAssistantError(
+            "Enable weekly schedule sending in the integration options first"
+        )
+
+
+async def _async_send_weekly_program(call: ServiceCall) -> dict[str, int | str]:
+    runtime, sdid = _runtime_for_device(call.hass, call.data["device_id"])
+    _require_enabled(runtime)
+    programs = {
+        day_index: call.data["program"][day_name]
+        for day_index, day_name in enumerate(DAY_NAMES)
+    }
+    return await runtime.send_thermostat_weekly_program(sdid, programs)
+
+
+async def _async_set_program_slot(call: ServiceCall) -> dict[str, int | str]:
+    runtime, sdid = _runtime_for_device(call.hass, call.data["device_id"])
+    _require_enabled(runtime)
+    return await runtime.send_thermostat_program_slot(
+        sdid,
+        DAY_NAMES.index(call.data["day"]),
+        call.data["slot"],
+        call.data["value"],
+    )
+
+
+async def _async_read_weekly_program(call: ServiceCall) -> dict:
+    runtime, sdid = _runtime_for_device(call.hass, call.data["device_id"])
+    _require_enabled(runtime)
+    result = await runtime.read_thermostat_weekly_program(
+        sdid,
+        day=(
+            DAY_NAMES.index(call.data["day"])
+            if "day" in call.data else None
+        ),
+        timeout=call.data["timeout"],
+    )
+    return {
+        "status": "read" if not result["errors"] else "partial",
+        "program": {
+            DAY_NAMES[day]: slots
+            for day, slots in result["program"].items()
+        },
+        "errors": {
+            DAY_NAMES[day]: error
+            for day, error in result["errors"].items()
+        },
+    }
+
+
+def async_register_services(hass: HomeAssistant) -> None:
+    definitions = (
+        (
+            SERVICE_SEND_WEEKLY_PROGRAM,
+            _async_send_weekly_program,
+            _SEND_WEEKLY_PROGRAM_SCHEMA,
+        ),
+        (
+            SERVICE_SET_PROGRAM_SLOT,
+            _async_set_program_slot,
+            _SET_PROGRAM_SLOT_SCHEMA,
+        ),
+        (
+            SERVICE_READ_WEEKLY_PROGRAM,
+            _async_read_weekly_program,
+            _READ_WEEKLY_PROGRAM_SCHEMA,
+        ),
+    )
+    for service, handler, schema in definitions:
+        if not hass.services.has_service(DOMAIN, service):
+            hass.services.async_register(
+                DOMAIN,
+                service,
+                handler,
+                schema=schema,
+                supports_response=SupportsResponse.ONLY,
+            )
+
+
+def async_remove_services(hass: HomeAssistant) -> None:
+    for service in (
+        SERVICE_SEND_WEEKLY_PROGRAM,
+        SERVICE_SET_PROGRAM_SLOT,
+        SERVICE_READ_WEEKLY_PROGRAM,
+    ):
+        if hass.services.has_service(DOMAIN, service):
+            hass.services.async_remove(DOMAIN, service)

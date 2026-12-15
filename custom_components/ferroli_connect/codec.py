@@ -5,6 +5,7 @@ BoilerRelayState, and WarmingWaterTargetTemperature in the APK export.
 """
 from __future__ import annotations
 
+from datetime import datetime
 import time
 import math
 
@@ -42,6 +43,7 @@ THERMOSTAT_PROGRAM_FLAGS = (
     0x1023,  # Saturday
 )
 THERMOSTAT_PROGRAM_SLOT_COUNT = 48
+THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS = (0x0000, 0x0001, 0x0002)
 
 THERMOSTAT_MODE_PROGRAMMING = 0
 THERMOSTAT_MODE_MANUAL = 1
@@ -186,6 +188,117 @@ def _thermostat_program_data(slots: list[int] | tuple[int, ...]) -> bytes:
     packed[24] = 24
     packed[25] = 0
     return bytes(packed)
+
+
+def parse_thermostat_program_data(payload: bytes) -> list[int]:
+    """Decode the 26-byte daily Program payload reported by the SDK."""
+    if not isinstance(payload, (bytes, bytearray)) or len(payload) != 26:
+        raise ValueError("Thermostat Program payload must contain exactly 26 bytes")
+    if payload[24] != 24 or payload[25] != 0:
+        raise ValueError("Thermostat Program payload has an unsupported header")
+
+    slots = []
+    for index in range(THERMOSTAT_PROGRAM_SLOT_COUNT):
+        byte_value = payload[23 - index // 2]
+        value = byte_value >> 4 if index % 2 == 0 else byte_value & 0x0F
+        if value not in (0, 1, 2):
+            raise ValueError("Thermostat Program contains an unsupported slot value")
+        slots.append(value)
+    return slots
+
+
+def thermostat_program_query(sdid: str, day: int, **header) -> bytes:
+    """Build the SDK Query packet for one thermostat schedule day."""
+    if isinstance(day, bool) or not isinstance(day, int) or not 0 <= day < 7:
+        raise ValueError("Thermostat program day must be an integer from 0 to 6")
+    messages = [
+        (THERMOSTAT_ID_FLAG, thermostat_id(sdid)),
+        (THERMOSTAT_PROGRAM_FLAGS[day], _thermostat_program_data([0] * 48)),
+        (0x0005, b"\x01"),
+        (0x0006, b"\x00"),
+    ]
+    packet = control_packet(messages, **header)
+    return PACKET_QUERY.to_bytes(2, "big") + packet[2:]
+
+
+def parse_thermostat_program_response(packet: bytes, day: int) -> list[int]:
+    """Extract the requested day's Program from an MQTT response packet."""
+    if isinstance(day, bool) or not isinstance(day, int) or not 0 <= day < 7:
+        raise ValueError("Thermostat program day must be an integer from 0 to 6")
+    _, messages = parse_packet(packet)
+    flag = THERMOSTAT_PROGRAM_FLAGS[day]
+    if flag not in messages:
+        raise ValueError("Thermostat response does not contain the requested day")
+    return parse_thermostat_program_data(messages[flag])
+
+
+def _thermostat_program_temperature_tenths(temperature: float) -> int:
+    if isinstance(temperature, bool):
+        raise ValueError("Thermostat program temperature must be from 5 to 35 °C")
+    try:
+        value = float(temperature)
+    except (TypeError, ValueError):
+        raise ValueError("Thermostat program temperature must be from 5 to 35 °C") from None
+    if not math.isfinite(value) or not 5 <= value <= 35:
+        raise ValueError("Thermostat program temperature must be from 5 to 35 °C")
+    tenths = round(value * 10)
+    if abs(value * 10 - tenths) > 1e-7:
+        raise ValueError("Thermostat program temperature must use 0.1 °C steps")
+    return tenths
+
+
+def thermostat_program_temperature_command(
+    sdid: str, band: int, temperature: float, **header
+) -> bytes:
+    """Build a T1/T2/T3 temperature write using the reported SDK flags."""
+    if (
+        isinstance(band, bool)
+        or not isinstance(band, int)
+        or not 0 <= band < len(THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS)
+    ):
+        raise ValueError("Thermostat program temperature band must be 0, 1, or 2")
+    tenths = _thermostat_program_temperature_tenths(temperature)
+
+    messages = [
+        (THERMOSTAT_ID_FLAG, thermostat_id(sdid)),
+        (
+            THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS[band],
+            tenths.to_bytes(2, "big"),
+        ),
+    ]
+    return control_packet(messages, **header)
+
+
+def thermostat_program_temperature_at(
+    programs: dict[int, list[int] | tuple[int, ...]],
+    temperatures: list[float] | tuple[float, ...] | None,
+    local_time: datetime,
+) -> float | None:
+    """Return the scheduled target for an aware local datetime, if available."""
+    if (
+        not isinstance(local_time, datetime)
+        or local_time.tzinfo is None
+        or local_time.utcoffset() is None
+    ):
+        raise ValueError("Thermostat schedule requires an aware local datetime")
+    if not isinstance(programs, dict):
+        raise ValueError("Thermostat programs must be a day-to-slot mapping")
+    if temperatures is None:
+        return None
+    if not isinstance(temperatures, (list, tuple)) or len(temperatures) != 3:
+        raise ValueError("Thermostat program requires exactly three temperatures")
+
+    temperature_tenths = [
+        _thermostat_program_temperature_tenths(value)
+        for value in temperatures
+    ]
+    day = (local_time.weekday() + 1) % 7
+    day_slots = programs.get(day)
+    if day_slots is None:
+        return None
+    _thermostat_program_data(day_slots)
+    slot = local_time.hour * 2 + local_time.minute // 30
+    return temperature_tenths[day_slots[slot]] / 10
 
 
 def thermostat_program_command(

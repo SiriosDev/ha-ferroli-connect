@@ -8,8 +8,18 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
 
 from . import codec
-from .const import CONFIRM_BOILER_SETPOINTS, DOMAIN, get_entry_option
-from .device_info import domestic_hot_water_device_info, heating_device_info
+from .const import (
+    CONFIRM_BOILER_SETPOINTS,
+    CONFIRM_WEEKLY_SCHEDULE,
+    DOMAIN,
+    get_entry_option,
+)
+from .device_info import (
+    domestic_hot_water_device_info,
+    heating_device_info,
+    secondary_device_info,
+    secondary_devices,
+)
 
 
 NUMBERS = (
@@ -19,11 +29,28 @@ NUMBERS = (
      30, 65, True),
 )
 
+PROGRAM_TEMPERATURES = (
+    (0, "program_temperature_t1"),
+    (1, "program_temperature_t2"),
+    (2, "program_temperature_t3"),
+)
+
 
 async def async_setup_entry(hass, entry, async_add_entities):
+    entities = []
     if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS):
-        async_add_entities([FerroliWaterTargetNumber(hass, entry, *description)
-                            for description in NUMBERS])
+        entities.extend(
+            FerroliWaterTargetNumber(hass, entry, *description)
+            for description in NUMBERS
+        )
+    if get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE):
+        for child in secondary_devices(entry.data["device"]):
+            entities.extend(
+                FerroliProgramTemperatureNumber(hass, entry, child, band, key)
+                for band, key in PROGRAM_TEMPERATURES
+            )
+    if entities:
+        async_add_entities(entities)
 
 
 class FerroliWaterTargetNumber(NumberEntity):
@@ -83,3 +110,67 @@ class FerroliWaterTargetNumber(NumberEntity):
             timezone_offset_hours=max(0, min(255, 12 - int(time.timezone / 3600))))
         await self.runtime.control_boiler_setpoint(
             packet, state_key=self.state_key, expected_value=float(value))
+
+
+class FerroliProgramTemperatureNumber(NumberEntity):
+    _attr_has_entity_name = True
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_device_class = NumberDeviceClass.TEMPERATURE
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_native_min_value = 5
+    _attr_native_max_value = 35
+    _attr_native_step = 0.1
+    _attr_mode = NumberMode.BOX
+
+    def __init__(self, hass, entry, child, band, translation_key):
+        self.hass = hass
+        self.entry = entry
+        self.runtime = hass.data[DOMAIN][entry.entry_id]
+        self.child_sdid = child["sdid"]
+        self.band = band
+        self._attr_translation_key = translation_key
+        self._attr_unique_id = (
+            f"{entry.data['device'].get('slug')}_{self.child_sdid}_"
+            f"program_temperature_t{band + 1}"
+        )
+        self._attr_device_info = secondary_device_info(
+            hass, entry.data["device"], child
+        )
+        self._attr_native_value = None
+        self._attr_available = False
+        self._attr_extra_state_attributes = None
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.async_on_remove(async_dispatcher_connect(
+            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self._handle_update(self.runtime.state)
+
+    @callback
+    def _handle_update(self, state):
+        schedules = state.get("thermostat_schedules", {})
+        schedule = schedules.get(self.child_sdid, {})
+        temperatures = schedule.get("temperatures")
+        value = (
+            temperatures[self.band]
+            if isinstance(temperatures, (list, tuple))
+            and len(temperatures) == 3
+            else None
+        )
+        self._attr_available = (
+            isinstance(value, (int, float)) and not isinstance(value, bool)
+        )
+        self._attr_native_value = value if self._attr_available else None
+        self._attr_extra_state_attributes = (
+            {"write_status": "sent"} if self._attr_available else None
+        )
+        self.async_write_ha_state()
+
+    async def async_set_native_value(self, value):
+        if not get_entry_option(self.entry, CONFIRM_WEEKLY_SCHEDULE):
+            raise RuntimeError(
+                "Enable weekly schedule sending during setup or in integration options"
+            )
+        await self.runtime.send_thermostat_program_temperature(
+            self.child_sdid, self.band, value
+        )

@@ -14,6 +14,7 @@ ERROR_CODE_MODELS = {
 }
 CONFIRM_CONTROL = "confirm_control"
 CONFIRM_BOILER_SETPOINTS = "confirm_boiler_setpoints"
+CONFIRM_WEEKLY_SCHEDULE = "confirm_weekly_schedule"
 PLATFORMS = ["climate", "binary_sensor", "sensor"]
 NUMBER_PLATFORM = "number"
 GATEWAY_BOOLEAN_METADATA = (

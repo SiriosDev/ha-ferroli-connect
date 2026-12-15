@@ -20,9 +20,13 @@ from .codec import (
     parse_boiler_points,
     parse_thermostat_points,
     query_packet,
+    parse_thermostat_program_response,
     thermostat_manual_temperature_flag,
+    thermostat_program_command,
+    thermostat_program_query,
+    thermostat_program_temperature_command,
 )
-from .const import DOMAIN
+from .const import CONFIRM_WEEKLY_SCHEDULE, DOMAIN, get_entry_option
 from .device_info import boiler_device_info
 
 _LOGGER = logging.getLogger(__name__)
@@ -91,7 +95,16 @@ class FerroliRuntime:
         self._stopped = False
         self._message_id = 0
         self._client = None
+        self._mqtt_ready = asyncio.Event()
         self._thermostat_tasks: dict[str, asyncio.Task] = {}
+        self._thermostat_program_locks: dict[str, asyncio.Lock] = {}
+        self._thermostat_programs: dict[str, dict[int, list[int]]] = {}
+        self._thermostat_program_readback: dict[str, dict[int, list[int]]] = {}
+        self._thermostat_program_read_waiter: tuple[
+            str, int, asyncio.Future
+        ] | None = None
+        self._thermostat_program_read_lock = asyncio.Lock()
+        self._thermostat_program_temperatures: dict[str, list[float | None]] = {}
         self._gateway_task: asyncio.Task | None = None
         self._api = FerroliApi(async_get_clientsession(hass), entry.data["token"])
         self._thermostat_control_locks: dict[str, asyncio.Lock] = {}
@@ -182,12 +195,14 @@ class FerroliRuntime:
                                          query_packet(msg_id=self.next_message_id()),
                                          qos=1)
                     _LOGGER.info("Ferroli status query published (packet type 1)")
+                    self._mqtt_ready.set()
                     delay = 1
                     async for message in client.messages:
                         payload = bytes(message.payload)
                         packet_type = int.from_bytes(payload[:2], "big") if len(payload) >= 2 else None
                         _LOGGER.debug("Ferroli MQTT packet received: type=%s bytes=%d",
                                       packet_type, len(payload))
+                        self._record_thermostat_program_response(payload)
                         try:
                             update = await self._record_boiler_packet(payload)
                         except ValueError:
@@ -197,10 +212,12 @@ class FerroliRuntime:
                         _LOGGER.debug("Ferroli telemetry decoded: fields=%s", tuple(update))
                         self.on_update(dict(self.state))
                     self._client = None
+                    self._mqtt_ready.clear()
             except asyncio.CancelledError:
                 raise
             except (aiomqtt.MqttError, OSError, TimeoutError) as err:
                 self._client = None
+                self._mqtt_ready.clear()
                 if self._stopped:
                     break
                 _LOGGER.warning("Ferroli MQTT connection failed (%s); retrying",
@@ -307,6 +324,232 @@ class FerroliRuntime:
         if self._client is None:
             raise RuntimeError("Ferroli MQTT is not connected")
         await self._client.publish(self._publish_topic, payload, qos=1)
+
+    def _require_schedule_control(self, sdid: str) -> None:
+        if not get_entry_option(self.entry, CONFIRM_WEEKLY_SCHEDULE):
+            raise RuntimeError(
+                "Enable weekly schedule sending during setup or in integration options"
+            )
+        children = self.entry.data["device"].get("child_devices")
+        if not isinstance(children, list) or not any(
+            isinstance(child, dict) and child.get("sdid") == sdid
+            for child in children
+        ):
+            raise ValueError("A known thermostat child device is required")
+
+    def _schedule_control_lock(self, sdid: str) -> asyncio.Lock:
+        return self._thermostat_program_locks.setdefault(sdid, asyncio.Lock())
+
+    def _schedule_packet(self, sdid: str, programs: dict[int, list[int]]) -> bytes:
+        timezone_offset_hours = max(
+            0, min(255, 12 - int(time.timezone / 3600))
+        )
+        return thermostat_program_command(
+            sdid,
+            programs,
+            msg_id=self.next_message_id(),
+            timezone_offset_hours=timezone_offset_hours,
+        )
+
+    def _update_thermostat_schedule_state(self, sdid: str) -> None:
+        schedules = dict(self.state.get("thermostat_schedules", {}))
+        schedule = {}
+        programs = self._thermostat_programs.get(sdid)
+        readback = self._thermostat_program_readback.get(sdid)
+        if readback is not None:
+            schedule["days"] = {
+                day: list(slots) for day, slots in readback.items()
+            }
+            schedule["source"] = "device_readback"
+        elif programs is not None:
+            schedule["days"] = {
+                day: list(slots) for day, slots in programs.items()
+            }
+            schedule["source"] = "last_sent_local_cache"
+        temperatures = self._thermostat_program_temperatures.get(sdid)
+        if temperatures is not None:
+            schedule["temperatures"] = list(temperatures)
+        schedules[sdid] = schedule
+        self.state["thermostat_schedules"] = schedules
+        self.on_update(dict(self.state))
+
+    def _record_thermostat_program_response(self, payload: bytes) -> bool:
+        waiter = self._thermostat_program_read_waiter
+        if waiter is None:
+            return False
+        sdid, day, future = waiter
+        try:
+            slots = parse_thermostat_program_response(payload, day)
+        except ValueError:
+            return False
+        if future.done():
+            return False
+        self._thermostat_program_readback.setdefault(sdid, {})[day] = slots
+        self._update_thermostat_schedule_state(sdid)
+        future.set_result(slots)
+        _LOGGER.debug(
+            "Ferroli thermostat schedule response received: day=%d timestamp=%s bytes=%d",
+            day,
+            datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            len(payload),
+        )
+        return True
+
+    async def read_thermostat_weekly_program(
+        self, sdid: str, *, day: int | None = None, timeout: float = 10
+    ) -> dict[str, dict[int, list[int]] | dict[int, str]]:
+        """Query one day or the full week sequentially, retaining only responses."""
+        self._require_schedule_control(sdid)
+        if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
+            raise ValueError("Thermostat schedule timeout must be from 1 to 120 seconds")
+        timeout = float(timeout)
+        if not 1 <= timeout <= 120:
+            raise ValueError("Thermostat schedule timeout must be from 1 to 120 seconds")
+        if day is not None and (
+            isinstance(day, bool) or not isinstance(day, int) or not 0 <= day <= 6
+        ):
+            raise ValueError("Thermostat program day must be an integer from 0 to 6")
+
+        days = range(7) if day is None else (day,)
+        programs: dict[int, list[int]] = {}
+        errors: dict[int, str] = {}
+        async with self._thermostat_program_read_lock:
+            async with self._schedule_control_lock(sdid):
+                if day is None:
+                    self._thermostat_program_readback[sdid] = {}
+                    self._update_thermostat_schedule_state(sdid)
+                for current_day in days:
+                    self._thermostat_program_readback.setdefault(sdid, {}).pop(
+                        current_day, None
+                    )
+                    self._update_thermostat_schedule_state(sdid)
+                    loop = asyncio.get_running_loop()
+                    future = loop.create_future()
+                    waiter = (sdid, current_day, future)
+                    try:
+                        deadline = loop.time() + timeout
+                        await asyncio.wait_for(
+                            self._mqtt_ready.wait(), timeout=timeout
+                        )
+                        timezone_offset_hours = max(
+                            0, min(255, 12 - int(time.timezone / 3600))
+                        )
+                        packet = thermostat_program_query(
+                            sdid,
+                            current_day,
+                            msg_id=self.next_message_id(),
+                            timezone_offset_hours=timezone_offset_hours,
+                        )
+                        sent_at = datetime.now(timezone.utc).isoformat(
+                            timespec="seconds"
+                        )
+                        self._thermostat_program_read_waiter = waiter
+                        remaining = deadline - loop.time()
+                        if remaining <= 0:
+                            raise TimeoutError
+                        await asyncio.wait_for(
+                            self.publish(packet), timeout=remaining
+                        )
+                        _LOGGER.debug(
+                            "Ferroli thermostat schedule query published: "
+                            "day=%d timestamp=%s bytes=%d",
+                            current_day,
+                            sent_at,
+                            len(packet),
+                        )
+                        remaining = deadline - loop.time()
+                        if remaining <= 0:
+                            raise TimeoutError
+                        programs[current_day] = await asyncio.wait_for(
+                            future, timeout=remaining
+                        )
+                    except asyncio.CancelledError:
+                        raise
+                    except (TimeoutError, aiomqtt.MqttError, OSError, RuntimeError) as err:
+                        errors[current_day] = (
+                            "timeout" if isinstance(err, TimeoutError)
+                            else type(err).__name__
+                        )
+                        _LOGGER.warning(
+                            "Ferroli thermostat schedule read failed: day=%d error=%s",
+                            current_day,
+                            errors[current_day],
+                        )
+                    finally:
+                        if self._thermostat_program_read_waiter is waiter:
+                            self._thermostat_program_read_waiter = None
+        return {"program": programs, "errors": errors}
+
+    async def send_thermostat_weekly_program(
+        self, sdid: str, programs: dict[int, list[int]]
+    ) -> dict[str, int | str]:
+        """Publish all seven days; MQTT delivery is not device confirmation."""
+        self._require_schedule_control(sdid)
+        if not isinstance(programs, dict) or set(programs) != set(range(7)):
+            raise ValueError("A weekly thermostat program must contain all seven days")
+        if any(not isinstance(slots, (list, tuple)) for slots in programs.values()):
+            raise ValueError("Each thermostat day program must be a slot sequence")
+        normalized = {day: list(slots) for day, slots in programs.items()}
+        async with self._schedule_control_lock(sdid):
+            await self.publish(self._schedule_packet(sdid, normalized))
+            self._thermostat_programs[sdid] = normalized
+            self._thermostat_program_readback.pop(sdid, None)
+            self._update_thermostat_schedule_state(sdid)
+        return {"status": "sent", "days_sent": 7, "slots_sent": 336}
+
+    async def send_thermostat_program_slot(
+        self, sdid: str, day: int, slot: int, value: int
+    ) -> dict[str, int | str]:
+        """Publish one day from the in-memory last-sent schedule; no readback."""
+        self._require_schedule_control(sdid)
+        if isinstance(day, bool) or not isinstance(day, int) or not 0 <= day <= 6:
+            raise ValueError("Thermostat schedule day must be an integer from 0 to 6")
+        if isinstance(slot, bool) or not isinstance(slot, int) or not 0 <= slot < 48:
+            raise ValueError("Thermostat schedule slot must be an integer from 0 to 47")
+        if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
+            raise ValueError("Thermostat schedule value must be 0, 1, or 2")
+
+        async with self._schedule_control_lock(sdid):
+            previous = self._thermostat_programs.get(sdid)
+            if previous is None:
+                raise RuntimeError(
+                    "Send a full weekly program before changing a single slot"
+                )
+            updated = {current_day: list(slots) for current_day, slots in previous.items()}
+            updated[day][slot] = value
+            await self.publish(self._schedule_packet(sdid, {day: updated[day]}))
+            self._thermostat_programs[sdid] = updated
+            self._thermostat_program_readback.pop(sdid, None)
+            self._update_thermostat_schedule_state(sdid)
+        return {"status": "sent", "day": day, "slot": slot}
+
+    async def send_thermostat_program_temperature(
+        self, sdid: str, band: int, temperature: float
+    ) -> dict[str, int | float | str]:
+        """Publish one T1/T2/T3 value without claiming device confirmation."""
+        self._require_schedule_control(sdid)
+        async with self._schedule_control_lock(sdid):
+            payload = thermostat_program_temperature_command(
+                sdid,
+                band,
+                temperature,
+                msg_id=self.next_message_id(),
+                timezone_offset_hours=max(
+                    0, min(255, 12 - int(time.timezone / 3600))
+                ),
+            )
+            await self.publish(payload)
+            sent_temperature = round(float(temperature), 1)
+            values = self._thermostat_program_temperatures.setdefault(
+                sdid, [None, None, None]
+            )
+            values[band] = sent_temperature
+            self._update_thermostat_schedule_state(sdid)
+        return {
+            "status": "sent",
+            "band": band,
+            "temperature": sent_temperature,
+        }
 
     async def _record_boiler_packet(self, payload: bytes) -> dict:
         """Update telemetry and notify only for a decoded type-3 response."""

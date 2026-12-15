@@ -546,6 +546,444 @@ def test_verified_boiler_setpoint_writes_are_readback_gated():
     assert "self.state[" not in method
 
 
+def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    method_names = {
+        "_require_schedule_control",
+        "_schedule_control_lock",
+        "_schedule_packet",
+        "_update_thermostat_schedule_state",
+        "send_thermostat_weekly_program",
+        "send_thermostat_program_slot",
+    }
+    methods = [
+        node for node in runtime_class.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node.name in method_names
+    ]
+    calls = []
+
+    def build_packet(sdid, programs, **header):
+        calls.append((sdid, programs, header))
+        return b"schedule-packet"
+
+    namespace = {
+        "asyncio": asyncio,
+        "time": importlib.import_module("time"),
+        "CONFIRM_WEEKLY_SCHEDULE": "confirm_weekly_schedule",
+        "get_entry_option": lambda entry, key: entry.options.get(
+            key, entry.data.get(key, False)),
+        "thermostat_program_command": build_packet,
+    }
+    exec(
+        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        namespace,
+    )
+    entry = types.SimpleNamespace(
+        entry_id="entry",
+        data={"device": {"child_devices": [{"sdid": "child"}]}},
+        options={"confirm_weekly_schedule": True},
+    )
+    runtime = types.SimpleNamespace(
+        entry=entry,
+        _thermostat_program_locks={},
+        _thermostat_programs={},
+        _thermostat_program_readback={},
+        _thermostat_program_temperatures={},
+        state={},
+        on_update=lambda state: None,
+        publish=AsyncMock(),
+        next_message_id=lambda: 9,
+    )
+    for method_name in method_names:
+        setattr(runtime, method_name, types.MethodType(namespace[method_name], runtime))
+
+    programs = {day: [day % 3] * 48 for day in range(7)}
+    try:
+        asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 1))
+    except RuntimeError as err:
+        assert "full weekly program" in str(err)
+    else:
+        raise AssertionError("single-slot send accepted without a weekly baseline")
+    runtime.publish.assert_not_awaited()
+
+    entry.options["confirm_weekly_schedule"] = False
+    try:
+        asyncio.run(runtime.send_thermostat_weekly_program("child", programs))
+    except RuntimeError as err:
+        assert "Enable weekly schedule sending" in str(err)
+    else:
+        raise AssertionError("weekly send accepted while opt-in was disabled")
+    runtime.publish.assert_not_awaited()
+    entry.options["confirm_weekly_schedule"] = True
+
+    response = asyncio.run(runtime.send_thermostat_weekly_program("child", programs))
+    assert response == {"status": "sent", "days_sent": 7, "slots_sent": 336}
+    runtime.publish.assert_awaited_once_with(b"schedule-packet")
+    assert runtime._thermostat_programs["child"] == programs
+    assert runtime.state["thermostat_schedules"]["child"]["days"] == programs
+    assert calls[0][1] == programs
+
+    runtime.publish.reset_mock()
+    response = asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 1))
+    assert response == {"status": "sent", "day": 2, "slot": 17}
+    runtime.publish.assert_awaited_once_with(b"schedule-packet")
+    assert calls[1][1] == {2: runtime._thermostat_programs["child"][2]}
+    assert runtime._thermostat_programs["child"][2][17] == 1
+
+    before_failed_publish = {
+        day: list(slots) for day, slots in runtime._thermostat_programs["child"].items()
+    }
+    runtime.publish = AsyncMock(side_effect=RuntimeError("MQTT unavailable"))
+    try:
+        asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 2))
+    except RuntimeError as err:
+        assert str(err) == "MQTT unavailable"
+    else:
+        raise AssertionError("failed MQTT publish was reported as sent")
+    assert runtime._thermostat_programs["child"] == before_failed_publish
+
+
+def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_days():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    method_names = {
+        "_require_schedule_control",
+        "_schedule_control_lock",
+        "_update_thermostat_schedule_state",
+        "_record_thermostat_program_response",
+        "read_thermostat_weekly_program",
+    }
+    methods = [
+        node for node in runtime_class.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node.name in method_names
+    ]
+    slots_by_day = {day: [day % 3] * 48 for day in range(7)}
+
+    def build_query(_sdid, day, **_header):
+        return bytes((day,))
+
+    def parse_response(payload, day):
+        if len(payload) != 49 or payload[0] != day:
+            raise ValueError("unmatched day")
+        return list(payload[1:])
+
+    namespace = {
+        "asyncio": asyncio,
+        "datetime": datetime,
+        "timezone": timezone,
+        "time": importlib.import_module("time"),
+        "aiomqtt": types.SimpleNamespace(MqttError=type("MqttError", (Exception,), {})),
+        "_LOGGER": importlib.import_module("logging").getLogger(__name__),
+        "CONFIRM_WEEKLY_SCHEDULE": "confirm_weekly_schedule",
+        "get_entry_option": lambda entry, key: entry.options.get(key, False),
+        "thermostat_program_query": build_query,
+        "parse_thermostat_program_response": parse_response,
+    }
+    exec(
+        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        namespace,
+    )
+    entry = types.SimpleNamespace(
+        data={"device": {"child_devices": [{"sdid": "child"}]}},
+        options={"confirm_weekly_schedule": True},
+    )
+    runtime = types.SimpleNamespace(
+        entry=entry,
+        state={},
+        _thermostat_program_locks={},
+        _thermostat_program_readback={},
+        _thermostat_program_read_waiter=None,
+        _thermostat_program_read_lock=asyncio.Lock(),
+        _mqtt_ready=asyncio.Event(),
+        _thermostat_program_temperatures={},
+        _thermostat_programs={},
+        on_update=lambda _state: None,
+        next_message_id=lambda: 1,
+    )
+    for method_name in method_names:
+        setattr(runtime, method_name, types.MethodType(namespace[method_name], runtime))
+    published_days = []
+
+    async def publish_and_respond(packet):
+        day = packet[0]
+        published_days.append(day)
+        runtime._record_thermostat_program_response(
+            bytes((day, *slots_by_day[day]))
+        )
+
+    runtime.publish = publish_and_respond
+    runtime._mqtt_ready.set()
+
+    async def exercise_reads():
+        result = await runtime.read_thermostat_weekly_program("child", timeout=1)
+        assert result == {"program": slots_by_day, "errors": {}}
+        assert published_days == list(range(7))
+        assert runtime.state["thermostat_schedules"]["child"]["source"] == (
+            "device_readback"
+        )
+        assert runtime._thermostat_programs == {}
+
+        runtime.publish = AsyncMock()
+        result = await runtime.read_thermostat_weekly_program(
+            "child", day=3, timeout=1
+        )
+        assert result == {"program": {}, "errors": {3: "timeout"}}
+        assert 3 not in runtime._thermostat_program_readback["child"]
+        assert 3 not in runtime.state["thermostat_schedules"]["child"]["days"]
+        runtime.publish.assert_awaited_once_with(b"\x03")
+
+    asyncio.run(exercise_reads())
+
+
+def test_program_temperature_number_write_cache_updates_only_after_publish():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    method_names = {
+        "_require_schedule_control",
+        "_schedule_control_lock",
+        "_update_thermostat_schedule_state",
+        "send_thermostat_program_temperature",
+    }
+    methods = [
+        node for node in runtime_class.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node.name in method_names
+    ]
+    calls = []
+
+    def build_temperature(sdid, band, temperature, **header):
+        calls.append((sdid, band, temperature, header))
+        return b"temperature-packet"
+
+    namespace = {
+        "asyncio": asyncio,
+        "time": importlib.import_module("time"),
+        "CONFIRM_WEEKLY_SCHEDULE": "confirm_weekly_schedule",
+        "get_entry_option": lambda entry, key: entry.options.get(
+            key, entry.data.get(key, False)),
+        "thermostat_program_temperature_command": build_temperature,
+    }
+    exec(
+        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        namespace,
+    )
+    entry = types.SimpleNamespace(
+        data={"device": {"child_devices": [{"sdid": "child"}]}},
+        options={"confirm_weekly_schedule": True},
+    )
+    updates = []
+    runtime = types.SimpleNamespace(
+        entry=entry,
+        _thermostat_program_locks={},
+        _thermostat_programs={},
+        _thermostat_program_readback={},
+        _thermostat_program_temperatures={},
+        state={},
+        on_update=updates.append,
+        publish=AsyncMock(),
+        next_message_id=lambda: 7,
+    )
+    for method_name in method_names:
+        setattr(runtime, method_name, types.MethodType(namespace[method_name], runtime))
+
+    response = asyncio.run(
+        runtime.send_thermostat_program_temperature("child", 0, 20.5)
+    )
+    assert response == {"status": "sent", "band": 0, "temperature": 20.5}
+    runtime.publish.assert_awaited_once_with(b"temperature-packet")
+    assert calls[0][0:3] == ("child", 0, 20.5)
+    assert runtime.state["thermostat_schedules"]["child"]["temperatures"] == [
+        20.5, None, None
+    ]
+    assert updates[-1]["thermostat_schedules"]["child"]["temperatures"] == [
+        20.5, None, None
+    ]
+
+    runtime.publish = AsyncMock(side_effect=RuntimeError("MQTT unavailable"))
+    try:
+        asyncio.run(runtime.send_thermostat_program_temperature("child", 1, 21.0))
+    except RuntimeError as err:
+        assert str(err) == "MQTT unavailable"
+    else:
+        raise AssertionError("failed temperature publication was reported as sent")
+    assert runtime._thermostat_program_temperatures["child"] == [20.5, None, None]
+
+
+def test_program_temperature_entities_are_gated_and_last_sent_only():
+    init = (ROOT / "__init__.py").read_text()
+    number = (ROOT / "number.py").read_text()
+    sensor = (ROOT / "sensor.py").read_text()
+    assert "or get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE)" in init
+    assert "if get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE)" in number
+    assert "send_thermostat_program_temperature" in number
+    assert "_attr_native_min_value = 5" in number
+    assert "_attr_native_max_value = 35" in number
+    assert "_attr_native_step = 0.1" in number
+    assert "thermostat_program_temperature_at" in sensor
+    assert '"last_sent_local_cache"' in sensor
+    assert 'attributes["write_status"] = "sent"' in sensor
+
+
+def test_program_temperature_sensor_forecasts_from_last_sent_week():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    days_assignment = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "PROGRAM_DAYS"
+            for target in node.targets
+        )
+    )
+    sensor_class = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.ClassDef)
+        and node.name == "FerroliProgramTemperatureSensor"
+    )
+    local_now = datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
+
+    def temperature_at(programs, temperatures, now):
+        day = (now.weekday() + 1) % 7
+        slot = now.hour * 2 + now.minute // 30
+        return temperatures[programs[day][slot]]
+
+    namespace = {
+        "SensorEntity": object,
+        "SensorDeviceClass": types.SimpleNamespace(TEMPERATURE="temperature"),
+        "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
+        "UnitOfTemperature": types.SimpleNamespace(CELSIUS="°C"),
+        "DOMAIN": "ferroli_connect",
+        "PROGRAM_DAYS": None,
+        "callback": lambda function: function,
+        "async_dispatcher_connect": lambda *args: None,
+        "async_track_time_change": lambda *args, **kwargs: None,
+        "secondary_device_info": lambda *args: {
+            "identifiers": {("ferroli_connect", "gateway_12345678")}
+        },
+        "dr": types.SimpleNamespace(
+            async_get=lambda hass: types.SimpleNamespace(
+                devices=[
+                    types.SimpleNamespace(
+                        id="device-id",
+                        identifiers={("ferroli_connect", "gateway_12345678")},
+                    )
+                ]
+            )
+        ),
+        "dt_util": types.SimpleNamespace(now=lambda: local_now),
+        "thermostat_program_temperature_at": temperature_at,
+    }
+    exec(
+        compile(
+            ast.Module(body=[days_assignment, sensor_class], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    hass = types.SimpleNamespace(
+        data={"ferroli_connect": {"entry": types.SimpleNamespace(state={})}}
+    )
+    entry = types.SimpleNamespace(
+        entry_id="entry",
+        data={"device": {"slug": "gateway"}},
+    )
+    entity = namespace["FerroliProgramTemperatureSensor"](
+        hass, entry, {"sdid": "12345678"}
+    )
+    entity.async_write_ha_state = lambda: None
+    programs = {day: [day % 3] * 48 for day in range(7)}
+    entity._handle_update({
+        "thermostat_schedules": {
+            "12345678": {
+                "days": programs,
+                "source": "last_sent_local_cache",
+                "temperatures": [17.0, 20.0, 22.0],
+            }
+        }
+    })
+    assert entity._attr_available
+    assert entity._attr_native_value == 17.0
+    assert len(entity._attr_extra_state_attributes["sunday"]) == 48
+    assert entity._attr_extra_state_attributes["program_temperatures"] == {
+        "t1": 17.0, "t2": 20.0, "t3": 22.0
+    }
+    assert entity._attr_extra_state_attributes["schedule_source"] == (
+        "last_sent_local_cache"
+    )
+    assert entity._attr_extra_state_attributes["write_status"] == "sent"
+    assert entity._attr_extra_state_attributes["thermostat_device_id"] == "device-id"
+
+    entity._handle_update({
+        "thermostat_schedules": {
+            "12345678": {
+                "days": {0: programs[0]},
+                "source": "device_readback",
+            }
+        }
+    })
+    assert entity._attr_extra_state_attributes["schedule_source"] == (
+        "device_readback"
+    )
+    assert "write_status" not in entity._attr_extra_state_attributes
+    assert entity._attr_extra_state_attributes["sunday"] == programs[0]
+    assert "monday" not in entity._attr_extra_state_attributes
+    assert not entity._attr_available
+
+    entity._handle_update({
+        "thermostat_schedules": {
+            "12345678": {
+                "days": programs,
+                "source": "device_readback",
+                "temperatures": [17.0, 20.0, 22.0],
+            }
+        }
+    })
+    assert entity._attr_extra_state_attributes["schedule_source"] == (
+        "device_readback"
+    )
+    assert "write_status" not in entity._attr_extra_state_attributes
+    assert not entity._attr_available
+
+    entity._handle_update({
+        "thermostat_schedules": {
+            "12345678": {"days": programs, "temperatures": [17.0, None, None]}
+        }
+    })
+    assert not entity._attr_available
+    assert entity._attr_native_value is None
+
+
+def test_weekly_program_services_require_opt_in_and_use_sent_status():
+    const = (ROOT / "const.py").read_text()
+    flow = (ROOT / "config_flow.py").read_text()
+    service_source = (ROOT / "services.py").read_text()
+    service_docs = (ROOT / "services.yaml").read_text()
+    runtime = (ROOT / "runtime.py").read_text()
+    assert "CONFIRM_WEEKLY_SCHEDULE" in const
+    assert "default=False): bool" in flow
+    assert "get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)" in flow
+    assert "SupportsResponse.ONLY" in service_source
+    assert "_require_enabled(runtime)" in service_source
+    assert "exactly 48 slots" in service_source
+    assert "read_weekly_program" in service_source
+    assert "timeout" in service_docs
+    assert 'return {"status": "sent"' in runtime
+    assert "readback" not in service_source.lower()
+    assert "does not confirm that the thermostat saved" in service_docs
+
+
 def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     flow = (ROOT / "config_flow.py").read_text()
     assert "entry_data: Mapping[str, Any]" in flow
@@ -556,8 +994,13 @@ def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     assert "_abort_if_unique_id_configured()" in flow
     assert "CONFIRM_CONTROL: user_input[CONFIRM_CONTROL]" in flow
     assert "CONFIRM_BOILER_SETPOINTS:" in flow
+    assert "CONFIRM_WEEKLY_SCHEDULE:" in flow
     assert "default=get_entry_option(self.config_entry, CONFIRM_CONTROL)" in flow
     assert "default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)" in flow
+    assert (
+        "default=get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)"
+        in flow
+    )
 
 
 def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
@@ -639,7 +1082,7 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
         assert set(translation["config"]["step"]["device"]["data"]) == {
             "device", "confirm_control", "confirm_boiler_setpoints",
-            "error_code_model"}
+            "confirm_weekly_schedule", "error_code_model"}
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
         assert translation["entity"]["binary_sensor"]["burner_active"]["name"]

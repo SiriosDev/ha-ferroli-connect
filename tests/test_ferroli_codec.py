@@ -1,4 +1,5 @@
 """Standard-library codec checks with fixed vectors derived from source semantics."""
+from datetime import datetime, timezone
 import sys
 from pathlib import Path
 
@@ -9,7 +10,10 @@ from codec import (parse_packet, query_packet, relay_command,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
                    thermostat_override_state_command, thermostat_override_temperature_command,
                    thermostat_temperature_command, thermostat_program_command,
-                   parse_boiler_points,
+                   thermostat_program_temperature_command,
+                   thermostat_program_temperature_at,
+                   parse_thermostat_program_data, thermostat_program_query,
+                   parse_thermostat_program_response, parse_boiler_points,
                    parse_boiler_error)
 
 
@@ -419,11 +423,61 @@ def test_thermostat_program_packet_vector():
     expected_program = bytes.fromhex(
         "21" + "00" * 21 + "01" + "12" + "18" + "00"
     )
+    assert parse_thermostat_program_data(expected_program) == slots
     packet = thermostat_program_command(
         "1234abcd", {0: slots}, msg_id=7, timestamp_ms=0,
         timezone_offset_hours=12)
     assert packet == prefix + bytes.fromhex("001700041234abcd101d001a") + expected_program
     assert len(packet) == 60
+
+    malformed_programs = (
+        expected_program[:-1],
+        expected_program + b"\x00",
+        expected_program[:24] + b"\x17\x00",
+        expected_program[:25] + b"\x01",
+        expected_program[:23] + b"\xf2" + expected_program[24:],
+    )
+    for malformed in malformed_programs:
+        try:
+            parse_thermostat_program_data(malformed)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("malformed thermostat Program payload accepted")
+
+
+def test_thermostat_program_query_and_response_vectors():
+    query = thermostat_program_query(
+        "1234abcd", 0, msg_id=7, timestamp_ms=0, timezone_offset_hours=12
+    )
+    expected = (
+        bytes.fromhex("0001130701") + bytes(16) + bytes.fromhex("0c")
+        + bytes.fromhex("001700041234abcd")
+        + bytes.fromhex("101d001a") + bytes(24) + bytes.fromhex("1800")
+        + bytes.fromhex("0005000101")
+        + bytes.fromhex("0006000100")
+    )
+    assert query == expected
+    assert len(query) == 70
+
+    slots = [index % 3 for index in range(48)]
+    response = thermostat_program_command(
+        "1234abcd", {0: slots}, msg_id=3, timestamp_ms=0
+    )
+    assert parse_thermostat_program_response(response, 0) == slots
+    for day in (True, -1, 7):
+        try:
+            thermostat_program_query("1234abcd", day, timestamp_ms=0)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"invalid query day accepted: {day!r}")
+    try:
+        parse_thermostat_program_response(response, 1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("response without the requested day was accepted")
 
 
 def test_thermostat_program_command_validates_days_and_slots():
@@ -461,6 +515,73 @@ def test_thermostat_program_command_validates_days_and_slots():
         raise AssertionError("invalid thermostat ID accepted")
 
 
+def test_thermostat_program_temperature_command_vectors_and_validation():
+    prefix = bytes.fromhex("0002130101") + bytes(16) + bytes.fromhex("0c")
+    expected_messages = (
+        "001700041234abcd0000000200d7",
+        "001700041234abcd0001000200d7",
+        "001700041234abcd0002000200d7",
+    )
+    for band, expected in enumerate(expected_messages):
+        assert thermostat_program_temperature_command(
+            "1234abcd", band, 21.5, timestamp_ms=0) == prefix + bytes.fromhex(expected)
+
+    for band in (-1, 3, 1.0, True):
+        try:
+            thermostat_program_temperature_command(
+                "1234abcd", band, 21.5, timestamp_ms=0)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid thermostat temperature band accepted")
+
+    for value in (4.9, 35.1, 21.55, float("nan"), float("inf"), True):
+        try:
+            thermostat_program_temperature_command(
+                "1234abcd", 0, value, timestamp_ms=0)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid thermostat program temperature accepted")
+
+
+def test_thermostat_program_temperature_at_local_time():
+    sunday = [0] * 48
+    sunday[1] = 1
+    sunday[2] = 2
+    programs = {0: sunday}
+    temperatures = (5.0, 20.0, 23.5)
+    assert thermostat_program_temperature_at(
+        programs, temperatures, datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
+    ) == 5.0
+    assert thermostat_program_temperature_at(
+        programs, temperatures, datetime(2026, 12, 20, 0, 30, tzinfo=timezone.utc)
+    ) == 20.0
+    assert thermostat_program_temperature_at(
+        programs, temperatures, datetime(2026, 12, 20, 1, 0, tzinfo=timezone.utc)
+    ) == 23.5
+    assert thermostat_program_temperature_at(
+        programs, temperatures, datetime(2026, 12, 21, 0, 0, tzinfo=timezone.utc)
+    ) is None
+    assert thermostat_program_temperature_at(
+        programs, None, datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
+    ) is None
+
+    invalid_inputs = (
+        (programs, temperatures, datetime(2026, 12, 20, 0, 0)),
+        (programs, (5.0, 20.0), datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)),
+        (programs, (5.0, 20.05, 23.5), datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)),
+    )
+    for candidate_programs, candidate_temperatures, local_time in invalid_inputs:
+        try:
+            thermostat_program_temperature_at(
+                candidate_programs, candidate_temperatures, local_time)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid schedule forecast inputs accepted")
+
+
 def test_thermostat_parser_maps_programming_and_vacation_modes():
     programming = parse_thermostat_points(
         {"100F": "00", "1016": "01", "1017": "00d7"})
@@ -491,5 +612,8 @@ if __name__ == "__main__":
     test_thermostat_point_hex_vectors_and_invalid_values()
     test_rest_boiler_points_hex_vectors()
     test_thermostat_program_packet_vector()
+    test_thermostat_program_query_and_response_vectors()
     test_thermostat_program_command_validates_days_and_slots()
+    test_thermostat_program_temperature_command_vectors_and_validation()
+    test_thermostat_program_temperature_at_local_time()
     print("Ferroli codec checks passed")

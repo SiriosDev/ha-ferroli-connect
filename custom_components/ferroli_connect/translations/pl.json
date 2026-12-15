@@ -11,12 +11,13 @@
       },
       "device": {
         "title": "Wybierz urządzenie",
-        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
+        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1/T2/T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "device": "Urządzenie",
           "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",
-          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła"
+          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła",
+          "confirm_weekly_schedule": "Rozumiem, włącz wysyłanie programu i temperatur T1/T2/T3"
         }
       },
       "reauth_confirm": {
@@ -40,11 +41,12 @@
     "step": {
       "init": {
         "title": "Bezpieczne sterowanie",
-        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Nie można zmieniać harmonogramu ustawionego w aplikacji. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
+        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1/T2/T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",
-          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła"
+          "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła",
+          "confirm_weekly_schedule": "Rozumiem, włącz wysyłanie programu i temperatur T1/T2/T3"
         }
       }
     }
@@ -121,6 +123,22 @@
       },
       "room_temperature": {
         "name": "Temperatura w pomieszczeniu"
+      },
+      "program_temperature": {
+        "name": "Programowana temperatura pomieszczenia",
+        "state_attributes": {
+          "sunday": {"name": "Program na niedzielę"},
+          "monday": {"name": "Program na poniedziałek"},
+          "tuesday": {"name": "Program na wtorek"},
+          "wednesday": {"name": "Program na środę"},
+          "thursday": {"name": "Program na czwartek"},
+          "friday": {"name": "Program na piątek"},
+          "saturday": {"name": "Program na sobotę"},
+          "program_temperatures": {"name": "Temperatury programu"},
+          "thermostat_device_id": {"name": "Identyfikator urządzenia termostatu"},
+          "schedule_source": {"name": "Źródło programu"},
+          "write_status": {"name": "Stan ostatniej wysyłki"}
+        }
       },
       "water_pressure": {
         "name": "Ciśnienie wody"
@@ -211,6 +229,15 @@
       },
       "domestic_hot_water_target": {
         "name": "Zadana temperatura wody"
+      },
+      "program_temperature_t1": {
+        "name": "Temperatura T1/Przeciwmrozowa"
+      },
+      "program_temperature_t2": {
+        "name": "Temperatura T2/Ekonomiczna"
+      },
+      "program_temperature_t3": {
+        "name": "Temperatura T3/Komfortowa"
       }
     }
   }

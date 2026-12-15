@@ -11,18 +11,22 @@ from homeassistant.const import (
     UnitOfTemperature,
 )
 from homeassistant.core import callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
+from homeassistant.helpers.event import async_track_time_change
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_ERROR_CODE_MODEL,
+    CONFIRM_WEEKLY_SCHEDULE,
     DEFAULT_ERROR_CODE_MODEL,
     DOMAIN,
     ERROR_CODE_MODEL_NONE,
     ERROR_CODE_MODELS,
     get_entry_option,
 )
-from .codec import parse_boiler_error
+from .codec import parse_boiler_error, thermostat_program_temperature_at
 from .device_info import (
     boiler_device_info,
     domestic_hot_water_device_info,
@@ -108,6 +112,15 @@ DISABLED_BY_DEFAULT_METADATA_SENSORS = frozenset({
     "child_device_sdid",
     "child_device_slug",
 })
+PROGRAM_DAYS = (
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+)
 
 
 def _metadata_sensor_value(source, field):
@@ -211,6 +224,11 @@ async def async_setup_entry(hass, entry, async_add_entities):
     entities = [FerroliWaterSensor(hass, entry, *description)
                 for description in SENSORS
                 if description[0] != "room_temperature"]
+    if get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE):
+        entities.extend(
+            FerroliProgramTemperatureSensor(hass, entry, child)
+            for child in children
+        )
     entities.extend(
         FerroliWaterSensor(
             hass, entry, "room_temperature",
@@ -337,6 +355,106 @@ class FerroliWaterSensor(SensorEntity):
                 isinstance(value, (int, float)) and not isinstance(value, bool)
             )
         self._attr_native_value = value if self._attr_available else None
+        self.async_write_ha_state()
+
+
+class FerroliProgramTemperatureSensor(SensorEntity):
+    _attr_has_entity_name = True
+    _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+
+    def __init__(self, hass, entry, child):
+        self.hass = hass
+        self.entry = entry
+        self.runtime = hass.data[DOMAIN][entry.entry_id]
+        self.child_sdid = child["sdid"]
+        self._attr_translation_key = "program_temperature"
+        self._attr_unique_id = (
+            f"{entry.data['device'].get('slug')}_{self.child_sdid}_"
+            "program_temperature"
+        )
+        device_info = secondary_device_info(
+            hass, entry.data["device"], child
+        )
+        self._attr_device_info = device_info
+        registered_device = next(
+            (
+                device for device in dr.async_get(hass).devices
+                if device.identifiers == device_info["identifiers"]
+            ),
+            None,
+        )
+        self.thermostat_device_id = (
+            registered_device.id if registered_device is not None else None
+        )
+        self._attr_native_value = None
+        self._attr_available = False
+        self._attr_extra_state_attributes = None
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.async_on_remove(async_dispatcher_connect(
+            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self.async_on_remove(async_track_time_change(
+            self.hass, self._handle_time_change, minute=[0, 30], second=0))
+        self._handle_update(self.runtime.state)
+
+    @callback
+    def _handle_time_change(self, _now):
+        self._handle_update(self.runtime.state)
+
+    @callback
+    def _handle_update(self, state):
+        schedule = state.get("thermostat_schedules", {}).get(self.child_sdid, {})
+        programs = schedule.get("days")
+        temperatures = schedule.get("temperatures")
+        source = schedule.get("source")
+        attributes = {}
+        if self.thermostat_device_id is not None:
+            attributes["thermostat_device_id"] = self.thermostat_device_id
+        if isinstance(programs, dict):
+            for day, day_name in enumerate(PROGRAM_DAYS):
+                slots = programs.get(day)
+                if isinstance(slots, (list, tuple)) and len(slots) == 48:
+                    attributes[day_name] = list(slots)
+        if isinstance(temperatures, (list, tuple)) and len(temperatures) == 3:
+            attributes["program_temperatures"] = {
+                f"t{index + 1}": value
+                for index, value in enumerate(temperatures)
+            }
+        complete_program = (
+            isinstance(programs, dict) and set(programs) == set(range(7))
+            and all(
+                isinstance(programs[day], (list, tuple))
+                and len(programs[day]) == 48
+                for day in range(7)
+            )
+        )
+        complete_temperatures = (
+            isinstance(temperatures, (list, tuple))
+            and len(temperatures) == 3
+            and all(
+                isinstance(value, (int, float)) and not isinstance(value, bool)
+                for value in temperatures
+            )
+        )
+        value = None
+        if (
+            complete_program
+            and complete_temperatures
+            and source == "last_sent_local_cache"
+        ):
+            value = thermostat_program_temperature_at(
+                programs, temperatures, dt_util.now()
+            )
+        if isinstance(programs, dict) and isinstance(source, str):
+            attributes["schedule_source"] = source
+            if source == "last_sent_local_cache":
+                attributes["write_status"] = "sent"
+        self._attr_available = value is not None
+        self._attr_native_value = value
+        self._attr_extra_state_attributes = attributes or None
         self.async_write_ha_state()
 
 

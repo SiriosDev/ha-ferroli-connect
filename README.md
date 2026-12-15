@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">Connect Home Assistant to your Ferroli Connect cloud account for live telemetry and carefully gated thermostat and boiler water setpoint controls.</p>
+<p align="center">Connect Home Assistant to your Ferroli Connect cloud account for live telemetry, carefully gated thermostat and boiler setpoint controls, and opt-in weekly schedule sending.</p>
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="GitHub release">
@@ -23,18 +23,18 @@ This is an unofficial community integration; it is not an official Ferroli produ
 - 🧭 Guided configuration flow with account login and a device picker.
 - 🌡️ Room thermostat and boiler water target controls are separately opt-in and confirmed by readback telemetry.
 - 📡 Live MQTT boiler telemetry plus thermostat temperatures and target values polled over HTTPS.
-- 🌍 Home Assistant UI strings are available in English and Spanish.
+- 🌍 Home Assistant UI strings are available in English, Spanish, Italian, Greek, Polish, and Romanian.
 - 👐 MIT-licensed, unofficial community project.
 
 ## Features and entities
 
-The integration provides `climate`, `binary_sensor`, and `sensor` platforms. The `number` platform is added only when boiler setpoint control is explicitly enabled. Entity names below are their Home Assistant names; entity IDs depend on your naming settings.
+The integration provides `climate`, `binary_sensor`, and `sensor` platforms. The `number` platform is added when boiler setpoint control or weekly schedule sending is explicitly enabled. The weekly schedule option exposes three per-thermostat temperature numbers and two opt-in Home Assistant services; schedules are not read back. Entity names below are their Home Assistant names; entity IDs depend on your naming settings.
 
 Devices are organized under the gateway: the boiler, domestic-hot-water device, and a virtual heating device are its children. Each thermostat secondary device is a child of virtual heating and has its own thermostat and room-temperature sensor. Shared heating-circuit telemetry and the heating-active status remain on virtual heating.
 
 | Entity | Platform | Behaviour |
 | --- | --- | --- |
-| Room thermostat | Climate | Reports room temperature, target and thermostat state. Heat/Off and heat/vacation/programming presets are gated by the control-safety option and require telemetry readback. Wire mode `0` selects programming, mode `2` selects vacation, and mode `3` is intentionally ignored. Unknown modes do not block Heat/Off commands; Heat requires a saved manual target. Program schedule bands are not decoded. |
+| Room thermostat | Climate | Reports room temperature, target and thermostat state. Heat/Off and heat/vacation/programming presets are gated by the control-safety option and require telemetry readback. Wire mode `0` selects programming, mode `2` selects vacation, and mode `3` is intentionally ignored. Unknown modes do not block Heat/Off commands; Heat requires a saved manual target. Schedule bands are not decoded; weekly schedule writes are available through the opt-in services below and report only that they were sent. |
 | Heating active | Binary sensor | Read-only heating-active status from MQTT telemetry. |
 | Domestic hot water active | Binary sensor | ACS state from boiler point `2014`: `00` and `0A` inactive, `0C` active; other values retain the last recognized state. |
 | Boiler error | Binary sensor / diagnostic sensor | Error presence comes from raw `deviceError` (`200E`) being nonzero. The diagnostic sensor shows `0` when there is no error; otherwise, the displayed `A`/`F` prefix is selected from bit 1 of raw `ErrorInfo` (`200D`). Optional model-specific catalogues provide localized fault details where available, with available language and code entries determining the fallback. |
@@ -48,6 +48,8 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Domestic hot water temperature | Sensor | Read-only current DHW temperature from MQTT telemetry. |
 | Domestic hot water target | Sensor / Number (opt-in) | DHW target telemetry; a gated Number control writes integer °C and requires matching MQTT telemetry readback. |
 | Room temperature | Sensor | Read-only thermostat room temperature. |
+| Scheduled room temperature | Sensor | Locally calculated from the last full week and T1/T2/T3 values sent in this Home Assistant session. It is unavailable until all those values have been sent; it is not read back from or confirmed by the thermostat. Attributes contain each available day's 48 band values and identify the schedule as locally sent. |
+| T1/Frost, T2/Economy, T3/Comfort temperature | Number (opt-in) | Per-thermostat program temperatures, adjustable from 5.0–35.0 °C in 0.1 °C steps. Values are retained in memory only after MQTT publication completes; the entity does not claim the thermostat saved them. |
 | Room target | Sensor | Read-only effective room target; may be empty if no target applies. |
 | Room base target | Sensor | Read-only thermostat base target point. |
 | Room saved override target | Sensor | Read-only saved override target; it is not necessarily the active target. |
@@ -96,13 +98,68 @@ If the cloud session expires or rejects the token, Home Assistant prompts you to
 
 ### Control safety option
 
-Controls are disabled by default. You can enable thermostat temperature/Heat-Off and, separately, boiler water setpoint controls during initial device setup or later in **Configure**. Configure preselects the effective saved state of each control. Enabling boiler setpoints exposes heating-water and DHW Number entities. All controls require readback confirmation; disabling the boiler option removes the Number platform. The integration reloads after options change.
+Controls are disabled by default. You can enable thermostat temperature/Heat-Off, boiler water setpoints, and weekly schedule sending independently during initial device setup or later in **Configure**. Configure preselects the effective saved state of each control. Enabling boiler setpoints exposes heating-water and DHW Number entities; enabling weekly schedule sending exposes T1/T2/T3 Number entities. Existing thermostat and boiler controls require readback confirmation; schedule and T1/T2/T3 writes are send-only. The Number platform is removed only when both boiler setpoints and weekly schedule sending are disabled. The integration reloads after options change.
+
+### Weekly schedule sending
+
+Enable **I understand, enable weekly program and T1/T2/T3 sends** during setup or in
+**Configure**. This exposes T1/T2/T3 temperature numbers for each thermostat
+and response-capable services:
+
+- `ferroli_connect.send_weekly_program` accepts a thermostat `device_id` and a
+  `program` object with `sunday` through `saturday`, each containing exactly
+  48 integer slots. Slot `0` selects T1/Frost, `1` T2/Economy, and `2`
+  T3/Comfort.
+- `ferroli_connect.set_program_slot` accepts a thermostat `device_id`, a day,
+  a zero-based slot index (`0` = 00:00, `47` = 23:30), and a slot value. It
+  updates and sends that day's 48 slots from the last full week sent by this
+  integration instance. After an integration restart, send a full week before
+  using this service.
+- `ferroli_connect.read_weekly_program` reads a single named `day` or, when
+  omitted, queries all seven days sequentially. `timeout` sets the per-day
+  response timeout in seconds (1–120, default 10). The response contains only
+  days actually received, plus an `errors` mapping for days that timed out or
+  failed; a missing response is never treated as an empty program.
+
+The write services return `status: sent` after MQTT publication completes. This
+does **not** mean the thermostat saved or applied the schedule: QoS 1 is not an
+application-level acknowledgement. The read service returns `status: read` or
+`partial`; the latter includes each day that did not return a valid response.
+Read schedules are exposed on the scheduled-room-temperature sensor with
+`schedule_source: device_readback`. The single-slot write service continues to
+use only a full week sent during the current integration session; reading a
+week does not change that send-only cache. The sensor's forecast is calculated
+only from a complete locally sent schedule and all three T1/T2/T3 temperatures;
+device readback alone does not produce a forecast. Temperature numbers report
+only their last published values and are not confirmed by the thermostat. The
+session-local send cache is lost when the integration reloads.
+
+### Weekly schedule editor
+
+When weekly schedule sending is enabled, the integration registers the
+**Ferroli schedule** sidebar panel and loads the custom Lovelace card module.
+To add the card to a dashboard, add:
+
+```yaml
+type: custom:ferroli-weekly-schedule
+```
+
+Both interfaces let you select a thermostat with schedule sending enabled and
+read the weekly schedule from the thermostat. They also provide **Read from
+thermostat** to refresh it. The selected day's 48 half-hour bars show the
+returned T1/T2/T3 values; days without a response are not displayed, and a
+partial read must be reset before sending. Clicking a bar cycles through T1,
+T2, and T3; **Send full week** publishes all 336 entries. If no readback or
+previously sent schedule is available, a new local draft starts with every slot
+on T2/Economy and is not sent until explicitly submitted. A `sent` result is
+never presented as a save confirmation.
 
 ## Safety & trust
 
-- Telemetry is read-only by default; control requires an explicit opt-in.
+- Telemetry is read-only by default; each control group requires an explicit opt-in.
 - Verified writes are the room thermostat target, Heat/Off thermostat modes, heating-water setpoint, and DHW setpoint; all were confirmed with readback on real hardware. Master-relay control is not a writable feature.
 - A command requires fresh, known thermostat state and a valid saved manual target. After publishing, the integration reads values back over HTTPS (up to three attempts); it updates state only if the result matches, with no optimistic update.
+- Weekly schedule and T1/T2/T3 writes are not listed as verified writes. Their service/entity state reports only the last published value; no device-save confirmation is claimed. Reading a schedule is separate and does not verify a subsequent write.
 - The implementation validates the thermostat mode and target before sending. Heat/Off mode commands are limited to known manual or off states. Unknown state or an unconfirmed readback blocks/reports failure rather than claiming success.
 - The manual thermostat setpoint point is selected from the detected child firmware profile. Known profiles currently cover `0x1004` and `0x1010`; unknown firmware uses the conservative `0x1010` fallback until verified.
 - Boiler heating modulation is decoded from the source-observed `0x2023` one-byte percentage field; values above 100 or malformed lengths are rejected.
@@ -119,7 +176,7 @@ This comparison describes this integration and a typical local-MQTT Ferroli appr
 | Cloud dependency | Requires Ferroli Connect cloud HTTPS and MQTT over TLS. | Typically communicates through a local broker; cloud dependence varies by implementation and device provisioning. |
 | Privacy model | Account authentication and telemetry/control traffic use Ferroli's cloud services; Home Assistant stores an access token. | Can keep device communication local, depending on the implementation and any cloud-dependent provisioning. |
 | Verified control writes | Room thermostat target, Heat/Off modes, heating-water and DHW targets; writes were confirmed by live readback. | Control capabilities and verification depend on the specific project and hardware; check its documentation. |
-| Translations | English and Spanish UI strings. | Translation availability depends on the specific project. |
+| Translations | English, Spanish, Italian, Greek, Polish, and Romanian UI strings. | Translation availability depends on the specific project. |
 
 ## Protocol evidence and limitations
 
@@ -129,7 +186,7 @@ The API and packet contract were derived by static inspection of Ferroli Connect
 
 **MQTT:** Broker configuration and topic templates come from the cloud. The integration connects over TLS, subscribes to status/message topics at QoS 2, publishes commands at QoS 1, reconnects with exponential backoff up to 60 seconds, and refreshes the MQTT password on reconnect. Incomplete device metadata or unresolved topic templates fail setup instead of being guessed.
 
-**Limitations:** Wire mode `0` is exposed as programming, but the weekly 7×48 Ferroli program and room schedule bands are not decoded. Wire mode `2` selects vacation; mode `3` is intentionally unsupported. DHW and summer modes are not modelled as heating. Boiler relay on/off is not controllable. Behaviour through cloud outages, token expiry, and re-authentication has not been live-verified. Offline tests cover codec vectors, malformed packets, thermostat point parsing, control encoding/gating/readback, entity contracts, and the legacy device cleanup guard; tests do not contact the cloud or MQTT.
+**Limitations:** Wire mode `0` is exposed as programming, but the weekly 7×48 schedule is not read from the device. The opt-in schedule services and T1/T2/T3 numbers only send documented messages; they do not establish that settings were saved. The forecast sensor is a session-local calculation from values sent by this integration, not device telemetry, and its cache is lost on reload. Wire mode `2` selects vacation; mode `3` is intentionally unsupported. DHW and summer modes are not modelled as heating. Boiler relay on/off is not controllable. Behaviour through cloud outages, token expiry, and re-authentication has not been live-verified. Offline tests cover codec vectors, malformed packets, thermostat point parsing, control encoding/gating, send-only schedule service status, entity contracts, the weekly schedule UI helpers, and the legacy device cleanup guard; tests do not contact the cloud or MQTT.
 
 ## FAQ
 
@@ -182,9 +239,8 @@ The tests run without Home Assistant or a network connection:
 ```bash
 python3 -m compileall -q custom_components tests
 python3 tests/test_ferroli_codec.py
-python3 -m pytest tests/test_ferroli_connect.py
-# or
 uv tool run pytest tests/test_ferroli_connect.py
+node --test tests/test_ferroli_weekly_schedule_ui.cjs
 ```
 
 ## License

@@ -17,6 +17,7 @@ from .const import (
     CONF_ERROR_CODE_MODEL,
     CONFIRM_BOILER_SETPOINTS,
     CONFIRM_CONTROL,
+    CONFIRM_WEEKLY_SCHEDULE,
     DEFAULT_ERROR_CODE_MODEL,
     DOMAIN,
     ERROR_CODE_MODEL_NONE,
@@ -82,7 +83,9 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                                                      user_input[CONF_ERROR_CODE_MODEL],
                                                  CONFIRM_CONTROL: user_input[CONFIRM_CONTROL],
                                                  CONFIRM_BOILER_SETPOINTS:
-                                                     user_input[CONFIRM_BOILER_SETPOINTS]})
+                                                     user_input[CONFIRM_BOILER_SETPOINTS],
+                                                 CONFIRM_WEEKLY_SCHEDULE:
+                                                     user_input[CONFIRM_WEEKLY_SCHEDULE]})
         return self.async_show_form(step_id="device", data_schema=vol.Schema({
             vol.Required(CONF_DEVICE): vol.In(options),
             vol.Required(
@@ -95,7 +98,8 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 ),
             vol.Required(CONFIRM_CONTROL, default=False): bool,
-            vol.Required(CONFIRM_BOILER_SETPOINTS, default=False): bool}))
+                vol.Required(CONFIRM_BOILER_SETPOINTS, default=False): bool,
+                vol.Required(CONFIRM_WEEKLY_SCHEDULE, default=False): bool}))
 
     @staticmethod
     @callback
@@ -114,6 +118,9 @@ class FerroliOptionsFlow(config_entries.OptionsFlow):
             vol.Required(
                 CONFIRM_BOILER_SETPOINTS,
                 default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)): bool,
+            vol.Required(
+                CONFIRM_WEEKLY_SCHEDULE,
+                default=get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)): bool,
             vol.Required(
                 CONF_ERROR_CODE_MODEL,
                 default=get_entry_option(
