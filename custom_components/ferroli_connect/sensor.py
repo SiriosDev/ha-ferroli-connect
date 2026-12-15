@@ -168,24 +168,32 @@ def _boiler_error_attributes(error_code, language, error_codes):
         return None
     locale = (language or "en").split("-", maxsplit=1)[0].lower()
     locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
-    localized_catalogue = error_codes.get(locale, error_codes["en"])
-    details = localized_catalogue["codes"].get(error_code.upper())
-    if details is None:
+    locales = [locale, "en"]
+    locales.extend(key for key in error_codes if key not in locales)
+    error_code = error_code.upper()
+    localized_catalogue = next(
+        (
+            error_codes[key]
+            for key in locales
+            if key in error_codes
+            and error_code in error_codes[key].get("codes", {})
+        ),
+        None,
+    )
+    if localized_catalogue is None:
         return None
-    definitions = localized_catalogue["definitions"]
-    extras = localized_catalogue["extras"]
+    definitions = localized_catalogue.get("definitions", {})
+    details = localized_catalogue["codes"][error_code]
     return {
-        "anomaly": details["anomaly"],
+        "anomaly": details.get("anomaly"),
         "causes": [
             {
-                definitions["cause"]: cause["cause"],
-                definitions["solution"]: cause["solutions"],
+                definitions.get("cause", "Cause"): cause.get("cause"),
+                definitions.get("solution", "Solution"): cause.get("solutions", []),
             }
-            for cause in details["causes"]
+            for cause in details.get("causes", [])
         ],
-        "extra_1": extras[0],
-        "extra_2": extras[1],
-        "extra_3": extras[2],
+        "extras": localized_catalogue.get("extras", []),
     }
 
 

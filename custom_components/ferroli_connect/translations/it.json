@@ -53,7 +53,10 @@
     "error_code_model": {
       "options": {
         "none": "Nessuno / dispositivo di terze parti",
-        "bluehelix_hitech_rrt_c": "Modello BLUEHELIX HITECH RRT C"
+        "bluehelix_hitech_rrt_c": "Modello BLUEHELIX HITECH RRT C",
+        "bluehelix_alpha_c": "Modello BLUEHELIX ALPHA C",
+        "bluehelix_hitech_rrt_k_50": "Modello BLUEHELIX HITECH RRT K 50",
+        "bluehelix_theta_24_c": "Modello BLUEHELIX THETA 24 C"
       }
     }
   },
@@ -145,14 +148,8 @@
           "anomaly": {
             "name": "Anomalia"
           },
-          "extra_1": {
-            "name": "Extra (*)"
-          },
-          "extra_2": {
-            "name": "Extra (**)"
-          },
-          "extra_3": {
-            "name": "Extra (***)"
+          "extras": {
+            "name": "Informazioni aggiuntive"
           },
           "causes": {
             "name": "Causa / Soluzione"

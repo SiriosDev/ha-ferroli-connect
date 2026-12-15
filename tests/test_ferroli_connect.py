@@ -569,6 +569,11 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
     assert const.index('ERROR_CODE_MODEL_NONE: "None/Third party"') < const.index(
         'DEFAULT_ERROR_CODE_MODEL: "BLUEHELIX HITECH RRT C"'
     )
+    expected_models = {
+        "bluehelix_alpha_c",
+        "bluehelix_hitech_rrt_k_50",
+        "bluehelix_theta_24_c",
+    }
     for locale in ("en", "es", "it", "pl", "ro", "el"):
         translation = json.loads(
             (ROOT / "translations" / f"{locale}.json").read_text()
@@ -576,6 +581,7 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
         options = translation["selector"]["error_code_model"]["options"]
         assert options["none"]
         assert options["bluehelix_hitech_rrt_c"]
+        assert expected_models <= options.keys()
 
 
 def test_initial_control_values_are_fallbacks_but_options_take_precedence():
@@ -887,9 +893,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
             }
             for cause in italian_code["causes"]
         ],
-        "extra_1": catalogues["it"]["extras"][0],
-        "extra_2": catalogues["it"]["extras"][1],
-        "extra_3": catalogues["it"]["extras"][2],
+        "extras": catalogues["it"]["extras"],
     }
 
     get_attributes = namespace["_boiler_error_attributes"]
@@ -907,8 +911,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
             }
             for cause in code["causes"]
         ]
-        assert [details[f"extra_{index}"] for index in (1, 2, 3)] == \
-            catalogue["extras"]
+        assert details["extras"] == catalogue["extras"]
     assert get_attributes("A01", "fr", catalogues) == get_attributes(
         "A01", "en", catalogues
     )
@@ -916,12 +919,12 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     assert get_attributes("A01", "it", None) is None
 
     labels = {
-        "en": ("Fault", "Cause / Solution"),
-        "es": ("Anomalía", "Causa / Solución"),
-        "it": ("Anomalia", "Causa / Soluzione"),
-        "el": ("Βλάβη", "Αιτία / Λύση"),
-        "pl": ("Usterka", "Przyczyna / Rozwiązanie"),
-        "ro": ("Anomalie", "Cauză / Soluţie"),
+        "en": ("Fault", "Cause / Solution", "Additional information"),
+        "es": ("Anomalía", "Causa / Solución", "Información adicional"),
+        "it": ("Anomalia", "Causa / Soluzione", "Informazioni aggiuntive"),
+        "el": ("Βλάβη", "Αιτία / Λύση", "Πρόσθετες πληροφορίες"),
+        "pl": ("Usterka", "Przyczyna / Rozwiązanie", "Dodatkowe informacje"),
+        "ro": ("Anomalie", "Cauză / Soluţie", "Informații suplimentare"),
     }
     for locale, expected in labels.items():
         translation = json.loads(
@@ -930,8 +933,63 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         attributes = translation["entity"]["sensor"]["combined_error_code"][
             "state_attributes"
         ]
-        assert tuple(attributes[key]["name"] for key in ("anomaly", "causes")) == expected
-        assert all(attributes[f"extra_{index}"]["name"] for index in (1, 2, 3))
+        assert tuple(
+            attributes[key]["name"] for key in ("anomaly", "causes", "extras")
+        ) == expected
+
+
+def test_error_code_details_follow_available_locales_codes_and_extras():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    attribute_helper = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_boiler_error_attributes"
+    )
+    namespace = {}
+    exec(
+        compile(ast.Module(body=[attribute_helper], type_ignores=[]),
+                str(ROOT / "sensor.py"), "exec"),
+        namespace,
+    )
+    catalogues = {
+        "en": {
+            "definitions": {"cause": "Cause", "solution": "Solution"},
+            "codes": {
+                "A01": {
+                    "anomaly": "English fault",
+                    "causes": [{"cause": "English cause", "solutions": ["Fix"]}],
+                }
+            },
+            "extras": ["English note"],
+        },
+        "it": {
+            "definitions": {"cause": "Causa", "solution": "Soluzione"},
+            "codes": {
+                "F02": {
+                    "anomaly": "Guasto italiano",
+                    "causes": [{"cause": "Causa italiana", "solutions": ["Rimedio"]}],
+                }
+            },
+            "extras": ["Nota uno", "Nota due", "Nota tre", "Nota quattro"],
+        },
+    }
+    get_attributes = namespace["_boiler_error_attributes"]
+    assert get_attributes("F02", "it-IT", catalogues) == {
+        "anomaly": "Guasto italiano",
+        "causes": [{"Causa": "Causa italiana", "Soluzione": ["Rimedio"]}],
+        "extras": ["Nota uno", "Nota due", "Nota tre", "Nota quattro"],
+    }
+    assert get_attributes("A01", "it-IT", catalogues) == {
+        "anomaly": "English fault",
+        "causes": [{"Cause": "English cause", "Solution": ["Fix"]}],
+        "extras": ["English note"],
+    }
+    assert get_attributes("F02", "fr-FR", {"it": catalogues["it"]}) == {
+        "anomaly": "Guasto italiano",
+        "causes": [{"Causa": "Causa italiana", "Soluzione": ["Rimedio"]}],
+        "extras": ["Nota uno", "Nota due", "Nota tre", "Nota quattro"],
+    }
+    assert get_attributes("UNKNOWN", "it-IT", catalogues) is None
 
 
 def test_boiler_error_values_remain_in_state_when_omitted_from_later_packets():

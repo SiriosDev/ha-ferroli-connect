@@ -37,7 +37,7 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Room thermostat | Climate | Reports room temperature, target and thermostat state. Heat/Off and heat/vacation/programming presets are gated by the control-safety option and require telemetry readback. Wire mode `0` selects programming, mode `2` selects vacation, and mode `3` is intentionally ignored. Unknown modes do not block Heat/Off commands; Heat requires a saved manual target. Program schedule bands are not decoded. |
 | Heating active | Binary sensor | Read-only heating-active status from MQTT telemetry. |
 | Domestic hot water active | Binary sensor | ACS state from boiler point `2014`: `00` and `0A` inactive, `0C` active; other values retain the last recognized state. |
-| Boiler error | Binary sensor / diagnostic sensor | Error presence comes from raw `deviceError` (`200E`) being nonzero. The diagnostic sensor shows `0` when there is no error; otherwise, the displayed `A`/`F` prefix is selected from bit 1 of raw `ErrorInfo` (`200D`). |
+| Boiler error | Binary sensor / diagnostic sensor | Error presence comes from raw `deviceError` (`200E`) being nonzero. The diagnostic sensor shows `0` when there is no error; otherwise, the displayed `A`/`F` prefix is selected from bit 1 of raw `ErrorInfo` (`200D`). Optional model-specific catalogues provide localized fault details where available, with available language and code entries determining the fallback. |
 | Gateway online / active | Binary sensor | Boolean gateway metadata exposed as binary sensors. |
 | Secondary online | Binary sensor | Boolean status for each thermostat secondary device. |
 | Winter/Summer mode | Sensor | Read-only enum from REST boiler points: Summer, Winter, or Off. |
@@ -52,6 +52,8 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Room base target | Sensor | Read-only thermostat base target point. |
 | Room saved override target | Sensor | Read-only saved override target; it is not necessarily the active target. |
 | Device metadata | Device details / diagnostic sensors | Gateway device code, product code, and MAC address appear in device details when available. Boiler manufacturer, model, and serial number also appear as device details. Thermostat child code and software version appear as serial number and software version; its name labels the device. Child `sdid` and slug are diagnostic sensors, disabled by default and optionally enabled by the user. Gateway Wi-Fi signal, MCU/Wi-Fi hardware and software versions, MCU protocol, extra information, boiler owner/slug, boiler installation date, and registration time diagnostic sensors are disabled by default and can be enabled by the user. Other diagnostic sensors expose Wi-Fi module and identifier metadata. Boolean statuses are binary sensors. |
+
+Error-code catalogues are available for BLUEHELIX HITECH RRT C, BLUEHELIX ALPHA C, BLUEHELIX HITECH RRT K 50, and BLUEHELIX THETA 24 C. Language coverage, supported codes, and additional information can vary by model.
 
 Each thermostat's values are polled independently over HTTPS. Boiler telemetry is received over MQTT using TLS. The integration does not expose battery entities in the current implementation.
 
