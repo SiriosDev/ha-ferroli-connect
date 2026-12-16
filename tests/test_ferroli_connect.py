@@ -959,8 +959,8 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
     ]
     calls = []
 
-    def build_temperature(sdid, band, temperature, **header):
-        calls.append((sdid, band, temperature, header))
+    def build_temperatures(sdid, temperatures, *, changed_band, **header):
+        calls.append((sdid, list(temperatures), changed_band, header))
         return b"temperature-packet"
 
     namespace = {
@@ -969,7 +969,7 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         "CONFIRM_WEEKLY_SCHEDULE": "confirm_weekly_schedule",
         "get_entry_option": lambda entry, key: entry.options.get(
             key, entry.data.get(key, False)),
-        "thermostat_program_temperature_command": build_temperature,
+        "thermostat_program_temperatures_command": build_temperatures,
     }
     exec(
         compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
@@ -987,7 +987,9 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         _thermostat_program_readback={},
         _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
-        _thermostat_program_temperature_readback={},
+        _thermostat_program_temperature_readback={
+            "child": [19.0, 21.0, 23.5]
+        },
         state={},
         on_update=updates.append,
         publish=AsyncMock(),
@@ -1001,15 +1003,15 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
     )
     assert response == {"status": "sent", "band": 0, "temperature": 20.5}
     runtime.publish.assert_awaited_once_with(b"temperature-packet")
-    assert calls[0][0:3] == ("child", 0, 20.5)
+    assert calls[0][0:3] == ("child", [20.5, 21.0, 23.5], 0)
     assert runtime.state["thermostat_schedules"]["child"]["temperatures"] == [
-        20.5, None, None
+        20.5, 21.0, 23.5
     ]
     assert runtime.state["thermostat_schedules"]["child"]["temperature_sources"] == [
-        "sent_unconfirmed", None, None
+        "sent_unconfirmed", "sent_unconfirmed", "sent_unconfirmed"
     ]
     assert updates[-1]["thermostat_schedules"]["child"]["temperatures"] == [
-        20.5, None, None
+        20.5, 21.0, 23.5
     ]
 
     runtime.publish = AsyncMock(side_effect=RuntimeError("MQTT unavailable"))
@@ -1019,7 +1021,18 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         assert str(err) == "MQTT unavailable"
     else:
         raise AssertionError("failed temperature publication was reported as sent")
-    assert runtime._thermostat_program_temperatures["child"] == [20.5, None, None]
+    assert runtime._thermostat_program_temperatures["child"] == [20.5, 21.0, 23.5]
+
+    runtime._thermostat_program_temperatures["child"] = [20.5, None, None]
+    runtime._thermostat_program_temperature_readback["child"] = [19.0, None, None]
+    runtime.publish = AsyncMock()
+    try:
+        asyncio.run(runtime.send_thermostat_program_temperature("child", 0, 20.5))
+    except RuntimeError as err:
+        assert "all T1/T2/T3 values" in str(err)
+    else:
+        raise AssertionError("temperature write proceeded without a full baseline")
+    runtime.publish.assert_not_awaited()
 
 
 def test_program_temperature_entities_are_gated_and_source_aware():
@@ -1031,7 +1044,7 @@ def test_program_temperature_entities_are_gated_and_source_aware():
     assert "send_thermostat_program_temperature" in number
     assert "_attr_native_min_value = 5" in number
     assert "_attr_native_max_value = 35" in number
-    assert "_attr_native_step = 0.1" in number
+    assert "_attr_native_step = 0.5" in number
     assert "thermostat_program_temperature_at" in sensor
     assert '"last_sent_local_cache"' in sensor
     assert 'attributes["write_status"] = "sent"' in sensor

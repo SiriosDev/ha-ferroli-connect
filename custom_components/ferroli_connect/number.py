@@ -119,7 +119,7 @@ class FerroliProgramTemperatureNumber(NumberEntity):
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_native_min_value = 5
     _attr_native_max_value = 35
-    _attr_native_step = 0.1
+    _attr_native_step = 0.5
     _attr_mode = NumberMode.BOX
 
     def __init__(self, hass, entry, child, band, translation_key):

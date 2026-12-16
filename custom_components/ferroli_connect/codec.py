@@ -43,7 +43,7 @@ THERMOSTAT_PROGRAM_FLAGS = (
     0x1023,  # Saturday
 )
 THERMOSTAT_PROGRAM_SLOT_COUNT = 48
-THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS = (0x0000, 0x0001, 0x0002)
+THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS = (0x1006, 0x1005, 0x1004)
 THERMOSTAT_PROGRAM_TEMPERATURE_POINTS = (0x1006, 0x1005, 0x1004)
 THERMOSTAT_POINT_WRAPPERS = (
     "thermostat_points", "points", "results", "data", "values"
@@ -284,7 +284,9 @@ def parse_thermostat_program_response(packet: bytes, day: int) -> list[int]:
     return parse_thermostat_program_data(messages[flag])
 
 
-def _thermostat_program_temperature_tenths(temperature: float) -> int:
+def _thermostat_program_temperature_tenths(
+    temperature: float, *, step: float = 0.5
+) -> int:
     if isinstance(temperature, bool):
         raise ValueError("Thermostat program temperature must be from 5 to 35 °C")
     try:
@@ -293,10 +295,12 @@ def _thermostat_program_temperature_tenths(temperature: float) -> int:
         raise ValueError("Thermostat program temperature must be from 5 to 35 °C") from None
     if not math.isfinite(value) or not 5 <= value <= 35:
         raise ValueError("Thermostat program temperature must be from 5 to 35 °C")
-    tenths = round(value * 10)
-    if abs(value * 10 - tenths) > 1e-7:
-        raise ValueError("Thermostat program temperature must use 0.1 °C steps")
-    return tenths
+    scaled = value / step
+    if abs(scaled - round(scaled)) > 1e-7:
+        raise ValueError(
+            f"Thermostat program temperature must use {step:g} °C steps"
+        )
+    return round(value * 10)
 
 
 def thermostat_program_temperature_command(
@@ -318,6 +322,40 @@ def thermostat_program_temperature_command(
             tenths.to_bytes(2, "big"),
         ),
     ]
+    return control_packet(messages, **header)
+
+
+def thermostat_program_temperatures_command(
+    sdid: str,
+    temperatures: list[float] | tuple[float, ...],
+    *,
+    changed_band: int,
+    **header,
+) -> bytes:
+    """Build the SDK's complete Comfort, Economy, Frost temperature update."""
+    if (
+        isinstance(changed_band, bool)
+        or not isinstance(changed_band, int)
+        or not 0 <= changed_band < len(THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS)
+    ):
+        raise ValueError("Thermostat program temperature band must be 0, 1, or 2")
+    if not isinstance(temperatures, (list, tuple)) or len(temperatures) != 3:
+        raise ValueError("Thermostat program requires exactly three temperatures")
+
+    tenths = [
+        _thermostat_program_temperature_tenths(
+            temperature, step=0.5 if band == changed_band else 0.1
+        )
+        for band, temperature in enumerate(temperatures)
+    ]
+    messages = [(THERMOSTAT_ID_FLAG, thermostat_id(sdid))]
+    messages.extend(
+        (
+            THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS[band],
+            tenths[band].to_bytes(2, "big"),
+        )
+        for band in (2, 1, 0)
+    )
     return control_packet(messages, **header)
 
 

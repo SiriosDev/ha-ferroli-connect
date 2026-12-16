@@ -25,7 +25,7 @@ from .codec import (
     thermostat_manual_temperature_flag,
     thermostat_program_command,
     thermostat_program_query,
-    thermostat_program_temperature_command,
+    thermostat_program_temperatures_command,
 )
 from .const import CONFIRM_WEEKLY_SCHEDULE, DOMAIN, get_entry_option
 from .device_info import boiler_device_info
@@ -684,26 +684,59 @@ class FerroliRuntime:
         """Publish one T1/T2/T3 value without claiming device confirmation."""
         self._require_schedule_control(sdid)
         async with self._schedule_control_lock(sdid):
-            payload = thermostat_program_temperature_command(
+            if (
+                isinstance(band, bool)
+                or not isinstance(band, int)
+                or not 0 <= band < 3
+            ):
+                raise ValueError("Thermostat program temperature band must be 0, 1, or 2")
+            sent_values = self._thermostat_program_temperatures.get(sdid, [])
+            readback_values = self._thermostat_program_temperature_readback.get(
+                sdid, []
+            )
+            temperatures = []
+            for current_band in range(3):
+                if current_band == band:
+                    value = temperature
+                else:
+                    sent_value = (
+                        sent_values[current_band]
+                        if current_band < len(sent_values)
+                        else None
+                    )
+                    readback_value = (
+                        readback_values[current_band]
+                        if current_band < len(readback_values)
+                        else None
+                    )
+                    value = (
+                        sent_value
+                        if isinstance(sent_value, (int, float))
+                        and not isinstance(sent_value, bool)
+                        else readback_value
+                    )
+                    if not isinstance(value, (int, float)) or isinstance(value, bool):
+                        raise RuntimeError(
+                            "Device readback for all T1/T2/T3 values is required"
+                        )
+                temperatures.append(value)
+            payload = thermostat_program_temperatures_command(
                 sdid,
-                band,
-                temperature,
+                temperatures,
+                changed_band=band,
                 msg_id=self.next_message_id(),
                 timezone_offset_hours=max(
                     0, min(255, 12 - int(time.timezone / 3600))
                 ),
             )
             await self.publish(payload)
-            sent_temperature = round(float(temperature), 1)
-            values = self._thermostat_program_temperatures.setdefault(
-                sdid, [None, None, None]
-            )
-            values[band] = sent_temperature
+            sent_values = [round(float(value), 1) for value in temperatures]
+            self._thermostat_program_temperatures[sdid] = sent_values
             self._update_thermostat_schedule_state(sdid)
         return {
             "status": "sent",
             "band": band,
-            "temperature": sent_temperature,
+            "temperature": sent_values[band],
         }
 
     async def _record_boiler_packet(self, payload: bytes) -> dict:

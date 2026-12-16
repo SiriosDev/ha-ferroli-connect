@@ -11,6 +11,7 @@ from codec import (parse_packet, query_packet, relay_command,
                    thermostat_override_state_command, thermostat_override_temperature_command,
                    thermostat_temperature_command, thermostat_program_command,
                    thermostat_program_temperature_command,
+                   thermostat_program_temperatures_command,
                    thermostat_program_temperature_at,
                    parse_thermostat_program_data,
                    parse_thermostat_program_points, thermostat_program_query,
@@ -560,9 +561,9 @@ def test_thermostat_program_command_validates_days_and_slots():
 def test_thermostat_program_temperature_command_vectors_and_validation():
     prefix = bytes.fromhex("0002130101") + bytes(16) + bytes.fromhex("0c")
     expected_messages = (
-        "001700041234abcd0000000200d7",
-        "001700041234abcd0001000200d7",
-        "001700041234abcd0002000200d7",
+        "001700041234abcd1006000200d7",
+        "001700041234abcd1005000200d7",
+        "001700041234abcd1004000200d7",
     )
     for band, expected in enumerate(expected_messages):
         assert thermostat_program_temperature_command(
@@ -577,7 +578,7 @@ def test_thermostat_program_temperature_command_vectors_and_validation():
         else:
             raise AssertionError("invalid thermostat temperature band accepted")
 
-    for value in (4.9, 35.1, 21.55, float("nan"), float("inf"), True):
+    for value in (4.9, 35.1, 21.1, 21.55, float("nan"), float("inf"), True):
         try:
             thermostat_program_temperature_command(
                 "1234abcd", 0, value, timestamp_ms=0)
@@ -585,6 +586,39 @@ def test_thermostat_program_temperature_command_vectors_and_validation():
             pass
         else:
             raise AssertionError("invalid thermostat program temperature accepted")
+
+
+def test_thermostat_program_temperatures_command_matches_sdk_vector():
+    prefix = bytes.fromhex("0002130101") + bytes(16) + bytes.fromhex("0c")
+    packet = thermostat_program_temperatures_command(
+        "1234abcd", (20.5, 21.1, 23.5), changed_band=0, timestamp_ms=0
+    )
+    assert packet == prefix + bytes.fromhex(
+        "001700041234abcd"
+        "1004000200eb"
+        "1005000200d3"
+        "1006000200cd"
+    )
+
+    for changed_band in (-1, 3, 1.0, True):
+        try:
+            thermostat_program_temperatures_command(
+                "1234abcd", (20.5, 21.0, 23.5),
+                changed_band=changed_band, timestamp_ms=0,
+            )
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid changed thermostat band accepted")
+
+    try:
+        thermostat_program_temperatures_command(
+            "1234abcd", (20.1, 21.0, 23.5), changed_band=0, timestamp_ms=0
+        )
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("changed thermostat temperature accepted at 0.1 °C")
 
 
 def test_thermostat_program_temperature_at_local_time():
@@ -667,5 +701,6 @@ if __name__ == "__main__":
     test_thermostat_program_query_and_response_vectors()
     test_thermostat_program_command_validates_days_and_slots()
     test_thermostat_program_temperature_command_vectors_and_validation()
+    test_thermostat_program_temperatures_command_matches_sdk_vector()
     test_thermostat_program_temperature_at_local_time()
     print("Ferroli codec checks passed")

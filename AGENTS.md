@@ -91,8 +91,9 @@ still be checked when possible.
   Frost has no such threshold. Preserve this distinction if implementing the
   SDK parsing, and validate ranges against supported hardware before exposing
   controls.
-- Temperature message flags are `FrostTemp` `0x0000`, `EconTemp` `0x0001`, and
-  `ComfortTemp` `0x0002`.
+- The SDK `FrostTemp`, `EconTemp`, and `ComfortTemp` classes use flags
+  `0x1006`, `0x1005`, and `0x1004`, respectively. The app's setpoint dialog
+  sends Comfort, Economy, and Frost messages together, after `ThermostatID2`.
 - Each `Program` data payload is 26 bytes: 24 packed schedule bytes, internal
   length byte `24` (`0x18`), and type byte. `Program` initializes type to `0`;
   the inspected save caller does not set it.
@@ -127,9 +128,9 @@ still be checked when possible.
   placeholders use gateway `product_code`, `device_code`, and MQTT client ID;
   do not hardcode a topic or substitute boiler/child identifiers.
 - T1/T2/T3 readback comes from REST thermostat points Frost `0x1006`, Economy
-  `0x1005`, and Comfort `0x1004`, as mapped by the decompiled REST response
-  model. These differ from the SDK message flags `0x0000`–`0x0002` used to
-  write those temperatures; keep the read and write mappings separate.
+  `0x1005`, and Comfort `0x1004`. These match the flags of the SDK's
+  `FrostTemp`, `EconTemp`, and `ComfortTemp` message classes; keep the read and
+  write mappings separately named and sourced.
   Keep device readings separate from the session-local sent shadow. Prefer a
   successfully published local value for its band, label it `sent`/unconfirmed,
   and never describe the write as saved or verified; the local shadow is lost
