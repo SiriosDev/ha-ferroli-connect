@@ -351,6 +351,13 @@ def test_thermostat_point_hex_vectors_and_invalid_values():
         "program_temperature_t2": 20.0,
         "program_temperature_t3": 22.0,
     }
+    assert parse_thermostat_points({
+        "points": {"0x0000": "0032", "0001": "00c8", "0002": "00dc"}
+    }) == {
+        "program_temperature_t1": 5.0,
+        "program_temperature_t2": 20.0,
+        "program_temperature_t3": 22.0,
+    }
     comfort_economy_below_sdk_threshold = parse_thermostat_points({
         "0000": "0032", "0001": "0028", "0002": "00dc"
     })
