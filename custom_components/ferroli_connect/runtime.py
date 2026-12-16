@@ -281,7 +281,8 @@ class FerroliRuntime:
                     if (
                         isinstance(value, (int, float))
                         and not isinstance(value, bool)
-                        and 5 <= value <= 35
+                        and 0 <= value <= 35
+                        and (band == 0 or value > 4)
                     ):
                         readback[band] = float(value)
 

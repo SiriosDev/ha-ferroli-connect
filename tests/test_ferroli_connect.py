@@ -558,6 +558,19 @@ def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
     ]
     assert updates[-1]["thermostat_schedules"]["child"] == schedule
 
+    runtime._thermostat_program_temperatures["child"] = [None, None, None]
+    runtime._set_thermostat_state("child", {
+        "program_temperature_t1": 4.0,
+        "program_temperature_t2": 4.1,
+        "program_temperature_t3": 22.0,
+    })
+    runtime._update_thermostat_schedule_state("child")
+    schedule = runtime.state["thermostat_schedules"]["child"]
+    assert schedule["temperatures"] == [4.0, 4.1, 22.0]
+    assert schedule["temperature_sources"] == [
+        "device_readback", "device_readback", "device_readback"
+    ]
+
 
 def test_water_sensor_platform_is_distinct_and_read_only():
     assert '"sensor"' in (ROOT / "const.py").read_text()

@@ -44,6 +44,7 @@ THERMOSTAT_PROGRAM_FLAGS = (
 )
 THERMOSTAT_PROGRAM_SLOT_COUNT = 48
 THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS = (0x0000, 0x0001, 0x0002)
+THERMOSTAT_PROGRAM_TEMPERATURE_POINTS = (0x1006, 0x1005, 0x1004)
 
 THERMOSTAT_MODE_PROGRAMMING = 0
 THERMOSTAT_MODE_MANUAL = 1
@@ -124,11 +125,9 @@ def parse_thermostat_points(
     if manual_target is not None:
         parsed["room_manual_target_temperature"] = manual_target
 
-    for band, flag in enumerate(THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS):
-        value = temperature(f"{flag:04x}")
-        if value is None or not 5 <= value <= 35:
-            continue
-        if band > 0 and value <= 4:
+    for band, point in enumerate(THERMOSTAT_PROGRAM_TEMPERATURE_POINTS):
+        value = temperature(f"{point:04x}")
+        if value is None or value > 35 or (band > 0 and value <= 4):
             continue
         parsed[f"program_temperature_t{band + 1}"] = value
     return parsed
