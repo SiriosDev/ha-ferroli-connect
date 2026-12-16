@@ -36,6 +36,17 @@ _BOILER_POINT_WRAPPERS = frozenset(
 _BOILER_POINT_KEY = re.compile(r"(?:0x)?[0-9a-fA-F]{4}\Z")
 
 
+def _thermostat_point_keys(payload) -> tuple[str, ...]:
+    if not isinstance(payload, dict):
+        return ()
+    for wrapper in ("thermostat_points", "points", "results", "data", "values"):
+        candidate = payload.get(wrapper)
+        if isinstance(candidate, dict):
+            payload = candidate
+            break
+    return tuple(sorted(str(key) for key in payload))
+
+
 # Dormant capture helpers: log the formatted raw_points immediately before parsing.
 def _safe_boiler_points_payload(value):
     if isinstance(value, dict):
@@ -244,6 +255,11 @@ class FerroliRuntime:
                     str(self.entry.data["device"]["device_code"]), sdid)
                 update = parse_thermostat_points(
                     result, manual_temp_flag=self._thermostat_manual_temp_flags[sdid])
+                _LOGGER.debug(
+                    "Ferroli thermostat REST point keys: %s; decoded fields: %s",
+                    _thermostat_point_keys(result),
+                    tuple(update),
+                )
                 self._set_thermostat_state(sdid, update)
                 self._update_thermostat_schedule_state(sdid)
                 delay = 60
