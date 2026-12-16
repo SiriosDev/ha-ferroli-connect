@@ -10,7 +10,7 @@
     },
     "set_program_slot": {
       "name": "Establecer un intervalo del programa",
-      "description": "Modifica uno o varios intervalos de media hora del último programa semanal enviado por esta instancia y, después, envía el programa de ese día. Tras cada reinicio de la integración, es necesario enviar una semana completa. El envío no confirma que el termostato haya guardado el programa.",
+      "description": "Modifica uno o varios intervalos de media hora de un programa diario válido conocido por esta instancia y, después, envía el programa de ese día. Los días válidos devueltos por la consulta REST se guardan en memoria; si no hay una base disponible, la integración consulta primero ese día. El envío no confirma que el termostato haya guardado el programa.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se actualizará."},
         "day": {"name": "Día"},

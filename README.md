@@ -120,10 +120,10 @@ and response-capable services:
   a start time selected from 00:00–23:30, an optional inclusive end time, and
   a slot value. Leaving the end time empty changes only the start time;
   otherwise, every half-hour slot from start through end is set to that value.
-  It updates and sends that day's 48 slots from the last full week sent by this
-  integration instance. After an integration restart, send a full week before
-  using this service. Existing calls using the numeric `slot` field remain
-  supported.
+  It updates and sends that day's 48 slots using a valid day program already
+  known by this instance. If no baseline is available, the integration queries
+  that day before sending; it does not invent missing slots. Existing calls
+  using the numeric `slot` field remain supported.
 - `ferroli_connect.read_weekly_program` reads a single named `day` or, when
   omitted, queries all seven days sequentially. `timeout` sets the per-day
   response timeout in seconds (1–120, default 10). The response contains only
@@ -135,13 +135,18 @@ does **not** mean the thermostat saved or applied the schedule: QoS 1 is not an
 application-level acknowledgement. The read service returns `status: read` or
 `partial`; the latter includes each day that did not return a valid response.
 Read schedules are exposed on the scheduled-room-temperature sensor with
-`schedule_source: device_readback`. The single-slot write service continues to
-use only a full week sent during the current integration session; reading a
-week does not change that send-only cache. The sensor's forecast is calculated
-only from a complete locally sent schedule and all three T1/T2/T3 temperatures;
-device readback alone does not produce a forecast. Temperature numbers report
-only their last published values and are not confirmed by the thermostat. The
-session-local send cache is lost when the integration reloads.
+`schedule_source: device_readback`. Single-slot writes use a complete locally
+sent day or valid device readback. If based on device readback, the updated day
+is retained only in a session-local shadow after successful publication.
+Thermostat points are polled every 60 seconds; each valid REST day is retained
+in an in-memory cache, and partial responses update only the days they contain.
+If the requested day is not cached, the service queries that day before
+sending. Reading a week does not populate the full-week send cache. The sensor's
+forecast is calculated only from a complete locally sent schedule and all
+three T1/T2/T3 temperatures; device readback alone does not produce a forecast.
+Temperature numbers report only their last published values and are not
+confirmed by the thermostat. Session-local caches are lost when the integration
+reloads.
 
 ### Weekly schedule editor
 

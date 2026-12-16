@@ -615,6 +615,41 @@ def test_entity_categories_distinguish_controls_from_diagnostics():
     assert "_attr_entity_category = EntityCategory.DIAGNOSTIC" in binary_sensor
 
 
+def test_rest_program_poll_cache_keeps_known_days_when_response_is_partial():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    recorder = next(
+        node for node in runtime_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_record_thermostat_rest_programs"
+    )
+    namespace = {}
+    exec(
+        compile(ast.Module(body=[recorder], type_ignores=[]),
+                str(ROOT / "runtime.py"), "exec"),
+        namespace,
+    )
+    runtime = types.SimpleNamespace(
+        _thermostat_rest_programs={"child": {0: [0] * 48}}
+    )
+    runtime._record_thermostat_rest_programs = types.MethodType(
+        namespace["_record_thermostat_rest_programs"], runtime
+    )
+
+    monday = [1] * 48
+    runtime._record_thermostat_rest_programs("child", {1: monday})
+    runtime._record_thermostat_rest_programs("child", {})
+
+    assert runtime._thermostat_rest_programs["child"] == {
+        0: [0] * 48,
+        1: [1] * 48,
+    }
+    assert runtime._thermostat_rest_programs["child"][1] is not monday
+
+
 def test_verified_boiler_setpoint_writes_are_readback_gated():
     const = (ROOT / "const.py").read_text()
     number = (ROOT / "number.py").read_text()
@@ -678,6 +713,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         entry=entry,
         _thermostat_program_locks={},
         _thermostat_programs={},
+        _thermostat_program_slot_programs={},
         _thermostat_program_readback={},
         _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
@@ -691,14 +727,43 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         setattr(runtime, method_name, types.MethodType(namespace[method_name], runtime))
 
     programs = {day: [day % 3] * 48 for day in range(7)}
+    runtime.read_thermostat_weekly_program = AsyncMock(
+        return_value={"program": {}, "errors": {2: "timeout"}}
+    )
     try:
         asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 1))
     except RuntimeError as err:
-        assert "full weekly program" in str(err)
+        assert "No complete schedule is available for this day" in str(err)
     else:
-        raise AssertionError("single-slot send accepted without a weekly baseline")
+        raise AssertionError("single-slot send accepted without a day baseline")
     runtime.publish.assert_not_awaited()
+    runtime.read_thermostat_weekly_program.assert_awaited_once_with(
+        "child", day=2
+    )
 
+    runtime.read_thermostat_weekly_program.reset_mock()
+    runtime.read_thermostat_weekly_program.return_value = {
+        "program": {2: programs[2]},
+        "errors": {},
+    }
+    response = asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 1))
+    assert response == {"status": "sent", "day": 2, "slot": 17}
+    runtime.publish.assert_awaited_once_with(b"schedule-packet")
+    assert calls[0][1] == {2: [2] * 17 + [1] + [2] * 30}
+    assert runtime._thermostat_programs == {}
+    assert runtime._thermostat_program_slot_programs["child"][2] == calls[0][1][2]
+
+    runtime.publish.reset_mock()
+    runtime.read_thermostat_weekly_program.reset_mock()
+    runtime._thermostat_program_slot_programs.clear()
+    runtime._thermostat_rest_programs["child"] = {2: programs[2]}
+    response = asyncio.run(runtime.send_thermostat_program_slot("child", 2, 18, 0))
+    assert response == {"status": "sent", "day": 2, "slot": 18}
+    runtime.publish.assert_awaited_once_with(b"schedule-packet")
+    runtime.read_thermostat_weekly_program.assert_not_awaited()
+    assert calls[1][1] == {2: [2] * 18 + [0] + [2] * 29}
+
+    runtime.publish.reset_mock()
     entry.options["confirm_weekly_schedule"] = False
     try:
         asyncio.run(runtime.send_thermostat_weekly_program("child", programs))
@@ -713,14 +778,15 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     assert response == {"status": "sent", "days_sent": 7, "slots_sent": 336}
     runtime.publish.assert_awaited_once_with(b"schedule-packet")
     assert runtime._thermostat_programs["child"] == programs
+    assert runtime._thermostat_program_slot_programs == {}
     assert runtime.state["thermostat_schedules"]["child"]["days"] == programs
-    assert calls[0][1] == programs
+    assert calls[2][1] == programs
 
     runtime.publish.reset_mock()
     response = asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 1))
     assert response == {"status": "sent", "day": 2, "slot": 17}
     runtime.publish.assert_awaited_once_with(b"schedule-packet")
-    assert calls[1][1] == {2: runtime._thermostat_programs["child"][2]}
+    assert calls[3][1] == {2: runtime._thermostat_programs["child"][2]}
     assert runtime._thermostat_programs["child"][2][17] == 1
 
     runtime.publish.reset_mock()
@@ -731,7 +797,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         "status": "sent", "day": 2, "slot": 12, "end_slot": 14
     }
     runtime.publish.assert_awaited_once_with(b"schedule-packet")
-    assert calls[2][1][2][12:15] == [1, 1, 1]
+    assert calls[4][1][2][12:15] == [1, 1, 1]
     assert runtime._thermostat_programs["child"][2][11] == 2
     assert runtime._thermostat_programs["child"][2][15] == 2
 
@@ -757,6 +823,23 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     else:
         raise AssertionError("failed MQTT publish was reported as sent")
     assert runtime._thermostat_programs["child"] == before_failed_publish
+
+    runtime._thermostat_programs.clear()
+    runtime._thermostat_program_slot_programs["child"] = {2: [2] * 48}
+    before_failed_slot_publish = {
+        day: list(slots)
+        for day, slots
+        in runtime._thermostat_program_slot_programs["child"].items()
+    }
+    try:
+        asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 1))
+    except RuntimeError as err:
+        assert str(err) == "MQTT unavailable"
+    else:
+        raise AssertionError("failed MQTT publish was reported as sent")
+    assert runtime._thermostat_program_slot_programs["child"] == (
+        before_failed_slot_publish
+    )
 
 
 def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_days():

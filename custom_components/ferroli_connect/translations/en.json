@@ -16,7 +16,7 @@
     },
     "set_program_slot": {
       "name": "Set program time range",
-      "description": "Set one or more half-hour periods in the last full week sent by this integration instance, then send that day's program. A full week must be sent after each integration restart. Sending does not confirm that the thermostat saved the program.",
+      "description": "Set one or more half-hour periods in a valid day program known to this integration instance, then send that day's program. Valid days returned by REST polling are kept in memory; if no day baseline is available, the integration queries that day first. Sending does not confirm that the thermostat saved the program.",
       "fields": {
         "device_id": {
           "name": "Thermostat",

@@ -10,7 +10,7 @@
     },
     "set_program_slot": {
       "name": "Ustaw przedział programu",
-      "description": "Zmienia jeden lub więcej półgodzinnych przedziałów w ostatnim pełnym tygodniowym programie wysłanym przez tę instancję, a następnie wysyła program danego dnia. Po każdym ponownym uruchomieniu integracji należy najpierw wysłać pełny tydzień. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "description": "Zmienia jeden lub więcej półgodzinnych przedziałów w prawidłowym programie dnia znanym tej instancji, a następnie wysyła program tego dnia. Prawidłowe dni zwrócone przez odpytywanie REST są przechowywane w pamięci; jeśli brak programu bazowego, integracja najpierw odpytuje ten dzień. Wysłanie nie potwierdza zapisania programu w termostacie.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
         "day": {"name": "Dzień"},

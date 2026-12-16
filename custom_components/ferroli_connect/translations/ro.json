@@ -10,7 +10,7 @@
     },
     "set_program_slot": {
       "name": "Setați intervalul programului",
-      "description": "Modifică unul sau mai multe intervale de câte o jumătate de oră din ultima săptămână trimisă de această instanță, apoi trimite programul zilei respective. După fiecare repornire a integrării trebuie trimisă o săptămână completă. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "description": "Modifică unul sau mai multe intervale de câte o jumătate de oră dintr-un program zilnic valid cunoscut de această instanță, apoi trimite programul zilei respective. Zilele valide primite prin interogarea REST sunt păstrate în memorie; dacă nu există un program de bază, integrarea interoghează mai întâi acea zi. Trimiterea nu confirmă salvarea programului pe termostat.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
         "day": {"name": "Zi"},

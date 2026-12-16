@@ -10,7 +10,7 @@
     },
     "set_program_slot": {
       "name": "Imposta un intervallo del programma",
-      "description": "Modifica uno o più intervalli di mezz'ora nell'ultimo programma settimanale inviato da questa istanza, quindi invia il programma del giorno. Dopo ogni riavvio dell'integrazione è necessario inviare di nuovo una settimana completa. L'invio non conferma il salvataggio sul termostato.",
+      "description": "Modifica uno o più intervalli di mezz'ora in un programma giornaliero valido noto a questa istanza, quindi invia il programma del giorno. I giorni validi restituiti dal polling REST vengono conservati in memoria; se manca una base, l'integrazione interroga prima quel giorno. L'invio non conferma il salvataggio sul termostato.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
         "day": {"name": "Giorno"},

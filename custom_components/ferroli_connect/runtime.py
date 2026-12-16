@@ -100,6 +100,9 @@ class FerroliRuntime:
         self._thermostat_tasks: dict[str, asyncio.Task] = {}
         self._thermostat_program_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_programs: dict[str, dict[int, list[int]]] = {}
+        self._thermostat_program_slot_programs: dict[
+            str, dict[int, list[int]]
+        ] = {}
         self._thermostat_program_readback: dict[str, dict[int, list[int]]] = {}
         self._thermostat_rest_programs: dict[str, dict[int, list[int]]] = {}
         self._thermostat_program_read_waiter: tuple[
@@ -245,8 +248,7 @@ class FerroliRuntime:
                 result = await self._api.thermostat_points(
                     str(self.entry.data["device"]["device_code"]), sdid)
                 programs = parse_thermostat_program_points(result)
-                if programs:
-                    self._thermostat_rest_programs[sdid] = programs
+                self._record_thermostat_rest_programs(sdid, programs)
                 update = parse_thermostat_points(
                     result, manual_temp_flag=self._thermostat_manual_temp_flags[sdid])
                 self._set_thermostat_state(sdid, update)
@@ -260,6 +262,16 @@ class FerroliRuntime:
                 _LOGGER.warning("Ferroli thermostat poll failed (%s)", type(err).__name__)
                 delay = min(max(delay * 2, 2), 60)
             await asyncio.sleep(delay)
+
+    def _record_thermostat_rest_programs(
+        self, sdid: str, programs: dict[int, list[int]]
+    ) -> None:
+        if not programs:
+            return
+        cached = self._thermostat_rest_programs.setdefault(sdid, {})
+        cached.update({
+            day: list(slots) for day, slots in programs.items()
+        })
 
     def _set_thermostat_state(self, sdid: str, points: dict | None) -> None:
         thermostats = dict(self.state.get("thermostats", {}))
@@ -563,6 +575,7 @@ class FerroliRuntime:
         async with self._schedule_control_lock(sdid):
             await self.publish(self._schedule_packet(sdid, normalized))
             self._thermostat_programs[sdid] = normalized
+            self._thermostat_program_slot_programs.pop(sdid, None)
             self._thermostat_program_readback.pop(sdid, None)
             self._update_thermostat_schedule_state(sdid)
         return {"status": "sent", "days_sent": 7, "slots_sent": 336}
@@ -590,18 +603,76 @@ class FerroliRuntime:
         if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
             raise ValueError("Thermostat schedule value must be 0, 1, or 2")
 
+        def valid_day_program(slots: object) -> bool:
+            return (
+                isinstance(slots, (list, tuple))
+                and len(slots) == 48
+                and all(
+                    isinstance(slot_value, int)
+                    and not isinstance(slot_value, bool)
+                    and slot_value in (0, 1, 2)
+                    for slot_value in slots
+                )
+            )
+
+        def cached_day_program() -> list[int] | None:
+            schedules = (
+                self._thermostat_programs.get(sdid),
+                self._thermostat_program_slot_programs.get(sdid),
+                self._thermostat_program_readback.get(sdid),
+                self._thermostat_rest_programs.get(sdid),
+            )
+            for schedule in schedules:
+                slots = schedule.get(day) if schedule is not None else None
+                if (
+                    isinstance(slots, (list, tuple))
+                    and valid_day_program(slots)
+                ):
+                    return list(slots)
+            return None
+
+        baseline = cached_day_program()
+        if baseline is None:
+            result = await self.read_thermostat_weekly_program(sdid, day=day)
+            queried_program = result["program"].get(day)
+            if (
+                isinstance(queried_program, (list, tuple))
+                and valid_day_program(queried_program)
+            ):
+                baseline = list(queried_program)
+        if baseline is None:
+            raise RuntimeError(
+                "No complete schedule is available for this day; read this day "
+                "or send a full weekly program first"
+            )
+
         async with self._schedule_control_lock(sdid):
             previous = self._thermostat_programs.get(sdid)
-            if previous is None:
-                raise RuntimeError(
-                    "Send a full weekly program before changing a single slot"
-                )
-            updated = {current_day: list(slots) for current_day, slots in previous.items()}
-            updated[day][slot:end_slot + 1] = [value] * (end_slot - slot + 1)
-            await self.publish(self._schedule_packet(sdid, {day: updated[day]}))
-            self._thermostat_programs[sdid] = updated
-            self._thermostat_program_readback.pop(sdid, None)
-            self._update_thermostat_schedule_state(sdid)
+            updated_day = cached_day_program() or list(baseline)
+            updated_day[slot:end_slot + 1] = [value] * (end_slot - slot + 1)
+            await self.publish(self._schedule_packet(sdid, {day: updated_day}))
+            if (
+                previous is not None
+                and set(previous) == set(range(7))
+                and all(valid_day_program(slots) for slots in previous.values())
+            ):
+                updated = {
+                    current_day: list(slots)
+                    for current_day, slots in previous.items()
+                }
+                updated[day] = updated_day
+                self._thermostat_programs[sdid] = updated
+                self._thermostat_program_slot_programs.pop(sdid, None)
+                self._thermostat_program_readback.pop(sdid, None)
+                self._update_thermostat_schedule_state(sdid)
+            else:
+                slot_programs = {
+                    current_day: list(slots)
+                    for current_day, slots
+                    in self._thermostat_program_slot_programs.get(sdid, {}).items()
+                }
+                slot_programs[day] = updated_day
+                self._thermostat_program_slot_programs[sdid] = slot_programs
         result = {"status": "sent", "day": day, "slot": slot}
         if end_slot != slot:
             result["end_slot"] = end_slot
