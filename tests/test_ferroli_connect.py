@@ -723,6 +723,29 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     assert calls[1][1] == {2: runtime._thermostat_programs["child"][2]}
     assert runtime._thermostat_programs["child"][2][17] == 1
 
+    runtime.publish.reset_mock()
+    response = asyncio.run(
+        runtime.send_thermostat_program_slot("child", 2, 12, 1, end_slot=14)
+    )
+    assert response == {
+        "status": "sent", "day": 2, "slot": 12, "end_slot": 14
+    }
+    runtime.publish.assert_awaited_once_with(b"schedule-packet")
+    assert calls[2][1][2][12:15] == [1, 1, 1]
+    assert runtime._thermostat_programs["child"][2][11] == 2
+    assert runtime._thermostat_programs["child"][2][15] == 2
+
+    runtime.publish.reset_mock()
+    try:
+        asyncio.run(
+            runtime.send_thermostat_program_slot("child", 2, 12, 1, end_slot=11)
+        )
+    except ValueError as err:
+        assert "end slot" in str(err)
+    else:
+        raise AssertionError("range ending before its start was accepted")
+    runtime.publish.assert_not_awaited()
+
     before_failed_publish = {
         day: list(slots) for day, slots in runtime._thermostat_programs["child"].items()
     }
@@ -1053,9 +1076,8 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     assert entity._attr_available
     assert entity._attr_native_value == 17.0
     assert len(entity._attr_extra_state_attributes["sunday"]) == 48
-    assert entity._attr_extra_state_attributes["program_temperatures"] == {
-        "t1": 17.0, "t2": 20.0, "t3": 22.0
-    }
+    assert "program_temperatures" not in entity._attr_extra_state_attributes
+    assert "program_temperature_sources" not in entity._attr_extra_state_attributes
     assert entity._attr_extra_state_attributes["schedule_source"] == (
         "last_sent_local_cache"
     )
@@ -1098,11 +1120,8 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     )
     assert "write_status" not in entity._attr_extra_state_attributes
     assert "temperature_write_status" not in entity._attr_extra_state_attributes
-    assert entity._attr_extra_state_attributes["program_temperature_sources"] == {
-        "t1": "device_readback",
-        "t2": "device_readback",
-        "t3": "device_readback",
-    }
+    assert "program_temperatures" not in entity._attr_extra_state_attributes
+    assert "program_temperature_sources" not in entity._attr_extra_state_attributes
     assert entity._attr_available
     assert entity._attr_native_value == 17.0
 
@@ -1188,10 +1207,54 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
         else:
             raise AssertionError(f"invalid program band accepted: {invalid_value!r}")
 
+    range_validators = [
+        node for node in services_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name in {"_slot_index", "_slot_range"}
+    ]
+    exec(
+        compile(
+            ast.Module(body=range_validators, type_ignores=[]),
+            str(ROOT / "services.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    normalize_range = namespace["_slot_range"]
+    assert normalize_range({"start_time": 12, "end_time": 14}) == {
+        "start_time": 12, "end_time": 14, "start_slot": 12, "end_slot": 14
+    }
+    assert normalize_range({"slot": 47}) == {
+        "slot": 47, "start_slot": 47, "end_slot": 47
+    }
+    for invalid_range in (
+        {"start_time": 14, "end_time": 13},
+        {"start_time": 48},
+        {"start_time": True},
+        {"start_time": 12, "slot": 12},
+        {"start_time": 12, "end_time": 13, "end_slot": 13},
+    ):
+        try:
+            normalize_range(invalid_range)
+        except Invalid:
+            pass
+        else:
+            raise AssertionError(f"invalid time range accepted: {invalid_range!r}")
+
     service_docs = (ROOT / "services.yaml").read_text()
     assert 'value: "0"' in service_docs
     assert 'value: "1"' in service_docs
     assert 'value: "2"' in service_docs
+    assert "start_time:" in service_docs
+    assert "end_time:" in service_docs
+    expected_times = [
+        f"{hour:02d}:{minute:02d}"
+        for hour in range(24)
+        for minute in (0, 30)
+    ]
+    assert re.findall(r'^\s+- label: "(\d{2}:\d{2})"$', service_docs, re.MULTILINE) \
+        == expected_times * 2
+    assert "selector:\n        number:\n          min: 0" not in service_docs
 
 
 def test_error_code_catalogue_reads_are_offloaded_from_event_loop():
@@ -1340,8 +1403,16 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         program_attributes = translation["entity"]["sensor"]["program_temperature"][
             "state_attributes"
         ]
-        assert program_attributes["program_temperature_sources"]["name"]
+        assert "program_temperatures" not in program_attributes
+        assert "program_temperature_sources" not in program_attributes
         assert program_attributes["temperature_write_status"]["name"]
+        services = translation["services"]
+        assert set(services) == {
+            "send_weekly_program", "set_program_slot", "read_weekly_program"
+        }
+        assert services["set_program_slot"]["fields"]["start_time"]["name"]
+        assert services["set_program_slot"]["fields"]["end_time"]["name"]
+        assert services["set_program_slot"]["fields"]["end_time"]["description"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                     "gateway_wifi_signal", "gateway_mcu_software",
                     "gateway_wifi_software"):
@@ -1367,24 +1438,25 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         "Objetivo de temperatura del agua"
     italian = json.loads((ROOT / "translations/it.json").read_text())
     assert italian["device"]["boiler"]["name"] == "Caldaia"
-    assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
+    assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione bruciatore"
     italian_program_attributes = italian["entity"]["sensor"]["program_temperature"][
         "state_attributes"
     ]
-    assert italian_program_attributes["program_temperature_sources"]["name"]
+    assert "program_temperatures" not in italian_program_attributes
+    assert "program_temperature_sources" not in italian_program_attributes
     assert italian_program_attributes["temperature_write_status"]["name"]
     assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
         "Bruciatore attivo"
     assert italian["device"]["domestic_hot_water"]["name"] == \
-        "Acqua Calda Sanitaria"
+        "Acqua calda sanitaria"
     assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
-        "Temperatura Acqua"
+        "Temperatura acqua"
     assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
-        "Temperatura Acqua"
+        "Temperatura acqua"
     assert italian["entity"]["number"]["heating_water_target"]["name"] == \
-        "Temperatura Target Acqua"
+        "Temperatura target acqua"
     assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
-        "Temperatura Target Acqua"
+        "Temperatura target acqua"
     for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                 "gateway_wifi_signal", "gateway_mcu_software",
                 "gateway_wifi_software"):
@@ -1435,6 +1507,26 @@ def test_error_code_name_and_new_locale_strings_are_translated():
 
     for locale in ("el", "pl"):
         assert untranslated_values(english, translations[locale]) == []
+
+
+def test_weekly_services_and_selectors_are_translated_for_every_locale():
+    for locale in ("en", "es", "it", "el", "pl", "ro"):
+        translation = json.loads(
+            (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
+        )
+        assert set(translation["services"]) == {
+            "send_weekly_program", "set_program_slot", "read_weekly_program"
+        }
+        assert set(translation["services"]["set_program_slot"]["fields"]) == {
+            "device_id", "day", "start_time", "end_time", "value"
+        }
+        assert set(translation["selector"]["weekly_program_day"]["options"]) == {
+            "sunday", "monday", "tuesday", "wednesday", "thursday", "friday",
+            "saturday",
+        }
+        assert set(translation["selector"]["weekly_program_band"]["options"]) == {
+            "0", "1", "2"
+        }
 
 
 def test_boiler_error_code_uses_raw_error_fields_and_info_bit():

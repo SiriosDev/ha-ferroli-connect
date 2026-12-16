@@ -568,14 +568,25 @@ class FerroliRuntime:
         return {"status": "sent", "days_sent": 7, "slots_sent": 336}
 
     async def send_thermostat_program_slot(
-        self, sdid: str, day: int, slot: int, value: int
+        self, sdid: str, day: int, slot: int, value: int,
+        end_slot: int | None = None,
     ) -> dict[str, int | str]:
-        """Publish one day from the in-memory last-sent schedule; no readback."""
+        """Publish a slot range from the last-sent schedule; no readback."""
         self._require_schedule_control(sdid)
         if isinstance(day, bool) or not isinstance(day, int) or not 0 <= day <= 6:
             raise ValueError("Thermostat schedule day must be an integer from 0 to 6")
         if isinstance(slot, bool) or not isinstance(slot, int) or not 0 <= slot < 48:
             raise ValueError("Thermostat schedule slot must be an integer from 0 to 47")
+        if end_slot is None:
+            end_slot = slot
+        if (
+            isinstance(end_slot, bool)
+            or not isinstance(end_slot, int)
+            or not slot <= end_slot < 48
+        ):
+            raise ValueError(
+                "Thermostat schedule end slot must be from the start slot to 47"
+            )
         if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
             raise ValueError("Thermostat schedule value must be 0, 1, or 2")
 
@@ -586,12 +597,15 @@ class FerroliRuntime:
                     "Send a full weekly program before changing a single slot"
                 )
             updated = {current_day: list(slots) for current_day, slots in previous.items()}
-            updated[day][slot] = value
+            updated[day][slot:end_slot + 1] = [value] * (end_slot - slot + 1)
             await self.publish(self._schedule_packet(sdid, {day: updated[day]}))
             self._thermostat_programs[sdid] = updated
             self._thermostat_program_readback.pop(sdid, None)
             self._update_thermostat_schedule_state(sdid)
-        return {"status": "sent", "day": day, "slot": slot}
+        result = {"status": "sent", "day": day, "slot": slot}
+        if end_slot != slot:
+            result["end_slot"] = end_slot
+        return result
 
     async def send_thermostat_program_temperature(
         self, sdid: str, band: int, temperature: float

@@ -1,4 +1,34 @@
 {
+  "services": {
+    "send_weekly_program": {
+      "name": "Invia il programma settimanale",
+      "description": "Invia tutti i 336 intervalli T1/T2/T3 di mezz'ora. L'invio non conferma il salvataggio del programma sul termostato.",
+      "fields": {
+        "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
+        "program": {"name": "Programma settimanale", "description": "Sette giorni, ciascuno con 48 valori: 0 (T1), 1 (T2) o 2 (T3)."}
+      }
+    },
+    "set_program_slot": {
+      "name": "Imposta un intervallo del programma",
+      "description": "Modifica uno o più intervalli di mezz'ora nell'ultimo programma settimanale inviato da questa istanza, quindi invia il programma del giorno. Dopo ogni riavvio dell'integrazione è necessario inviare di nuovo una settimana completa. L'invio non conferma il salvataggio sul termostato.",
+      "fields": {
+        "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
+        "day": {"name": "Giorno"},
+        "start_time": {"name": "Ora di inizio", "description": "Seleziona il primo intervallo di mezz'ora da modificare."},
+        "end_time": {"name": "Ora di fine", "description": "Ora finale inclusiva e facoltativa. Lascia vuoto per modificare solo l'ora di inizio."},
+        "value": {"name": "Fascia del programma"}
+      }
+    },
+    "read_weekly_program": {
+      "name": "Leggi il programma settimanale",
+      "description": "Interroga un giorno o tutti e sette in sequenza. Il risultato include solo i giorni restituiti dal termostato; le risposte mancanti sono indicate nel risultato.",
+      "fields": {
+        "device_id": {"name": "Termostato", "description": "Seleziona il termostato da leggere."},
+        "day": {"name": "Giorno", "description": "Lascia vuoto per leggere l'intera settimana."},
+        "timeout": {"name": "Timeout di risposta", "description": "Numero massimo di secondi di attesa per la risposta di ciascun giorno."}
+      }
+    }
+  },
   "config": {
     "step": {
       "user": {
@@ -10,7 +40,7 @@
         }
       },
       "device": {
-        "title": "Seleziona Dispositivo",
+        "title": "Seleziona dispositivo",
         "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il controllo del termostato permette di regolare temperatura e modalità. Programmi settimanali e temperature T1/T2/T3 possono essere inviati con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
         "data": {
           "device": "Dispositivo",
@@ -52,6 +82,24 @@
     }
   },
   "selector": {
+    "weekly_program_day": {
+      "options": {
+        "sunday": "Domenica",
+        "monday": "Lunedì",
+        "tuesday": "Martedì",
+        "wednesday": "Mercoledì",
+        "thursday": "Giovedì",
+        "friday": "Venerdì",
+        "saturday": "Sabato"
+      }
+    },
+    "weekly_program_band": {
+      "options": {
+        "0": "T1 / Antigelo",
+        "1": "T2 / Economica",
+        "2": "T3 / Comfort"
+      }
+    },
     "error_code_model": {
       "options": {
         "none": "Nessuno / Terze Parti",
@@ -73,13 +121,13 @@
       "name": "Riscaldamento"
     },
     "domestic_hot_water": {
-      "name": "Acqua Calda Sanitaria"
+      "name": "Acqua calda sanitaria"
     }
   },
   "entity": {
     "climate": {
       "room_thermostat": {
-        "name": "Termostato Stanza",
+        "name": "Termostato stanza",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -116,26 +164,24 @@
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Temperatura Acqua"
+        "name": "Temperatura acqua"
       },
       "domestic_hot_water_temperature": {
-        "name": "Temperatura Acqua"
+        "name": "Temperatura acqua"
       },
       "room_temperature": {
         "name": "Temperatura Stanza"
       },
       "program_temperature": {
-        "name": "Temperatura programmata stanza",
+        "name": "Temperatura Programmata",
         "state_attributes": {
-          "sunday": {"name": "Programma domenica"},
-          "monday": {"name": "Programma lunedì"},
-          "tuesday": {"name": "Programma martedì"},
-          "wednesday": {"name": "Programma mercoledì"},
-          "thursday": {"name": "Programma giovedì"},
-          "friday": {"name": "Programma venerdì"},
-          "saturday": {"name": "Programma sabato"},
-          "program_temperatures": {"name": "Temperature del programma"},
-          "program_temperature_sources": {"name": "Origine delle temperature del programma"},
+          "sunday": {"name": "Programma Domenica"},
+          "monday": {"name": "Programma Lunedì"},
+          "tuesday": {"name": "Programma Martedì"},
+          "wednesday": {"name": "Programma Mercoledì"},
+          "thursday": {"name": "Programma Giovedì"},
+          "friday": {"name": "Programma Venerdì"},
+          "saturday": {"name": "Programma Sabato"},
           "thermostat_device_id": {"name": "ID dispositivo termostato"},
           "schedule_source": {"name": "Origine del programma"},
           "write_status": {"name": "Stato dell'ultimo invio"},
@@ -154,7 +200,7 @@
         }
       },
       "heating_modulation": {
-        "name": "Modulazione Bruciatore"
+        "name": "Modulazione bruciatore"
       },
       "device_error_raw": {
         "name": "deviceError (grezzo)"
@@ -227,10 +273,10 @@
     },
     "number": {
       "heating_water_target": {
-        "name": "Temperatura Target Acqua"
+        "name": "Temperatura target acqua"
       },
       "domestic_hot_water_target": {
-        "name": "Temperatura Target Acqua"
+        "name": "Temperatura target acqua"
       },
       "program_temperature_t1": {
         "name": "Temperatura T1/Antigelo"

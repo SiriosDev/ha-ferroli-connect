@@ -117,10 +117,13 @@ and response-capable services:
   48 integer slots. Slot `0` selects T1/Frost, `1` T2/Economy, and `2`
   T3/Comfort.
 - `ferroli_connect.set_program_slot` accepts a thermostat `device_id`, a day,
-  a zero-based slot index (`0` = 00:00, `47` = 23:30), and a slot value. It
-  updates and sends that day's 48 slots from the last full week sent by this
+  a start time selected from 00:00–23:30, an optional inclusive end time, and
+  a slot value. Leaving the end time empty changes only the start time;
+  otherwise, every half-hour slot from start through end is set to that value.
+  It updates and sends that day's 48 slots from the last full week sent by this
   integration instance. After an integration restart, send a full week before
-  using this service.
+  using this service. Existing calls using the numeric `slot` field remain
+  supported.
 - `ferroli_connect.read_weekly_program` reads a single named `day` or, when
   omitted, queries all seven days sequentially. `timeout` sets the per-day
   response timeout in seconds (1–120, default 10). The response contains only

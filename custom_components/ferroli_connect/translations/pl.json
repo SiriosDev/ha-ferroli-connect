@@ -1,4 +1,34 @@
 {
+  "services": {
+    "send_weekly_program": {
+      "name": "Wyślij program tygodniowy",
+      "description": "Wysyła wszystkie 336 półgodzinnych przedziałów T1/T2/T3. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "fields": {
+        "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
+        "program": {"name": "Program tygodniowy", "description": "Siedem dni, każdy z 48 wartościami: 0 (T1), 1 (T2) lub 2 (T3)."}
+      }
+    },
+    "set_program_slot": {
+      "name": "Ustaw przedział programu",
+      "description": "Zmienia jeden lub więcej półgodzinnych przedziałów w ostatnim pełnym tygodniowym programie wysłanym przez tę instancję, a następnie wysyła program danego dnia. Po każdym ponownym uruchomieniu integracji należy najpierw wysłać pełny tydzień. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "fields": {
+        "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
+        "day": {"name": "Dzień"},
+        "start_time": {"name": "Godzina rozpoczęcia", "description": "Wybierz pierwszy półgodzinny przedział do zmiany."},
+        "end_time": {"name": "Godzina zakończenia", "description": "Opcjonalna, wliczana godzina końcowa. Pozostaw puste, aby zmienić tylko godzinę rozpoczęcia."},
+        "value": {"name": "Poziom programu"}
+      }
+    },
+    "read_weekly_program": {
+      "name": "Odczytaj program tygodniowy",
+      "description": "Odpytuje kolejno jeden dzień lub wszystkie siedem. Wynik zawiera tylko dni zwrócone przez termostat; brakujące odpowiedzi są zgłaszane w wyniku.",
+      "fields": {
+        "device_id": {"name": "Termostat", "description": "Wybierz termostat do odczytu."},
+        "day": {"name": "Dzień", "description": "Pozostaw puste, aby odczytać cały tydzień."},
+        "timeout": {"name": "Limit czasu odpowiedzi", "description": "Maksymalny czas oczekiwania na odpowiedź każdego dnia w sekundach."}
+      }
+    }
+  },
   "config": {
     "step": {
       "user": {
@@ -52,6 +82,24 @@
     }
   },
   "selector": {
+    "weekly_program_day": {
+      "options": {
+        "sunday": "Niedziela",
+        "monday": "Poniedziałek",
+        "tuesday": "Wtorek",
+        "wednesday": "Środa",
+        "thursday": "Czwartek",
+        "friday": "Piątek",
+        "saturday": "Sobota"
+      }
+    },
+    "weekly_program_band": {
+      "options": {
+        "0": "T1 / Przeciwmrozowa",
+        "1": "T2 / Ekonomiczna",
+        "2": "T3 / Komfortowa"
+      }
+    },
     "error_code_model": {
       "options": {
         "none": "Brak / Innej Firmy",
@@ -134,8 +182,6 @@
           "thursday": {"name": "Program na czwartek"},
           "friday": {"name": "Program na piątek"},
           "saturday": {"name": "Program na sobotę"},
-          "program_temperatures": {"name": "Temperatury programu"},
-          "program_temperature_sources": {"name": "Źródła temperatur programu"},
           "thermostat_device_id": {"name": "Identyfikator urządzenia termostatu"},
           "schedule_source": {"name": "Źródło programu"},
           "write_status": {"name": "Stan ostatniej wysyłki"},

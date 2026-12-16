@@ -422,20 +422,10 @@ class FerroliProgramTemperatureSensor(SensorEntity):
                 slots = programs.get(day)
                 if isinstance(slots, (list, tuple)) and len(slots) == 48:
                     attributes[day_name] = list(slots)
-        if isinstance(temperatures, (list, tuple)) and len(temperatures) == 3:
-            attributes["program_temperatures"] = {
-                f"t{index + 1}": value
-                for index, value in enumerate(temperatures)
-            }
         temperature_sources = schedule.get("temperature_sources")
         if isinstance(temperature_sources, (list, tuple)) and len(
             temperature_sources
         ) == 3:
-            attributes["program_temperature_sources"] = {
-                f"t{index + 1}": source
-                for index, source in enumerate(temperature_sources)
-                if source is not None
-            }
             if "sent_unconfirmed" in temperature_sources:
                 attributes["temperature_write_status"] = "sent_unconfirmed"
         complete_program = (

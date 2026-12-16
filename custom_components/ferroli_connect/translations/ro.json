@@ -1,4 +1,34 @@
 {
+  "services": {
+    "send_weekly_program": {
+      "name": "Trimiteți programul săptămânal",
+      "description": "Trimite toate cele 336 de intervale de câte o jumătate de oră T1/T2/T3. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "fields": {
+        "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
+        "program": {"name": "Program săptămânal", "description": "Șapte zile, fiecare cu 48 de valori: 0 (T1), 1 (T2) sau 2 (T3)."}
+      }
+    },
+    "set_program_slot": {
+      "name": "Setați intervalul programului",
+      "description": "Modifică unul sau mai multe intervale de câte o jumătate de oră din ultima săptămână trimisă de această instanță, apoi trimite programul zilei respective. După fiecare repornire a integrării trebuie trimisă o săptămână completă. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "fields": {
+        "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
+        "day": {"name": "Zi"},
+        "start_time": {"name": "Ora de început", "description": "Selectați primul interval de jumătate de oră de modificat."},
+        "end_time": {"name": "Ora de sfârșit", "description": "Oră finală opțională, inclusivă. Lăsați necompletat pentru a modifica doar ora de început."},
+        "value": {"name": "Nivelul programului"}
+      }
+    },
+    "read_weekly_program": {
+      "name": "Citiți programul săptămânal",
+      "description": "Interoghează secvențial o zi sau toate cele șapte zile. Rezultatul include numai zilele returnate de termostat; răspunsurile lipsă sunt raportate în rezultat.",
+      "fields": {
+        "device_id": {"name": "Termostat", "description": "Selectați termostatul de citit."},
+        "day": {"name": "Zi", "description": "Lăsați necompletat pentru a citi întreaga săptămână."},
+        "timeout": {"name": "Timp de așteptare", "description": "Numărul maxim de secunde de așteptare pentru răspunsul fiecărei zile."}
+      }
+    }
+  },
   "config": {
     "step": {
       "user": {
@@ -52,6 +82,24 @@
     }
   },
   "selector": {
+    "weekly_program_day": {
+      "options": {
+        "sunday": "Duminică",
+        "monday": "Luni",
+        "tuesday": "Marți",
+        "wednesday": "Miercuri",
+        "thursday": "Joi",
+        "friday": "Vineri",
+        "saturday": "Sâmbătă"
+      }
+    },
+    "weekly_program_band": {
+      "options": {
+        "0": "T1 / Antiîngheț",
+        "1": "T2 / Economică",
+        "2": "T3 / Confort"
+      }
+    },
     "error_code_model": {
       "options": {
         "none": "Niciunul / Terț",
@@ -134,8 +182,6 @@
           "thursday": {"name": "Programul de joi"},
           "friday": {"name": "Programul de vineri"},
           "saturday": {"name": "Programul de sâmbătă"},
-          "program_temperatures": {"name": "Temperaturile programului"},
-          "program_temperature_sources": {"name": "Sursele temperaturilor programului"},
           "thermostat_device_id": {"name": "ID-ul dispozitivului termostatului"},
           "schedule_source": {"name": "Sursa programului"},
           "write_status": {"name": "Starea ultimei trimiteri"},

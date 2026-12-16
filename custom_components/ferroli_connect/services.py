@@ -42,9 +42,37 @@ def _day_program(value):
 
 
 def _slot_index(value):
+    if isinstance(value, str) and value.isdecimal():
+        value = int(value)
     if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value < 48:
         raise vol.Invalid("Slot must be an integer from 0 to 47")
     return value
+
+
+def _slot_range(value):
+    if not isinstance(value, dict):
+        raise vol.Invalid("Slot range must be an object")
+    start_keys = ("start_time", "slot")
+    end_keys = ("end_time", "end_slot")
+    if sum(key in value for key in start_keys) != 1:
+        raise vol.Invalid("Provide exactly one start time")
+    if sum(key in value for key in end_keys) > 1:
+        raise vol.Invalid("Provide only one end time")
+    start = value.get("start_time", value.get("slot"))
+    end = value.get("end_time", value.get("end_slot"))
+    if start is None:
+        raise vol.Invalid("A start time is required")
+    start = _slot_index(start)
+    if end is None:
+        end = start
+    else:
+        end = _slot_index(end)
+    if end < start:
+        raise vol.Invalid("End time must not be earlier than start time")
+    normalized = dict(value)
+    normalized["start_slot"] = start
+    normalized["end_slot"] = end
+    return normalized
 
 
 _WEEKLY_PROGRAM_SCHEMA = vol.Schema({
@@ -57,9 +85,15 @@ _SEND_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
 _SET_PROGRAM_SLOT_SCHEMA = vol.Schema({
     vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
     vol.Required("day"): vol.In(DAY_NAMES),
-    vol.Required("slot"): _slot_index,
+    vol.Optional("slot"): _slot_index,
+    vol.Optional("start_time"): _slot_index,
+    vol.Optional("end_slot"): _slot_index,
+    vol.Optional("end_time"): _slot_index,
     vol.Required("value"): _slot_selector_value,
-})
+}, extra=vol.PREVENT_EXTRA, required=True)
+
+
+_SET_PROGRAM_SLOT_SCHEMA = vol.All(_SET_PROGRAM_SLOT_SCHEMA, _slot_range)
 _READ_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
     vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
     vol.Optional("day"): vol.In(DAY_NAMES),
@@ -125,8 +159,9 @@ async def _async_set_program_slot(call: ServiceCall) -> dict[str, int | str]:
     return await runtime.send_thermostat_program_slot(
         sdid,
         DAY_NAMES.index(call.data["day"]),
-        call.data["slot"],
+        call.data["start_slot"],
         call.data["value"],
+        end_slot=call.data["end_slot"],
     )
 
 
