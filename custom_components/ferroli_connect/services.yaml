@@ -1,41 +1,23 @@
 send_weekly_program:
-  name: Send weekly program
-  description: >-
-    Send all 336 half-hour T1/T2/T3 slots. The response status is "sent" after
-    MQTT publication; it does not confirm that the thermostat saved the program.
   fields:
     device_id:
-      name: Thermostat
-      description: Select the thermostat child device to update.
       required: true
       selector:
         device:
           integration: ferroli_connect
     program:
-      name: Weekly program
-      description: Seven named days, each with 48 integer slot values (0, 1, or 2).
       required: true
       selector:
         object: {}
 
 set_program_slot:
-  name: Set program time range
-  description: >-
-    Change one or more half-hour slots in the last full week sent by this
-    integration instance, then send that day's 48-slot program. The optional
-    end time is inclusive. A full week must be sent after each integration
-    restart before this service can be used. The response status is "sent", not
-    a device-save confirmation.
   fields:
     device_id:
-      name: Thermostat
-      description: Select the thermostat child device to update.
       required: true
       selector:
         device:
           integration: ferroli_connect
     day:
-      name: Day
       required: true
       selector:
         select:
@@ -49,8 +31,6 @@ set_program_slot:
             - friday
             - saturday
     start_time:
-      name: Start time
-      description: Select the half-hour period to change.
       required: true
       selector:
         select:
@@ -152,8 +132,6 @@ set_program_slot:
             - label: "23:30"
               value: 47
     end_time:
-      name: End time
-      description: Optional inclusive end time. Leave empty to change only the start time.
       required: false
       selector:
         select:
@@ -255,7 +233,6 @@ set_program_slot:
             - label: "23:30"
               value: 47
     value:
-      name: Program band
       required: true
       selector:
         select:
@@ -269,21 +246,13 @@ set_program_slot:
               value: "2"
 
 read_weekly_program:
-  name: Read weekly program
-  description: >-
-    Query one day or all seven days sequentially. Only days returned by the
-    thermostat are included; missing responses are reported in errors.
   fields:
     device_id:
-      name: Thermostat
-      description: Select the thermostat child device to read.
       required: true
       selector:
         device:
           integration: ferroli_connect
     day:
-      name: Day
-      description: Leave empty to read the full week.
       required: false
       selector:
         select:
@@ -296,8 +265,6 @@ read_weekly_program:
             - friday
             - saturday
     timeout:
-      name: Response timeout
-      description: Maximum seconds to wait for each day response.
       required: false
       default: 10
       selector:

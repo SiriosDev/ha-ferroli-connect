@@ -1161,6 +1161,7 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     flow = (ROOT / "config_flow.py").read_text()
     service_source = (ROOT / "services.py").read_text()
     service_docs = (ROOT / "services.yaml").read_text()
+    service_strings = json.loads((ROOT / "strings.json").read_text())["services"]
     runtime = (ROOT / "runtime.py").read_text()
     assert "CONFIRM_WEEKLY_SCHEDULE" in const
     assert "default=False): bool" in flow
@@ -1172,7 +1173,10 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     assert "timeout" in service_docs
     assert 'return {"status": "sent"' in runtime
     assert "readback" not in service_source.lower()
-    assert "does not confirm that the thermostat saved" in service_docs
+    assert "does not confirm that the thermostat saved" in service_strings[
+        "send_weekly_program"
+    ]["description"]
+    assert re.search(r"^\s+(name|description):", service_docs, re.MULTILINE) is None
 
 
 def test_program_slot_selector_strings_are_validated_as_integer_bands():
