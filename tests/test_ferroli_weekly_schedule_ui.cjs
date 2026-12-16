@@ -14,12 +14,24 @@ const sourcePath = path.join(
 );
 const customElements = new Map();
 const window = { customCards: [] };
+const document = {
+  createElement: (tagName) => ({ tagName }),
+};
 vm.runInNewContext(fs.readFileSync(sourcePath, "utf8"), {
-  HTMLElement: class {},
+  HTMLElement: class {
+    constructor() {
+      this.childNodes = [];
+    }
+
+    append(child) {
+      this.childNodes.push(child);
+    }
+  },
   customElements: {
     get: (name) => customElements.get(name),
     define: (name, value) => customElements.set(name, value),
   },
+  document,
   window,
 });
 const helpers = window.FerroliWeeklyScheduleHelpers;
@@ -69,4 +81,17 @@ test("readback day values require exactly 48 supported bands", () => {
   assert.equal(helpers.isValidDayProgram(slots), true);
   assert.equal(helpers.isValidDayProgram(slots.slice(1)), false);
   assert.equal(helpers.isValidDayProgram([...slots.slice(0, 47), 3]), false);
+});
+
+test("panel defers adding its editor until after custom-element construction", () => {
+  const Panel = customElements.get("ferroli-weekly-program-panel");
+  const panel = new Panel();
+  assert.equal(panel.childNodes.length, 0);
+
+  const hass = { states: {} };
+  panel.hass = hass;
+  panel.connectedCallback();
+  assert.equal(panel.childNodes.length, 1);
+  assert.equal(panel.childNodes[0].tagName, "ferroli-weekly-schedule-editor");
+  assert.equal(panel.childNodes[0].hass, hass);
 });

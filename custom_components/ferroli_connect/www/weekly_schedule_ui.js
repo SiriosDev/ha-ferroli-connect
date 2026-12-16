@@ -682,12 +682,24 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
 class FerroliWeeklySchedulePanel extends HTMLElement {
   constructor() {
     super();
-    this._editor = document.createElement("ferroli-weekly-schedule-editor");
-    this.append(this._editor);
+    this._editor = null;
+  }
+
+  connectedCallback() {
+    if (!this._editor) {
+      this._editor = document.createElement("ferroli-weekly-schedule-editor");
+      this.append(this._editor);
+      if (this._hass) {
+        this._editor.hass = this._hass;
+      }
+    }
   }
 
   set hass(hass) {
-    this._editor.hass = hass;
+    this._hass = hass;
+    if (this._editor) {
+      this._editor.hass = hass;
+    }
   }
 }
 

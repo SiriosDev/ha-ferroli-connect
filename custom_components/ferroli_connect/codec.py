@@ -71,21 +71,8 @@ def parse_thermostat_points(
     """Parse thermostat points and only derive a source-backed active target."""
     if not isinstance(payload, dict):
         return {}
-    for wrapper in ("thermostat_points", "points", "results", "data", "values"):
-        candidate = payload.get(wrapper)
-        if isinstance(candidate, dict):
-            payload = candidate
-            break
-
-    def raw_point(point: str):
-        for key in (point, point.upper(), f"0x{point}", f"0x{point.upper()}"):
-            raw = payload.get(key)
-            if raw is not None:
-                return raw
-        return None
-
     def temperature(point: str):
-        raw = raw_point(point)
+        raw = payload.get(point)
         if (not isinstance(raw, str) or len(raw) != 4 or
                 any(character not in "0123456789abcdefABCDEF" for character in raw)):
             return None
@@ -93,7 +80,7 @@ def parse_thermostat_points(
         return value if value <= 100 else None
 
     def byte_value(point: str):
-        raw = raw_point(point)
+        raw = payload.get(point)
         if (not isinstance(raw, str) or len(raw) != 2 or
                 any(character not in "0123456789abcdefABCDEF" for character in raw)):
             return None
