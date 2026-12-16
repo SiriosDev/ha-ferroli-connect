@@ -2,7 +2,7 @@
   "services": {
     "send_weekly_program": {
       "name": "Enviar programa semanal",
-      "description": "Envía los 336 intervalos de media hora T1/T2/T3. El envío no confirma que el termostato haya guardado el programa.",
+      "description": "Envía los 336 intervalos de media hora T1 / T2 / T3. El envío no confirma que el termostato haya guardado el programa.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se actualizará."},
         "program": {"name": "Programa semanal", "description": "Siete días, cada uno con 48 valores: 0 (T1), 1 (T2) o 2 (T3)."}
@@ -41,13 +41,13 @@
       },
       "device": {
         "title": "Selecciona el dispositivo",
-        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Los controles permanecen desactivados hasta que se seleccionan. El control del termostato te permite ajustar la temperatura y los modos del termostato. Los programas semanales y las temperaturas T1/T2/T3 pueden enviarse con la opción de programación; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
+        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Los controles permanecen desactivados hasta que se seleccionan. El control del termostato te permite ajustar la temperatura y los modos del termostato. Los programas semanales y las temperaturas T1 / T2 / T3 pueden enviarse con la opción de programación; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
         "data": {
           "device": "Dispositivo",
           "error_code_model": "Modelo de caldera para los códigos de error",
           "confirm_control": "Entendido, activar el control del termostato",
           "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera",
-          "confirm_weekly_schedule": "Entendido, activar el envío del programa y las temperaturas T1/T2/T3"
+          "confirm_weekly_schedule": "Entendido, activar el envío del programa y las temperaturas T1 / T2 / T3"
         }
       },
       "reauth_confirm": {
@@ -71,12 +71,12 @@
     "step": {
       "init": {
         "title": "Seguridad del control",
-        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. Los programas semanales y las temperaturas T1/T2/T3 pueden enviarse con la opción de programación; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
+        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. Los programas semanales y las temperaturas T1 / T2 / T3 pueden enviarse con la opción de programación; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
         "data": {
           "error_code_model": "Modelo de caldera para los códigos de error",
           "confirm_control": "Entendido, activar el control del termostato",
           "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera",
-          "confirm_weekly_schedule": "Entendido, activar el envío del programa y las temperaturas T1/T2/T3"
+          "confirm_weekly_schedule": "Entendido, activar el envío del programa y las temperaturas T1 / T2 / T3"
         }
       }
     }
@@ -95,9 +95,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 / Antihielo",
-        "1": "T2 / Económica",
-        "2": "T3 / Confort"
+        "0": "T1 (Antihielo)",
+        "1": "T2 (Económica)",
+        "2": "T3 (Confort)"
       }
     },
     "error_code_model": {
@@ -192,7 +192,7 @@
         "name": "Presión del agua"
       },
       "winter_summer_mode": {
-        "name": "Modo invierno/verano",
+        "name": "Modo invierno / verano",
         "state": {
           "summer": "Verano",
           "winter": "Invierno",
@@ -279,13 +279,13 @@
         "name": "Objetivo de temperatura del agua"
       },
       "program_temperature_t1": {
-        "name": "Temperatura T1/Antihielo"
+        "name": "Temperatura T1 (Antihielo)"
       },
       "program_temperature_t2": {
-        "name": "Temperatura T2/Económica"
+        "name": "Temperatura T2 (Económica)"
       },
       "program_temperature_t3": {
-        "name": "Temperatura T3/Confort"
+        "name": "Temperatura T3 (Confort)"
       }
     }
   },

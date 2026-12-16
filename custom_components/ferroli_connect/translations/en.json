@@ -2,7 +2,7 @@
   "services": {
     "send_weekly_program": {
       "name": "Send weekly program",
-      "description": "Send all 336 half-hour T1/T2/T3 slots. Sending does not confirm that the thermostat saved the program.",
+      "description": "Send all 336 half-hour T1 / T2 / T3 slots. Sending does not confirm that the thermostat saved the program.",
       "fields": {
         "device_id": {
           "name": "Thermostat",
@@ -69,13 +69,13 @@
       },
       "device": {
         "title": "Select device",
-        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1/T2/T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1 / T2 / T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "device": "Device",
           "error_code_model": "Boiler model for error codes",
           "confirm_control": "I understand, enable thermostat control",
           "confirm_boiler_setpoints": "I understand, enable boiler setpoint control",
-          "confirm_weekly_schedule": "I understand, enable weekly program and T1/T2/T3 sends"
+          "confirm_weekly_schedule": "I understand, enable weekly program and T1 / T2 / T3 sends"
         }
       },
       "reauth_confirm": {
@@ -99,12 +99,12 @@
     "step": {
       "init": {
         "title": "Safety control",
-        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1/T2/T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1 / T2 / T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "error_code_model": "Boiler model for error codes",
           "confirm_control": "I understand, enable thermostat control",
           "confirm_boiler_setpoints": "I understand, enable boiler setpoint control",
-          "confirm_weekly_schedule": "I understand, enable weekly program and T1/T2/T3 sends"
+          "confirm_weekly_schedule": "I understand, enable weekly program and T1 / T2 / T3 sends"
         }
       }
     }
@@ -123,9 +123,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 / Frost",
-        "1": "T2 / Economy",
-        "2": "T3 / Comfort"
+        "0": "T1 (Frost)",
+        "1": "T2 (Economy)",
+        "2": "T3 (Comfort)"
       }
     },
     "error_code_model": {
@@ -220,7 +220,7 @@
         "name": "Water Pressure"
       },
       "winter_summer_mode": {
-        "name": "Winter/Summer Mode",
+        "name": "Winter / Summer Mode",
         "state": {
           "summer": "Summer",
           "winter": "Winter",
@@ -307,13 +307,13 @@
         "name": "Water Target Temperature"
       },
       "program_temperature_t1": {
-        "name": "T1/Frost Temperature"
+        "name": "T1 (Frost) Temperature"
       },
       "program_temperature_t2": {
-        "name": "T2/Economy Temperature"
+        "name": "T2 (Economy) Temperature"
       },
       "program_temperature_t3": {
-        "name": "T3/Comfort Temperature"
+        "name": "T3 (Comfort) Temperature"
       }
     }
   },

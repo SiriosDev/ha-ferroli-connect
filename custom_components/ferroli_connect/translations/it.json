@@ -2,7 +2,7 @@
   "services": {
     "send_weekly_program": {
       "name": "Invia il programma settimanale",
-      "description": "Invia tutti i 336 intervalli T1/T2/T3 di mezz'ora. L'invio non conferma il salvataggio del programma sul termostato.",
+      "description": "Invia tutti i 336 intervalli T1 / T2 / T3 di mezz'ora. L'invio non conferma il salvataggio del programma sul termostato.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
         "program": {"name": "Programma settimanale", "description": "Sette giorni, ciascuno con 48 valori: 0 (T1), 1 (T2) o 2 (T3)."}
@@ -41,13 +41,13 @@
       },
       "device": {
         "title": "Seleziona dispositivo",
-        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il controllo del termostato permette di regolare temperatura e modalità. Programmi settimanali e temperature T1/T2/T3 possono essere inviati con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
+        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il controllo del termostato permette di regolare temperatura e modalità. Programmi settimanali e temperature T1 / T2 / T3 possono essere inviati con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
         "data": {
           "device": "Dispositivo",
           "error_code_model": "Modello caldaia per i codici di errore",
           "confirm_control": "Ho capito, abilita il controllo tramite termostato",
           "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia",
-          "confirm_weekly_schedule": "Ho capito, abilita invio programma e temperature T1/T2/T3"
+          "confirm_weekly_schedule": "Ho capito, abilita invio programma e temperature T1 / T2 / T3"
         }
       },
       "reauth_confirm": {
@@ -71,12 +71,12 @@
     "step": {
       "init": {
         "title": "Controllo di sicurezza",
-        "description": "Il controllo del termostato permette di regolare temperatura e modalità. Programmi settimanali e temperature T1/T2/T3 possono essere inviati con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
+        "description": "Il controllo del termostato permette di regolare temperatura e modalità. Programmi settimanali e temperature T1 / T2 / T3 possono essere inviati con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
         "data": {
           "error_code_model": "Modello caldaia per i codici di errore",
           "confirm_control": "Ho capito, abilita il controllo tramite termostato",
           "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia",
-          "confirm_weekly_schedule": "Ho capito, abilita invio programma e temperature T1/T2/T3"
+          "confirm_weekly_schedule": "Ho capito, abilita invio programma e temperature T1 / T2 / T3"
         }
       }
     }
@@ -95,9 +95,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 / Antigelo",
-        "1": "T2 / Economica",
-        "2": "T3 / Comfort"
+        "0": "T1 (Antigelo)",
+        "1": "T2 (Economica)",
+        "2": "T3 (Comfort)"
       }
     },
     "error_code_model": {
@@ -192,7 +192,7 @@
         "name": "Pressione Acqua"
       },
       "winter_summer_mode": {
-        "name": "Modalità Inverno/Estate",
+        "name": "Modalità Inverno / Estate",
         "state": {
           "summer": "Estate",
           "winter": "Inverno",
@@ -279,13 +279,13 @@
         "name": "Temperatura target acqua"
       },
       "program_temperature_t1": {
-        "name": "Temperatura T1/Antigelo"
+        "name": "Temperatura T1 (Antigelo)"
       },
       "program_temperature_t2": {
-        "name": "Temperatura T2/Economica"
+        "name": "Temperatura T2 (Economica)"
       },
       "program_temperature_t3": {
-        "name": "Temperatura T3/Comfort"
+        "name": "Temperatura T3 (Comfort)"
       }
     }
   },

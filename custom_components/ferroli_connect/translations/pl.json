@@ -2,7 +2,7 @@
   "services": {
     "send_weekly_program": {
       "name": "Wyślij program tygodniowy",
-      "description": "Wysyła wszystkie 336 półgodzinnych przedziałów T1/T2/T3. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "description": "Wysyła wszystkie 336 półgodzinnych przedziałów T1 / T2 / T3. Wysłanie nie potwierdza zapisania programu w termostacie.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
         "program": {"name": "Program tygodniowy", "description": "Siedem dni, każdy z 48 wartościami: 0 (T1), 1 (T2) lub 2 (T3)."}
@@ -41,13 +41,13 @@
       },
       "device": {
         "title": "Wybierz urządzenie",
-        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1/T2/T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
+        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1 / T2 / T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "device": "Urządzenie",
           "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",
           "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła",
-          "confirm_weekly_schedule": "Rozumiem, włącz wysyłanie programu i temperatur T1/T2/T3"
+          "confirm_weekly_schedule": "Rozumiem, włącz wysyłanie programu i temperatur T1 / T2 / T3"
         }
       },
       "reauth_confirm": {
@@ -71,12 +71,12 @@
     "step": {
       "init": {
         "title": "Bezpieczne sterowanie",
-        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1/T2/T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
+        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1 / T2 / T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",
           "confirm_boiler_setpoints": "Rozumiem, włącz sterowanie temperaturami zadanymi kotła",
-          "confirm_weekly_schedule": "Rozumiem, włącz wysyłanie programu i temperatur T1/T2/T3"
+          "confirm_weekly_schedule": "Rozumiem, włącz wysyłanie programu i temperatur T1 / T2 / T3"
         }
       }
     }
@@ -95,9 +95,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 / Przeciwmrozowa",
-        "1": "T2 / Ekonomiczna",
-        "2": "T3 / Komfortowa"
+        "0": "T1 (Przeciwmrozowa)",
+        "1": "T2 (Ekonomiczna)",
+        "2": "T3 (Komfortowa)"
       }
     },
     "error_code_model": {
@@ -192,7 +192,7 @@
         "name": "Ciśnienie wody"
       },
       "winter_summer_mode": {
-        "name": "Tryb zimowy/letni",
+        "name": "Tryb zimowy / letni",
         "state": {
           "summer": "Lato",
           "winter": "Zima",
@@ -279,13 +279,13 @@
         "name": "Zadana temperatura wody"
       },
       "program_temperature_t1": {
-        "name": "Temperatura T1/Przeciwmrozowa"
+        "name": "Temperatura T1 (Przeciwmrozowa)"
       },
       "program_temperature_t2": {
-        "name": "Temperatura T2/Ekonomiczna"
+        "name": "Temperatura T2 (Ekonomiczna)"
       },
       "program_temperature_t3": {
-        "name": "Temperatura T3/Komfortowa"
+        "name": "Temperatura T3 (Komfortowa)"
       }
     }
   },

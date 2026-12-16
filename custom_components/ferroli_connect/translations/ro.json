@@ -2,7 +2,7 @@
   "services": {
     "send_weekly_program": {
       "name": "Trimiteți programul săptămânal",
-      "description": "Trimite toate cele 336 de intervale de câte o jumătate de oră T1/T2/T3. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "description": "Trimite toate cele 336 de intervale de câte o jumătate de oră T1 / T2 / T3. Trimiterea nu confirmă salvarea programului pe termostat.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
         "program": {"name": "Program săptămânal", "description": "Șapte zile, fiecare cu 48 de valori: 0 (T1), 1 (T2) sau 2 (T3)."}
@@ -41,13 +41,13 @@
       },
       "device": {
         "title": "Selectați dispozitivul",
-        "description": "Alegeți un dispozitiv și, opțional, activați comenzile. Comenzile rămân dezactivate dacă nu sunt selectate. Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programele săptămânale și temperaturile T1/T2/T3 pot fi trimise prin opțiunea de program; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
+        "description": "Alegeți un dispozitiv și, opțional, activați comenzile. Comenzile rămân dezactivate dacă nu sunt selectate. Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programele săptămânale și temperaturile T1 / T2 / T3 pot fi trimise prin opțiunea de program; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
         "data": {
           "device": "Dispozitiv",
           "error_code_model": "Modelul centralei pentru codurile de eroare",
           "confirm_control": "Am înțeles, activează controlul termostatului",
           "confirm_boiler_setpoints": "Am înțeles, activează controlul temperaturilor țintă ale centralei",
-          "confirm_weekly_schedule": "Am înțeles, activează trimiterea programului și temperaturilor T1/T2/T3"
+          "confirm_weekly_schedule": "Am înțeles, activează trimiterea programului și temperaturilor T1 / T2 / T3"
         }
       },
       "reauth_confirm": {
@@ -71,12 +71,12 @@
     "step": {
       "init": {
         "title": "Control de siguranță",
-        "description": "Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programele săptămânale și temperaturile T1/T2/T3 pot fi trimise prin opțiunea de program; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
+        "description": "Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programele săptămânale și temperaturile T1 / T2 / T3 pot fi trimise prin opțiunea de program; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
         "data": {
           "error_code_model": "Modelul centralei pentru codurile de eroare",
           "confirm_control": "Am înțeles, activează controlul termostatului",
           "confirm_boiler_setpoints": "Am înțeles, activează controlul temperaturilor țintă ale centralei",
-          "confirm_weekly_schedule": "Am înțeles, activează trimiterea programului și temperaturilor T1/T2/T3"
+          "confirm_weekly_schedule": "Am înțeles, activează trimiterea programului și temperaturilor T1 / T2 / T3"
         }
       }
     }
@@ -95,9 +95,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 / Antiîngheț",
-        "1": "T2 / Economică",
-        "2": "T3 / Confort"
+        "0": "T1 (Antiîngheț)",
+        "1": "T2 (Economică)",
+        "2": "T3 (Confort)"
       }
     },
     "error_code_model": {
@@ -192,7 +192,7 @@
         "name": "Presiunea apei"
       },
       "winter_summer_mode": {
-        "name": "Mod iarnă/vară",
+        "name": "Mod iarnă / vară",
         "state": {
           "summer": "Vară",
           "winter": "Iarnă",
@@ -279,13 +279,13 @@
         "name": "Temperatura țintă a apei"
       },
       "program_temperature_t1": {
-        "name": "Temperatura T1/Antiîngheț"
+        "name": "Temperatura T1 (Antiîngheț)"
       },
       "program_temperature_t2": {
-        "name": "Temperatura T2/Economică"
+        "name": "Temperatura T2 (Economică)"
       },
       "program_temperature_t3": {
-        "name": "Temperatura T3/Confort"
+        "name": "Temperatura T3 (Confort)"
       }
     }
   },
