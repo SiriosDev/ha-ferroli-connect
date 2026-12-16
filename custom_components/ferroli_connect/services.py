@@ -1,7 +1,7 @@
 """Home Assistant services for sending thermostat schedules."""
 import voluptuous as vol
 
-from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 
@@ -189,7 +189,8 @@ async def _async_read_weekly_program(call: ServiceCall) -> dict:
     }
 
 
-def async_register_services(hass: HomeAssistant) -> None:
+@callback
+def async_setup_services(hass: HomeAssistant) -> None:
     definitions = (
         (
             SERVICE_SEND_WEEKLY_PROGRAM,
@@ -216,13 +217,3 @@ def async_register_services(hass: HomeAssistant) -> None:
                 schema=schema,
                 supports_response=SupportsResponse.ONLY,
             )
-
-
-def async_remove_services(hass: HomeAssistant) -> None:
-    for service in (
-        SERVICE_SEND_WEEKLY_PROGRAM,
-        SERVICE_SET_PROGRAM_SLOT,
-        SERVICE_READ_WEEKLY_PROGRAM,
-    ):
-        if hass.services.has_service(DOMAIN, service):
-            hass.services.async_remove(DOMAIN, service)

@@ -1178,6 +1178,28 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     ]["description"]
     assert re.search(r"^\s+(name|description):", service_docs, re.MULTILINE) is None
 
+    setup_tree = ast.parse((ROOT / "__init__.py").read_text())
+    integration_setup = next(
+        node for node in setup_tree.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup"
+    )
+    entry_setup = next(
+        node for node in setup_tree.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup_entry"
+    )
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "async_setup_services"
+        for node in ast.walk(integration_setup)
+    )
+    assert not any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id in {"async_setup_services", "async_register_services"}
+        for node in ast.walk(entry_setup)
+    )
+
 
 def test_program_slot_selector_strings_are_validated_as_integer_bands():
     services_tree = ast.parse((ROOT / "services.py").read_text())
@@ -2606,6 +2628,11 @@ def test_legacy_thermostat_cleanup_behavior():
         hass_helpers = types.ModuleType("homeassistant.helpers")
         hass_helpers.device_registry = dr_module
         hass_helpers.entity_registry = er_module
+        hass_helpers.config_validation = types.SimpleNamespace(
+            config_entry_only_config_schema=lambda domain: object()
+        )
+        ha_typing = types.ModuleType("homeassistant.helpers.typing")
+        ha_typing.ConfigType = dict
         dispatcher = types.ModuleType("homeassistant.helpers.dispatcher")
         dispatcher.async_dispatcher_send = lambda *args: None
         config_entries = types.ModuleType("homeassistant.config_entries")
@@ -2620,6 +2647,7 @@ def test_legacy_thermostat_cleanup_behavior():
             "aiohttp": types.SimpleNamespace(ClientError=type("ClientError", (Exception,), {})),
             "homeassistant": ha,
             "homeassistant.helpers": hass_helpers,
+            "homeassistant.helpers.typing": ha_typing,
             "homeassistant.helpers.dispatcher": dispatcher,
             "homeassistant.helpers.device_registry": dr_module,
             "homeassistant.helpers.entity_registry": er_module,
