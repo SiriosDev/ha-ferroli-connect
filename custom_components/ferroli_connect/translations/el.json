@@ -135,9 +135,11 @@
           "friday": {"name": "Πρόγραμμα Παρασκευής"},
           "saturday": {"name": "Πρόγραμμα Σαββάτου"},
           "program_temperatures": {"name": "Θερμοκρασίες προγράμματος"},
+          "program_temperature_sources": {"name": "Πηγές θερμοκρασίας προγράμματος"},
           "thermostat_device_id": {"name": "Αναγνωριστικό συσκευής θερμοστάτη"},
           "schedule_source": {"name": "Πηγή προγράμματος"},
-          "write_status": {"name": "Κατάσταση τελευταίας αποστολής"}
+          "write_status": {"name": "Κατάσταση τελευταίας αποστολής"},
+          "temperature_write_status": {"name": "Κατάσταση αποστολής θερμοκρασιών"}
         }
       },
       "water_pressure": {

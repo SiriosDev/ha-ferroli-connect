@@ -135,9 +135,11 @@
           "friday": {"name": "Programul de vineri"},
           "saturday": {"name": "Programul de sâmbătă"},
           "program_temperatures": {"name": "Temperaturile programului"},
+          "program_temperature_sources": {"name": "Sursele temperaturilor programului"},
           "thermostat_device_id": {"name": "ID-ul dispozitivului termostatului"},
           "schedule_source": {"name": "Sursa programului"},
-          "write_status": {"name": "Starea ultimei trimiteri"}
+          "write_status": {"name": "Starea ultimei trimiteri"},
+          "temperature_write_status": {"name": "Starea trimiterii temperaturilor"}
         }
       },
       "water_pressure": {

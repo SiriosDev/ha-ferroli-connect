@@ -135,9 +135,11 @@
           "friday": {"name": "Program na piątek"},
           "saturday": {"name": "Program na sobotę"},
           "program_temperatures": {"name": "Temperatury programu"},
+          "program_temperature_sources": {"name": "Źródła temperatur programu"},
           "thermostat_device_id": {"name": "Identyfikator urządzenia termostatu"},
           "schedule_source": {"name": "Źródło programu"},
-          "write_status": {"name": "Stan ostatniej wysyłki"}
+          "write_status": {"name": "Stan ostatniej wysyłki"},
+          "temperature_write_status": {"name": "Stan wysyłki temperatur"}
         }
       },
       "water_pressure": {

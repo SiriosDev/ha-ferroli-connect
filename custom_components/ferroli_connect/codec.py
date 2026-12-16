@@ -45,6 +45,9 @@ THERMOSTAT_PROGRAM_FLAGS = (
 THERMOSTAT_PROGRAM_SLOT_COUNT = 48
 THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS = (0x0000, 0x0001, 0x0002)
 THERMOSTAT_PROGRAM_TEMPERATURE_POINTS = (0x1006, 0x1005, 0x1004)
+THERMOSTAT_POINT_WRAPPERS = (
+    "thermostat_points", "points", "results", "data", "values"
+)
 
 THERMOSTAT_MODE_PROGRAMMING = 0
 THERMOSTAT_MODE_MANUAL = 1
@@ -66,24 +69,34 @@ def thermostat_manual_temperature_flag(
     return THERMOSTAT_MANUAL_TEMP_FLAG
 
 
+def _thermostat_point_payload(payload):
+    if not isinstance(payload, dict):
+        return {}
+    for wrapper in THERMOSTAT_POINT_WRAPPERS:
+        candidate = payload.get(wrapper)
+        if isinstance(candidate, dict):
+            return candidate
+    return payload
+
+
+def _thermostat_raw_point(payload, point: str):
+    for key in (point, point.upper(), f"0x{point}", f"0x{point.upper()}"):
+        raw = payload.get(key)
+        if raw is not None:
+            return raw
+    return None
+
+
 def parse_thermostat_points(
     payload, *, manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG
 ) -> dict[str, float | bool]:
     """Parse thermostat points and only derive a source-backed active target."""
-    if not isinstance(payload, dict):
+    payload = _thermostat_point_payload(payload)
+    if not payload:
         return {}
-    for wrapper in ("thermostat_points", "points", "results", "data", "values"):
-        candidate = payload.get(wrapper)
-        if isinstance(candidate, dict):
-            payload = candidate
-            break
 
     def raw_point(point: str):
-        for key in (point, point.upper(), f"0x{point}", f"0x{point.upper()}"):
-            raw = payload.get(key)
-            if raw is not None:
-                return raw
-        return None
+        return _thermostat_raw_point(payload, point)
 
     def temperature(point: str):
         raw = raw_point(point)
@@ -227,6 +240,25 @@ def parse_thermostat_program_data(payload: bytes) -> list[int]:
     return slots
 
 
+def parse_thermostat_program_points(payload) -> dict[int, list[int]]:
+    """Decode the daily Program fields returned by the thermostat REST API."""
+    points = _thermostat_point_payload(payload)
+    programs = {}
+    for day, flag in enumerate(THERMOSTAT_PROGRAM_FLAGS):
+        raw = _thermostat_raw_point(points, f"{flag:04x}")
+        if (
+            not isinstance(raw, str)
+            or len(raw) != 52
+            or any(character not in "0123456789abcdefABCDEF" for character in raw)
+        ):
+            continue
+        try:
+            programs[day] = parse_thermostat_program_data(bytes.fromhex(raw))
+        except ValueError:
+            continue
+    return programs
+
+
 def thermostat_program_query(sdid: str, day: int, **header) -> bytes:
     """Build the SDK Query packet for one thermostat schedule day."""
     if isinstance(day, bool) or not isinstance(day, int) or not 0 <= day < 7:
@@ -308,10 +340,24 @@ def thermostat_program_temperature_at(
     if not isinstance(temperatures, (list, tuple)) or len(temperatures) != 3:
         raise ValueError("Thermostat program requires exactly three temperatures")
 
-    temperature_tenths = [
-        _thermostat_program_temperature_tenths(value)
-        for value in temperatures
-    ]
+    temperature_tenths = []
+    for band, value in enumerate(temperatures):
+        if isinstance(value, bool):
+            raise ValueError("Thermostat schedule temperature is invalid")
+        try:
+            numeric_value = float(value)
+        except (TypeError, ValueError):
+            raise ValueError("Thermostat schedule temperature is invalid") from None
+        if (
+            not math.isfinite(numeric_value)
+            or not 0 <= numeric_value <= 35
+            or (band > 0 and numeric_value <= 4)
+        ):
+            raise ValueError("Thermostat schedule temperature is invalid")
+        tenths = round(numeric_value * 10)
+        if abs(numeric_value * 10 - tenths) > 1e-7:
+            raise ValueError("Thermostat schedule temperature must use 0.1 °C steps")
+        temperature_tenths.append(tenths)
     day = (local_time.weekday() + 1) % 7
     day_slots = programs.get(day)
     if day_slots is None:

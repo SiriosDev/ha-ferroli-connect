@@ -19,6 +19,7 @@ from .codec import (
     decode_boiler_telemetry,
     parse_boiler_points,
     parse_thermostat_points,
+    parse_thermostat_program_points,
     query_packet,
     parse_thermostat_program_response,
     thermostat_manual_temperature_flag,
@@ -100,6 +101,7 @@ class FerroliRuntime:
         self._thermostat_program_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_programs: dict[str, dict[int, list[int]]] = {}
         self._thermostat_program_readback: dict[str, dict[int, list[int]]] = {}
+        self._thermostat_rest_programs: dict[str, dict[int, list[int]]] = {}
         self._thermostat_program_read_waiter: tuple[
             str, int, asyncio.Future
         ] | None = None
@@ -242,6 +244,9 @@ class FerroliRuntime:
             try:
                 result = await self._api.thermostat_points(
                     str(self.entry.data["device"]["device_code"]), sdid)
+                programs = parse_thermostat_program_points(result)
+                if programs:
+                    self._thermostat_rest_programs[sdid] = programs
                 update = parse_thermostat_points(
                     result, manual_temp_flag=self._thermostat_manual_temp_flags[sdid])
                 self._set_thermostat_state(sdid, update)
@@ -378,9 +383,12 @@ class FerroliRuntime:
         schedule = {}
         programs = self._thermostat_programs.get(sdid)
         readback = self._thermostat_program_readback.get(sdid)
-        if readback is not None:
+        rest_programs = self._thermostat_rest_programs.get(sdid)
+        if readback:
+            days = dict(rest_programs or {})
+            days.update(readback)
             schedule["days"] = {
-                day: list(slots) for day, slots in readback.items()
+                day: list(slots) for day, slots in days.items()
             }
             schedule["source"] = "device_readback"
         elif programs is not None:
@@ -388,6 +396,14 @@ class FerroliRuntime:
                 day: list(slots) for day, slots in programs.items()
             }
             schedule["source"] = "last_sent_local_cache"
+        elif rest_programs is not None:
+            schedule["days"] = {
+                day: list(slots) for day, slots in rest_programs.items()
+            }
+            schedule["source"] = "device_readback"
+        elif readback is not None:
+            schedule["days"] = {}
+            schedule["source"] = "device_readback"
         sent_temperatures = self._thermostat_program_temperatures.get(sdid, [])
         readback_temperatures = self._thermostat_program_temperature_readback.get(
             sdid, []

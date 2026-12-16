@@ -13,6 +13,8 @@ from urllib.parse import quote
 from unittest.mock import AsyncMock
 
 ROOT = Path(__file__).parents[1] / "custom_components" / "ferroli_connect"
+sys.path.insert(0, str(ROOT))
+from codec import thermostat_program_temperature_at
 
 
 def test_manifest_and_api_contract():
@@ -434,6 +436,7 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         _thermostat_manual_temp_flag=0x1010,
         _thermostat_programs={},
         _thermostat_program_readback={},
+        _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
         _thermostat_program_temperature_readback={},
         state={},
@@ -530,6 +533,7 @@ def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
         state={},
         _thermostat_programs={},
         _thermostat_program_readback={},
+        _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
         _thermostat_program_temperature_readback={},
         on_update=updates.append,
@@ -548,6 +552,13 @@ def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
     assert schedule["temperature_sources"] == [
         "device_readback", "device_readback", "device_readback"
     ]
+    runtime._thermostat_rest_programs["child"] = {
+        0: [index % 3 for index in range(48)],
+    }
+    runtime._update_thermostat_schedule_state("child")
+    schedule = runtime.state["thermostat_schedules"]["child"]
+    assert schedule["days"] == runtime._thermostat_rest_programs["child"]
+    assert schedule["source"] == "device_readback"
 
     runtime._thermostat_program_temperatures["child"] = [5.5, None, 22.5]
     runtime._update_thermostat_schedule_state("child")
@@ -668,6 +679,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         _thermostat_program_locks={},
         _thermostat_programs={},
         _thermostat_program_readback={},
+        _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
         _thermostat_program_temperature_readback={},
         state={},
@@ -777,6 +789,7 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
         state={},
         _thermostat_program_locks={},
         _thermostat_program_readback={},
+        _thermostat_rest_programs={},
         _thermostat_program_temperature_readback={},
         _thermostat_program_read_waiter=None,
         _thermostat_program_read_lock=asyncio.Lock(),
@@ -866,6 +879,7 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         _thermostat_program_locks={},
         _thermostat_programs={},
         _thermostat_program_readback={},
+        _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
         _thermostat_program_temperature_readback={},
         state={},
@@ -978,11 +992,6 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     )
     local_now = datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
 
-    def temperature_at(programs, temperatures, now):
-        day = (now.weekday() + 1) % 7
-        slot = now.hour * 2 + now.minute // 30
-        return temperatures[programs[day][slot]]
-
     namespace = {
         "SensorEntity": object,
         "SensorDeviceClass": types.SimpleNamespace(TEMPERATURE="temperature"),
@@ -1007,7 +1016,7 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
             )
         ),
         "dt_util": types.SimpleNamespace(now=lambda: local_now),
-        "thermostat_program_temperature_at": temperature_at,
+        "thermostat_program_temperature_at": thermostat_program_temperature_at,
     }
     exec(
         compile(
@@ -1096,6 +1105,28 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     }
     assert entity._attr_available
     assert entity._attr_native_value == 17.0
+
+    entity._handle_update({
+        "thermostat_schedules": {
+            "12345678": {
+                "days": programs,
+                "source": "device_readback",
+                "temperatures": [4.5, 4.1, 22.0],
+                "temperature_sources": [
+                    "device_readback", "device_readback", "device_readback"
+                ],
+            }
+        }
+    })
+    assert entity._attr_available
+    assert entity._attr_native_value == 4.5
+    assert all(
+        len(entity._attr_extra_state_attributes[day]) == 48
+        for day in (
+            "sunday", "monday", "tuesday", "wednesday",
+            "thursday", "friday", "saturday",
+        )
+    )
 
     entity._handle_update({
         "thermostat_schedules": {
@@ -1306,6 +1337,11 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
             "heating_active", "burner_active", "gateway_online",
             "gateway_is_active", "child_device_online"}
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
+        program_attributes = translation["entity"]["sensor"]["program_temperature"][
+            "state_attributes"
+        ]
+        assert program_attributes["program_temperature_sources"]["name"]
+        assert program_attributes["temperature_write_status"]["name"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                     "gateway_wifi_signal", "gateway_mcu_software",
                     "gateway_wifi_software"):
@@ -1332,6 +1368,11 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
     italian = json.loads((ROOT / "translations/it.json").read_text())
     assert italian["device"]["boiler"]["name"] == "Caldaia"
     assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione Bruciatore"
+    italian_program_attributes = italian["entity"]["sensor"]["program_temperature"][
+        "state_attributes"
+    ]
+    assert italian_program_attributes["program_temperature_sources"]["name"]
+    assert italian_program_attributes["temperature_write_status"]["name"]
     assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
         "Bruciatore attivo"
     assert italian["device"]["domestic_hot_water"]["name"] == \

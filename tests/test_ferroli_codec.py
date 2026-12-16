@@ -12,7 +12,8 @@ from codec import (parse_packet, query_packet, relay_command,
                    thermostat_temperature_command, thermostat_program_command,
                    thermostat_program_temperature_command,
                    thermostat_program_temperature_at,
-                   parse_thermostat_program_data, thermostat_program_query,
+                   parse_thermostat_program_data,
+                   parse_thermostat_program_points, thermostat_program_query,
                    parse_thermostat_program_response, parse_boiler_points,
                    parse_boiler_error)
 
@@ -470,6 +471,23 @@ def test_thermostat_program_packet_vector():
             raise AssertionError("malformed thermostat Program payload accepted")
 
 
+def test_thermostat_rest_program_points_decode_available_days():
+    flags = ("101D", "0x101e", "101F", "1020", "1021", "1022", "1023")
+    points = {}
+    expected = {}
+    for day, flag in enumerate(flags):
+        band = day % 3
+        if day == 3:
+            continue
+        points[flag] = (
+            "not-hex" if day == 5 else bytes([band * 0x11] * 24 + [0x18, 0]).hex()
+        )
+        if day != 5:
+            expected[day] = [band] * 48
+
+    assert parse_thermostat_program_points({"points": points}) == expected
+
+
 def test_thermostat_program_query_and_response_vectors():
     query = thermostat_program_query(
         "1234abcd", 0, msg_id=7, timestamp_ms=0, timezone_offset_hours=12
@@ -590,6 +608,15 @@ def test_thermostat_program_temperature_at_local_time():
     assert thermostat_program_temperature_at(
         programs, None, datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
     ) is None
+    assert thermostat_program_temperature_at(
+        programs, (4.5, 4.1, 22.0),
+        datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
+    ) == 4.5
+    sunday[1] = 1
+    assert thermostat_program_temperature_at(
+        programs, (4.5, 4.1, 22.0),
+        datetime(2026, 12, 20, 0, 30, tzinfo=timezone.utc)
+    ) == 4.1
 
     invalid_inputs = (
         (programs, temperatures, datetime(2026, 12, 20, 0, 0)),
@@ -636,6 +663,7 @@ if __name__ == "__main__":
     test_thermostat_point_hex_vectors_and_invalid_values()
     test_rest_boiler_points_hex_vectors()
     test_thermostat_program_packet_vector()
+    test_thermostat_rest_program_points_decode_available_days()
     test_thermostat_program_query_and_response_vectors()
     test_thermostat_program_command_validates_days_and_slots()
     test_thermostat_program_temperature_command_vectors_and_validation()

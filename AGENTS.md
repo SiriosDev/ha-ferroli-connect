@@ -136,6 +136,11 @@ still be checked when possible.
   on reload. Preserve the SDK's Comfort/Economy greater-than-4 parsing
   threshold, Frost's lack of that threshold, and the integration's supported
   control range.
+- REST thermostat-point responses also carry daily Program payloads under
+  flags `0x101D`–`0x1023` (Sunday–Saturday). The shared REST parser decodes
+  only valid returned days, and runtime polling feeds them into the scheduled
+  temperature sensor; do not require an MQTT query to populate available days
+  or synthesize missing days as empty schedules.
 - The custom schedule UI reads the thermostat on selection and can explicitly
   refresh. It may show readback only for days actually returned. When no
   readback or sent schedule exists, a local draft starts with all 336 slots set

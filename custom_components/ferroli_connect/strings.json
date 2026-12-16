@@ -135,9 +135,11 @@
           "friday": {"name": "Friday schedule"},
           "saturday": {"name": "Saturday schedule"},
           "program_temperatures": {"name": "Program temperatures"},
+          "program_temperature_sources": {"name": "Program temperature sources"},
           "thermostat_device_id": {"name": "Thermostat device ID"},
           "schedule_source": {"name": "Schedule source"},
-          "write_status": {"name": "Last write status"}
+          "write_status": {"name": "Last write status"},
+          "temperature_write_status": {"name": "Temperature write status"}
         }
       },
       "water_pressure": {
