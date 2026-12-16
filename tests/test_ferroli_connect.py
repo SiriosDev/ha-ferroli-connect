@@ -1258,6 +1258,21 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     service_source = (ROOT / "services.py").read_text()
     service_docs = (ROOT / "services.yaml").read_text()
     service_strings = json.loads((ROOT / "strings.json").read_text())["services"]
+    program_schema = service_docs.split("    program:\n", 1)[1].split(
+        "\n  set_program_slot:", 1
+    )[0]
+    default_day = re.search(
+        r"(?m)^        sunday: &default_weekday \[([0-9, ]+)\]$",
+        program_schema,
+    )
+    assert default_day is not None
+    assert [int(value) for value in default_day.group(1).split(",")] == [1] * 48
+    assert all(
+        re.search(rf"(?m)^        {day}: \*default_weekday$", program_schema)
+        for day in (
+            "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"
+        )
+    )
     runtime = (ROOT / "runtime.py").read_text()
     assert "CONFIRM_WEEKLY_SCHEDULE" in const
     assert "default=False): bool" in flow

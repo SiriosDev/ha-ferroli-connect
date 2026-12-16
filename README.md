@@ -166,7 +166,8 @@ partial read must be reset before sending. Clicking a bar cycles through T1,
 T2, and T3; **Send full week** publishes all 336 entries. If no readback or
 previously sent schedule is available, a new local draft starts with every slot
 on T2/Economy and is not sent until explicitly submitted. A `sent` result is
-never presented as a save confirmation.
+never presented as a save confirmation. The `ferroli_connect.send_weekly_program`
+action editor also starts with all seven days set to T2/Economy.
 
 ## Safety & trust
 

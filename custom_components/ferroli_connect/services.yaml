@@ -7,6 +7,14 @@ send_weekly_program:
           integration: ferroli_connect
     program:
       required: true
+      default:
+        sunday: &default_weekday [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        monday: *default_weekday
+        tuesday: *default_weekday
+        wednesday: *default_weekday
+        thursday: *default_weekday
+        friday: *default_weekday
+        saturday: *default_weekday
       selector:
         object: {}
 
