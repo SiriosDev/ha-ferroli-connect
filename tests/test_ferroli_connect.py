@@ -397,6 +397,9 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
     set_state = next(node for node in runtime_class.body
                      if isinstance(node, ast.FunctionDef) and
                      node.name == "_set_thermostat_state")
+    update_schedule = next(node for node in runtime_class.body
+                           if isinstance(node, ast.FunctionDef) and
+                           node.name == "_update_thermostat_schedule_state")
     events = []
     responses = iter((
         {"room_mode": 0, "room_override_active": False},
@@ -419,7 +422,7 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         "asyncio": types.SimpleNamespace(sleep=sleep),
         "parse_thermostat_points": lambda points, manual_temp_flag: points,
     }
-    exec(compile(ast.Module(body=[control, set_state], type_ignores=[]),
+    exec(compile(ast.Module(body=[control, set_state, update_schedule], type_ignores=[]),
                  str(ROOT / "runtime.py"), "exec"), namespace)
 
     runtime = types.SimpleNamespace(
@@ -429,11 +432,18 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         entry=types.SimpleNamespace(data={"device": {"device_code": "boiler"}}),
         _thermostat_sdid="1234abcd",
         _thermostat_manual_temp_flag=0x1010,
+        _thermostat_programs={},
+        _thermostat_program_readback={},
+        _thermostat_program_temperatures={},
+        _thermostat_program_temperature_readback={},
         state={},
         on_update=lambda state: None,
     )
     runtime._set_thermostat_state = types.MethodType(
         namespace["_set_thermostat_state"], runtime
+    )
+    runtime._update_thermostat_schedule_state = types.MethodType(
+        namespace["_update_thermostat_schedule_state"], runtime
     )
     asyncio.run(namespace["control_thermostat"](
         runtime, b"temperature", expected_mode=0, expected_temperature=21.0,
@@ -495,6 +505,58 @@ def test_thermostat_state_is_isolated_for_each_secondary_device():
     assert runtime.state["thermostats"] == {
         "sdid-2": {"room_temperature": 21.0},
     }
+
+
+def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    methods = [
+        node for node in runtime_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name in {
+            "_set_thermostat_state", "_update_thermostat_schedule_state"
+        }
+    ]
+    namespace = {}
+    exec(
+        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        namespace,
+    )
+    updates = []
+    runtime = types.SimpleNamespace(
+        state={},
+        _thermostat_programs={},
+        _thermostat_program_readback={},
+        _thermostat_program_temperatures={},
+        _thermostat_program_temperature_readback={},
+        on_update=updates.append,
+    )
+    for method in methods:
+        setattr(runtime, method.name, types.MethodType(namespace[method.name], runtime))
+
+    runtime._set_thermostat_state("child", {
+        "program_temperature_t1": 5.0,
+        "program_temperature_t2": 20.0,
+        "program_temperature_t3": 22.0,
+    })
+    runtime._update_thermostat_schedule_state("child")
+    schedule = runtime.state["thermostat_schedules"]["child"]
+    assert schedule["temperatures"] == [5.0, 20.0, 22.0]
+    assert schedule["temperature_sources"] == [
+        "device_readback", "device_readback", "device_readback"
+    ]
+
+    runtime._thermostat_program_temperatures["child"] = [5.5, None, 22.5]
+    runtime._update_thermostat_schedule_state("child")
+    schedule = runtime.state["thermostat_schedules"]["child"]
+    assert schedule["temperatures"] == [5.5, 20.0, 22.5]
+    assert schedule["temperature_sources"] == [
+        "sent_unconfirmed", "device_readback", "sent_unconfirmed"
+    ]
+    assert updates[-1]["thermostat_schedules"]["child"] == schedule
 
 
 def test_water_sensor_platform_is_distinct_and_read_only():
@@ -594,6 +656,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         _thermostat_programs={},
         _thermostat_program_readback={},
         _thermostat_program_temperatures={},
+        _thermostat_program_temperature_readback={},
         state={},
         on_update=lambda state: None,
         publish=AsyncMock(),
@@ -701,6 +764,7 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
         state={},
         _thermostat_program_locks={},
         _thermostat_program_readback={},
+        _thermostat_program_temperature_readback={},
         _thermostat_program_read_waiter=None,
         _thermostat_program_read_lock=asyncio.Lock(),
         _mqtt_ready=asyncio.Event(),
@@ -790,6 +854,7 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         _thermostat_programs={},
         _thermostat_program_readback={},
         _thermostat_program_temperatures={},
+        _thermostat_program_temperature_readback={},
         state={},
         on_update=updates.append,
         publish=AsyncMock(),
@@ -807,6 +872,9 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
     assert runtime.state["thermostat_schedules"]["child"]["temperatures"] == [
         20.5, None, None
     ]
+    assert runtime.state["thermostat_schedules"]["child"]["temperature_sources"] == [
+        "sent_unconfirmed", None, None
+    ]
     assert updates[-1]["thermostat_schedules"]["child"]["temperatures"] == [
         20.5, None, None
     ]
@@ -821,7 +889,7 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
     assert runtime._thermostat_program_temperatures["child"] == [20.5, None, None]
 
 
-def test_program_temperature_entities_are_gated_and_last_sent_only():
+def test_program_temperature_entities_are_gated_and_source_aware():
     init = (ROOT / "__init__.py").read_text()
     number = (ROOT / "number.py").read_text()
     sensor = (ROOT / "sensor.py").read_text()
@@ -834,6 +902,50 @@ def test_program_temperature_entities_are_gated_and_last_sent_only():
     assert "thermostat_program_temperature_at" in sensor
     assert '"last_sent_local_cache"' in sensor
     assert 'attributes["write_status"] = "sent"' in sensor
+
+
+def test_program_temperature_numbers_are_settable_before_first_send():
+    number_tree = ast.parse((ROOT / "number.py").read_text())
+    number_class = next(
+        node for node in number_tree.body
+        if isinstance(node, ast.ClassDef)
+        and node.name == "FerroliProgramTemperatureNumber"
+    )
+    update_method = next(
+        node for node in number_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_handle_update"
+    )
+    namespace = {"callback": lambda function: function}
+    exec(
+        compile(
+            ast.Module(body=[update_method], type_ignores=[]),
+            str(ROOT / "number.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    entity = types.SimpleNamespace(
+        child_sdid="child",
+        band=0,
+        async_write_ha_state=lambda: None,
+    )
+    namespace["_handle_update"](entity, {"thermostat_schedules": {}})
+    assert entity._attr_available
+    assert entity._attr_native_value is None
+    assert entity._attr_extra_state_attributes is None
+
+    namespace["_handle_update"](entity, {
+        "thermostat_schedules": {
+            "child": {
+                "temperatures": [18.5, None, None],
+                "temperature_sources": ["sent_unconfirmed", None, None],
+            }
+        }
+    })
+    assert entity._attr_available
+    assert entity._attr_native_value == 18.5
+    assert entity._attr_extra_state_attributes == {"write_status": "sent"}
 
 
 def test_program_temperature_sensor_forecasts_from_last_sent_week():
@@ -910,6 +1022,9 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
                 "days": programs,
                 "source": "last_sent_local_cache",
                 "temperatures": [17.0, 20.0, 22.0],
+                "temperature_sources": [
+                    "sent_unconfirmed", "sent_unconfirmed", "sent_unconfirmed"
+                ],
             }
         }
     })
@@ -923,6 +1038,9 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
         "last_sent_local_cache"
     )
     assert entity._attr_extra_state_attributes["write_status"] == "sent"
+    assert entity._attr_extra_state_attributes["temperature_write_status"] == (
+        "sent_unconfirmed"
+    )
     assert entity._attr_extra_state_attributes["thermostat_device_id"] == "device-id"
 
     entity._handle_update({
@@ -947,6 +1065,9 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
                 "days": programs,
                 "source": "device_readback",
                 "temperatures": [17.0, 20.0, 22.0],
+                "temperature_sources": [
+                    "device_readback", "device_readback", "device_readback"
+                ],
             }
         }
     })
@@ -954,7 +1075,14 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
         "device_readback"
     )
     assert "write_status" not in entity._attr_extra_state_attributes
-    assert not entity._attr_available
+    assert "temperature_write_status" not in entity._attr_extra_state_attributes
+    assert entity._attr_extra_state_attributes["program_temperature_sources"] == {
+        "t1": "device_readback",
+        "t2": "device_readback",
+        "t3": "device_readback",
+    }
+    assert entity._attr_available
+    assert entity._attr_native_value == 17.0
 
     entity._handle_update({
         "thermostat_schedules": {

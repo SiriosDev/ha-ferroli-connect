@@ -105,6 +105,9 @@ class FerroliRuntime:
         ] | None = None
         self._thermostat_program_read_lock = asyncio.Lock()
         self._thermostat_program_temperatures: dict[str, list[float | None]] = {}
+        self._thermostat_program_temperature_readback: dict[
+            str, list[float | None]
+        ] = {}
         self._gateway_task: asyncio.Task | None = None
         self._api = FerroliApi(async_get_clientsession(hass), entry.data["token"])
         self._thermostat_control_locks: dict[str, asyncio.Lock] = {}
@@ -242,13 +245,13 @@ class FerroliRuntime:
                 update = parse_thermostat_points(
                     result, manual_temp_flag=self._thermostat_manual_temp_flags[sdid])
                 self._set_thermostat_state(sdid, update)
-                self.on_update(dict(self.state))
+                self._update_thermostat_schedule_state(sdid)
                 delay = 60
             except asyncio.CancelledError:
                 raise
             except Exception as err:
                 self._set_thermostat_state(sdid, None)
-                self.on_update(dict(self.state))
+                self._update_thermostat_schedule_state(sdid)
                 _LOGGER.warning("Ferroli thermostat poll failed (%s)", type(err).__name__)
                 delay = min(max(delay * 2, 2), 60)
             await asyncio.sleep(delay)
@@ -263,6 +266,24 @@ class FerroliRuntime:
             self.state["thermostats"] = thermostats
         else:
             self.state.pop("thermostats", None)
+        if points:
+            temperature_keys = (
+                "program_temperature_t1",
+                "program_temperature_t2",
+                "program_temperature_t3",
+            )
+            if any(key in points for key in temperature_keys):
+                readback = self._thermostat_program_temperature_readback.setdefault(
+                    sdid, [None, None, None]
+                )
+                for band, key in enumerate(temperature_keys):
+                    value = points.get(key)
+                    if (
+                        isinstance(value, (int, float))
+                        and not isinstance(value, bool)
+                        and 5 <= value <= 35
+                    ):
+                        readback[band] = float(value)
 
     async def _poll_boiler(self) -> None:
         """Periodically read boiler_points as a REST telemetry fallback."""
@@ -366,9 +387,41 @@ class FerroliRuntime:
                 day: list(slots) for day, slots in programs.items()
             }
             schedule["source"] = "last_sent_local_cache"
-        temperatures = self._thermostat_program_temperatures.get(sdid)
-        if temperatures is not None:
-            schedule["temperatures"] = list(temperatures)
+        sent_temperatures = self._thermostat_program_temperatures.get(sdid, [])
+        readback_temperatures = self._thermostat_program_temperature_readback.get(
+            sdid, []
+        )
+        temperatures = []
+        temperature_sources = []
+        for band in range(3):
+            sent_value = (
+                sent_temperatures[band]
+                if band < len(sent_temperatures)
+                else None
+            )
+            readback_value = (
+                readback_temperatures[band]
+                if band < len(readback_temperatures)
+                else None
+            )
+            if (
+                isinstance(sent_value, (int, float))
+                and not isinstance(sent_value, bool)
+            ):
+                temperatures.append(sent_value)
+                temperature_sources.append("sent_unconfirmed")
+            elif (
+                isinstance(readback_value, (int, float))
+                and not isinstance(readback_value, bool)
+            ):
+                temperatures.append(readback_value)
+                temperature_sources.append("device_readback")
+            else:
+                temperatures.append(None)
+                temperature_sources.append(None)
+        if any(value is not None for value in temperatures):
+            schedule["temperatures"] = temperatures
+            schedule["temperature_sources"] = temperature_sources
         schedules[sdid] = schedule
         self.state["thermostat_schedules"] = schedules
         self.on_update(dict(self.state))
@@ -653,7 +706,7 @@ class FerroliRuntime:
                                  expected_override_active)
                 if confirmed:
                     self._set_thermostat_state(sdid, points)
-                    self.on_update(dict(self.state))
+                    self._update_thermostat_schedule_state(sdid)
                     return
             raise RuntimeError(
                 "Thermostat command was published but readback did not confirm it "

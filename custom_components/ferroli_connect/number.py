@@ -137,7 +137,7 @@ class FerroliProgramTemperatureNumber(NumberEntity):
             hass, entry.data["device"], child
         )
         self._attr_native_value = None
-        self._attr_available = False
+        self._attr_available = True
         self._attr_extra_state_attributes = None
 
     async def async_added_to_hass(self):
@@ -157,12 +157,24 @@ class FerroliProgramTemperatureNumber(NumberEntity):
             and len(temperatures) == 3
             else None
         )
-        self._attr_available = (
-            isinstance(value, (int, float)) and not isinstance(value, bool)
+        self._attr_available = True
+        self._attr_native_value = (
+            value
+            if isinstance(value, (int, float)) and not isinstance(value, bool)
+            else None
         )
-        self._attr_native_value = value if self._attr_available else None
+        sources = schedule.get("temperature_sources")
+        source = (
+            sources[self.band]
+            if isinstance(sources, (list, tuple)) and len(sources) == 3
+            else None
+        )
         self._attr_extra_state_attributes = (
-            {"write_status": "sent"} if self._attr_available else None
+            {"write_status": "sent"}
+            if source == "sent_unconfirmed"
+            else {"value_source": "device_readback"}
+            if source == "device_readback"
+            else None
         )
         self.async_write_ha_state()
 

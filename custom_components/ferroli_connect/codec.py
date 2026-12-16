@@ -110,6 +110,14 @@ def parse_thermostat_points(
     manual_target = temperature(manual_point)
     if manual_target is not None:
         parsed["room_manual_target_temperature"] = manual_target
+
+    for band, flag in enumerate(THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS):
+        value = temperature(f"{flag:04x}")
+        if value is None or not 5 <= value <= 35:
+            continue
+        if band > 0 and value <= 4:
+            continue
+        parsed[f"program_temperature_t{band + 1}"] = value
     return parsed
 
 

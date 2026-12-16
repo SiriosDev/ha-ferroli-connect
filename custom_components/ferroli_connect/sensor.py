@@ -427,6 +427,17 @@ class FerroliProgramTemperatureSensor(SensorEntity):
                 f"t{index + 1}": value
                 for index, value in enumerate(temperatures)
             }
+        temperature_sources = schedule.get("temperature_sources")
+        if isinstance(temperature_sources, (list, tuple)) and len(
+            temperature_sources
+        ) == 3:
+            attributes["program_temperature_sources"] = {
+                f"t{index + 1}": source
+                for index, source in enumerate(temperature_sources)
+                if source is not None
+            }
+            if "sent_unconfirmed" in temperature_sources:
+                attributes["temperature_write_status"] = "sent_unconfirmed"
         complete_program = (
             isinstance(programs, dict) and set(programs) == set(range(7))
             and all(
@@ -447,7 +458,7 @@ class FerroliProgramTemperatureSensor(SensorEntity):
         if (
             complete_program
             and complete_temperatures
-            and source == "last_sent_local_cache"
+            and source in ("last_sent_local_cache", "device_readback")
         ):
             value = thermostat_program_temperature_at(
                 programs, temperatures, dt_util.now()

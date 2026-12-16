@@ -344,6 +344,23 @@ def test_thermostat_point_hex_vectors_and_invalid_values():
     assert parse_thermostat_points({"1000": "0 01"}) == {}
     assert parse_thermostat_points({"1000": "03e9"}) == {}
     assert parse_thermostat_points(None) == {}
+    assert parse_thermostat_points({
+        "0000": "0032", "0001": "00c8", "0002": "00dc"
+    }) == {
+        "program_temperature_t1": 5.0,
+        "program_temperature_t2": 20.0,
+        "program_temperature_t3": 22.0,
+    }
+    comfort_economy_below_sdk_threshold = parse_thermostat_points({
+        "0000": "0032", "0001": "0028", "0002": "00dc"
+    })
+    assert comfort_economy_below_sdk_threshold == {
+        "program_temperature_t1": 5.0,
+        "program_temperature_t3": 22.0,
+    }
+    assert parse_thermostat_points({
+        "0000": "0168", "0001": "0168", "0002": "0168"
+    }) == {}
     manual = parse_thermostat_points({"100F": "01", "1010": "00d7", "1001": "0078"})
     assert manual["room_manual_target_temperature"] == 21.5
     assert manual["room_base_target_temperature"] == 12.0

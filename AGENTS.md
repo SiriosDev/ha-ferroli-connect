@@ -126,10 +126,13 @@ still be checked when possible.
   thermostat-ID validation and do not accept speculative formats. The topic
   placeholders use gateway `product_code`, `device_code`, and MQTT client ID;
   do not hardcode a topic or substitute boiler/child identifiers.
-- The integration's T1/T2/T3 Number entities and scheduled-temperature sensor
-  use only values sent during the current runtime session. Update that local
-  shadow only after MQTT publication completes, label it `sent`/unconfirmed,
-  and do not treat it as device readback; it is lost on reload.
+- T1/T2/T3 values may be read from thermostat points `0x0000`–`0x0002`.
+  Keep those device readings separate from the session-local sent shadow.
+  Prefer a successfully published local value for its band, label it
+  `sent`/unconfirmed, and never describe the write as saved or verified; the
+  local shadow is lost on reload. Preserve the SDK's Comfort/Economy
+  greater-than-4 parsing threshold, Frost's lack of that threshold, and the
+  integration's supported control range.
 - The custom schedule UI reads the thermostat on selection and can explicitly
   refresh. It may show readback only for days actually returned. When no
   readback or sent schedule exists, a local draft starts with all 336 slots set
