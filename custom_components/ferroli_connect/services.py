@@ -29,6 +29,12 @@ def _slot_value(value):
     return value
 
 
+def _slot_selector_value(value):
+    if isinstance(value, str) and value in ("0", "1", "2"):
+        value = int(value)
+    return _slot_value(value)
+
+
 def _day_program(value):
     if not isinstance(value, list) or len(value) != 48:
         raise vol.Invalid("Each day must contain exactly 48 slots")
@@ -52,7 +58,7 @@ _SET_PROGRAM_SLOT_SCHEMA = vol.Schema({
     vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
     vol.Required("day"): vol.In(DAY_NAMES),
     vol.Required("slot"): _slot_index,
-    vol.Required("value"): _slot_value,
+    vol.Required("value"): _slot_selector_value,
 })
 _READ_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
     vol.Required("device_id"): vol.All(str, vol.Length(min=1)),

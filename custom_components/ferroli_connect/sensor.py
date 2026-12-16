@@ -215,11 +215,12 @@ async def async_setup_entry(hass, entry, async_add_entities):
     error_code_model = get_entry_option(
         entry, CONF_ERROR_CODE_MODEL, DEFAULT_ERROR_CODE_MODEL
     )
-    error_codes = (
-        None
-        if error_code_model == ERROR_CODE_MODEL_NONE
-        else _load_error_code_catalogue(error_code_model)
-    )
+    if error_code_model == ERROR_CODE_MODEL_NONE:
+        error_codes = None
+    else:
+        error_codes = await hass.async_add_executor_job(
+            _load_error_code_catalogue, error_code_model
+        )
     device = entry.data["device"]
     children = secondary_devices(device)
     entities = [FerroliWaterSensor(hass, entry, *description)

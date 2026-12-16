@@ -984,6 +984,81 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     assert "does not confirm that the thermostat saved" in service_docs
 
 
+def test_program_slot_selector_strings_are_validated_as_integer_bands():
+    services_tree = ast.parse((ROOT / "services.py").read_text())
+    validator_functions = [
+        node for node in services_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name in {"_slot_value", "_slot_selector_value"}
+    ]
+
+    class Invalid(ValueError):
+        pass
+
+    namespace = {"vol": types.SimpleNamespace(Invalid=Invalid)}
+    exec(
+        compile(
+            ast.Module(body=validator_functions, type_ignores=[]),
+            str(ROOT / "services.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    validate = namespace["_slot_selector_value"]
+    assert [validate(value) for value in ("0", "1", "2", 0, 1, 2)] == [
+        0, 1, 2, 0, 1, 2
+    ]
+    for invalid_value in (True, "3", "01", "invalid", 3):
+        try:
+            validate(invalid_value)
+        except Invalid:
+            pass
+        else:
+            raise AssertionError(f"invalid program band accepted: {invalid_value!r}")
+
+    service_docs = (ROOT / "services.yaml").read_text()
+    assert 'value: "0"' in service_docs
+    assert 'value: "1"' in service_docs
+    assert 'value: "2"' in service_docs
+
+
+def test_error_code_catalogue_reads_are_offloaded_from_event_loop():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    sensor_setup = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name == "async_setup_entry"
+    )
+    repairs_tree = ast.parse((ROOT / "repairs.py").read_text())
+    repair_flow = next(
+        node for node in repairs_tree.body
+        if isinstance(node, ast.ClassDef)
+        and node.name == "BoilerErrorRepairFlow"
+    )
+    repair_step = next(
+        node for node in repair_flow.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name == "async_step_select_model"
+    )
+
+    def has_executor_await(function):
+        return any(
+            isinstance(node, ast.Await)
+            and isinstance(node.value, ast.Call)
+            and isinstance(node.value.func, ast.Attribute)
+            and node.value.func.attr == "async_add_executor_job"
+            and any(
+                isinstance(argument, ast.Name)
+                and argument.id == "_load_error_code_catalogue"
+                for argument in node.value.args
+            )
+            for node in ast.walk(function)
+        )
+
+    assert has_executor_await(sensor_setup)
+    assert has_executor_await(repair_step)
+
+
 def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     flow = (ROOT / "config_flow.py").read_text()
     assert "entry_data: Mapping[str, Any]" in flow

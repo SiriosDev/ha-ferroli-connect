@@ -102,10 +102,13 @@ class BoilerErrorRepairFlow(RepairsFlow):
             )
             from .sensor import _boiler_error_attributes, _load_error_code_catalogue
 
+            error_codes = await self.hass.async_add_executor_job(
+                _load_error_code_catalogue, model
+            )
             attributes = _boiler_error_attributes(
                 self.data["error_code"],
                 self.hass.config.language,
-                _load_error_code_catalogue(model),
+                error_codes,
             )
             self.data["has_model_catalogue"] = True
             self.data["error_details"] = _format_error_details(

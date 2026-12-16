@@ -63,11 +63,11 @@ set_program_slot:
         select:
           options:
             - label: T1 / Frost
-              value: 0
+              value: "0"
             - label: T2 / Economy
-              value: 1
+              value: "1"
             - label: T3 / Comfort
-              value: 2
+              value: "2"
 
 read_weekly_program:
   name: Read weekly program
