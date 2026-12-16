@@ -240,5 +240,34 @@
         "name": "T3/Comfort Temperature"
       }
     }
+  },
+  "issues": {
+    "boiler_error": {
+      "title": "Boiler error {error_code}",
+      "fix_flow": {
+        "step": {
+          "select_model": {
+            "title": "Select the boiler model",
+            "description": "Reported code: **{error_code}**\n\n{error_details}\n\nChoose the correct model to load its available catalogue. This changes only the diagnostic description; it does not clear or repair the boiler fault. Always consult the official boiler manual and treat these details as suggestions only.",
+            "data": {
+              "error_code_model": "Boiler model"
+            }
+          },
+          "confirm": {
+            "title": "Review the boiler error",
+            "description": "Reported code: **{error_code}**\n\n{error_details}\n\nThese details are informational suggestions only. Always follow the official boiler manual. Confirm only after the fault has been addressed on the boiler; this integration cannot repair or clear it remotely.",
+            "data": {
+              "confirm": {
+                "name": "I have addressed the fault on the boiler"
+              }
+            }
+          }
+        },
+        "abort": {
+          "not_confirmed": "The boiler error has not been confirmed as resolved.",
+          "entry_not_found": "The integration entry could not be found."
+        }
+      }
+    }
   }
 }

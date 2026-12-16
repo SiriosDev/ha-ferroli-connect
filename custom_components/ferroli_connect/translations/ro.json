@@ -240,5 +240,34 @@
         "name": "Temperatura T3/Confort"
       }
     }
+  },
+  "issues": {
+    "boiler_error": {
+      "title": "Eroare a centralei {error_code}",
+      "fix_flow": {
+        "step": {
+          "select_model": {
+            "title": "Selectați modelul centralei",
+            "description": "Cod raportat: **{error_code}**\n\n{error_details}\n\nAlegeți modelul corect pentru a încărca catalogul disponibil. Aceasta modifică doar descrierea diagnosticului; nu elimină și nu repară defecțiunea centralei. Consultați întotdeauna manualul oficial al centralei și considerați aceste informații doar sugestii.",
+            "data": {
+              "error_code_model": "Modelul centralei"
+            }
+          },
+          "confirm": {
+            "title": "Verificați eroarea centralei",
+            "description": "Cod raportat: **{error_code}**\n\n{error_details}\n\nAceste informații sunt doar sugestii. Urmați întotdeauna manualul oficial al centralei. Confirmați numai după ce defecțiunea a fost remediată la centrală; această integrare nu o poate repara sau șterge de la distanță.",
+            "data": {
+              "confirm": {
+                "name": "Am remediat defecțiunea la centrală"
+              }
+            }
+          }
+        },
+        "abort": {
+          "not_confirmed": "Eroarea centralei nu a fost confirmată ca remediată.",
+          "entry_not_found": "Configurația integrării nu a fost găsită."
+        }
+      }
+    }
   }
 }

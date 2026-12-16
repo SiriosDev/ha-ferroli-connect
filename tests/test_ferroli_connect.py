@@ -1264,7 +1264,9 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         "_boiler_error_code": None,
         "_boiler_error_attributes": None,
         "_localized_error_code_attribution": None,
+        "update_boiler_error_repair": lambda *args: repair_calls.append(args),
     }
+    repair_calls = []
     exec(
         compile(
             ast.Module(
@@ -1308,14 +1310,17 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         entity, hass, entry, "combined_error_code", "combined_error_code",
         "combined_error_code", catalogues,
     )
-    assert entity._attr_attribution == "Informazioni fornite da Ferroli.com"
+    assert entity._attr_attribution == (
+        "Le informazioni di Ferroli.com sono solo suggerimenti; consulta "
+        "sempre il manuale ufficiale della caldaia."
+    )
     expected_attribution = {
-        "en": "Information provided by Ferroli.com",
-        "es": "Información proporcionada por Ferroli.com",
-        "it": "Informazioni fornite da Ferroli.com",
-        "el": "Πληροφορίες παρέχονται από το Ferroli.com",
-        "pl": "Informacje udostępnione przez Ferroli.com",
-        "ro": "Informații furnizate de Ferroli.com",
+        "en": "Information from Ferroli.com is for guidance only; always consult the official boiler manual.",
+        "es": "La información de Ferroli.com es orientativa; consulta siempre el manual oficial de la caldera.",
+        "it": "Le informazioni di Ferroli.com sono solo suggerimenti; consulta sempre il manuale ufficiale della caldaia.",
+        "el": "Οι πληροφορίες από το Ferroli.com είναι μόνο ενδεικτικές· να συμβουλεύεστε πάντα το επίσημο εγχειρίδιο του λέβητα.",
+        "pl": "Informacje z Ferroli.com mają wyłącznie charakter wskazówek; zawsze korzystaj z oficjalnej instrukcji kotła.",
+        "ro": "Informațiile de pe Ferroli.com sunt doar sugestii; consultați întotdeauna manualul oficial al centralei.",
     }
     get_attribution = namespace["_localized_error_code_attribution"]
     for locale, expected in expected_attribution.items():
@@ -1336,6 +1341,10 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         entity, {"error_info_raw": "0x02", "device_error_raw": "0x01"}
     )
     assert entity._attr_native_value == "A01"
+    assert repair_calls[-1][2:4] == (
+        "A01",
+        entity._attr_extra_state_attributes,
+    )
     italian_code = catalogues["it"]["codes"]["A01"]
     italian_definitions = catalogues["it"]["definitions"]
     assert entity._attr_extra_state_attributes == {
@@ -1371,6 +1380,135 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     )
     assert get_attributes("UNKNOWN", "it", catalogues) is None
     assert get_attributes("A01", "it", None) is None
+
+
+def test_repair_error_description_uses_catalogue_or_localized_generic_text():
+    repairs_tree = ast.parse((ROOT / "repairs.py").read_text())
+    formatter = next(
+        node for node in repairs_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_format_error_details"
+    )
+    generic_details = next(
+        node for node in repairs_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id == "GENERIC_ERROR_DETAILS"
+            for target in node.targets
+        )
+    )
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[generic_details, formatter], type_ignores=[]),
+            str(ROOT / "repairs.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    format_details = namespace["_format_error_details"]
+    assert "Non è disponibile" in format_details(None, "it-IT")
+    assert "No description is available" in format_details(None, "fr-FR")
+    assert "Brak opisu" in format_details(None, "pol")
+    assert format_details(
+        {
+            "anomaly": "Guasto",
+            "causes": [{"Causa": "Sensore", "Soluzione": ["Controllare"]}],
+            "extras": ["Nota"],
+        },
+        "it",
+    ) == (
+        "Guasto\n\n- **Causa:** Sensore **Soluzione:** Controllare\n\n- Nota"
+    )
+
+
+def test_boiler_error_repair_tracks_active_unknown_and_cleared_codes():
+    repairs_tree = ast.parse((ROOT / "repairs.py").read_text())
+    formatter = next(
+        node for node in repairs_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_format_error_details"
+    )
+    update_repair = next(
+        node for node in repairs_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "update_boiler_error_repair"
+    )
+    generic_details = next(
+        node for node in repairs_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id == "GENERIC_ERROR_DETAILS"
+            for target in node.targets
+        )
+    )
+    calls = []
+
+    class FakeIssueRegistry:
+        class IssueSeverity:
+            ERROR = "error"
+
+        @staticmethod
+        def async_create_issue(*args, **kwargs):
+            calls.append(("create", args, kwargs))
+
+        @staticmethod
+        def async_delete_issue(*args):
+            calls.append(("delete", args, {}))
+
+    namespace = {"ir": FakeIssueRegistry, "DOMAIN": "ferroli_connect"}
+    exec(
+        compile(
+            ast.Module(
+                body=[generic_details, formatter, update_repair],
+                type_ignores=[],
+            ),
+            str(ROOT / "repairs.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    hass = object()
+    entry = types.SimpleNamespace(entry_id="entry-1")
+    update = namespace["update_boiler_error_repair"]
+    update(hass, entry, "F99", None, "it", False)
+    kind, args, kwargs = calls[-1]
+    assert kind == "create"
+    assert args[:3] == (hass, "ferroli_connect", "boiler_error_entry-1")
+    assert kwargs["config_entry_id"] == "entry-1"
+    assert kwargs["is_fixable"] is True
+    assert kwargs["severity"] == "error"
+    assert kwargs["translation_placeholders"]["error_code"] == "F99"
+    assert "Non è disponibile" in kwargs["translation_placeholders"]["error_details"]
+    assert kwargs["data"]["has_model_catalogue"] is False
+
+    update(hass, entry, "0", None, "it", False)
+    assert calls[-1] == ("delete", (hass, "ferroli_connect", "boiler_error_entry-1"), {})
+
+
+def test_error_code_repair_translations_and_readme_disclaimers():
+    base = json.loads((ROOT / "strings.json").read_text(encoding="utf-8"))
+    official_manual = {
+        "en": "official boiler manual",
+        "es": "manual oficial",
+        "it": "manuale ufficiale",
+        "el": "επίσημο εγχειρίδιο",
+        "pl": "oficjalnej instrukcji",
+        "ro": "manualul oficial",
+    }
+    for locale in ("en", "es", "it", "el", "pl", "ro"):
+        translation = json.loads(
+            (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
+        )
+        assert translation["issues"].keys() == base["issues"].keys()
+        repair_text = json.dumps(translation["issues"], ensure_ascii=False).lower()
+        assert official_manual[locale] in repair_text
+        assert "error_details" in repair_text
+    readme = (ROOT.parents[1] / "README.md").read_text(encoding="utf-8").lower()
+    assert "official manual" in readme
+    assert "respective owners" in readme
 
     labels = {
         "en": ("Fault", "Cause / Solution", "Additional information"),

@@ -240,5 +240,34 @@
         "name": "Temperatura T3/Confort"
       }
     }
+  },
+  "issues": {
+    "boiler_error": {
+      "title": "Error de caldera {error_code}",
+      "fix_flow": {
+        "step": {
+          "select_model": {
+            "title": "Selecciona el modelo de caldera",
+            "description": "Código detectado: **{error_code}**\n\n{error_details}\n\nElige el modelo correcto para cargar su catálogo disponible. Esto solo cambia la descripción del diagnóstico; no elimina ni repara la avería. Consulta siempre el manual oficial de la caldera y considera esta información solo como una sugerencia.",
+            "data": {
+              "error_code_model": "Modelo de caldera"
+            }
+          },
+          "confirm": {
+            "title": "Revisa el error de la caldera",
+            "description": "Código detectado: **{error_code}**\n\n{error_details}\n\nEsta información es solo orientativa. Sigue siempre el manual oficial de la caldera. Confirma únicamente después de resolver la avería en la caldera; esta integración no puede repararla ni borrarla de forma remota.",
+            "data": {
+              "confirm": {
+                "name": "He resuelto la avería en la caldera"
+              }
+            }
+          }
+        },
+        "abort": {
+          "not_confirmed": "El error de la caldera no se ha confirmado como resuelto.",
+          "entry_not_found": "No se ha encontrado la configuración de la integración."
+        }
+      }
+    }
   }
 }

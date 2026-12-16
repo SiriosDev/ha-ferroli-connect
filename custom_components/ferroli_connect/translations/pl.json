@@ -240,5 +240,34 @@
         "name": "Temperatura T3/Komfortowa"
       }
     }
+  },
+  "issues": {
+    "boiler_error": {
+      "title": "Błąd kotła {error_code}",
+      "fix_flow": {
+        "step": {
+          "select_model": {
+            "title": "Wybierz model kotła",
+            "description": "Zgłoszony kod: **{error_code}**\n\n{error_details}\n\nWybierz właściwy model, aby wczytać dostępny katalog. Zmienia to tylko opis diagnostyczny — nie usuwa ani nie naprawia usterki kotła. Zawsze korzystaj z oficjalnej instrukcji kotła i traktuj te informacje wyłącznie jako wskazówki.",
+            "data": {
+              "error_code_model": "Model kotła"
+            }
+          },
+          "confirm": {
+            "title": "Sprawdź błąd kotła",
+            "description": "Zgłoszony kod: **{error_code}**\n\n{error_details}\n\nTe informacje mają wyłącznie charakter wskazówek. Zawsze postępuj zgodnie z oficjalną instrukcją kotła. Potwierdź dopiero po usunięciu usterki w kotle — integracja nie może jej zdalnie naprawić ani skasować.",
+            "data": {
+              "confirm": {
+                "name": "Usterka kotła została usunięta"
+              }
+            }
+          }
+        },
+        "abort": {
+          "not_confirmed": "Nie potwierdzono usunięcia błędu kotła.",
+          "entry_not_found": "Nie znaleziono wpisu integracji."
+        }
+      }
+    }
   }
 }

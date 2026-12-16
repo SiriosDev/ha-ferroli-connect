@@ -37,14 +37,15 @@ from .device_info import (
     secondary_device_info,
     secondary_devices,
 )
+from .repairs import update_boiler_error_repair
 
 ERROR_CODE_ATTRIBUTION = {
-    "en": "Information provided by Ferroli.com",
-    "es": "Información proporcionada por Ferroli.com",
-    "it": "Informazioni fornite da Ferroli.com",
-    "el": "Πληροφορίες παρέχονται από το Ferroli.com",
-    "pl": "Informacje udostępnione przez Ferroli.com",
-    "ro": "Informații furnizate de Ferroli.com",
+    "en": "Information from Ferroli.com is for guidance only; always consult the official boiler manual.",
+    "es": "La información de Ferroli.com es orientativa; consulta siempre el manual oficial de la caldera.",
+    "it": "Le informazioni di Ferroli.com sono solo suggerimenti; consulta sempre il manuale ufficiale della caldaia.",
+    "el": "Οι πληροφορίες από το Ferroli.com είναι μόνο ενδεικτικές· να συμβουλεύεστε πάντα το επίσημο εγχειρίδιο του λέβητα.",
+    "pl": "Informacje z Ferroli.com mają wyłącznie charakter wskazówek; zawsze korzystaj z oficjalnej instrukcji kotła.",
+    "ro": "Informațiile de pe Ferroli.com sunt doar sugestii; consultați întotdeauna manualul oficial al centralei.",
 }
 
 
@@ -238,7 +239,9 @@ async def async_setup_entry(hass, entry, async_add_entities):
         )
         for child in children
     )
-    entities.extend(FerroliRawDiagnosticSensor(hass, entry, *description, error_codes)
+    entities.extend(FerroliRawDiagnosticSensor(
+        hass, entry, *description, error_codes, error_codes is not None
+    )
                     for description in RAW_DIAGNOSTIC_SENSORS)
     entities.extend(
         FerroliMetadataSensor(
@@ -464,12 +467,21 @@ class FerroliRawDiagnosticSensor(SensorEntity):
     _attr_native_unit_of_measurement = None
     _attr_has_entity_name = True
 
-    def __init__(self, hass, entry, state_key, unique_suffix, translation_key, error_codes):
+    def __init__(
+        self, hass, entry, state_key, unique_suffix, translation_key,
+        error_codes, has_model_catalogue=None,
+    ):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
         self.state_key = state_key
         self.error_codes = error_codes
+        self.has_model_catalogue = (
+            error_codes is not None
+            if has_model_catalogue is None
+            else has_model_catalogue
+        )
+        self._last_repair_signature = object()
         self._attr_translation_key = translation_key
         device = entry.data["device"]
         self._attr_unique_id = f"{device.get('slug')}_{unique_suffix}"
@@ -499,6 +511,22 @@ class FerroliRawDiagnosticSensor(SensorEntity):
                                          self.error_codes)
                 if value is not None else None
             )
+            signature = (
+                value,
+                self._attr_extra_state_attributes,
+                self.hass.config.language,
+                self.has_model_catalogue,
+            )
+            if signature != self._last_repair_signature:
+                update_boiler_error_repair(
+                    self.hass,
+                    self.entry,
+                    value,
+                    self._attr_extra_state_attributes,
+                    self.hass.config.language,
+                    self.has_model_catalogue,
+                )
+                self._last_repair_signature = signature
         else:
             value = state.get(self.state_key)
             self._attr_available = isinstance(value, str)
