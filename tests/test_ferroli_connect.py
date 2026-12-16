@@ -1278,8 +1278,16 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
         for hour in range(24)
         for minute in (0, 30)
     ]
-    assert re.findall(r'^\s+- label: "(\d{2}:\d{2})"$', service_docs, re.MULTILINE) \
-        == expected_times * 2
+    expected_options = [
+        (time, str(index))
+        for time, index in zip(expected_times, range(48))
+    ] * 2
+    assert re.findall(
+        r'^\s+- label: "(\d{2}:\d{2})"\n\s+value: "(\d+)"$',
+        service_docs,
+        re.MULTILINE,
+    ) == expected_options
+    assert re.search(r"^\s+value: \d+$", service_docs, re.MULTILINE) is None
     assert "selector:\n        number:\n          min: 0" not in service_docs
 
 
