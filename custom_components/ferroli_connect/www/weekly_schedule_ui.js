@@ -317,36 +317,42 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         :host { display: block; color: var(--primary-text-color); }
         .content { padding: 16px; container-type: inline-size; }
         :host([narrow]) .content { padding: 12px; }
+        .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .title { min-width: 0; margin: 0; }
         .controls {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) max-content;
-          grid-template-areas: "sensor actions" ". day";
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "sensor" "day";
           align-items: end;
-          gap: 8px 12px;
+          gap: 8px;
         }
         ha-form.sensor-form { grid-area: sensor; min-width: 0; }
-        ha-form.day-form { grid-area: day; justify-self: end; width: max-content; max-width: 100%; }
+        ha-form.day-form { grid-area: day; min-width: 0; width: 100%; }
         ha-form[hidden] { display: none; }
-        :host([entity-configured]) .controls { grid-template-areas: "day actions"; }
-        :host([panel-mode]) .controls { grid-template-areas: "sensor day" ". actions"; }
-        :host([panel-mode][entity-configured]) .controls { grid-template-areas: ". day" ". actions"; }
+        :host([entity-configured]) .controls { grid-template-areas: "day"; }
+        :host([panel-mode]) .controls {
+          grid-template-columns: minmax(0, 1fr) minmax(150px, 220px);
+          grid-template-areas: "sensor day";
+          gap: 8px 12px;
+        }
+        :host([panel-mode][entity-configured]) .controls { grid-template-areas: ". day"; }
         @container (max-width: 640px) {
-          :host([card-mode]) .controls {
-            grid-template-columns: minmax(0, 1fr) max-content;
-            grid-template-areas: "sensor sensor" "day actions";
+          :host([panel-mode]) .controls {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas: "sensor" "day";
           }
-          :host([card-mode]) ha-form.day-form { justify-self: start; }
-          :host([card-mode][entity-configured]) .controls { grid-template-areas: "day actions"; }
+          :host([panel-mode][entity-configured]) .controls { grid-template-areas: "day"; }
         }
         button { font: inherit; color: inherit; cursor: pointer; }
         button:disabled { cursor: not-allowed; opacity: .55; }
         .secondary { min-height: 40px; padding: 8px 14px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
-        .actions { display: flex; align-items: end; gap: 8px; margin-left: auto; }
+        .actions { display: flex; align-items: center; justify-content: flex-end; margin-left: auto; }
         .icon-button { display: grid; width: 40px; height: 40px; padding: 8px; place-items: center; }
         .icon-button ha-icon { --mdc-icon-size: 20px; }
-        ha-button.send { align-self: end; }
-        .legend { margin: 14px 0 8px; }
-        .notice { box-sizing: border-box; height: 3.4em; margin: 14px 0 8px; overflow-y: auto; line-height: 1.4; }
+        .footer { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+        ha-button.send { flex: 0 0 auto; }
+        .legend { display: none; }
+        .notice { box-sizing: border-box; flex: 1 1 auto; min-width: 0; height: 3.4em; margin: 0; overflow-y: auto; line-height: 1.4; }
         .notice.error { color: var(--error-color); }
         .notice.success { color: var(--success-color, var(--primary-color)); }
         .chart-layout { display: grid; grid-template-columns: 44px minmax(0, 1fr); margin-top: 12px; }
@@ -365,16 +371,15 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .time-axis span { white-space: nowrap; }
       </style>
       <div class="content">
-        <h2 class="title"></h2>
+        <div class="heading">
+          <h2 class="title"></h2>
+          <button class="secondary icon-button read" type="button">
+            <ha-icon icon="mdi:refresh"></ha-icon>
+          </button>
+        </div>
         <div class="controls">
           <ha-form class="sensor-form"></ha-form>
           <ha-form class="day-form"></ha-form>
-          <div class="actions">
-            <ha-button class="send" appearance="accent"></ha-button>
-            <button class="secondary icon-button read" type="button">
-              <ha-icon icon="mdi:refresh"></ha-icon>
-            </button>
-          </div>
         </div>
         <p class="legend"></p>
         <div class="chart-layout">
@@ -390,7 +395,12 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
             </div>
           </div>
         </div>
-        <p class="notice" role="status"></p>
+        <div class="footer">
+          <p class="notice" role="status"></p>
+          <div class="actions">
+            <ha-button class="send" appearance="accent"></ha-button>
+          </div>
+        </div>
       </div>
     `;
     this._sensorForm = this.shadowRoot.querySelector(".sensor-form");
@@ -711,6 +721,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     );
     this._sendButton.disabled = !this._selectedDevice || this._busy;
     this._readButton.disabled = !this._selectedDevice || this._busy;
+    this._readButton.title = text.read;
+    this._readButton.setAttribute("aria-label", text.read);
     if (this._partialReadback.has(this._selectedDevice)) {
       this._sendButton.disabled = true;
     }

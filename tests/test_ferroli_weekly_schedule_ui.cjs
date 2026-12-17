@@ -124,9 +124,13 @@ test("card entity preference selects the sensor and hides the internal selector"
   assert.match(source, /selector:\s*\{\s*select:\s*\{\s*options:/);
   assert.match(source, /ha-button class="send" appearance="accent"/);
   assert.match(source, /label: this\.hasAttribute\("card-mode"\) \? "" : text\.thermostat,/);
-  assert.match(source, /grid-template-areas: "sensor sensor" "day actions"/);
-  assert.match(source, /:host\(\[panel-mode\]\) \.controls \{ grid-template-areas: "sensor day" "\. actions"; \}/);
-  assert.match(source, /:host\(\[panel-mode\]\[entity-configured\]\) \.controls \{ grid-template-areas: "\. day" "\. actions"; \}/);
+  assert.match(source, /grid-template-areas: "sensor" "day"/);
+  assert.match(source, /:host\(\[entity-configured\]\) \.controls \{ grid-template-areas: "day"; \}/);
+  assert.match(source, /:host\(\[panel-mode\]\) \.controls \{[\s\S]*grid-template-areas: "sensor day";/);
+  assert.match(source, /:host\(\[panel-mode\]\[entity-configured\]\) \.controls \{ grid-template-areas: "\. day"; \}/);
+  assert.match(source, /@container \(max-width: 640px\) \{[\s\S]*:host\(\[panel-mode\]\) \.controls \{[\s\S]*grid-template-areas: "sensor" "day"/);
+  assert.match(source, /<div class="heading">[\s\S]*class="secondary icon-button read"[\s\S]*<\/div>\s*<div class="controls">/);
+  assert.match(source, /<div class="footer">\s*<p class="notice" role="status"><\/p>\s*<div class="actions">\s*<ha-button class="send"/);
   assert.match(source, /this\._editor\.preferredEntityId = this\._preferredEntityId/);
   assert.match(source, /name: "entity"/);
   assert.match(source, /include_entities: targets\.map\(\(target\) => target\.entityId\)/);
