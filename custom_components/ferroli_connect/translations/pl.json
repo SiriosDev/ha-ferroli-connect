@@ -1,8 +1,8 @@
 {
   "services": {
     "send_weekly_program": {
-      "name": "Wyślij program tygodniowy",
-      "description": "Wysyła program tygodniowy, w którym każdy z siedmiu dni jest podzielony na 48 półgodzinnych przedziałów. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "name": "Wyślij program",
+      "description": "Wysyła program obejmujący siedem dni, z których każdy jest podzielony na 48 półgodzinnych przedziałów. Wysłanie nie potwierdza zapisania programu w termostacie.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
         "sunday": {"name": "Niedziela", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
@@ -26,11 +26,11 @@
       }
     },
     "read_weekly_program": {
-      "name": "Odczytaj program tygodniowy",
+      "name": "Odczytaj program",
       "description": "Odpytuje kolejno jeden dzień lub wszystkie siedem. Wynik zawiera tylko dni zwrócone przez termostat; brakujące odpowiedzi są zgłaszane w wyniku.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do odczytu."},
-        "day": {"name": "Dzień", "description": "Pozostaw puste, aby odczytać cały tydzień."},
+        "day": {"name": "Dzień", "description": "Pozostaw puste, aby odczytać wszystkie siedem dni."},
         "timeout": {"name": "Limit czasu odpowiedzi", "description": "Maksymalny czas oczekiwania na odpowiedź każdego dnia w sekundach."}
       }
     }
@@ -47,7 +47,7 @@
       },
       "device": {
         "title": "Wybierz urządzenie",
-        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1 / T2 / T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
+        "description": "Wybierz urządzenie i opcjonalnie włącz sterowanie. Sterowanie pozostaje wyłączone, dopóki go nie włączysz. Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Programy i temperatury T1 / T2 / T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "device": "Urządzenie",
           "error_code_model": "Model kotła dla kodów błędów",
@@ -77,7 +77,7 @@
     "step": {
       "init": {
         "title": "Bezpieczne sterowanie",
-        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Harmonogramy tygodniowe i temperatury T1 / T2 / T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
+        "description": "Sterowanie termostatem umożliwia ustawianie temperatury i trybów termostatu. Programy i temperatury T1 / T2 / T3 można wysyłać po włączeniu osobnej opcji; wysłanie nie potwierdza ich zapisania w urządzeniu. Sterowanie kotłem umożliwia ustawianie temperatur zadanych ogrzewania i ciepłej wody użytkowej. Wybierz model kotła używany do opisów kodów błędów; możesz go później zmienić w opcjach integracji.",
         "data": {
           "error_code_model": "Model kotła dla kodów błędów",
           "confirm_control": "Rozumiem, włącz sterowanie termostatem",

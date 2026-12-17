@@ -12,6 +12,22 @@ PANEL_URL_PATH = "ferroli-weekly-program"
 FRONTEND_MODULE_URL = f"{STATIC_URL}/weekly_schedule_ui.js?v=17"
 _STATIC_PATHS_REGISTERED = f"{DOMAIN}_static_paths_registered"
 _PANEL_REGISTERED = f"{DOMAIN}_weekly_panel_registered"
+_PANEL_TITLES = {
+    "en": "Program",
+    "es": "Programación",
+    "it": "Programmazione",
+    "el": "Πρόγραμμα",
+    "pl": "Program",
+    "ro": "Program",
+}
+
+
+def _localized_panel_title(language: str | None) -> str:
+    """Return the panel title in Home Assistant's configured language."""
+    locale = (language or "en").split("-", maxsplit=1)[0].lower()
+    locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
+    title = _PANEL_TITLES.get(locale, _PANEL_TITLES["en"])
+    return f"Connect {title}"
 
 
 async def async_register_frontend(hass: HomeAssistant) -> None:
@@ -34,7 +50,7 @@ async def async_register_frontend(hass: HomeAssistant) -> None:
             hass=hass,
             frontend_url_path=PANEL_URL_PATH,
             webcomponent_name="ferroli-weekly-program-panel",
-            sidebar_title="Ferroli schedule",
+            sidebar_title=_localized_panel_title(hass.config.language),
             sidebar_icon="mdi:calendar-clock",
             module_url=FRONTEND_MODULE_URL,
         )

@@ -102,6 +102,18 @@ test("touch swipes scroll without changing bands while taps still select one", (
   assert.match(source, /event\.type === "pointerup"[\s\S]*this\._setBandFromPointer\(gesture\.slot, gesture\.clientY\)/);
 });
 
+test("program titles avoid weekly wording in every supported locale", () => {
+  for (const title of [
+    'title: "Program"',
+    'title: "Programación"',
+    'title: "Programmazione"',
+    'title: "Πρόγραμμα"',
+  ]) {
+    assert.ok(source.includes(title), `missing localized title: ${title}`);
+  }
+  assert.doesNotMatch(source, /Weekly thermostat program|Programmazione settimanale/);
+});
+
 test("the selected day defaults to the local current weekday", () => {
   assert.equal(helpers.todayIndex(new Date(2024, 3, 7)), 0);
   assert.equal(helpers.todayIndex(new Date(2024, 3, 8)), 1);

@@ -1,8 +1,8 @@
 {
   "services": {
     "send_weekly_program": {
-      "name": "Enviar programa semanal",
-      "description": "Envía el programa semanal, con cada uno de los siete días dividido en 48 intervalos de media hora. El envío no confirma que el termostato haya guardado el programa.",
+      "name": "Enviar programación",
+      "description": "Envía la programación de los siete días, con cada día dividido en 48 intervalos de media hora. El envío no confirma que el termostato la haya guardado.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se actualizará."},
         "sunday": {"name": "Domingo", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."},
@@ -26,11 +26,11 @@
       }
     },
     "read_weekly_program": {
-      "name": "Leer programa semanal",
+      "name": "Leer programación",
       "description": "Consulta un día o los siete días secuencialmente. El resultado solo incluye los días devueltos por el termostato; las respuestas que falten se indican en el resultado.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se leerá."},
-        "day": {"name": "Día", "description": "Déjalo vacío para leer toda la semana."},
+        "day": {"name": "Día", "description": "Déjalo vacío para leer los siete días."},
         "timeout": {"name": "Tiempo de espera", "description": "Número máximo de segundos de espera para la respuesta de cada día."}
       }
     }
@@ -47,13 +47,13 @@
       },
       "device": {
         "title": "Selecciona el dispositivo",
-        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Los controles permanecen desactivados hasta que se seleccionan. El control del termostato te permite ajustar la temperatura y los modos del termostato. Los programas semanales y las temperaturas T1 / T2 / T3 pueden enviarse con la opción de programación; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
+        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Los controles permanecen desactivados hasta que se seleccionan. El control del termostato te permite ajustar la temperatura y los modos del termostato. La programación y las temperaturas T1 / T2 / T3 pueden enviarse con la opción correspondiente; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
         "data": {
           "device": "Dispositivo",
           "error_code_model": "Modelo de caldera para los códigos de error",
           "confirm_control": "Entendido, activar el control del termostato",
           "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera",
-          "confirm_weekly_schedule": "Entendido, activar el envío del programa y las temperaturas T1 / T2 / T3"
+          "confirm_weekly_schedule": "Entendido, activar el envío de la programación y las temperaturas T1 / T2 / T3"
         }
       },
       "reauth_confirm": {
@@ -77,12 +77,12 @@
     "step": {
       "init": {
         "title": "Seguridad del control",
-        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. Los programas semanales y las temperaturas T1 / T2 / T3 pueden enviarse con la opción de programación; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
+        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. La programación y las temperaturas T1 / T2 / T3 pueden enviarse con la opción correspondiente; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
         "data": {
           "error_code_model": "Modelo de caldera para los códigos de error",
           "confirm_control": "Entendido, activar el control del termostato",
           "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera",
-          "confirm_weekly_schedule": "Entendido, activar el envío del programa y las temperaturas T1 / T2 / T3"
+          "confirm_weekly_schedule": "Entendido, activar el envío de la programación y las temperaturas T1 / T2 / T3"
         }
       }
     }

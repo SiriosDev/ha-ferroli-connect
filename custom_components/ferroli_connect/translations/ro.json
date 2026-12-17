@@ -1,8 +1,8 @@
 {
   "services": {
     "send_weekly_program": {
-      "name": "Trimiteți programul săptămânal",
-      "description": "Trimite programul săptămânal, în care fiecare dintre cele șapte zile este împărțită în 48 de intervale de câte o jumătate de oră. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "name": "Trimiteți programul",
+      "description": "Trimite programul pentru șapte zile, fiecare împărțită în 48 de intervale de câte o jumătate de oră. Trimiterea nu confirmă salvarea programului pe termostat.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
         "sunday": {"name": "Duminică", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
@@ -26,11 +26,11 @@
       }
     },
     "read_weekly_program": {
-      "name": "Citiți programul săptămânal",
+      "name": "Citiți programul",
       "description": "Interoghează secvențial o zi sau toate cele șapte zile. Rezultatul include numai zilele returnate de termostat; răspunsurile lipsă sunt raportate în rezultat.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de citit."},
-        "day": {"name": "Zi", "description": "Lăsați necompletat pentru a citi întreaga săptămână."},
+        "day": {"name": "Zi", "description": "Lăsați necompletat pentru a citi toate cele șapte zile."},
         "timeout": {"name": "Timp de așteptare", "description": "Numărul maxim de secunde de așteptare pentru răspunsul fiecărei zile."}
       }
     }
@@ -47,7 +47,7 @@
       },
       "device": {
         "title": "Selectați dispozitivul",
-        "description": "Alegeți un dispozitiv și, opțional, activați comenzile. Comenzile rămân dezactivate dacă nu sunt selectate. Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programele săptămânale și temperaturile T1 / T2 / T3 pot fi trimise prin opțiunea de program; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
+        "description": "Alegeți un dispozitiv și, opțional, activați comenzile. Comenzile rămân dezactivate dacă nu sunt selectate. Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programul și temperaturile T1 / T2 / T3 pot fi trimise prin opțiunea corespunzătoare; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
         "data": {
           "device": "Dispozitiv",
           "error_code_model": "Modelul centralei pentru codurile de eroare",
@@ -77,7 +77,7 @@
     "step": {
       "init": {
         "title": "Control de siguranță",
-        "description": "Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programele săptămânale și temperaturile T1 / T2 / T3 pot fi trimise prin opțiunea de program; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
+        "description": "Controlul termostatului vă permite să reglați temperatura și modurile termostatului. Programul și temperaturile T1 / T2 / T3 pot fi trimise prin opțiunea corespunzătoare; trimiterea nu confirmă salvarea în dispozitiv. Controlul centralei vă permite să setați temperaturile țintă pentru încălzire și apă caldă menajeră. Selectați modelul centralei pentru codurile de eroare; îl puteți schimba ulterior din opțiunile integrării.",
         "data": {
           "error_code_model": "Modelul centralei pentru codurile de eroare",
           "confirm_control": "Am înțeles, activează controlul termostatului",

@@ -1,8 +1,8 @@
 {
   "services": {
     "send_weekly_program": {
-      "name": "Send weekly program",
-      "description": "Send the weekly program, with each of the seven days divided into 48 half-hour periods. Sending does not confirm that the thermostat saved the program.",
+      "name": "Send program",
+      "description": "Send a program for all seven days, each divided into 48 half-hour periods. Sending does not confirm that the thermostat saved the program.",
       "fields": {
         "device_id": {
           "name": "Thermostat",
@@ -42,7 +42,7 @@
       }
     },
     "read_weekly_program": {
-      "name": "Read weekly program",
+      "name": "Read program",
       "description": "Query one day or all seven days sequentially. Only days returned by the thermostat are included; missing responses are reported in the result.",
       "fields": {
         "device_id": {
@@ -51,7 +51,7 @@
         },
         "day": {
           "name": "Day",
-          "description": "Leave empty to read the full week."
+          "description": "Leave empty to read all seven days."
         },
         "timeout": {
           "name": "Response timeout",
@@ -72,13 +72,13 @@
       },
       "device": {
         "title": "Select device",
-        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1/T2/T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. Programs and T1/T2/T3 program temperatures can be sent with the separately enabled program control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "device": "Device",
           "error_code_model": "Boiler model for error codes",
           "confirm_control": "I understand, enable thermostat control",
           "confirm_boiler_setpoints": "I understand, enable boiler setpoint control",
-          "confirm_weekly_schedule": "I understand, enable weekly program and T1/T2/T3 sends"
+          "confirm_weekly_schedule": "I understand, enable program and T1/T2/T3 sends"
         }
       },
       "reauth_confirm": {
@@ -102,12 +102,12 @@
     "step": {
       "init": {
         "title": "Safety control",
-        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. Weekly programs and T1/T2/T3 program temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. Programs and T1/T2/T3 program temperatures can be sent with the separately enabled program control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "error_code_model": "Boiler model for error codes",
           "confirm_control": "I understand, enable thermostat control",
           "confirm_boiler_setpoints": "I understand, enable boiler setpoint control",
-          "confirm_weekly_schedule": "I understand, enable weekly program and T1/T2/T3 sends"
+          "confirm_weekly_schedule": "I understand, enable program and T1/T2/T3 sends"
         }
       }
     }

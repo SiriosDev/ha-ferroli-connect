@@ -769,7 +769,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     try:
         asyncio.run(runtime.send_thermostat_weekly_program("child", programs))
     except RuntimeError as err:
-        assert "Enable weekly schedule sending" in str(err)
+        assert "Enable program sending" in str(err)
     else:
         raise AssertionError("weekly send accepted while opt-in was disabled")
     runtime.publish.assert_not_awaited()
@@ -2678,6 +2678,63 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     assert secondary["translation_placeholders"] == {"name": "Living room"}
     assert secondary["serial_number"] == "CHILD-1"
     assert secondary["sw_version"] == "1.2.3"
+
+
+def test_weekly_program_panel_title_uses_home_assistant_language():
+    frontend_tree = ast.parse((ROOT / "frontend.py").read_text())
+    title_mapping = next(
+        node for node in frontend_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "_PANEL_TITLES"
+            for target in node.targets
+        )
+    )
+    title_helper = next(
+        node for node in frontend_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_localized_panel_title"
+    )
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[title_mapping, title_helper], type_ignores=[]),
+            str(ROOT / "frontend.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    localize = namespace["_localized_panel_title"]
+    assert localize("it-IT") == "Connect Programmazione"
+    assert localize("es") == "Connect Programación"
+    assert localize("ell") == "Connect Πρόγραμμα"
+    assert localize("unknown") == "Connect Program"
+    frontend_source = (ROOT / "frontend.py").read_text()
+    assert "sidebar_title=_localized_panel_title(hass.config.language)" in frontend_source
+
+
+def test_translated_interface_uses_program_without_weekly_wording():
+    paths = [ROOT / "strings.json", *sorted((ROOT / "translations").glob("*.json"))]
+    weekly_terms = re.compile(
+        r"\bweekly\b|settiman|semanal|εβδομαδια|tygodni|săptămân|saptaman",
+        re.IGNORECASE,
+    )
+
+    def string_values(value):
+        if isinstance(value, dict):
+            for nested in value.values():
+                yield from string_values(nested)
+        elif isinstance(value, list):
+            for nested in value:
+                yield from string_values(nested)
+        elif isinstance(value, str):
+            yield value
+
+    for path in paths:
+        translations = json.loads(path.read_text(encoding="utf-8"))
+        assert not any(
+            weekly_terms.search(text) for text in string_values(translations)
+        ), path.name
 
 
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():

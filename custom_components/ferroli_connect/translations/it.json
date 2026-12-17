@@ -1,8 +1,8 @@
 {
   "services": {
     "send_weekly_program": {
-      "name": "Invia il programma settimanale",
-      "description": "Invia la programmazione settimanale, divisa nei sette giorni della settimana, con 48 intervalli di mezz'ora per ogni giorno. L'invio non conferma il salvataggio sul termostato.",
+      "name": "Invia programmazione",
+      "description": "Invia la programmazione dei sette giorni, divisa in 48 intervalli di mezz'ora per ogni giorno. L'invio non conferma il salvataggio sul termostato.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
         "sunday": {"name": "Domenica", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
@@ -26,11 +26,11 @@
       }
     },
     "read_weekly_program": {
-      "name": "Leggi il programma settimanale",
+      "name": "Leggi programmazione",
       "description": "Interroga un giorno o tutti e sette in sequenza. Il risultato include solo i giorni restituiti dal termostato; le risposte mancanti sono indicate nel risultato.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da leggere."},
-        "day": {"name": "Giorno", "description": "Lascia vuoto per leggere l'intera settimana."},
+        "day": {"name": "Giorno", "description": "Lascia vuoto per leggere tutti e sette i giorni."},
         "timeout": {"name": "Timeout di risposta", "description": "Numero massimo di secondi di attesa per la risposta di ciascun giorno."}
       }
     }
@@ -47,13 +47,13 @@
       },
       "device": {
         "title": "Seleziona dispositivo",
-        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il controllo del termostato permette di regolare temperatura e modalità. Programmi settimanali e temperature T1 / T2 / T3 possono essere inviati con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
+        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il controllo del termostato permette di regolare temperatura e modalità. La programmazione e le temperature T1 / T2 / T3 possono essere inviate con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
         "data": {
           "device": "Dispositivo",
           "error_code_model": "Modello caldaia per i codici di errore",
           "confirm_control": "Ho capito, abilita il controllo tramite termostato",
           "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia",
-          "confirm_weekly_schedule": "Ho capito, abilita invio programma e temperature T1 / T2 / T3"
+          "confirm_weekly_schedule": "Ho capito, abilita invio programmazione e temperature T1 / T2 / T3"
         }
       },
       "reauth_confirm": {
@@ -77,12 +77,12 @@
     "step": {
       "init": {
         "title": "Controllo di sicurezza",
-        "description": "Il controllo del termostato permette di regolare temperatura e modalità. Programmi settimanali e temperature T1 / T2 / T3 possono essere inviati con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
+        "description": "Il controllo del termostato permette di regolare temperatura e modalità. La programmazione e le temperature T1 / T2 / T3 possono essere inviate con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
         "data": {
           "error_code_model": "Modello caldaia per i codici di errore",
           "confirm_control": "Ho capito, abilita il controllo tramite termostato",
           "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia",
-          "confirm_weekly_schedule": "Ho capito, abilita invio programma e temperature T1 / T2 / T3"
+          "confirm_weekly_schedule": "Ho capito, abilita invio programmazione e temperature T1 / T2 / T3"
         }
       }
     }

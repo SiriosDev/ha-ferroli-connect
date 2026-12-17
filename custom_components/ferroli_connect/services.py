@@ -167,7 +167,7 @@ def _runtime_for_device(hass: HomeAssistant, device_id: str):
 def _require_enabled(runtime) -> None:
     if not get_entry_option(runtime.entry, CONFIRM_WEEKLY_SCHEDULE):
         raise HomeAssistantError(
-            "Enable weekly schedule sending in the integration options first"
+            "Enable program sending in the integration options first"
         )
 
 
