@@ -1264,21 +1264,26 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     service_source = (ROOT / "services.py").read_text()
     service_docs = (ROOT / "services.yaml").read_text()
     service_strings = json.loads((ROOT / "strings.json").read_text())["services"]
-    program_schema = service_docs.split("    program:\n", 1)[1].split(
+    weekly_fields = service_docs.split("send_weekly_program:\n", 1)[1].split(
         "\n  set_program_slot:", 1
     )[0]
     default_day = re.search(
-        r"(?m)^        sunday: &default_weekday \[([0-9, ]+)\]$",
-        program_schema,
+        r"(?m)^      default: &default_weekday \[([0-9, ]+)\]$",
+        weekly_fields,
     )
     assert default_day is not None
     assert [int(value) for value in default_day.group(1).split(",")] == [2] * 48
     assert all(
-        re.search(rf"(?m)^        {day}: \*default_weekday$", program_schema)
+        re.search(
+            rf"(?m)^    {day}:\n      required: true\n      default:",
+            weekly_fields,
+        )
         for day in (
-            "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"
+            "sunday", "monday", "tuesday", "wednesday", "thursday", "friday",
+            "saturday",
         )
     )
+    assert "    program:" not in weekly_fields
     runtime = (ROOT / "runtime.py").read_text()
     assert "CONFIRM_WEEKLY_SCHEDULE" in const
     assert "default=False): bool" in flow
@@ -1294,6 +1299,48 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
         "send_weekly_program"
     ]["description"]
     assert re.search(r"^\s+(name|description):", service_docs, re.MULTILINE) is None
+
+    service_tree = ast.parse(service_source)
+    normalizer = next(
+        node for node in service_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_normalize_weekly_program_data"
+    )
+
+    class Invalid(ValueError):
+        pass
+
+    namespace = {
+        "DAY_NAMES": (
+            "sunday", "monday", "tuesday", "wednesday", "thursday",
+            "friday", "saturday",
+        ),
+        "vol": types.SimpleNamespace(Invalid=Invalid),
+    }
+    exec(
+        compile(ast.Module(body=[normalizer], type_ignores=[]), str(ROOT / "services.py"), "exec"),
+        namespace,
+    )
+    normalize = namespace["_normalize_weekly_program_data"]
+    programs = {day: [2] * 48 for day in namespace["DAY_NAMES"]}
+    assert normalize({"device_id": "thermostat", **programs}) == {
+        "device_id": "thermostat",
+        "program": programs,
+    }
+    assert normalize({"device_id": "thermostat", "program": programs}) == {
+        "device_id": "thermostat",
+        "program": programs,
+    }
+    for invalid_data in (
+        {"device_id": "thermostat", "sunday": [2] * 48},
+        {"device_id": "thermostat", "program": programs, **programs},
+    ):
+        try:
+            normalize(invalid_data)
+        except Invalid:
+            pass
+        else:
+            raise AssertionError("incomplete or mixed weekly program was accepted")
 
     setup_tree = ast.parse((ROOT / "__init__.py").read_text())
     integration_setup = next(

@@ -5,16 +5,39 @@ send_weekly_program:
       selector:
         device:
           integration: ferroli_connect
-    program:
+    sunday:
       required: true
-      default:
-        sunday: &default_weekday [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
-        monday: *default_weekday
-        tuesday: *default_weekday
-        wednesday: *default_weekday
-        thursday: *default_weekday
-        friday: *default_weekday
-        saturday: *default_weekday
+      default: &default_weekday [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+      selector:
+        object: {}
+    monday:
+      required: true
+      default: *default_weekday
+      selector:
+        object: {}
+    tuesday:
+      required: true
+      default: *default_weekday
+      selector:
+        object: {}
+    wednesday:
+      required: true
+      default: *default_weekday
+      selector:
+        object: {}
+    thursday:
+      required: true
+      default: *default_weekday
+      selector:
+        object: {}
+    friday:
+      required: true
+      default: *default_weekday
+      selector:
+        object: {}
+    saturday:
+      required: true
+      default: *default_weekday
       selector:
         object: {}
 

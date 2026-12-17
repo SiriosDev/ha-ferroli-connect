@@ -82,10 +82,34 @@ def _slot_range(value):
 _WEEKLY_PROGRAM_SCHEMA = vol.Schema({
     vol.Required(day): _day_program for day in DAY_NAMES
 })
-_SEND_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
-    vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
-    vol.Required("program"): _WEEKLY_PROGRAM_SCHEMA,
-})
+
+
+def _normalize_weekly_program_data(value):
+    has_program = "program" in value
+    has_daily_fields = any(day in value for day in DAY_NAMES)
+    if has_program and has_daily_fields:
+        raise vol.Invalid("Provide either program or separate daily fields")
+    if has_program:
+        return {"device_id": value["device_id"], "program": value["program"]}
+    if not all(day in value for day in DAY_NAMES):
+        raise vol.Invalid("Provide all seven daily programs")
+    return {
+        "device_id": value["device_id"],
+        "program": {day: value[day] for day in DAY_NAMES},
+    }
+
+
+_SEND_WEEKLY_PROGRAM_SCHEMA = vol.All(
+    vol.Schema(
+        {
+            vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
+            vol.Optional("program"): _WEEKLY_PROGRAM_SCHEMA,
+            **{vol.Optional(day): _day_program for day in DAY_NAMES},
+        },
+        extra=vol.PREVENT_EXTRA,
+    ),
+    _normalize_weekly_program_data,
+)
 _SET_PROGRAM_SLOT_SCHEMA = vol.Schema({
     vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
     vol.Required("day"): vol.In(DAY_NAMES),
