@@ -613,7 +613,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       return;
     }
     const text = localize(this._hass);
-    const program = this._drafts.get(this._selectedDevice);
+    const deviceId = this._selectedDevice;
+    const program = this._drafts.get(deviceId);
     this._busy = true;
     this._sendButton.disabled = true;
     this._notice = "";
@@ -624,7 +625,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         DOMAIN,
         SEND_SERVICE,
         {
-          device_id: this._selectedDevice,
+          device_id: deviceId,
           program: toServiceProgram(program),
         },
         undefined,

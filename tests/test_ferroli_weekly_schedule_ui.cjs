@@ -52,6 +52,15 @@ test("status messages appear after the chart without schedule-source notices", (
   assert.doesNotMatch(source, /(?:newSchedule|readback):/);
 });
 
+test("send keeps the selected thermostat id in scope through confirmation", () => {
+  const sendStart = source.indexOf("  async _send() {");
+  const sendEnd = source.indexOf("\n  }\n}", sendStart);
+  const sendMethod = source.slice(sendStart, sendEnd);
+  assert.match(sendMethod, /const deviceId = this\._selectedDevice/);
+  assert.match(sendMethod, /device_id: deviceId/);
+  assert.match(sendMethod, /this\._dirty\.delete\(deviceId\)/);
+});
+
 test("new programs initialize to 336 local T2 slots", () => {
   const program = helpers.defaultProgram();
   assert.equal(program.length, 7);
