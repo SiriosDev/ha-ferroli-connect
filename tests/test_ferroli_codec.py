@@ -106,6 +106,24 @@ def test_binary_telemetry_vector():
         raise AssertionError("control packet accepted as telemetry")
 
 
+def test_boiler_winter_summer_mode_mqtt_values_and_validation():
+    header = bytes.fromhex("0003130101") + bytes(16) + b"\x0c"
+    for mode in (0, 1, 2):
+        response = header + bytes.fromhex("20180001") + bytes((mode,))
+        assert decode_boiler_telemetry(response) == {"winter_summer_mode": mode}
+
+    pressure = bytes.fromhex("2019000112")
+    for payload in (b"\x03", b"", b"\x01\x00"):
+        response = (
+            header
+            + bytes.fromhex("2018")
+            + len(payload).to_bytes(2, "big")
+            + payload
+            + pressure
+        )
+        assert "winter_summer_mode" not in decode_boiler_telemetry(response)
+
+
 def test_boiler_error_tlvs_are_exposed_without_decoding():
     response = (bytes.fromhex("0003130101") + bytes(16) + b"\x0c" +
                 bytes.fromhex("200e0001ff200d00020102"))

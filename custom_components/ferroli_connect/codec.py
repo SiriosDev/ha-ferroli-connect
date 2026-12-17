@@ -24,6 +24,7 @@ FLAME_STATUS_FLAG = 0x201A
 DHW_STATE_FLAG = 0x2014
 DHW_STATE_VALUES = {0x00: False, 0x0A: False, 0x0C: True}
 WATER_PRESSURE_FLAG = 0x2019
+WINTER_SUMMER_MODE_FLAG = 0x2018
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
 THERMOSTAT_MANUAL_TEMP_FLAG = 0x1010
 THERMOSTAT_OVERRIDE_TEMP_FLAG = 0x1017
@@ -658,7 +659,7 @@ def parse_boiler_points(payload) -> dict:
         if value is not None:
             state["water_pressure"] = value
 
-    mode = byte(0x2018)
+    mode = byte(WINTER_SUMMER_MODE_FLAG)
     if mode in (0, 1, 2):
         state["winter_summer_mode"] = mode
 
@@ -701,6 +702,9 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
     if boiler_id is not None and boiler_id != BOILER_ID.to_bytes(4, "big"):
         raise ValueError("packet belongs to a different boiler")
     state = {}
+    raw = fields.get(WINTER_SUMMER_MODE_FLAG)
+    if raw is not None and len(raw) == 1 and raw[0] in (0, 1, 2):
+        state["winter_summer_mode"] = raw[0]
     for flag, key in ((0x200E, "device_error_raw"), (0x200D, "error_info_raw")):
         raw = fields.get(flag)
         if raw is not None:
