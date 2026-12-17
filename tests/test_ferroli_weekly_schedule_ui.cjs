@@ -12,12 +12,13 @@ const sourcePath = path.join(
   "www",
   "weekly_schedule_ui.js",
 );
+const source = fs.readFileSync(sourcePath, "utf8");
 const customElements = new Map();
 const window = { customCards: [] };
 const document = {
   createElement: (tagName) => ({ tagName }),
 };
-vm.runInNewContext(fs.readFileSync(sourcePath, "utf8"), {
+vm.runInNewContext(source, {
   HTMLElement: class {
     constructor() {
       this.childNodes = [];
@@ -35,6 +36,21 @@ vm.runInNewContext(fs.readFileSync(sourcePath, "utf8"), {
   window,
 });
 const helpers = window.FerroliWeeklyScheduleHelpers;
+
+test("status messages appear after the chart without schedule-source notices", () => {
+  const chartStart = source.indexOf('<div class="chart-layout">');
+  const noticeAfterChart = source.indexOf(
+    '<p class="notice" role="status"></p>',
+    chartStart,
+  );
+  assert.notEqual(chartStart, -1);
+  assert.ok(noticeAfterChart > chartStart);
+  assert.equal(
+    (source.slice(chartStart, noticeAfterChart).match(/<\/div>/g) || []).length,
+    6,
+  );
+  assert.doesNotMatch(source, /(?:newSchedule|readback):/);
+});
 
 test("new programs initialize to 336 local T2 slots", () => {
   const program = helpers.defaultProgram();

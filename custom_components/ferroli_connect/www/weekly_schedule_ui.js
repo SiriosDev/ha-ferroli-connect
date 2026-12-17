@@ -20,12 +20,10 @@ const UI_TEXT = {
     legend: "Drag across a level or click a zone to set each half-hour.",
     loading: "Loading thermostat devices…",
     noTargets: "No thermostat with weekly schedule sending enabled was found.",
-    newSchedule: "New local schedule starts with T2. It has not been sent.",
-    readback: "Showing the schedule read from the thermostat.",
     reading: "Refreshing thermostat sensor…",
     refreshFailed: "Sensor refresh failed",
-    partialRead: "Some days were not returned and are not shown. Sending requires a complete week.",
-    noDayData: "No schedule was returned for this day.",
+    partialRead: "Schedule incomplete. A complete week is required to send.",
+    noDayData: "No program is available for this day.",
     sent: "Sent. Device saving is not confirmed.",
     sendFailed: "Send failed",
     band: "Band",
@@ -45,15 +43,13 @@ const UI_TEXT = {
     day: "Día",
     send: "Enviar semana completa",
     read: "Actualizar sensor",
-    legend: "Arrastra una palanca o pulsa un nivel para cada media hora.",
+    legend: "Arrastra por la zona deseada o púlsala para cada media hora.",
     loading: "Cargando termostatos…",
     noTargets: "No se encontró ningún termostato con el envío semanal activado.",
-    newSchedule: "El nuevo programa local comienza en T2. Aún no se ha enviado.",
-    readback: "Mostrando el programa leído del termostato.",
     reading: "Actualizando el sensor del termostato…",
     refreshFailed: "Error al actualizar el sensor",
-    partialRead: "No se recibieron algunos días y no se muestran. Para enviar se necesita la semana completa.",
-    noDayData: "No se recibió el programa de este día.",
+    partialRead: "Programación incompleta. Para enviarla se necesita la semana completa.",
+    noDayData: "No hay programación disponible para este día.",
     sent: "Enviado. No se confirma el guardado en el dispositivo.",
     sendFailed: "Error de envío",
     band: "Nivel",
@@ -76,12 +72,10 @@ const UI_TEXT = {
     legend: "Trascina sulla zona desiderata o toccala per ogni mezz'ora.",
     loading: "Caricamento termostati…",
     noTargets: "Nessun termostato con invio settimanale abilitato.",
-    newSchedule: "Il nuovo programma locale parte da T2. Non è stato inviato.",
-    readback: "Programmazione letta dal termostato.",
     reading: "Aggiornamento del sensore del termostato…",
     refreshFailed: "Aggiornamento del sensore non riuscito",
-    partialRead: "Alcuni giorni non sono stati restituiti e non sono mostrati. Per inviare serve la settimana completa.",
-    noDayData: "Nessuna programmazione ricevuta per questo giorno.",
+    partialRead: "Programmazione incompleta. Per inviarla serve la settimana completa.",
+    noDayData: "Nessuna programmazione disponibile per questo giorno.",
     sent: "Inviato. Il salvataggio sul dispositivo non è confermato.",
     sendFailed: "Invio non riuscito",
     band: "Livello",
@@ -100,11 +94,10 @@ const UI_TEXT = {
     chooseDevice: "Επιλέξτε θερμοστάτη",
     day: "Ημέρα",
     send: "Αποστολή ολόκληρης εβδομάδας",
-    legend: "Σύρετε έναν μοχλό ή πατήστε ένα επίπεδο για κάθε μισή ώρα.",
+    legend: "Σύρετε στην επιθυμητή ζώνη ή πατήστε την για κάθε μισή ώρα.",
     read: "Ανανέωση αισθητήρα",
     loading: "Φόρτωση θερμοστατών…",
     noTargets: "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την εβδομαδιαία αποστολή.",
-    newSchedule: "Το νέο τοπικό πρόγραμμα ξεκινά με T2. Δεν έχει αποσταλεί.",
     sent: "Στάλθηκε. Η αποθήκευση στη συσκευή δεν επιβεβαιώνεται.",
     sendFailed: "Αποτυχία αποστολής",
     band: "Επίπεδο",
@@ -123,11 +116,10 @@ const UI_TEXT = {
     chooseDevice: "Wybierz termostat",
     day: "Dzień",
     send: "Wyślij cały tydzień",
-    legend: "Przeciągnij suwak lub kliknij poziom dla każdego półgodzinnego przedziału.",
+    legend: "Przeciągnij po wybranym poziomie lub kliknij go dla każdego przedziału.",
     read: "Odśwież czujnik",
     loading: "Wczytywanie termostatów…",
     noTargets: "Nie znaleziono termostatu z włączoną wysyłką harmonogramu.",
-    newSchedule: "Nowy lokalny program zaczyna się od T2. Nie został wysłany.",
     sent: "Wysłano. Zapis w urządzeniu nie jest potwierdzony.",
     sendFailed: "Wysyłanie nie powiodło się",
     band: "Poziom",
@@ -146,11 +138,10 @@ const UI_TEXT = {
     chooseDevice: "Selectați un termostat",
     day: "Zi",
     send: "Trimiteți săptămâna completă",
-    legend: "Trageți maneta sau apăsați un nivel pentru fiecare jumătate de oră.",
+    legend: "Trageți în zona dorită sau apăsați-o pentru fiecare jumătate de oră.",
     read: "Reîmprospătați senzorul",
     loading: "Se încarcă termostatele…",
     noTargets: "Nu a fost găsit niciun termostat cu trimiterea săptămânală activată.",
-    newSchedule: "Programul local nou începe cu T2. Nu a fost trimis.",
     sent: "Trimis. Salvarea pe dispozitiv nu este confirmată.",
     sendFailed: "Trimiterea a eșuat",
     band: "Nivel",
@@ -297,7 +288,6 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
           <button class="secondary read" type="button"></button>
         </div>
         <p class="legend"></p>
-        <p class="notice" role="status"></p>
         <div class="chart-layout">
           <div class="levels" aria-hidden="true">
             <span class="level level-t3">T3</span>
@@ -311,6 +301,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
             </div>
           </div>
         </div>
+        <p class="notice" role="status"></p>
       </div>
     `;
     this._deviceSelect = this.shadowRoot.querySelector(".device");
@@ -359,6 +350,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       this._selectedDevice = this._deviceSelect.value;
       this._selectedDay = todayIndex();
       this._notice = "";
+      this._noticeError = false;
       this._loadDraft();
       this._renderProgram();
     });
@@ -466,7 +458,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       if (isDeviceReadback) {
         if (availableDays.size === DAYS.length) {
           this._partialReadback.delete(this._selectedDevice);
-          this._notice = localize(this._hass).readback;
+          this._notice = "";
         } else {
           this._partialReadback.add(this._selectedDevice);
           this._notice = localize(this._hass).partialRead;
@@ -479,7 +471,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       this._drafts.set(this._selectedDevice, defaultProgram());
       this._readbackDays.set(this._selectedDevice, new Set());
       this._partialReadback.delete(this._selectedDevice);
-      this._notice = localize(this._hass).newSchedule;
+      this._notice = "";
     }
   }
 
