@@ -18,6 +18,7 @@ const UI_TEXT = {
     send: "Confirm schedule",
     read: "Refresh sensor",
     refreshed: "Refresh complete.",
+    cardDeviceDescription: "Choose which thermostat this card should show. The card's device selector is hidden when one is selected here.",
     legend: "Drag across a level or click a zone to set each half-hour.",
     loading: "Loading thermostat devices…",
     noTargets: "No thermostat with weekly schedule sending enabled was found.",
@@ -45,6 +46,7 @@ const UI_TEXT = {
     send: "Confirmar programación",
     read: "Actualizar sensor",
     refreshed: "Actualización completada.",
+    cardDeviceDescription: "Elige qué termostato mostrará esta tarjeta. Al seleccionar uno aquí, se oculta el selector de la tarjeta.",
     legend: "Arrastra por la zona deseada o púlsala para cada media hora.",
     loading: "Cargando termostatos…",
     noTargets: "No se encontró ningún termostato con el envío semanal activado.",
@@ -72,6 +74,7 @@ const UI_TEXT = {
     send: "Conferma programmazione",
     read: "Ricarica sensore",
     refreshed: "Ricarica completata.",
+    cardDeviceDescription: "Scegli il termostato da mostrare in questa card. Selezionandolo qui, il selettore interno viene nascosto.",
     legend: "Trascina sulla zona desiderata o toccala per ogni mezz'ora.",
     loading: "Caricamento termostati…",
     noTargets: "Nessun termostato con invio settimanale abilitato.",
@@ -100,6 +103,7 @@ const UI_TEXT = {
     legend: "Σύρετε στην επιθυμητή ζώνη ή πατήστε την για κάθε μισή ώρα.",
     read: "Ανανέωση αισθητήρα",
     refreshed: "Η ανανέωση ολοκληρώθηκε.",
+    cardDeviceDescription: "Επιλέξτε ποιον θερμοστάτη θα εμφανίζει αυτή η κάρτα. Με την επιλογή, αποκρύπτεται ο εσωτερικός επιλογέας.",
     loading: "Φόρτωση θερμοστατών…",
     noTargets: "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την εβδομαδιαία αποστολή.",
     sent: "Στάλθηκε. Η αποθήκευση στη συσκευή δεν επιβεβαιώνεται.",
@@ -123,6 +127,7 @@ const UI_TEXT = {
     legend: "Przeciągnij po wybranym poziomie lub kliknij go dla każdego przedziału.",
     read: "Odśwież czujnik",
     refreshed: "Odświeżanie zakończone.",
+    cardDeviceDescription: "Wybierz termostat wyświetlany na tej karcie. Po wyborze selektor na karcie zostanie ukryty.",
     loading: "Wczytywanie termostatów…",
     noTargets: "Nie znaleziono termostatu z włączoną wysyłką harmonogramu.",
     sent: "Wysłano. Zapis w urządzeniu nie jest potwierdzony.",
@@ -146,6 +151,7 @@ const UI_TEXT = {
     legend: "Trageți în zona dorită sau apăsați-o pentru fiecare jumătate de oră.",
     read: "Reîmprospătați senzorul",
     refreshed: "Reîmprospătarea s-a încheiat.",
+    cardDeviceDescription: "Alegeți termostatul afișat pe acest card. După selectare, selectorul cardului este ascuns.",
     loading: "Se încarcă termostatele…",
     noTargets: "Nu a fost găsit niciun termostat cu trimiterea săptămânală activată.",
     sent: "Trimis. Salvarea pe dispozitiv nu este confirmată.",
@@ -417,16 +423,13 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     const text = localize(this._hass);
     const targets = this._targets();
     const hasPreferredDevice = Boolean(this._preferredDeviceId);
-    const preferredDeviceExists = targets.some(
-      (target) => target.deviceId === this._preferredDeviceId,
-    );
     const selected = selectTargetDevice(
       targets,
       this._selectedDevice,
       this._preferredDeviceId,
     );
     this._selectedDevice = selected;
-    this._deviceControl.hidden = hasPreferredDevice && preferredDeviceExists;
+    this._deviceControl.hidden = hasPreferredDevice;
 
     this.shadowRoot.querySelector(".title").textContent = text.title;
     this.shadowRoot.querySelector(".device-label").textContent = text.device;
@@ -727,8 +730,16 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
       return;
     }
     if (!this._form) {
-      this.shadowRoot.innerHTML = "<ha-form></ha-form>";
+      this.shadowRoot.innerHTML = `
+        <style>
+          :host { display: block; }
+          .description { margin: 8px 0 0; color: var(--secondary-text-color); }
+        </style>
+        <ha-form></ha-form>
+        <p class="description"></p>
+      `;
       this._form = this.shadowRoot.querySelector("ha-form");
+      this._description = this.shadowRoot.querySelector(".description");
       this._form.addEventListener("value-changed", (event) => {
         const config = { ...this._config, ...event.detail.value };
         if (!config.device_id) {
@@ -747,6 +758,7 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
 
     this._form.hass = this._hass;
     this._form.data = { device_id: this._config.device_id };
+    this._description.textContent = localize(this._hass).cardDeviceDescription;
     this._form.schema = [
       {
         name: "device_id",

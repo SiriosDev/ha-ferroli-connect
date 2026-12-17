@@ -107,10 +107,11 @@ test("card device preference falls back and has a Home Assistant config editor",
   assert.equal(helpers.selectTargetDevice(targets, "", ""), "first");
   assert.match(
     source,
-    /this\._deviceControl\.hidden = hasPreferredDevice && preferredDeviceExists/,
+    /this\._deviceControl\.hidden = hasPreferredDevice/,
   );
   assert.match(source, /this\._editor\.preferredDeviceId = this\._preferredDeviceId/);
   assert.match(source, /selector: \{ device: \{ integration: DOMAIN \} \}/);
+  assert.match(source, /cardDeviceDescription:/);
   const Card = customElements.get("ferroli-weekly-schedule");
   assert.equal(Card.getStubConfig().type, "custom:ferroli-weekly-schedule");
   assert.equal(

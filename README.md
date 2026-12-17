@@ -161,9 +161,9 @@ type: custom:ferroli-weekly-schedule
 ```
 
 The card's visual editor offers an optional Home Assistant device selector.
-`device_id` preselects that device and hides the in-card selector when a matching
-thermostat is available; if not, the card falls back to its selector. The
-sidebar panel always keeps its selector. Without this option, both interfaces
+`device_id` preselects that device and hides the in-card selector; if that device
+is unavailable, the card falls back to an available thermostat. The sidebar
+panel always keeps its selector. Without this option, both interfaces
 let you select a thermostat with schedule sending enabled and
 show the values already available from its scheduled-temperature sensor; opening
 the editor does not start a separate schedule query. The current local weekday
