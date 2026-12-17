@@ -20,7 +20,7 @@ const UI_TEXT = {
     read: "Refresh sensor",
     refreshed: "Refresh complete.",
     cardEntityDescription: "Choose the Ferroli scheduled-temperature sensor this card should use. Selecting it hides the in-card thermostat selector.",
-    legend: "Drag across a level or click a zone to set each half-hour.",
+    legend: "Drag or tap a zone to set each half-hour. Swipe horizontally on touch to scroll.",
     noTargets: "No thermostat with weekly schedule sending enabled was found.",
     reading: "Refreshing thermostat sensor…",
     refreshFailed: "Sensor refresh failed",
@@ -48,7 +48,7 @@ const UI_TEXT = {
     read: "Actualizar sensor",
     refreshed: "Actualización completada.",
     cardEntityDescription: "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta. Al seleccionarlo, se oculta el selector interno.",
-    legend: "Arrastra por la zona deseada o púlsala para cada media hora.",
+    legend: "Arrastra o toca una zona para ajustar cada media hora. Desliza horizontalmente para desplazarte.",
     noTargets: "No se encontró ningún termostato con el envío semanal activado.",
     reading: "Actualizando el sensor del termostato…",
     refreshFailed: "Error al actualizar el sensor",
@@ -76,7 +76,7 @@ const UI_TEXT = {
     read: "Ricarica sensore",
     refreshed: "Ricarica completata.",
     cardEntityDescription: "Scegli il sensore Ferroli della temperatura programmata da usare. Selezionandolo, il selettore interno viene nascosto.",
-    legend: "Trascina sulla zona desiderata o toccala per ogni mezz'ora.",
+    legend: "Trascina o tocca una zona per impostare ogni mezz'ora. Scorri in orizzontale per navigare.",
     noTargets: "Nessun termostato con invio settimanale abilitato.",
     reading: "Aggiornamento del sensore del termostato…",
     refreshFailed: "Aggiornamento del sensore non riuscito",
@@ -101,7 +101,7 @@ const UI_TEXT = {
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
     day: "Ημέρα",
     send: "Επιβεβαίωση προγράμματος",
-    legend: "Σύρετε στην επιθυμητή ζώνη ή πατήστε την για κάθε μισή ώρα.",
+    legend: "Σύρετε ή πατήστε μια ζώνη για κάθε μισή ώρα. Σύρετε οριζόντια για κύλιση.",
     read: "Ανανέωση αισθητήρα",
     refreshed: "Η ανανέωση ολοκληρώθηκε.",
     cardEntityDescription: "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας. Με την επιλογή, αποκρύπτεται ο εσωτερικός επιλογέας.",
@@ -125,7 +125,7 @@ const UI_TEXT = {
     programSensor: "Czujnik zaprogramowanej temperatury",
     day: "Dzień",
     send: "Zatwierdź program",
-    legend: "Przeciągnij po wybranym poziomie lub kliknij go dla każdego przedziału.",
+    legend: "Przeciągnij lub dotknij wybranej strefy, aby ustawić przedział. Przesuń poziomo, aby przewijać.",
     read: "Odśwież czujnik",
     refreshed: "Odświeżanie zakończone.",
     cardEntityDescription: "Wybierz czujnik Ferroli zaprogramowanej temperatury używany przez tę kartę. Po wyborze selektor termostatu zostanie ukryty.",
@@ -149,7 +149,7 @@ const UI_TEXT = {
     programSensor: "Senzor de temperatură programată",
     day: "Zi",
     send: "Confirmați programul",
-    legend: "Trageți în zona dorită sau apăsați-o pentru fiecare jumătate de oră.",
+    legend: "Trageți sau atingeți zona dorită pentru fiecare jumătate de oră. Glisați orizontal pentru derulare.",
     read: "Reîmprospătați senzorul",
     refreshed: "Reîmprospătarea s-a încheiat.",
     cardEntityDescription: "Alegeți senzorul Ferroli de temperatură programată folosit de acest card. După selectare, selectorul termostatului este ascuns.",
@@ -175,6 +175,10 @@ function defaultProgram() {
 function bandAtPosition(position) {
   const boundedPosition = Math.min(1, Math.max(0, position));
   return Math.max(1, 3 - Math.floor(boundedPosition * 3));
+}
+
+function isTapGesture(startX, startY, endX, endY) {
+  return Math.hypot(endX - startX, endY - startY) < 8;
 }
 
 function todayIndex(date = new Date()) {
@@ -364,7 +368,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .level-t2 { background: color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent); }
         .level-t1 { background: color-mix(in srgb, var(--info-color, #3498db) 28%, transparent); }
         .grid, .time-axis { display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
-        .slot { box-sizing: border-box; position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: none; }
+        .slot { box-sizing: border-box; position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: pan-x pan-y; }
         .slot::before { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: var(--fill-height); border-radius: 3px 3px 0 0; background: var(--band-color); opacity: .8; pointer-events: none; }
         .slot:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; z-index: 1; }
         .time-axis { height: 20px; margin-top: 5px; font-size: 10px; }
@@ -411,6 +415,15 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       if (!slot) {
         return;
       }
+      if (event.pointerType === "touch") {
+        this._touchGesture = {
+          pointerId: event.pointerId,
+          slot,
+          clientX: event.clientX,
+          clientY: event.clientY,
+        };
+        return;
+      }
       event.preventDefault();
       this._dragPointerId = event.pointerId;
       this._dragSlots = Array.from(this._grid.children, (element) => ({
@@ -435,6 +448,21 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       }
     });
     const stopDragging = (event) => {
+      if (this._touchGesture?.pointerId === event.pointerId) {
+        const gesture = this._touchGesture;
+        this._touchGesture = null;
+        if (
+          event.type === "pointerup" &&
+          isTapGesture(
+            gesture.clientX,
+            gesture.clientY,
+            event.clientX,
+            event.clientY,
+          )
+        ) {
+          this._setBandFromPointer(gesture.slot, gesture.clientY);
+        }
+      }
       if (event.pointerId === this._dragPointerId) {
         this._dragPointerId = null;
         this._dragSlots = [];
@@ -1037,6 +1065,7 @@ window.FerroliWeeklyScheduleHelpers = {
   isCompleteProgram,
   isValidDayProgram,
   bandAtPosition,
+  isTapGesture,
   selectTargetDevice,
   todayIndex,
   toServiceProgram,

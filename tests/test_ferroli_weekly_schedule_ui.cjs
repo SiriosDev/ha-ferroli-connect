@@ -94,6 +94,14 @@ test("chart pointer positions select the matching temperature band", () => {
   );
 });
 
+test("touch swipes scroll without changing bands while taps still select one", () => {
+  assert.equal(helpers.isTapGesture(0, 0, 5, 5), true);
+  assert.equal(helpers.isTapGesture(0, 0, 8, 0), false);
+  assert.match(source, /\.slot \{[^}]*touch-action: pan-x pan-y;/);
+  assert.match(source, /if \(event\.pointerType === "touch"\) \{[\s\S]*this\._touchGesture = \{[\s\S]*return;/);
+  assert.match(source, /event\.type === "pointerup"[\s\S]*this\._setBandFromPointer\(gesture\.slot, gesture\.clientY\)/);
+});
+
 test("the selected day defaults to the local current weekday", () => {
   assert.equal(helpers.todayIndex(new Date(2024, 3, 7)), 0);
   assert.equal(helpers.todayIndex(new Date(2024, 3, 8)), 1);

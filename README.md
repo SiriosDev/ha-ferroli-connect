@@ -178,11 +178,12 @@ is selected by default. **Refresh sensor** runs the normal thermostat REST poll
 immediately. The 48 half-hour bars show returned T1/T2/T3 values. The colored
 T3/T2/T1 zones are labelled at the left and stay visible while scrolling the
 chart; drag across a zone or click it to change a slot, or use the arrow keys
-when focused. Days without a response are not displayed, and sending stays
-disabled until a complete week is available. **Confirm schedule** publishes all
-336 entries. If no readback or previously sent schedule is available, a new
-local draft starts with every slot on T2/Economy and is not sent until
-explicitly submitted. A `sent` result is never presented as a save
+when focused. On touch screens, tap a zone to change a slot and swipe horizontally
+to scroll without changing values. Days without a response are not displayed, and
+sending stays disabled until a complete week is available. **Confirm schedule**
+publishes all 336 entries. If no readback or previously sent schedule is
+available, a new local draft starts with every slot on T2/Economy and is not
+sent until explicitly submitted. A `sent` result is never presented as a save
 confirmation. Home Assistant
 services and schedule sensor attributes use `1` for T1, `2` for T2, and `3` for
 T3; the integration translates these values to/from the thermostat's wire
