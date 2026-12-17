@@ -2,10 +2,16 @@
   "services": {
     "send_weekly_program": {
       "name": "Invia il programma settimanale",
-      "description": "Invia tutti i 336 intervalli T1 / T2 / T3 di mezz'ora. L'invio non conferma il salvataggio del programma sul termostato.",
+      "description": "Invia la programmazione settimanale, divisa nei sette giorni della settimana, con 48 intervalli di mezz'ora per ogni giorno. L'invio non conferma il salvataggio sul termostato.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
-        "program": {"name": "Programma settimanale", "description": "Sette giorni, ciascuno con 48 valori: 1 (T1), 2 (T2) o 3 (T3)."}
+        "sunday": {"name": "Domenica", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
+        "monday": {"name": "Lunedì", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
+        "tuesday": {"name": "Martedì", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
+        "wednesday": {"name": "Mercoledì", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
+        "thursday": {"name": "Giovedì", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
+        "friday": {"name": "Venerdì", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
+        "saturday": {"name": "Sabato", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
     "set_program_slot": {
@@ -137,7 +143,7 @@
         "state_attributes": {
           "preset_mode": {
             "state": {
-              "heat": "Riscaldamento",
+              "heat": "Manuale",
               "vacation": "Vacanza",
               "programming": "Programmazione"
             }

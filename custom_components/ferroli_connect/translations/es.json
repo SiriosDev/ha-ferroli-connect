@@ -2,10 +2,16 @@
   "services": {
     "send_weekly_program": {
       "name": "Enviar programa semanal",
-      "description": "Envía los 336 intervalos de media hora T1 / T2 / T3. El envío no confirma que el termostato haya guardado el programa.",
+      "description": "Envía el programa semanal, con cada uno de los siete días dividido en 48 intervalos de media hora. El envío no confirma que el termostato haya guardado el programa.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se actualizará."},
-        "program": {"name": "Programa semanal", "description": "Siete días, cada uno con 48 valores: 1 (T1), 2 (T2) o 3 (T3)."}
+        "sunday": {"name": "Domingo", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."},
+        "monday": {"name": "Lunes", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."},
+        "tuesday": {"name": "Martes", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."},
+        "wednesday": {"name": "Miércoles", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."},
+        "thursday": {"name": "Jueves", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."},
+        "friday": {"name": "Viernes", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."},
+        "saturday": {"name": "Sábado", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
     "set_program_slot": {
@@ -137,7 +143,7 @@
         "state_attributes": {
           "preset_mode": {
             "state": {
-              "heat": "Calefacción",
+              "heat": "Manual",
               "vacation": "Vacaciones",
               "programming": "Programación"
             }

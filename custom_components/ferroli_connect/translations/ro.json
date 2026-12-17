@@ -2,10 +2,16 @@
   "services": {
     "send_weekly_program": {
       "name": "Trimiteți programul săptămânal",
-      "description": "Trimite toate cele 336 de intervale de câte o jumătate de oră T1 / T2 / T3. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "description": "Trimite programul săptămânal, în care fiecare dintre cele șapte zile este împărțită în 48 de intervale de câte o jumătate de oră. Trimiterea nu confirmă salvarea programului pe termostat.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
-        "program": {"name": "Program săptămânal", "description": "Șapte zile, fiecare cu 48 de valori: 1 (T1), 2 (T2) sau 3 (T3)."}
+        "sunday": {"name": "Duminică", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
+        "monday": {"name": "Luni", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
+        "tuesday": {"name": "Marți", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
+        "wednesday": {"name": "Miercuri", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
+        "thursday": {"name": "Joi", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
+        "friday": {"name": "Vineri", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
+        "saturday": {"name": "Sâmbătă", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
     "set_program_slot": {
@@ -137,7 +143,7 @@
         "state_attributes": {
           "preset_mode": {
             "state": {
-              "heat": "Încălzire",
+              "heat": "Manual",
               "vacation": "Vacanță",
               "programming": "Programare"
             }

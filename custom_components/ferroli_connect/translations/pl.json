@@ -2,10 +2,16 @@
   "services": {
     "send_weekly_program": {
       "name": "Wyślij program tygodniowy",
-      "description": "Wysyła wszystkie 336 półgodzinnych przedziałów T1 / T2 / T3. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "description": "Wysyła program tygodniowy, w którym każdy z siedmiu dni jest podzielony na 48 półgodzinnych przedziałów. Wysłanie nie potwierdza zapisania programu w termostacie.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
-        "program": {"name": "Program tygodniowy", "description": "Siedem dni, każdy z 48 wartościami: 1 (T1), 2 (T2) lub 3 (T3)."}
+        "sunday": {"name": "Niedziela", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
+        "monday": {"name": "Poniedziałek", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
+        "tuesday": {"name": "Wtorek", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
+        "wednesday": {"name": "Środa", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
+        "thursday": {"name": "Czwartek", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
+        "friday": {"name": "Piątek", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
+        "saturday": {"name": "Sobota", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
     "set_program_slot": {
@@ -137,7 +143,7 @@
         "state_attributes": {
           "preset_mode": {
             "state": {
-              "heat": "Ogrzewanie",
+              "heat": "Ręczny",
               "vacation": "Wakacje",
               "programming": "Program"
             }

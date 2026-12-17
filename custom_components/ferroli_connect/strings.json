@@ -2,16 +2,19 @@
   "services": {
     "send_weekly_program": {
       "name": "Send weekly program",
-      "description": "Send all 336 half-hour T1/T2/T3 slots. Sending does not confirm that the thermostat saved the program.",
+      "description": "Send the weekly program, with each of the seven days divided into 48 half-hour periods. Sending does not confirm that the thermostat saved the program.",
       "fields": {
         "device_id": {
           "name": "Thermostat",
           "description": "Select the thermostat to update."
         },
-        "program": {
-          "name": "Weekly program",
-          "description": "Seven named days, each with 48 slot values: 1 (T1), 2 (T2), or 3 (T3)."
-        }
+        "sunday": {"name": "Sunday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."},
+        "monday": {"name": "Monday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."},
+        "tuesday": {"name": "Tuesday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."},
+        "wednesday": {"name": "Wednesday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."},
+        "thursday": {"name": "Thursday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."},
+        "friday": {"name": "Friday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."},
+        "saturday": {"name": "Saturday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
     "set_program_slot": {
@@ -165,7 +168,7 @@
         "state_attributes": {
           "preset_mode": {
             "state": {
-              "heat": "Heat",
+              "heat": "Manual",
               "vacation": "Vacation",
               "programming": "Programming"
             }
