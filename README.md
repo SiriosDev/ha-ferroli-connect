@@ -168,9 +168,11 @@ entity selector, filtered to the integration's thermostat schedule sensors.
 `entity` selects the sensor to use and hides the in-card thermostat selector;
 if it is unavailable, the card falls back to an available thermostat. Existing
 `device_id` card configurations remain supported as a fallback. The sidebar
-panel always keeps its selector and default heading. Without these options,
-both interfaces let you select a thermostat with schedule sending enabled and
-show the values already available from its scheduled-temperature sensor;
+panel and an unconfigured card both use Home Assistant entity and day
+selectors; the entity selector is limited to compatible schedule sensors. The
+sidebar panel keeps the default heading. Without a configured entity, both
+interfaces let you select a thermostat with schedule sending enabled and show
+the values already available from its scheduled-temperature sensor;
 opening the editor does not start a separate schedule query. The current local weekday
 is selected by default. **Refresh sensor** runs the normal thermostat REST poll
 immediately. The 48 half-hour bars show returned T1/T2/T3 values. The colored

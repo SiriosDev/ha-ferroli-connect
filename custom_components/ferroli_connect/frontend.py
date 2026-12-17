@@ -9,7 +9,7 @@ from .const import DOMAIN
 
 STATIC_URL = f"/{DOMAIN}_static"
 PANEL_URL_PATH = "ferroli-weekly-program"
-FRONTEND_MODULE_URL = f"{STATIC_URL}/weekly_schedule_ui.js?v=12"
+FRONTEND_MODULE_URL = f"{STATIC_URL}/weekly_schedule_ui.js?v=13"
 _STATIC_PATHS_REGISTERED = f"{DOMAIN}_static_paths_registered"
 _PANEL_REGISTERED = f"{DOMAIN}_weekly_panel_registered"
 

@@ -65,7 +65,7 @@ test("actions use the refresh icon and keep a fixed confirmation area", () => {
   assert.match(source, /send: "Conferma programmazione"/);
   assert.match(source, /class="actions"/);
   assert.match(source, /icon="mdi:refresh"/);
-  assert.match(source, /select\.day \{ width: max-content; \}/);
+  assert.match(source, /name: "day",[\s\S]*selector:\s*\{\s*select:\s*\{\s*options:/);
   assert.match(source, /\.notice \{[^}]*height: 3\.4em;[^}]*overflow-y: auto;/);
   assert.match(source, /\.notice\.success \{/);
   assert.match(source, /this\._noticeSuccess = true;/);
@@ -118,15 +118,19 @@ test("card entity preference selects the sensor and hides the internal selector"
   );
   assert.equal(helpers.selectTargetDevice(targets, "first", ""), "first");
   assert.equal(helpers.selectTargetDevice(targets, "", ""), "first");
-  assert.match(source, /this\._deviceControl\.hidden =\s*hasPreferredEntity/);
-  assert.match(source, /\.device-control\[hidden\] \{ display: none; \}/);
+  assert.match(source, /<ha-form class="program-controls"><\/ha-form>/);
+  assert.doesNotMatch(source, /<select\b/);
+  assert.match(source, /selector:\s*\{\s*select:\s*\{\s*options:/);
+  assert.match(source, /ha-button class="send" appearance="accent"/);
+  assert.match(source, /name: "entity",\s*label: localize\(this\._hass\)\.programSensor,\s*required: false/);
   assert.match(source, /this\._editor\.preferredEntityId = this\._preferredEntityId/);
   assert.match(source, /name: "entity"/);
-  assert.match(source, /entity: \{\s*include_entities: includeEntities,/);
+  assert.match(source, /include_entities: targets\.map\(\(target\) => target\.entityId\)/);
   assert.match(source, /filter: \[\{ domain: "sensor", integration: DOMAIN \}\]/);
   assert.match(source, /cardEntityDescription:/);
   const Card = customElements.get("ferroli-weekly-schedule");
-  assert.equal(Card.getStubConfig().type, "custom:ferroli-weekly-schedule");
+  assert.equal(Object.keys(Card.getStubConfig()).length, 0);
+  assert.match(source, /getGridOptions\(\) \{\s*return \{ columns: 12, rows: "auto" \};/);
   assert.equal(
     Card.getConfigElement().tagName,
     "ferroli-weekly-schedule-card-editor",
@@ -180,8 +184,10 @@ test("panel defers adding its editor until after custom-element construction", (
 
   const hass = { states: {} };
   panel.hass = hass;
+  panel.narrow = true;
   panel.connectedCallback();
   assert.equal(panel.childNodes.length, 1);
   assert.equal(panel.childNodes[0].tagName, "ferroli-weekly-schedule-editor");
   assert.equal(panel.childNodes[0].hass, hass);
+  assert.equal(panel.childNodes[0].narrow, true);
 });
