@@ -273,15 +273,15 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .secondary { min-height: 40px; padding: 8px 14px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
         .legend, .notice { margin: 14px 0 8px; }
         .notice.error { color: var(--error-color); }
-        .chart { overflow-x: auto; margin-top: 12px; }
-        .chart-content { display: grid; grid-template-columns: 44px minmax(1000px, 1fr); }
-        .levels { position: sticky; left: 0; z-index: 2; display: grid; grid-template-rows: repeat(3, 1fr); height: 126px; background: var(--card-background-color); }
+        .chart-layout { display: grid; grid-template-columns: 44px minmax(0, 1fr); margin-top: 12px; }
+        .chart { min-width: 0; overflow-x: auto; }
+        .chart-content { min-width: 1000px; }
+        .levels { position: relative; z-index: 2; display: grid; grid-template-rows: repeat(3, 1fr); height: 126px; background: var(--card-background-color); }
         .level { display: flex; align-items: center; padding-left: 7px; font-size: 12px; font-weight: 600; }
         .level-t3 { background: color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent); }
         .level-t2 { background: color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent); }
         .level-t1 { background: color-mix(in srgb, var(--info-color, #3498db) 28%, transparent); }
-        .grid, .time-axis { grid-column: 2; display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
-        .grid { grid-row: 1; }
+        .grid, .time-axis { display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
         .slot { box-sizing: border-box; position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: none; }
         .slot::before { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: var(--fill-height); border-radius: 3px 3px 0 0; background: var(--band-color); opacity: .8; pointer-events: none; }
         .slot:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; z-index: 1; }
@@ -298,15 +298,17 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         </div>
         <p class="legend"></p>
         <p class="notice" role="status"></p>
-        <div class="chart">
-          <div class="chart-content">
-            <div class="levels" aria-hidden="true">
-              <span class="level level-t3">T3</span>
-              <span class="level level-t2">T2</span>
-              <span class="level level-t1">T1</span>
+        <div class="chart-layout">
+          <div class="levels" aria-hidden="true">
+            <span class="level level-t3">T3</span>
+            <span class="level level-t2">T2</span>
+            <span class="level level-t1">T1</span>
+          </div>
+          <div class="chart">
+            <div class="chart-content">
+              <div class="grid" role="group"></div>
+              <div class="time-axis" aria-hidden="true"></div>
             </div>
-            <div class="grid" role="group"></div>
-            <div class="time-axis" aria-hidden="true"></div>
           </div>
         </div>
       </div>
