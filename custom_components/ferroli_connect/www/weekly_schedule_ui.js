@@ -13,6 +13,7 @@ const UI_TEXT = {
   en: {
     title: "Weekly thermostat program",
     customTitle: "Custom title",
+    thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
     day: "Day",
     send: "Confirm schedule",
@@ -40,6 +41,7 @@ const UI_TEXT = {
   es: {
     title: "Programa semanal del termostato",
     customTitle: "Título personalizado",
+    thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
     day: "Día",
     send: "Confirmar programación",
@@ -67,6 +69,7 @@ const UI_TEXT = {
   it: {
     title: "Programmazione settimanale termostato",
     customTitle: "Titolo personalizzato",
+    thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
     day: "Giorno",
     send: "Conferma programmazione",
@@ -94,6 +97,7 @@ const UI_TEXT = {
   el: {
     title: "Εβδομαδιαίο πρόγραμμα θερμοστάτη",
     customTitle: "Προσαρμοσμένος τίτλος",
+    thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
     day: "Ημέρα",
     send: "Επιβεβαίωση προγράμματος",
@@ -117,6 +121,7 @@ const UI_TEXT = {
   pl: {
     title: "Tygodniowy program termostatu",
     customTitle: "Własny tytuł",
+    thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
     day: "Dzień",
     send: "Zatwierdź program",
@@ -140,6 +145,7 @@ const UI_TEXT = {
   ro: {
     title: "Program săptămânal al termostatului",
     customTitle: "Titlu personalizat",
+    thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
     day: "Zi",
     send: "Confirmați programul",
@@ -290,21 +296,48 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     }
   }
 
+  set cardMode(cardMode) {
+    this.toggleAttribute("card-mode", Boolean(cardMode));
+  }
+
+  set panelMode(panelMode) {
+    this.toggleAttribute("panel-mode", Boolean(panelMode));
+  }
+
   set narrow(narrow) {
     this.toggleAttribute("narrow", Boolean(narrow));
   }
 
   _ensureMarkup() {
-    if (this._programForm) {
+    if (this._sensorForm) {
       return;
     }
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; color: var(--primary-text-color); }
-        .content { padding: 16px; }
+        .content { padding: 16px; container-type: inline-size; }
         :host([narrow]) .content { padding: 12px; }
-        .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-        ha-form.program-controls { flex: 1 1 280px; min-width: 0; }
+        .controls {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) max-content;
+          grid-template-areas: "sensor actions" ". day";
+          align-items: end;
+          gap: 8px 12px;
+        }
+        ha-form.sensor-form { grid-area: sensor; min-width: 0; }
+        ha-form.day-form { grid-area: day; justify-self: end; width: max-content; max-width: 100%; }
+        ha-form[hidden] { display: none; }
+        :host([entity-configured]) .controls { grid-template-areas: "day actions"; }
+        :host([panel-mode]) .controls { grid-template-areas: "sensor day" ". actions"; }
+        :host([panel-mode][entity-configured]) .controls { grid-template-areas: ". day" ". actions"; }
+        @container (max-width: 640px) {
+          :host([card-mode]) .controls {
+            grid-template-columns: minmax(0, 1fr) max-content;
+            grid-template-areas: "sensor sensor" "day actions";
+          }
+          :host([card-mode]) ha-form.day-form { justify-self: start; }
+          :host([card-mode][entity-configured]) .controls { grid-template-areas: "day actions"; }
+        }
         button { font: inherit; color: inherit; cursor: pointer; }
         button:disabled { cursor: not-allowed; opacity: .55; }
         .secondary { min-height: 40px; padding: 8px 14px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
@@ -334,7 +367,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       <div class="content">
         <h2 class="title"></h2>
         <div class="controls">
-          <ha-form class="program-controls"></ha-form>
+          <ha-form class="sensor-form"></ha-form>
+          <ha-form class="day-form"></ha-form>
           <div class="actions">
             <ha-button class="send" appearance="accent"></ha-button>
             <button class="secondary icon-button read" type="button">
@@ -359,7 +393,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         <p class="notice" role="status"></p>
       </div>
     `;
-    this._programForm = this.shadowRoot.querySelector(".program-controls");
+    this._sensorForm = this.shadowRoot.querySelector(".sensor-form");
+    this._dayForm = this.shadowRoot.querySelector(".day-form");
     this._grid = this.shadowRoot.querySelector(".grid");
     this._grid.addEventListener("pointerdown", (event) => {
       const slot = event.target.closest?.(".slot");
@@ -400,9 +435,20 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._sendButton = this.shadowRoot.querySelector(".send");
     this._readButton = this.shadowRoot.querySelector(".read");
     this._noticeElement = this.shadowRoot.querySelector(".notice");
-    this._programForm.addEventListener("value-changed", (event) => {
-      const { entity, day } = event.detail.value;
+    this._sensorForm.addEventListener("value-changed", (event) => {
+      const { entity } = event.detail.value;
       const target = this._targets().find((item) => item.entityId === entity);
+      if (!entity) {
+        this._selectedDevice = "";
+        this._notice = "";
+        this._noticeError = false;
+        this._noticeSuccess = false;
+        this._renderProgram();
+        return;
+      }
+      if (!target) {
+        return;
+      }
       const targetChanged =
         target && target.deviceId !== this._selectedDevice;
       if (targetChanged) {
@@ -412,22 +458,24 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         this._noticeError = false;
         this._noticeSuccess = false;
         this._loadDraft();
-        this._programForm.data = {
-          entity,
-          day: String(this._selectedDay),
-        };
-      }
-      if (!targetChanged && day !== undefined) {
-        const selectedDay = Number(day);
-        if (
-          Number.isInteger(selectedDay) &&
-          selectedDay >= 0 &&
-          selectedDay < 7
-        ) {
-          this._selectedDay = selectedDay;
-        }
+        this._dayForm.data = { day: String(this._selectedDay) };
       }
       this._renderProgram();
+    });
+    this._dayForm.addEventListener("value-changed", (event) => {
+      const selectedDay = Number(event.detail.value.day);
+      if (
+        Number.isInteger(selectedDay) &&
+        selectedDay >= 0 &&
+        selectedDay < 7 &&
+        selectedDay !== this._selectedDay
+      ) {
+        this._selectedDay = selectedDay;
+        this._notice = "";
+        this._noticeError = false;
+        this._noticeSuccess = false;
+        this._renderProgram();
+      }
     });
     this._sendButton.addEventListener("click", () => this._send());
     this._readButton.addEventListener("click", () => this._refresh());
@@ -460,6 +508,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       this._legacyPreferredDeviceId,
     );
     this._selectedDevice = selected;
+    const showEntitySelector =
+      !hasPreferredEntity && !this._legacyPreferredDeviceId;
+    this.toggleAttribute("entity-configured", !showEntitySelector);
 
     this.shadowRoot.querySelector(".title").textContent =
       this._title || text.title;
@@ -467,48 +518,45 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._sendButton.textContent = text.send;
     this._readButton.setAttribute("aria-label", text.read);
     this._readButton.title = text.read;
-    this._programForm.hass = this._hass;
-    const schema = [];
-    if (!hasPreferredEntity && !this._legacyPreferredDeviceId) {
-      schema.push({
-        name: "entity",
-        label: text.programSensor,
-        required: false,
+    this._sensorForm.hass = this._hass;
+    this._sensorForm.hidden = !showEntitySelector;
+    this._sensorForm.schema = showEntitySelector
+      ? [
+          {
+            name: "entity",
+            label: this.hasAttribute("card-mode") ? "" : text.thermostat,
+            required: false,
+            selector: {
+              entity: {
+                include_entities: targets.map((target) => target.entityId),
+                filter: [{ domain: "sensor", integration: DOMAIN }],
+              },
+            },
+          },
+        ]
+      : [];
+    this._sensorForm.computeLabel = (field) => field.label;
+    this._sensorForm.data = {
+      entity:
+        targets.find((target) => target.deviceId === selected)?.entityId || "",
+    };
+    this._dayForm.hass = this._hass;
+    this._dayForm.schema = [
+      {
+        name: "day",
+        label: text.day,
         selector: {
-          entity: {
-            include_entities: targets.map((target) => target.entityId),
-            filter: [{ domain: "sensor", integration: DOMAIN }],
+          select: {
+            options: DAYS.map((day, index) => ({
+              label: text[day] || day,
+              value: String(index),
+            })),
           },
         },
-      });
-    }
-    schema.push({
-      name: "day",
-      label: text.day,
-      selector: {
-        select: {
-          options: DAYS.map((day, index) => ({
-            label: text[day] || day,
-            value: String(index),
-          })),
-        },
-      },
-    });
-    const formData = { day: String(this._selectedDay) };
-    if (!hasPreferredEntity && !this._legacyPreferredDeviceId) {
-      formData.entity =
-        targets.find((target) => target.deviceId === selected)?.entityId || "";
-    }
-    this._programForm.data = formData;
-    this._programForm.schema = [
-      {
-        type: "grid",
-        name: "",
-        column_min_width: "180px",
-        schema,
       },
     ];
-    this._programForm.computeLabel = (field) => field.label;
+    this._dayForm.computeLabel = (field) => field.label;
+    this._dayForm.data = { day: String(this._selectedDay) };
     this._sendButton.disabled = !selected || this._busy;
     this._readButton.disabled = !selected || this._busy;
 
@@ -869,6 +917,7 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._card = document.createElement("ha-card");
     this._editor = document.createElement("ferroli-weekly-schedule-editor");
+    this._editor.cardMode = true;
     this._card.append(this._editor);
     this.shadowRoot.append(this._card);
   }
@@ -920,6 +969,7 @@ class FerroliWeeklySchedulePanel extends HTMLElement {
   connectedCallback() {
     if (!this._editor) {
       this._editor = document.createElement("ferroli-weekly-schedule-editor");
+      this._editor.panelMode = true;
       this.append(this._editor);
       if (this._hass) {
         this._editor.hass = this._hass;

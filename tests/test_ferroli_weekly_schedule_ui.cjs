@@ -118,11 +118,15 @@ test("card entity preference selects the sensor and hides the internal selector"
   );
   assert.equal(helpers.selectTargetDevice(targets, "first", ""), "first");
   assert.equal(helpers.selectTargetDevice(targets, "", ""), "first");
-  assert.match(source, /<ha-form class="program-controls"><\/ha-form>/);
+  assert.match(source, /<ha-form class="sensor-form"><\/ha-form>/);
+  assert.match(source, /<ha-form class="day-form"><\/ha-form>/);
   assert.doesNotMatch(source, /<select\b/);
   assert.match(source, /selector:\s*\{\s*select:\s*\{\s*options:/);
   assert.match(source, /ha-button class="send" appearance="accent"/);
-  assert.match(source, /name: "entity",\s*label: localize\(this\._hass\)\.programSensor,\s*required: false/);
+  assert.match(source, /label: this\.hasAttribute\("card-mode"\) \? "" : text\.thermostat,/);
+  assert.match(source, /grid-template-areas: "sensor sensor" "day actions"/);
+  assert.match(source, /:host\(\[panel-mode\]\) \.controls \{ grid-template-areas: "sensor day" "\. actions"; \}/);
+  assert.match(source, /:host\(\[panel-mode\]\[entity-configured\]\) \.controls \{ grid-template-areas: "\. day" "\. actions"; \}/);
   assert.match(source, /this\._editor\.preferredEntityId = this\._preferredEntityId/);
   assert.match(source, /name: "entity"/);
   assert.match(source, /include_entities: targets\.map\(\(target\) => target\.entityId\)/);
@@ -189,5 +193,6 @@ test("panel defers adding its editor until after custom-element construction", (
   assert.equal(panel.childNodes.length, 1);
   assert.equal(panel.childNodes[0].tagName, "ferroli-weekly-schedule-editor");
   assert.equal(panel.childNodes[0].hass, hass);
+  assert.equal(panel.childNodes[0].panelMode, true);
   assert.equal(panel.childNodes[0].narrow, true);
 });
