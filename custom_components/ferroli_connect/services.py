@@ -24,13 +24,13 @@ DAY_NAMES = (
 
 
 def _slot_value(value):
-    if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
-        raise vol.Invalid("Slot value must be 0, 1, or 2")
-    return value
+    if isinstance(value, bool) or not isinstance(value, int) or value not in (1, 2, 3):
+        raise vol.Invalid("Slot value must be 1, 2, or 3 (T1, T2, or T3)")
+    return value - 1
 
 
 def _slot_selector_value(value):
-    if isinstance(value, str) and value in ("0", "1", "2"):
+    if isinstance(value, str) and value in ("1", "2", "3"):
         value = int(value)
     return _slot_value(value)
 
@@ -39,6 +39,10 @@ def _day_program(value):
     if not isinstance(value, list) or len(value) != 48:
         raise vol.Invalid("Each day must contain exactly 48 slots")
     return [_slot_value(slot) for slot in value]
+
+
+def _day_program_to_user_values(value):
+    return [slot + 1 for slot in value]
 
 
 def _slot_index(value):
@@ -179,7 +183,7 @@ async def _async_read_weekly_program(call: ServiceCall) -> dict:
     return {
         "status": "read" if not result["errors"] else "partial",
         "program": {
-            DAY_NAMES[day]: slots
+            DAY_NAMES[day]: _day_program_to_user_values(slots)
             for day, slots in result["program"].items()
         },
         "errors": {

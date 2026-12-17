@@ -5,7 +5,7 @@
       "description": "Wysyła wszystkie 336 półgodzinnych przedziałów T1 / T2 / T3. Wysłanie nie potwierdza zapisania programu w termostacie.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
-        "program": {"name": "Program tygodniowy", "description": "Siedem dni, każdy z 48 wartościami: 0 (T1), 1 (T2) lub 2 (T3)."}
+        "program": {"name": "Program tygodniowy", "description": "Siedem dni, każdy z 48 wartościami: 1 (T1), 2 (T2) lub 3 (T3)."}
       }
     },
     "set_program_slot": {
@@ -95,9 +95,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 (Przeciwmrozowa)",
-        "1": "T2 (Ekonomiczna)",
-        "2": "T3 (Komfortowa)"
+        "1": "T1 (Przeciwmrozowa)",
+        "2": "T2 (Ekonomiczna)",
+        "3": "T3 (Komfortowa)"
       }
     },
     "error_code_model": {
@@ -116,6 +116,12 @@
     },
     "boiler": {
       "name": "Kocioł"
+    },
+    "thermostat": {
+      "name": "Termostat"
+    },
+    "thermostat_named": {
+      "name": "Termostat {name}"
     },
     "heating": {
       "name": "Ogrzewanie"
@@ -182,6 +188,7 @@
           "thursday": {"name": "Program na czwartek"},
           "friday": {"name": "Program na piątek"},
           "saturday": {"name": "Program na sobotę"},
+          "slot_value_mapping": {"name": "Mapowanie wartości"},
           "thermostat_device_id": {"name": "Identyfikator urządzenia termostatu"},
           "schedule_source": {"name": "Źródło programu"},
           "write_status": {"name": "Stan ostatniej wysyłki"},

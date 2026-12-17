@@ -1172,6 +1172,12 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     assert entity._attr_available
     assert entity._attr_native_value == 17.0
     assert len(entity._attr_extra_state_attributes["sunday"]) == 48
+    assert entity._attr_extra_state_attributes["sunday"] == [1] * 48
+    assert entity._attr_extra_state_attributes["monday"] == [2] * 48
+    assert entity._attr_extra_state_attributes["tuesday"] == [3] * 48
+    assert entity._attr_extra_state_attributes["slot_value_mapping"] == (
+        "1 = T1, 2 = T2, 3 = T3"
+    )
     assert "program_temperatures" not in entity._attr_extra_state_attributes
     assert "program_temperature_sources" not in entity._attr_extra_state_attributes
     assert entity._attr_extra_state_attributes["schedule_source"] == (
@@ -1195,7 +1201,7 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
         "device_readback"
     )
     assert "write_status" not in entity._attr_extra_state_attributes
-    assert entity._attr_extra_state_attributes["sunday"] == programs[0]
+    assert entity._attr_extra_state_attributes["sunday"] == [1] * 48
     assert "monday" not in entity._attr_extra_state_attributes
     assert not entity._attr_available
 
@@ -1266,7 +1272,7 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
         program_schema,
     )
     assert default_day is not None
-    assert [int(value) for value in default_day.group(1).split(",")] == [1] * 48
+    assert [int(value) for value in default_day.group(1).split(",")] == [2] * 48
     assert all(
         re.search(rf"(?m)^        {day}: \*default_weekday$", program_schema)
         for day in (
@@ -1317,7 +1323,12 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
     validator_functions = [
         node for node in services_tree.body
         if isinstance(node, ast.FunctionDef)
-        and node.name in {"_slot_value", "_slot_selector_value"}
+        and node.name in {
+            "_slot_value",
+            "_slot_selector_value",
+            "_day_program",
+            "_day_program_to_user_values",
+        }
     ]
 
     class Invalid(ValueError):
@@ -1333,16 +1344,18 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
         namespace,
     )
     validate = namespace["_slot_selector_value"]
-    assert [validate(value) for value in ("0", "1", "2", 0, 1, 2)] == [
+    assert [validate(value) for value in ("1", "2", "3", 1, 2, 3)] == [
         0, 1, 2, 0, 1, 2
     ]
-    for invalid_value in (True, "3", "01", "invalid", 3):
+    for invalid_value in (True, "0", "4", "01", "invalid", 0, 4):
         try:
             validate(invalid_value)
         except Invalid:
             pass
         else:
             raise AssertionError(f"invalid program band accepted: {invalid_value!r}")
+    assert namespace["_day_program"]([1, 2, 3] * 16) == [0, 1, 2] * 16
+    assert namespace["_day_program_to_user_values"]([0, 1, 2]) == [1, 2, 3]
 
     range_validators = [
         node for node in services_tree.body
@@ -1531,7 +1544,12 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert "domestic hot water" in description or "agua caliente sanitaria" in description
         assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
         assert set(translation["device"]) == {
-            "gateway", "boiler", "heating", "domestic_hot_water"}
+            "gateway", "boiler", "thermostat", "thermostat_named", "heating",
+            "domestic_hot_water",
+        }
+        assert translation["device"]["thermostat_named"]["name"].endswith(
+            "{name}"
+        )
         assert translation["device"]["gateway"]["name"]
         assert translation["device"]["boiler"]["name"]
         assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
@@ -1670,7 +1688,7 @@ def test_weekly_services_and_selectors_are_translated_for_every_locale():
             "saturday",
         }
         assert set(translation["selector"]["weekly_program_band"]["options"]) == {
-            "0", "1", "2"
+            "1", "2", "3"
         }
 
 
@@ -2604,7 +2622,8 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
         ("ferroli_connect", "sample_thermostat-1")
     }
     assert secondary["via_device_id"] == "heating-id"
-    assert secondary["name"] == "Living room"
+    assert secondary["translation_key"] == "thermostat_named"
+    assert secondary["translation_placeholders"] == {"name": "Living room"}
     assert secondary["serial_number"] == "CHILD-1"
     assert secondary["sw_version"] == "1.2.3"
 

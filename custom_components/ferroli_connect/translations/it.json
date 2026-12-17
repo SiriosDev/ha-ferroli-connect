@@ -5,7 +5,7 @@
       "description": "Invia tutti i 336 intervalli T1 / T2 / T3 di mezz'ora. L'invio non conferma il salvataggio del programma sul termostato.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
-        "program": {"name": "Programma settimanale", "description": "Sette giorni, ciascuno con 48 valori: 0 (T1), 1 (T2) o 2 (T3)."}
+        "program": {"name": "Programma settimanale", "description": "Sette giorni, ciascuno con 48 valori: 1 (T1), 2 (T2) o 3 (T3)."}
       }
     },
     "set_program_slot": {
@@ -95,9 +95,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 (Antigelo)",
-        "1": "T2 (Economica)",
-        "2": "T3 (Comfort)"
+        "1": "T1 (Antigelo)",
+        "2": "T2 (Economica)",
+        "3": "T3 (Comfort)"
       }
     },
     "error_code_model": {
@@ -116,6 +116,12 @@
     },
     "boiler": {
       "name": "Caldaia"
+    },
+    "thermostat": {
+      "name": "Termostato"
+    },
+    "thermostat_named": {
+      "name": "Termostato {name}"
     },
     "heating": {
       "name": "Riscaldamento"
@@ -182,6 +188,7 @@
           "thursday": {"name": "Programma Giovedì"},
           "friday": {"name": "Programma Venerdì"},
           "saturday": {"name": "Programma Sabato"},
+          "slot_value_mapping": {"name": "Mappatura valori"},
           "thermostat_device_id": {"name": "ID dispositivo termostato"},
           "schedule_source": {"name": "Origine del programma"},
           "write_status": {"name": "Stato dell'ultimo invio"},

@@ -421,7 +421,8 @@ class FerroliProgramTemperatureSensor(SensorEntity):
             for day, day_name in enumerate(PROGRAM_DAYS):
                 slots = programs.get(day)
                 if isinstance(slots, (list, tuple)) and len(slots) == 48:
-                    attributes[day_name] = list(slots)
+                    attributes[day_name] = [slot + 1 for slot in slots]
+            attributes["slot_value_mapping"] = "1 = T1, 2 = T2, 3 = T3"
         temperature_sources = schedule.get("temperature_sources")
         if isinstance(temperature_sources, (list, tuple)) and len(
             temperature_sources

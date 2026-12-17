@@ -5,7 +5,7 @@
       "description": "Trimite toate cele 336 de intervale de câte o jumătate de oră T1 / T2 / T3. Trimiterea nu confirmă salvarea programului pe termostat.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
-        "program": {"name": "Program săptămânal", "description": "Șapte zile, fiecare cu 48 de valori: 0 (T1), 1 (T2) sau 2 (T3)."}
+        "program": {"name": "Program săptămânal", "description": "Șapte zile, fiecare cu 48 de valori: 1 (T1), 2 (T2) sau 3 (T3)."}
       }
     },
     "set_program_slot": {
@@ -95,9 +95,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 (Antiîngheț)",
-        "1": "T2 (Economică)",
-        "2": "T3 (Confort)"
+        "1": "T1 (Antiîngheț)",
+        "2": "T2 (Economică)",
+        "3": "T3 (Confort)"
       }
     },
     "error_code_model": {
@@ -116,6 +116,12 @@
     },
     "boiler": {
       "name": "Centrală"
+    },
+    "thermostat": {
+      "name": "Termostat"
+    },
+    "thermostat_named": {
+      "name": "Termostat {name}"
     },
     "heating": {
       "name": "Încălzire"
@@ -182,6 +188,7 @@
           "thursday": {"name": "Programul de joi"},
           "friday": {"name": "Programul de vineri"},
           "saturday": {"name": "Programul de sâmbătă"},
+          "slot_value_mapping": {"name": "Maparea valorilor"},
           "thermostat_device_id": {"name": "ID-ul dispozitivului termostatului"},
           "schedule_source": {"name": "Sursa programului"},
           "write_status": {"name": "Starea ultimei trimiteri"},

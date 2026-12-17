@@ -94,13 +94,15 @@ def secondary_device_info(hass, device, child):
     identifier = secondary_device_identifier(child)
     if identifier is None:
         raise ValueError("A secondary device requires an identifier")
+    name = _device_info_text(child.get("name"))
     info = {
         "identifiers": {(DOMAIN, f"{device.get('slug')}_{identifier}")},
         "manufacturer": "Ferroli",
         "via_device_id": _parent_device_id(hass, heating_device_info(hass, device)),
+        "translation_key": "thermostat_named" if name else "thermostat",
     }
-    if isinstance(child.get("name"), str) and child["name"]:
-        info["name"] = child["name"]
+    if name:
+        info["translation_placeholders"] = {"name": name}
     serial_number = _device_info_text(child.get("code"))
     if serial_number is not None:
         info["serial_number"] = serial_number

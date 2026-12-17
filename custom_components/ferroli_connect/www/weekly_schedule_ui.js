@@ -176,11 +176,11 @@ const UI_TEXT = {
 };
 
 function defaultProgram() {
-  return DAYS.map(() => Array(48).fill(1));
+  return DAYS.map(() => Array(48).fill(2));
 }
 
 function nextBand(value) {
-  return (value + 1) % 3;
+  return value === 3 ? 1 : value + 1;
 }
 
 function localize(hass) {
@@ -193,7 +193,7 @@ function isValidDayProgram(slots) {
     Array.isArray(slots) &&
     slots.length === 48 &&
     slots.every(
-      (slot) => Number.isInteger(slot) && slot >= 0 && slot <= 2,
+      (slot) => Number.isInteger(slot) && slot >= 1 && slot <= 3,
     )
   );
 }
@@ -211,7 +211,7 @@ function isCompleteProgram(program) {
       (slots) =>
         Array.isArray(slots) &&
         slots.length === 48 &&
-        slots.every((slot) => Number.isInteger(slot) && slot >= 0 && slot <= 2),
+        slots.every((slot) => Number.isInteger(slot) && slot >= 1 && slot <= 3),
     )
   );
 }
@@ -499,11 +499,11 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       button.dataset.slot = String(index);
       const hour = String(Math.floor(index / 2)).padStart(2, "0");
       const time = `${hour}:${index % 2 ? "30" : "00"}`;
-      button.title = `${time} — ${text.bands[value]}`;
-      button.setAttribute("aria-label", `${time}, ${text.band} ${text.bands[value]}`);
+      button.title = `${time} — ${text.bands[value - 1]}`;
+      button.setAttribute("aria-label", `${time}, ${text.band} ${text.bands[value - 1]}`);
       button.setAttribute("aria-pressed", "true");
       const bar = document.createElement("i");
-      bar.className = `bar bar-${value}`;
+      bar.className = `bar bar-${value - 1}`;
       const label = document.createElement("span");
       label.className = "time";
       label.textContent = time;
@@ -516,12 +516,12 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
           : "";
         this._noticeError = false;
         const nextBand = slots[index];
-        button.title = `${time} — ${text.bands[nextBand]}`;
+        button.title = `${time} — ${text.bands[nextBand - 1]}`;
         button.setAttribute(
           "aria-label",
-          `${time}, ${text.band} ${text.bands[nextBand]}`,
+          `${time}, ${text.band} ${text.bands[nextBand - 1]}`,
         );
-        bar.className = `bar bar-${nextBand}`;
+        bar.className = `bar bar-${nextBand - 1}`;
         this._noticeElement.textContent = "";
         this._noticeElement.classList.remove("error");
       });

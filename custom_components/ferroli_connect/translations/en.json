@@ -10,7 +10,7 @@
         },
         "program": {
           "name": "Weekly program",
-          "description": "Seven named days, each with 48 slot values: 0 (T1), 1 (T2), or 2 (T3)."
+          "description": "Seven named days, each with 48 slot values: 1 (T1), 2 (T2), or 3 (T3)."
         }
       }
     },
@@ -123,9 +123,9 @@
     },
     "weekly_program_band": {
       "options": {
-        "0": "T1 (Frost)",
-        "1": "T2 (Economy)",
-        "2": "T3 (Comfort)"
+        "1": "T1 (Frost)",
+        "2": "T2 (Economy)",
+        "3": "T3 (Comfort)"
       }
     },
     "error_code_model": {
@@ -144,6 +144,12 @@
     },
     "boiler": {
       "name": "Boiler"
+    },
+    "thermostat": {
+      "name": "Thermostat"
+    },
+    "thermostat_named": {
+      "name": "Thermostat {name}"
     },
     "heating": {
       "name": "Heating"
@@ -210,6 +216,7 @@
           "thursday": {"name": "Thursday schedule"},
           "friday": {"name": "Friday schedule"},
           "saturday": {"name": "Saturday schedule"},
+          "slot_value_mapping": {"name": "Slot value mapping"},
           "thermostat_device_id": {"name": "Thermostat device ID"},
           "schedule_source": {"name": "Schedule source"},
           "write_status": {"name": "Last write status"},
