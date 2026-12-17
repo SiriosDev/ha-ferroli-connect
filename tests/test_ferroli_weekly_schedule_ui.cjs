@@ -133,6 +133,15 @@ test("card entity preference selects the sensor and hides the internal selector"
   );
 });
 
+test("card editor accepts an optional custom title", () => {
+  assert.match(source, /name: "title"/);
+  assert.match(source, /selector: \{ text: \{ multiline: false \} \}/);
+  assert.match(source, /this\._form\.data = \{[\s\S]*title: this\._config\.title \|\| ""/);
+  assert.match(source, /this\._title \|\| text\.title/);
+  assert.match(source, /this\._editor\.title = this\._title/);
+  assert.match(source, /title must be a string/);
+});
+
 test("service payload uses named days and copies every slot", () => {
   const program = helpers.defaultProgram();
   program[0][0] = 3;

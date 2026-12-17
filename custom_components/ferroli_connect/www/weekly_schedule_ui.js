@@ -12,6 +12,7 @@ const DAYS = [
 const UI_TEXT = {
   en: {
     title: "Weekly thermostat program",
+    customTitle: "Custom title",
     device: "Thermostat",
     programSensor: "Scheduled temperature sensor",
     chooseDevice: "Select a thermostat",
@@ -41,6 +42,7 @@ const UI_TEXT = {
   },
   es: {
     title: "Programa semanal del termostato",
+    customTitle: "Título personalizado",
     device: "Termostato",
     programSensor: "Sensor de temperatura programada",
     chooseDevice: "Selecciona un termostato",
@@ -70,6 +72,7 @@ const UI_TEXT = {
   },
   it: {
     title: "Programmazione settimanale termostato",
+    customTitle: "Titolo personalizzato",
     device: "Termostato",
     programSensor: "Sensore della temperatura programmata",
     chooseDevice: "Seleziona un termostato",
@@ -99,6 +102,7 @@ const UI_TEXT = {
   },
   el: {
     title: "Εβδομαδιαίο πρόγραμμα θερμοστάτη",
+    customTitle: "Προσαρμοσμένος τίτλος",
     device: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
     chooseDevice: "Επιλέξτε θερμοστάτη",
@@ -124,6 +128,7 @@ const UI_TEXT = {
   },
   pl: {
     title: "Tygodniowy program termostatu",
+    customTitle: "Własny tytuł",
     device: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
     chooseDevice: "Wybierz termostat",
@@ -149,6 +154,7 @@ const UI_TEXT = {
   },
   ro: {
     title: "Program săptămânal al termostatului",
+    customTitle: "Titlu personalizat",
     device: "Termostat",
     programSensor: "Senzor de temperatură programată",
     chooseDevice: "Selectați un termostat",
@@ -290,6 +296,13 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
 
   set legacyPreferredDeviceId(deviceId) {
     this._legacyPreferredDeviceId = deviceId || "";
+    if (this._hass) {
+      this._updateTargets();
+    }
+  }
+
+  set title(title) {
+    this._title = typeof title === "string" ? title.trim() : "";
     if (this._hass) {
       this._updateTargets();
     }
@@ -458,7 +471,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._deviceControl.hidden =
       hasPreferredEntity || Boolean(this._legacyPreferredDeviceId);
 
-    this.shadowRoot.querySelector(".title").textContent = text.title;
+    this.shadowRoot.querySelector(".title").textContent =
+      this._title || text.title;
     this.shadowRoot.querySelector(".device-label").textContent = text.device;
     this.shadowRoot.querySelector(".day-label").textContent = text.day;
     this.shadowRoot.querySelector(".legend").textContent = text.legend;
@@ -772,6 +786,11 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
         if (!config.entity) {
           delete config.entity;
         }
+        if (typeof config.title !== "string" || !config.title.trim()) {
+          delete config.title;
+        } else {
+          config.title = config.title.trim();
+        }
         delete config.device_id;
         this._config = config;
         this.dispatchEvent(
@@ -800,9 +819,17 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
       ...targets,
       entityId,
     ].filter(Boolean))];
-    this._form.data = { entity: entityId };
+    this._form.data = {
+      entity: entityId,
+      title: this._config.title || "",
+    };
     this._description.textContent = localize(this._hass).cardEntityDescription;
     this._form.schema = [
+      {
+        name: "title",
+        label: localize(this._hass).customTitle,
+        selector: { text: { multiline: false } },
+      },
       {
         name: "entity",
         label: localize(this._hass).programSensor,
@@ -843,6 +870,9 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     if (config.entity !== undefined && typeof config.entity !== "string") {
       throw new Error("entity must be a string");
     }
+    if (config.title !== undefined && typeof config.title !== "string") {
+      throw new Error("title must be a string");
+    }
     if (
       config.device_id !== undefined &&
       typeof config.device_id !== "string"
@@ -851,8 +881,10 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     }
     this._preferredEntityId = config.entity || "";
     this._legacyPreferredDeviceId = config.device_id || "";
+    this._title = config.title?.trim() || "";
     this._editor.preferredEntityId = this._preferredEntityId;
     this._editor.legacyPreferredDeviceId = this._legacyPreferredDeviceId;
+    this._editor.title = this._title;
   }
 
   set hass(hass) {

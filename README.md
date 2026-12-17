@@ -156,19 +156,22 @@ To add the card to a dashboard, add:
 
 ```yaml
 type: custom:ferroli-weekly-schedule
+# Optional: replace the card's default heading
+# title: "Weekly heating program"
 # Optional: select the scheduled-temperature sensor to use in this card
 # entity: sensor.thermostat_program_temperature
 ```
 
-The card's visual editor offers an optional Home Assistant entity selector,
-filtered to the integration's thermostat schedule sensors. `entity` selects the
-sensor to use and hides the in-card thermostat selector; if it is unavailable,
-the card falls back to an available thermostat. Existing `device_id` card
-configurations remain supported as a fallback. The sidebar panel always keeps
-its selector. Without this option, both interfaces
-let you select a thermostat with schedule sending enabled and
-show the values already available from its scheduled-temperature sensor; opening
-the editor does not start a separate schedule query. The current local weekday
+The card's visual editor offers an optional title field and Home Assistant
+entity selector, filtered to the integration's thermostat schedule sensors.
+`title` replaces the card heading; leaving it blank uses the localized default.
+`entity` selects the sensor to use and hides the in-card thermostat selector;
+if it is unavailable, the card falls back to an available thermostat. Existing
+`device_id` card configurations remain supported as a fallback. The sidebar
+panel always keeps its selector and default heading. Without these options,
+both interfaces let you select a thermostat with schedule sending enabled and
+show the values already available from its scheduled-temperature sensor;
+opening the editor does not start a separate schedule query. The current local weekday
 is selected by default. **Refresh sensor** runs the normal thermostat REST poll
 immediately. The 48 half-hour bars show returned T1/T2/T3 values. The colored
 T3/T2/T1 zones are labelled at the left and stay visible while scrolling the
