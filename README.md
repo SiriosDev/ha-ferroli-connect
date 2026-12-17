@@ -156,9 +156,15 @@ To add the card to a dashboard, add:
 
 ```yaml
 type: custom:ferroli-weekly-schedule
+# Optional: preselect a Home Assistant device in this card
+# device_id: "<HA_DEVICE_ID>"
 ```
 
-Both interfaces let you select a thermostat with schedule sending enabled and
+The card's visual editor offers an optional Home Assistant device selector.
+`device_id` preselects that device and hides the in-card selector when a matching
+thermostat is available; if not, the card falls back to its selector. The
+sidebar panel always keeps its selector. Without this option, both interfaces
+let you select a thermostat with schedule sending enabled and
 show the values already available from its scheduled-temperature sensor; opening
 the editor does not start a separate schedule query. The current local weekday
 is selected by default. **Refresh sensor** runs the normal thermostat REST poll

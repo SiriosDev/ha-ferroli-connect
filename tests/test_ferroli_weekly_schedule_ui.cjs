@@ -99,6 +99,26 @@ test("the selected day defaults to the local current weekday", () => {
   assert.equal(helpers.todayIndex(new Date(2024, 3, 8)), 1);
 });
 
+test("card device preference falls back and has a Home Assistant config editor", () => {
+  const targets = [{ deviceId: "first" }, { deviceId: "second" }];
+  assert.equal(helpers.selectTargetDevice(targets, "first", "second"), "second");
+  assert.equal(helpers.selectTargetDevice(targets, "first", "missing"), "first");
+  assert.equal(helpers.selectTargetDevice(targets, "first", ""), "first");
+  assert.equal(helpers.selectTargetDevice(targets, "", ""), "first");
+  assert.match(
+    source,
+    /this\._deviceControl\.hidden = hasPreferredDevice && preferredDeviceExists/,
+  );
+  assert.match(source, /this\._editor\.preferredDeviceId = this\._preferredDeviceId/);
+  assert.match(source, /selector: \{ device: \{ integration: DOMAIN \} \}/);
+  const Card = customElements.get("ferroli-weekly-schedule");
+  assert.equal(Card.getStubConfig().type, "custom:ferroli-weekly-schedule");
+  assert.equal(
+    Card.getConfigElement().tagName,
+    "ferroli-weekly-schedule-card-editor",
+  );
+});
+
 test("service payload uses named days and copies every slot", () => {
   const program = helpers.defaultProgram();
   program[0][0] = 3;

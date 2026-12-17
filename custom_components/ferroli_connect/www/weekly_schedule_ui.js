@@ -175,6 +175,18 @@ function todayIndex(date = new Date()) {
   return date.getDay();
 }
 
+function selectTargetDevice(targets, selectedDeviceId, preferredDeviceId) {
+  if (
+    preferredDeviceId &&
+    targets.some((target) => target.deviceId === preferredDeviceId)
+  ) {
+    return preferredDeviceId;
+  }
+  return targets.some((target) => target.deviceId === selectedDeviceId)
+    ? selectedDeviceId
+    : targets[0]?.deviceId || "";
+}
+
 function localize(hass) {
   const language = (hass?.locale?.language || "en").split("-")[0].toLowerCase();
   return { ...UI_TEXT.en, ...(UI_TEXT[language] || {}) };
@@ -296,7 +308,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       <div class="content">
         <h2 class="title"></h2>
         <div class="controls">
-          <label><span class="device-label"></span><select class="device"></select></label>
+          <label class="device-control"><span class="device-label"></span><select class="device"></select></label>
           <label class="day-control"><span class="day-label"></span><select class="day"></select></label>
           <div class="actions">
             <button class="action send" type="button"></button>
@@ -323,6 +335,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       </div>
     `;
     this._deviceSelect = this.shadowRoot.querySelector(".device");
+    this._deviceControl = this.shadowRoot.querySelector(".device-control");
     this._daySelect = this.shadowRoot.querySelector(".day");
     this._grid = this.shadowRoot.querySelector(".grid");
     this._grid.addEventListener("pointerdown", (event) => {
@@ -403,12 +416,17 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
   _updateTargets() {
     const text = localize(this._hass);
     const targets = this._targets();
-    const selected = targets.some((target) => target.deviceId === this._selectedDevice)
-      ? this._selectedDevice
-      : targets.some((target) => target.deviceId === this._preferredDeviceId)
-        ? this._preferredDeviceId
-        : targets[0]?.deviceId || "";
+    const hasPreferredDevice = Boolean(this._preferredDeviceId);
+    const preferredDeviceExists = targets.some(
+      (target) => target.deviceId === this._preferredDeviceId,
+    );
+    const selected = selectTargetDevice(
+      targets,
+      this._selectedDevice,
+      this._preferredDeviceId,
+    );
     this._selectedDevice = selected;
+    this._deviceControl.hidden = hasPreferredDevice && preferredDeviceExists;
 
     this.shadowRoot.querySelector(".title").textContent = text.title;
     this.shadowRoot.querySelector(".device-label").textContent = text.device;
@@ -688,7 +706,67 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
   }
 }
 
+class FerroliWeeklyScheduleCardEditor extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+  }
+
+  setConfig(config) {
+    this._config = config;
+    this._render();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    this._render();
+  }
+
+  _render() {
+    if (!this._hass || !this._config) {
+      return;
+    }
+    if (!this._form) {
+      this.shadowRoot.innerHTML = "<ha-form></ha-form>";
+      this._form = this.shadowRoot.querySelector("ha-form");
+      this._form.addEventListener("value-changed", (event) => {
+        const config = { ...this._config, ...event.detail.value };
+        if (!config.device_id) {
+          delete config.device_id;
+        }
+        this._config = config;
+        this.dispatchEvent(
+          new CustomEvent("config-changed", {
+            detail: { config },
+            bubbles: true,
+            composed: true,
+          }),
+        );
+      });
+    }
+
+    this._form.hass = this._hass;
+    this._form.data = { device_id: this._config.device_id };
+    this._form.schema = [
+      {
+        name: "device_id",
+        label: localize(this._hass).device,
+        selector: { device: { integration: DOMAIN } },
+      },
+    ];
+    this._form.computeLabel = (schema) => schema.label;
+  }
+}
+
 class FerroliWeeklyScheduleCard extends HTMLElement {
+  static getConfigElement() {
+    return document.createElement("ferroli-weekly-schedule-card-editor");
+  }
+
+  static getStubConfig() {
+    return { type: "custom:ferroli-weekly-schedule" };
+  }
+
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
@@ -746,6 +824,12 @@ class FerroliWeeklySchedulePanel extends HTMLElement {
 if (!customElements.get("ferroli-weekly-schedule-editor")) {
   customElements.define("ferroli-weekly-schedule-editor", FerroliWeeklyScheduleEditor);
 }
+if (!customElements.get("ferroli-weekly-schedule-card-editor")) {
+  customElements.define(
+    "ferroli-weekly-schedule-card-editor",
+    FerroliWeeklyScheduleCardEditor,
+  );
+}
 if (!customElements.get("ferroli-weekly-schedule")) {
   customElements.define("ferroli-weekly-schedule", FerroliWeeklyScheduleCard);
 }
@@ -767,6 +851,7 @@ window.FerroliWeeklyScheduleHelpers = {
   isCompleteProgram,
   isValidDayProgram,
   bandAtPosition,
+  selectTargetDevice,
   todayIndex,
   toServiceProgram,
 };
