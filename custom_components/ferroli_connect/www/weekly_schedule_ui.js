@@ -1,5 +1,4 @@
 const DOMAIN = "ferroli_connect";
-const READ_SERVICE = "read_weekly_program";
 const SEND_SERVICE = "send_weekly_program";
 const DAYS = [
   "sunday",
@@ -17,17 +16,16 @@ const UI_TEXT = {
     chooseDevice: "Select a thermostat",
     day: "Day",
     send: "Send full week",
-    read: "Read from thermostat",
-    reset: "Reset week to T2",
-    legend: "Click a slot to cycle T1 → T2 → T3.",
+    read: "Refresh sensor",
+    legend: "Drag a lever or click a level to set each half-hour.",
     loading: "Loading thermostat devices…",
     noTargets: "No thermostat with weekly schedule sending enabled was found.",
     newSchedule: "New local schedule starts with T2. It has not been sent.",
     loadedSchedule: "Showing the last schedule sent in this session; it is not device readback.",
     readback: "Showing the schedule read from the thermostat.",
-    reading: "Reading the schedule from the thermostat…",
-    partialRead: "Some days were not returned; their schedules are not shown. Reset the week before sending.",
-    readFailed: "Schedule read failed",
+    reading: "Refreshing thermostat sensor…",
+    refreshFailed: "Sensor refresh failed",
+    partialRead: "Some days were not returned and are not shown. Sending requires a complete week.",
     noDayData: "No schedule was returned for this day.",
     sent: "Sent. Device saving is not confirmed.",
     sendFailed: "Send failed",
@@ -47,17 +45,16 @@ const UI_TEXT = {
     chooseDevice: "Selecciona un termostato",
     day: "Día",
     send: "Enviar semana completa",
-    read: "Leer del termostato",
-    reset: "Restablecer semana a T2",
-    legend: "Pulsa un intervalo para alternar T1 → T2 → T3.",
+    read: "Actualizar sensor",
+    legend: "Arrastra una palanca o pulsa un nivel para cada media hora.",
     loading: "Cargando termostatos…",
     noTargets: "No se encontró ningún termostato con el envío semanal activado.",
     newSchedule: "El nuevo programa local comienza en T2. Aún no se ha enviado.",
     loadedSchedule: "Último programa enviado en esta sesión; no es una lectura del dispositivo.",
     readback: "Mostrando el programa leído del termostato.",
-    reading: "Leyendo el programa del termostato…",
-    partialRead: "No se recibieron algunos días; no se muestran. Restablece la semana antes de enviarla.",
-    readFailed: "Error al leer el programa",
+    reading: "Actualizando el sensor del termostato…",
+    refreshFailed: "Error al actualizar el sensor",
+    partialRead: "No se recibieron algunos días y no se muestran. Para enviar se necesita la semana completa.",
     noDayData: "No se recibió el programa de este día.",
     sent: "Enviado. No se confirma el guardado en el dispositivo.",
     sendFailed: "Error de envío",
@@ -77,17 +74,16 @@ const UI_TEXT = {
     chooseDevice: "Seleziona un termostato",
     day: "Giorno",
     send: "Invia l'intera settimana",
-    read: "Leggi dal termostato",
-    reset: "Reimposta la settimana su T2",
-    legend: "Tocca una fascia per alternare T1 → T2 → T3.",
+    read: "Ricarica sensore",
+    legend: "Trascina la leva o tocca il livello desiderato per ogni mezz'ora.",
     loading: "Caricamento termostati…",
     noTargets: "Nessun termostato con invio settimanale abilitato.",
     newSchedule: "Il nuovo programma locale parte da T2. Non è stato inviato.",
     loadedSchedule: "Ultimo programma inviato in questa sessione; non è una lettura del dispositivo.",
     readback: "Programmazione letta dal termostato.",
-    reading: "Lettura della programmazione dal termostato…",
-    partialRead: "Alcuni giorni non hanno ricevuto risposta e non sono mostrati. Reimposta la settimana prima di inviarla.",
-    readFailed: "Lettura della programmazione non riuscita",
+    reading: "Aggiornamento del sensore del termostato…",
+    refreshFailed: "Aggiornamento del sensore non riuscito",
+    partialRead: "Alcuni giorni non sono stati restituiti e non sono mostrati. Per inviare serve la settimana completa.",
     noDayData: "Nessuna programmazione ricevuta per questo giorno.",
     sent: "Inviato. Il salvataggio sul dispositivo non è confermato.",
     sendFailed: "Invio non riuscito",
@@ -107,8 +103,8 @@ const UI_TEXT = {
     chooseDevice: "Επιλέξτε θερμοστάτη",
     day: "Ημέρα",
     send: "Αποστολή ολόκληρης εβδομάδας",
-    reset: "Επαναφορά εβδομάδας σε T2",
-    legend: "Πατήστε μια ζώνη για εναλλαγή T1 → T2 → T3.",
+    legend: "Σύρετε έναν μοχλό ή πατήστε ένα επίπεδο για κάθε μισή ώρα.",
+    read: "Ανανέωση αισθητήρα",
     loading: "Φόρτωση θερμοστατών…",
     noTargets: "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την εβδομαδιαία αποστολή.",
     newSchedule: "Το νέο τοπικό πρόγραμμα ξεκινά με T2. Δεν έχει αποσταλεί.",
@@ -131,8 +127,8 @@ const UI_TEXT = {
     chooseDevice: "Wybierz termostat",
     day: "Dzień",
     send: "Wyślij cały tydzień",
-    reset: "Ustaw cały tydzień na T2",
-    legend: "Kliknij przedział, aby przełączyć T1 → T2 → T3.",
+    legend: "Przeciągnij suwak lub kliknij poziom dla każdego półgodzinnego przedziału.",
+    read: "Odśwież czujnik",
     loading: "Wczytywanie termostatów…",
     noTargets: "Nie znaleziono termostatu z włączoną wysyłką harmonogramu.",
     newSchedule: "Nowy lokalny program zaczyna się od T2. Nie został wysłany.",
@@ -155,8 +151,8 @@ const UI_TEXT = {
     chooseDevice: "Selectați un termostat",
     day: "Zi",
     send: "Trimiteți săptămâna completă",
-    reset: "Resetați săptămâna la T2",
-    legend: "Apăsați un interval pentru a comuta T1 → T2 → T3.",
+    legend: "Trageți maneta sau apăsați un nivel pentru fiecare jumătate de oră.",
+    read: "Reîmprospătați senzorul",
     loading: "Se încarcă termostatele…",
     noTargets: "Nu a fost găsit niciun termostat cu trimiterea săptămânală activată.",
     newSchedule: "Programul local nou începe cu T2. Nu a fost trimis.",
@@ -179,8 +175,13 @@ function defaultProgram() {
   return DAYS.map(() => Array(48).fill(2));
 }
 
-function nextBand(value) {
-  return value === 3 ? 1 : value + 1;
+function bandAtPosition(position) {
+  const boundedPosition = Math.min(1, Math.max(0, position));
+  return Math.max(1, 3 - Math.floor(boundedPosition * 3));
+}
+
+function todayIndex(date = new Date()) {
+  return date.getDay();
 }
 
 function localize(hass) {
@@ -235,12 +236,11 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._drafts = new Map();
     this._dirty = new Set();
     this._selectedDevice = "";
-    this._selectedDay = 0;
+    this._selectedDay = todayIndex();
     this._busy = false;
     this._readbackDays = new Map();
     this._partialReadback = new Set();
     this._readbackPending = new Set();
-    this._autoReadStarted = new Set();
     this._notice = "";
     this._noticeError = false;
   }
@@ -276,38 +276,40 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .secondary { min-height: 40px; padding: 8px 14px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
         .legend, .notice { margin: 14px 0 8px; }
         .notice.error { color: var(--error-color); }
-        .grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
-        .slot { min-width: 0; min-height: 74px; padding: 5px 2px; display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 5px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
-        .bar { width: min(22px, 60%); border-radius: 4px 4px 1px 1px; }
-        .bar-0 { height: 18px; background: var(--info-color, #3498db); }
-        .bar-1 { height: 34px; background: var(--warning-color, #f1c40f); }
-        .bar-2 { height: 50px; background: var(--error-color, #e74c3c); }
-        .time { font-size: 11px; line-height: 1; white-space: nowrap; }
+        .chart { overflow-x: auto; margin-top: 12px; }
+        .chart-content { min-width: 1000px; }
+        .grid, .time-axis { display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
+        .slot { position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: none; }
+        .slot::before { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: var(--fill-height); border-radius: 3px 3px 0 0; background: var(--band-color); opacity: .8; pointer-events: none; }
+        .slot::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--handle-position); height: 4px; border: 1px solid var(--primary-text-color); border-width: 1px 0; background: var(--card-background-color); box-shadow: 0 1px 3px #0008; pointer-events: none; }
+        .slot:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; z-index: 1; }
+        .time-axis { height: 20px; margin-top: 5px; font-size: 10px; }
+        .time-axis span { white-space: nowrap; }
         .key { display: inline-flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
         .key span { display: inline-flex; align-items: center; gap: 5px; }
         .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-        @media (max-width: 600px) {
-          .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-          .slot { min-height: 66px; }
-        }
       </style>
       <div class="content">
         <h2 class="title"></h2>
         <div class="controls">
           <label><span class="device-label"></span><select class="device"></select></label>
           <label><span class="day-label"></span><select class="day"></select></label>
-          <button class="secondary read" type="button"></button>
           <button class="action send" type="button"></button>
-          <button class="secondary reset" type="button"></button>
+          <button class="secondary read" type="button"></button>
         </div>
         <p class="legend"></p>
         <div class="key">
-          <span><i class="swatch bar-0"></i>T1 / Frost</span>
-          <span><i class="swatch bar-1"></i>T2 / Economy</span>
-          <span><i class="swatch bar-2"></i>T3 / Comfort</span>
+          <span><i class="swatch bar-0"></i><span class="band-label band-1"></span></span>
+          <span><i class="swatch bar-1"></i><span class="band-label band-2"></span></span>
+          <span><i class="swatch bar-2"></i><span class="band-label band-3"></span></span>
         </div>
         <p class="notice" role="status"></p>
-        <div class="grid"></div>
+        <div class="chart">
+          <div class="chart-content">
+            <div class="grid" role="group"></div>
+            <div class="time-axis" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
     `;
     this._deviceSelect = this.shadowRoot.querySelector(".device");
@@ -315,26 +317,20 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._grid = this.shadowRoot.querySelector(".grid");
     this._sendButton = this.shadowRoot.querySelector(".send");
     this._readButton = this.shadowRoot.querySelector(".read");
-    this._resetButton = this.shadowRoot.querySelector(".reset");
     this._noticeElement = this.shadowRoot.querySelector(".notice");
     this._deviceSelect.addEventListener("change", () => {
       this._selectedDevice = this._deviceSelect.value;
-      this._selectedDay = 0;
+      this._selectedDay = todayIndex();
       this._notice = "";
       this._loadDraft();
       this._renderProgram();
-      if (this._selectedDevice && !this._autoReadStarted.has(this._selectedDevice)) {
-        this._autoReadStarted.add(this._selectedDevice);
-        this._read();
-      }
     });
     this._daySelect.addEventListener("change", () => {
       this._selectedDay = Number(this._daySelect.value);
       this._renderProgram();
     });
     this._sendButton.addEventListener("click", () => this._send());
-    this._readButton.addEventListener("click", () => this._read());
-    this._resetButton.addEventListener("click", () => this._reset());
+    this._readButton.addEventListener("click", () => this._refresh());
   }
 
   _targets() {
@@ -356,7 +352,6 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
   _updateTargets() {
     const text = localize(this._hass);
     const targets = this._targets();
-    const previousSelected = this._selectedDevice;
     const selected = targets.some((target) => target.deviceId === this._selectedDevice)
       ? this._selectedDevice
       : targets.some((target) => target.deviceId === this._preferredDeviceId)
@@ -370,7 +365,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this.shadowRoot.querySelector(".legend").textContent = text.legend;
     this._sendButton.textContent = text.send;
     this._readButton.textContent = text.read;
-    this._resetButton.textContent = text.reset;
+    for (const [index, band] of text.bands.entries()) {
+      this.shadowRoot.querySelector(`.band-${index + 1}`).textContent = band;
+    }
     this._daySelect.replaceChildren(
       ...DAYS.map((day, index) => {
         const option = document.createElement("option");
@@ -395,18 +392,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._deviceSelect.disabled = targets.length === 0;
     this._sendButton.disabled = !selected || this._busy;
     this._readButton.disabled = !selected || this._busy;
-    this._resetButton.disabled = !selected || this._busy;
 
     if (selected && !this._dirty.has(selected)) {
       this._loadDraft();
-    }
-    if (
-      selected &&
-      selected !== previousSelected &&
-      !this._autoReadStarted.has(selected)
-    ) {
-      this._autoReadStarted.add(selected);
-      this._read();
     }
     if (!targets.length) {
       this._notice = text.noTargets;
@@ -493,43 +481,74 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     }
     const slots = program[this._selectedDay];
     slots.forEach((value, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "slot";
-      button.dataset.slot = String(index);
+      const lever = document.createElement("div");
+      lever.className = "slot";
+      lever.dataset.slot = String(index);
+      lever.setAttribute("role", "slider");
+      lever.setAttribute("tabindex", "0");
+      lever.setAttribute("aria-valuemin", "1");
+      lever.setAttribute("aria-valuemax", "3");
       const hour = String(Math.floor(index / 2)).padStart(2, "0");
       const time = `${hour}:${index % 2 ? "30" : "00"}`;
-      button.title = `${time} — ${text.bands[value - 1]}`;
-      button.setAttribute("aria-label", `${time}, ${text.band} ${text.bands[value - 1]}`);
-      button.setAttribute("aria-pressed", "true");
-      const bar = document.createElement("i");
-      bar.className = `bar bar-${value - 1}`;
-      const label = document.createElement("span");
-      label.className = "time";
-      label.textContent = time;
-      button.append(bar, label);
-      button.addEventListener("click", () => {
-        slots[index] = nextBand(slots[index]);
-        this._dirty.add(this._selectedDevice);
-        this._notice = this._partialReadback.has(this._selectedDevice)
-          ? text.partialRead
-          : "";
-        this._noticeError = false;
-        const nextBand = slots[index];
-        button.title = `${time} — ${text.bands[nextBand - 1]}`;
-        button.setAttribute(
-          "aria-label",
-          `${time}, ${text.band} ${text.bands[nextBand - 1]}`,
+      const setBand = (nextValue, userChange = true) => {
+        value = Math.min(3, Math.max(1, nextValue));
+        slots[index] = value;
+        lever.style.setProperty("--level", String(value));
+        lever.style.setProperty("--fill-height", `${value * 100 / 3}%`);
+        lever.style.setProperty("--handle-position", `${(value - 0.5) * 100 / 3}%`);
+        lever.style.setProperty(
+          "--band-color",
+          ["var(--info-color, #3498db)", "var(--warning-color, #f1c40f)", "var(--error-color, #e74c3c)"][value - 1],
         );
-        bar.className = `bar bar-${nextBand - 1}`;
-        this._noticeElement.textContent = "";
-        this._noticeElement.classList.remove("error");
+        lever.setAttribute("aria-valuenow", String(value));
+        lever.setAttribute("aria-valuetext", text.bands[value - 1]);
+        lever.setAttribute("aria-label", `${time}, ${text.band} ${text.bands[value - 1]}`);
+        lever.title = `${time} — ${text.bands[value - 1]}`;
+        if (userChange) {
+          this._dirty.add(this._selectedDevice);
+          this._notice = this._partialReadback.has(this._selectedDevice)
+            ? text.partialRead
+            : "";
+          this._noticeError = false;
+          this._noticeElement.textContent = "";
+          this._noticeElement.classList.remove("error");
+        }
+      };
+      setBand(value, false);
+      const setFromPointer = (event) => {
+        const bounds = lever.getBoundingClientRect();
+        const position = (event.clientY - bounds.top) / bounds.height;
+        setBand(bandAtPosition(position));
+      };
+      lever.addEventListener("pointerdown", (event) => {
+        lever.setPointerCapture(event.pointerId);
+        setFromPointer(event);
       });
-      this._grid.append(button);
+      lever.addEventListener("pointermove", (event) => {
+        if (lever.hasPointerCapture(event.pointerId)) {
+          setFromPointer(event);
+        }
+      });
+      lever.addEventListener("keydown", (event) => {
+        const increments = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 };
+        if (Object.hasOwn(increments, event.key)) {
+          event.preventDefault();
+          setBand(value + increments[event.key]);
+        }
+      });
+      this._grid.append(lever);
     });
+    const axis = this.shadowRoot.querySelector(".time-axis");
+    axis.replaceChildren(
+      ...Array.from({ length: 48 }, (_, index) => {
+        const label = document.createElement("span");
+        label.textContent =
+          index % 4 === 0 ? `${String(index / 2).padStart(2, "0")}:00` : "";
+        return label;
+      }),
+    );
     this._sendButton.disabled = !this._selectedDevice || this._busy;
     this._readButton.disabled = !this._selectedDevice || this._busy;
-    this._resetButton.disabled = !this._selectedDevice || this._busy;
     if (this._partialReadback.has(this._selectedDevice)) {
       this._sendButton.disabled = true;
     }
@@ -537,66 +556,28 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._noticeElement.classList.toggle("error", this._noticeError);
   }
 
-  _reset() {
-    if (!this._selectedDevice) {
-      return;
-    }
-    this._drafts.set(this._selectedDevice, defaultProgram());
-    this._readbackDays.set(this._selectedDevice, new Set(DAYS.map((_, i) => i)));
-    this._partialReadback.delete(this._selectedDevice);
-    this._dirty.add(this._selectedDevice);
-    this._notice = localize(this._hass).newSchedule;
-    this._noticeError = false;
-    this._renderProgram();
-  }
-
-  async _read() {
+  async _refresh() {
     if (!this._selectedDevice || this._busy) {
       return;
     }
     const deviceId = this._selectedDevice;
+    const target = this._targets().find((item) => item.deviceId === deviceId);
     const text = localize(this._hass);
     this._busy = true;
     this._readbackPending.add(deviceId);
     this._noticeError = false;
     this._renderProgram();
     try {
-      const result = await this._hass.callService(
-        DOMAIN,
-        READ_SERVICE,
-        { device_id: deviceId, timeout: 10 },
-        undefined,
-        false,
-        true,
-      );
-      const response = result?.response;
-      if (!response || !["read", "partial"].includes(response.status)) {
-        throw new Error("The service did not return a schedule read result");
+      if (!target) {
+        throw new Error("No schedule sensor is available for this thermostat");
       }
-      const program = this._drafts.get(deviceId) || defaultProgram();
-      const availableDays = new Set();
-      for (const [index, dayName] of DAYS.entries()) {
-        const slots = response.program?.[dayName];
-        if (isValidDayProgram(slots)) {
-          program[index] = [...slots];
-          availableDays.add(index);
-        }
-      }
-      this._drafts.set(deviceId, program);
-      this._readbackDays.set(deviceId, availableDays);
-      if (availableDays.size === DAYS.length) {
-        this._partialReadback.delete(deviceId);
-        this._notice = text.readback;
-      } else {
-        this._partialReadback.add(deviceId);
-        const failed = Object.keys(response.errors || {});
-        this._notice = failed.length
-          ? `${text.partialRead} (${failed.join(", ")})`
-          : text.partialRead;
-      }
+      await this._hass.callService("homeassistant", "update_entity", {
+        entity_id: target.entityId,
+      });
       this._dirty.delete(deviceId);
+      this._loadDraft();
     } catch (error) {
-      this._notice = `${text.readFailed}: ${error?.message || String(error)}`;
+      this._notice = `${text.refreshFailed}: ${error?.message || String(error)}`;
       this._noticeError = true;
     } finally {
       this._readbackPending.delete(deviceId);
@@ -617,7 +598,6 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     const program = this._drafts.get(this._selectedDevice);
     this._busy = true;
     this._sendButton.disabled = true;
-    this._resetButton.disabled = true;
     this._notice = "";
     this._noticeError = false;
     this._renderProgram();
@@ -636,7 +616,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       if (result?.response?.status !== "sent") {
         throw new Error("The service did not return status sent");
       }
-      this._dirty.delete(this._selectedDevice);
+      this._dirty.delete(deviceId);
       this._notice = text.sent;
     } catch (error) {
       this._notice = `${text.sendFailed}: ${error?.message || String(error)}`;
@@ -726,6 +706,7 @@ window.FerroliWeeklyScheduleHelpers = {
   defaultProgram,
   isCompleteProgram,
   isValidDayProgram,
-  nextBand,
+  bandAtPosition,
+  todayIndex,
   toServiceProgram,
 };

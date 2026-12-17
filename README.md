@@ -159,16 +159,19 @@ type: custom:ferroli-weekly-schedule
 ```
 
 Both interfaces let you select a thermostat with schedule sending enabled and
-read the weekly schedule from the thermostat. They also provide **Read from
-thermostat** to refresh it. The selected day's 48 half-hour bars show the
-returned T1/T2/T3 values; days without a response are not displayed, and a
-partial read must be reset before sending. Clicking a bar cycles through T1,
-T2, and T3; **Send full week** publishes all 336 entries. If no readback or
-previously sent schedule is available, a new local draft starts with every slot
-on T2/Economy and is not sent until explicitly submitted. A `sent` result is
-never presented as a save confirmation. Home Assistant services and schedule
-sensor attributes use `1` for T1, `2` for T2, and `3` for T3; the integration
-translates these values to/from the thermostat's wire values `0`, `1`, and `2`.
+show the values already available from its scheduled-temperature sensor; opening
+the editor does not start a separate schedule query. The current local weekday
+is selected by default. **Refresh sensor** runs the normal thermostat REST poll
+immediately. The 48 half-hour levers show returned T1/T2/T3 values; drag a lever
+or click its T1/T2/T3 zone to edit it, or use the arrow keys when focused. Days
+without a response are not displayed, and sending stays disabled until a
+complete week is available. **Send full week** publishes all 336 entries. If no
+readback or previously sent schedule is available, a new local draft starts
+with every slot on T2/Economy and is not sent until explicitly submitted. A
+`sent` result is never presented as a save confirmation. Home Assistant
+services and schedule sensor attributes use `1` for T1, `2` for T2, and `3` for
+T3; the integration translates these values to/from the thermostat's wire
+values `0`, `1`, and `2`.
 The `ferroli_connect.send_weekly_program` action editor starts with all seven
 days set to T2/Economy.
 

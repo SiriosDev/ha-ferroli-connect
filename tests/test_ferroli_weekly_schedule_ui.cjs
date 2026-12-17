@@ -44,12 +44,24 @@ test("new programs initialize to 336 local T2 slots", () => {
   assert.equal(helpers.isCompleteProgram(program), true);
 });
 
-test("slot selection cycles through the three bands", () => {
-  assert.deepEqual([helpers.nextBand(1), helpers.nextBand(2), helpers.nextBand(3)], [
-    2,
-    3,
-    1,
-  ]);
+test("chart pointer positions select the matching temperature band", () => {
+  assert.deepEqual(
+    [
+      helpers.bandAtPosition(0),
+      helpers.bandAtPosition(1 / 3),
+      helpers.bandAtPosition(0.5),
+      helpers.bandAtPosition(2 / 3),
+      helpers.bandAtPosition(1),
+      helpers.bandAtPosition(-1),
+      helpers.bandAtPosition(2),
+    ],
+    [3, 2, 2, 1, 1, 3, 1],
+  );
+});
+
+test("the selected day defaults to the local current weekday", () => {
+  assert.equal(helpers.todayIndex(new Date(2024, 3, 7)), 0);
+  assert.equal(helpers.todayIndex(new Date(2024, 3, 8)), 1);
 });
 
 test("service payload uses named days and copies every slot", () => {

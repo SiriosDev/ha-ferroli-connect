@@ -98,6 +98,7 @@ class FerroliRuntime:
         self._client = None
         self._mqtt_ready = asyncio.Event()
         self._thermostat_tasks: dict[str, asyncio.Task] = {}
+        self._thermostat_poll_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_program_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_programs: dict[str, dict[int, list[int]]] = {}
         self._thermostat_program_slot_programs: dict[
@@ -245,14 +246,7 @@ class FerroliRuntime:
         delay = 1
         while not self._stopped:
             try:
-                result = await self._api.thermostat_points(
-                    str(self.entry.data["device"]["device_code"]), sdid)
-                programs = parse_thermostat_program_points(result)
-                self._record_thermostat_rest_programs(sdid, programs)
-                update = parse_thermostat_points(
-                    result, manual_temp_flag=self._thermostat_manual_temp_flags[sdid])
-                self._set_thermostat_state(sdid, update)
-                self._update_thermostat_schedule_state(sdid)
+                await self.async_refresh_thermostat(sdid)
                 delay = 60
             except asyncio.CancelledError:
                 raise
@@ -262,6 +256,21 @@ class FerroliRuntime:
                 _LOGGER.warning("Ferroli thermostat poll failed (%s)", type(err).__name__)
                 delay = min(max(delay * 2, 2), 60)
             await asyncio.sleep(delay)
+
+    async def async_refresh_thermostat(self, sdid: str) -> None:
+        """Refresh thermostat points and schedule through the normal REST poll."""
+        lock = self._thermostat_poll_locks.setdefault(sdid, asyncio.Lock())
+        async with lock:
+            result = await self._api.thermostat_points(
+                str(self.entry.data["device"]["device_code"]), sdid
+            )
+            programs = parse_thermostat_program_points(result)
+            self._record_thermostat_rest_programs(sdid, programs)
+            update = parse_thermostat_points(
+                result, manual_temp_flag=self._thermostat_manual_temp_flags[sdid]
+            )
+            self._set_thermostat_state(sdid, update)
+            self._update_thermostat_schedule_state(sdid)
 
     def _record_thermostat_rest_programs(
         self, sdid: str, programs: dict[int, list[int]]

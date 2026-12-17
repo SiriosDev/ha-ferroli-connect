@@ -363,6 +363,7 @@ class FerroliWaterSensor(SensorEntity):
 
 
 class FerroliProgramTemperatureSensor(SensorEntity):
+    _attr_should_poll = False
     _attr_has_entity_name = True
     _attr_device_class = SensorDeviceClass.TEMPERATURE
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -403,6 +404,9 @@ class FerroliProgramTemperatureSensor(SensorEntity):
         self.async_on_remove(async_track_time_change(
             self.hass, self._handle_time_change, minute=[0, 30], second=0))
         self._handle_update(self.runtime.state)
+
+    async def async_update(self):
+        await self.runtime.async_refresh_thermostat(self.child_sdid)
 
     @callback
     def _handle_time_change(self, _now):

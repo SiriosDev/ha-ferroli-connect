@@ -1146,9 +1146,11 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
         ),
         namespace,
     )
-    hass = types.SimpleNamespace(
-        data={"ferroli_connect": {"entry": types.SimpleNamespace(state={})}}
+    refresh_thermostat = AsyncMock()
+    runtime = types.SimpleNamespace(
+        state={}, async_refresh_thermostat=refresh_thermostat
     )
+    hass = types.SimpleNamespace(data={"ferroli_connect": {"entry": runtime}})
     entry = types.SimpleNamespace(
         entry_id="entry",
         data={"device": {"slug": "gateway"}},
@@ -1156,6 +1158,8 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     entity = namespace["FerroliProgramTemperatureSensor"](
         hass, entry, {"sdid": "12345678"}
     )
+    asyncio.run(entity.async_update())
+    refresh_thermostat.assert_awaited_once_with("12345678")
     entity.async_write_ha_state = lambda: None
     programs = {day: [day % 3] * 48 for day in range(7)}
     entity._handle_update({
