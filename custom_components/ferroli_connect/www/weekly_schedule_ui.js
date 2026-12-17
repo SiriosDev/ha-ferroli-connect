@@ -317,8 +317,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         :host { display: block; color: var(--primary-text-color); }
         .content { padding: 16px; container-type: inline-size; }
         :host([narrow]) .content { padding: 12px; }
-        .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-        :host([card-mode]) .heading { margin-bottom: 8px; }
+        .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
         .title { min-width: 0; margin: 0; }
         .controls {
           display: grid;

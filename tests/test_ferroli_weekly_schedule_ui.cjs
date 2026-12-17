@@ -124,7 +124,7 @@ test("card entity preference selects the sensor and hides the internal selector"
   assert.match(source, /selector:\s*\{\s*select:\s*\{\s*options:/);
   assert.match(source, /ha-button class="send" appearance="accent"/);
   assert.match(source, /label: "",/);
-  assert.match(source, /:host\(\[card-mode\]\) \.heading \{ margin-bottom: 8px; \}/);
+  assert.match(source, /\.heading \{[^}]*margin-bottom: 8px;/);
   assert.match(source, /grid-template-areas: "sensor" "day"/);
   assert.match(source, /:host\(\[entity-configured\]\) \.controls \{ grid-template-areas: "day"; \}/);
   assert.match(source, /:host\(\[panel-mode\]\) \.controls \{[\s\S]*grid-template-areas: "sensor day";/);
