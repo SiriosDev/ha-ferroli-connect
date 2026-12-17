@@ -99,19 +99,32 @@ test("the selected day defaults to the local current weekday", () => {
   assert.equal(helpers.todayIndex(new Date(2024, 3, 8)), 1);
 });
 
-test("card device preference falls back and has a Home Assistant config editor", () => {
-  const targets = [{ deviceId: "first" }, { deviceId: "second" }];
-  assert.equal(helpers.selectTargetDevice(targets, "first", "second"), "second");
-  assert.equal(helpers.selectTargetDevice(targets, "first", "missing"), "first");
+test("card entity preference selects the sensor and hides the internal selector", () => {
+  const targets = [
+    { deviceId: "first", entityId: "sensor.first_program" },
+    { deviceId: "second", entityId: "sensor.second_program" },
+  ];
+  assert.equal(
+    helpers.selectTargetDevice(targets, "first", "sensor.second_program"),
+    "second",
+  );
+  assert.equal(
+    helpers.selectTargetDevice(targets, "first", "sensor.missing"),
+    "first",
+  );
+  assert.equal(
+    helpers.selectTargetDevice(targets, "first", "", "second"),
+    "second",
+  );
   assert.equal(helpers.selectTargetDevice(targets, "first", ""), "first");
   assert.equal(helpers.selectTargetDevice(targets, "", ""), "first");
-  assert.match(
-    source,
-    /this\._deviceControl\.hidden = hasPreferredDevice/,
-  );
-  assert.match(source, /this\._editor\.preferredDeviceId = this\._preferredDeviceId/);
-  assert.match(source, /selector: \{ device: \{ integration: DOMAIN \} \}/);
-  assert.match(source, /cardDeviceDescription:/);
+  assert.match(source, /this\._deviceControl\.hidden =\s*hasPreferredEntity/);
+  assert.match(source, /\.device-control\[hidden\] \{ display: none; \}/);
+  assert.match(source, /this\._editor\.preferredEntityId = this\._preferredEntityId/);
+  assert.match(source, /name: "entity"/);
+  assert.match(source, /entity: \{\s*include_entities: includeEntities,/);
+  assert.match(source, /filter: \[\{ domain: "sensor", integration: DOMAIN \}\]/);
+  assert.match(source, /cardEntityDescription:/);
   const Card = customElements.get("ferroli-weekly-schedule");
   assert.equal(Card.getStubConfig().type, "custom:ferroli-weekly-schedule");
   assert.equal(

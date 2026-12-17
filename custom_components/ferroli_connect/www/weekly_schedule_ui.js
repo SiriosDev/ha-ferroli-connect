@@ -13,12 +13,13 @@ const UI_TEXT = {
   en: {
     title: "Weekly thermostat program",
     device: "Thermostat",
+    programSensor: "Scheduled temperature sensor",
     chooseDevice: "Select a thermostat",
     day: "Day",
     send: "Confirm schedule",
     read: "Refresh sensor",
     refreshed: "Refresh complete.",
-    cardDeviceDescription: "Choose which thermostat this card should show. The card's device selector is hidden when one is selected here.",
+    cardEntityDescription: "Choose the Ferroli scheduled-temperature sensor this card should use. Selecting it hides the in-card thermostat selector.",
     legend: "Drag across a level or click a zone to set each half-hour.",
     loading: "Loading thermostat devices…",
     noTargets: "No thermostat with weekly schedule sending enabled was found.",
@@ -41,12 +42,13 @@ const UI_TEXT = {
   es: {
     title: "Programa semanal del termostato",
     device: "Termostato",
+    programSensor: "Sensor de temperatura programada",
     chooseDevice: "Selecciona un termostato",
     day: "Día",
     send: "Confirmar programación",
     read: "Actualizar sensor",
     refreshed: "Actualización completada.",
-    cardDeviceDescription: "Elige qué termostato mostrará esta tarjeta. Al seleccionar uno aquí, se oculta el selector de la tarjeta.",
+    cardEntityDescription: "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta. Al seleccionarlo, se oculta el selector interno.",
     legend: "Arrastra por la zona deseada o púlsala para cada media hora.",
     loading: "Cargando termostatos…",
     noTargets: "No se encontró ningún termostato con el envío semanal activado.",
@@ -69,12 +71,13 @@ const UI_TEXT = {
   it: {
     title: "Programmazione settimanale termostato",
     device: "Termostato",
+    programSensor: "Sensore della temperatura programmata",
     chooseDevice: "Seleziona un termostato",
     day: "Giorno",
     send: "Conferma programmazione",
     read: "Ricarica sensore",
     refreshed: "Ricarica completata.",
-    cardDeviceDescription: "Scegli il termostato da mostrare in questa card. Selezionandolo qui, il selettore interno viene nascosto.",
+    cardEntityDescription: "Scegli il sensore Ferroli della temperatura programmata da usare. Selezionandolo, il selettore interno viene nascosto.",
     legend: "Trascina sulla zona desiderata o toccala per ogni mezz'ora.",
     loading: "Caricamento termostati…",
     noTargets: "Nessun termostato con invio settimanale abilitato.",
@@ -97,13 +100,14 @@ const UI_TEXT = {
   el: {
     title: "Εβδομαδιαίο πρόγραμμα θερμοστάτη",
     device: "Θερμοστάτης",
+    programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
     chooseDevice: "Επιλέξτε θερμοστάτη",
     day: "Ημέρα",
     send: "Επιβεβαίωση προγράμματος",
     legend: "Σύρετε στην επιθυμητή ζώνη ή πατήστε την για κάθε μισή ώρα.",
     read: "Ανανέωση αισθητήρα",
     refreshed: "Η ανανέωση ολοκληρώθηκε.",
-    cardDeviceDescription: "Επιλέξτε ποιον θερμοστάτη θα εμφανίζει αυτή η κάρτα. Με την επιλογή, αποκρύπτεται ο εσωτερικός επιλογέας.",
+    cardEntityDescription: "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας. Με την επιλογή, αποκρύπτεται ο εσωτερικός επιλογέας.",
     loading: "Φόρτωση θερμοστατών…",
     noTargets: "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την εβδομαδιαία αποστολή.",
     sent: "Στάλθηκε. Η αποθήκευση στη συσκευή δεν επιβεβαιώνεται.",
@@ -121,13 +125,14 @@ const UI_TEXT = {
   pl: {
     title: "Tygodniowy program termostatu",
     device: "Termostat",
+    programSensor: "Czujnik zaprogramowanej temperatury",
     chooseDevice: "Wybierz termostat",
     day: "Dzień",
     send: "Zatwierdź program",
     legend: "Przeciągnij po wybranym poziomie lub kliknij go dla każdego przedziału.",
     read: "Odśwież czujnik",
     refreshed: "Odświeżanie zakończone.",
-    cardDeviceDescription: "Wybierz termostat wyświetlany na tej karcie. Po wyborze selektor na karcie zostanie ukryty.",
+    cardEntityDescription: "Wybierz czujnik Ferroli zaprogramowanej temperatury używany przez tę kartę. Po wyborze selektor termostatu zostanie ukryty.",
     loading: "Wczytywanie termostatów…",
     noTargets: "Nie znaleziono termostatu z włączoną wysyłką harmonogramu.",
     sent: "Wysłano. Zapis w urządzeniu nie jest potwierdzony.",
@@ -145,13 +150,14 @@ const UI_TEXT = {
   ro: {
     title: "Program săptămânal al termostatului",
     device: "Termostat",
+    programSensor: "Senzor de temperatură programată",
     chooseDevice: "Selectați un termostat",
     day: "Zi",
     send: "Confirmați programul",
     legend: "Trageți în zona dorită sau apăsați-o pentru fiecare jumătate de oră.",
     read: "Reîmprospătați senzorul",
     refreshed: "Reîmprospătarea s-a încheiat.",
-    cardDeviceDescription: "Alegeți termostatul afișat pe acest card. După selectare, selectorul cardului este ascuns.",
+    cardEntityDescription: "Alegeți senzorul Ferroli de temperatură programată folosit de acest card. După selectare, selectorul termostatului este ascuns.",
     loading: "Se încarcă termostatele…",
     noTargets: "Nu a fost găsit niciun termostat cu trimiterea săptămânală activată.",
     sent: "Trimis. Salvarea pe dispozitiv nu este confirmată.",
@@ -181,7 +187,18 @@ function todayIndex(date = new Date()) {
   return date.getDay();
 }
 
-function selectTargetDevice(targets, selectedDeviceId, preferredDeviceId) {
+function selectTargetDevice(
+  targets,
+  selectedDeviceId,
+  preferredEntityId,
+  preferredDeviceId,
+) {
+  const preferredEntity = targets.find(
+    (target) => target.entityId === preferredEntityId,
+  );
+  if (preferredEntity) {
+    return preferredEntity.deviceId;
+  }
   if (
     preferredDeviceId &&
     targets.some((target) => target.deviceId === preferredDeviceId)
@@ -264,8 +281,15 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._updateTargets();
   }
 
-  set preferredDeviceId(deviceId) {
-    this._preferredDeviceId = deviceId || "";
+  set preferredEntityId(entityId) {
+    this._preferredEntityId = entityId || "";
+    if (this._hass) {
+      this._updateTargets();
+    }
+  }
+
+  set legacyPreferredDeviceId(deviceId) {
+    this._legacyPreferredDeviceId = deviceId || "";
     if (this._hass) {
       this._updateTargets();
     }
@@ -281,6 +305,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .content { padding: 16px; }
         .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
         label { display: grid; gap: 6px; min-width: 180px; }
+        .device-control[hidden] { display: none; }
         label.day-control { width: max-content; min-width: 0; }
         select, button { font: inherit; color: inherit; }
         select { min-height: 40px; padding: 6px 10px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
@@ -422,14 +447,16 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
   _updateTargets() {
     const text = localize(this._hass);
     const targets = this._targets();
-    const hasPreferredDevice = Boolean(this._preferredDeviceId);
+    const hasPreferredEntity = Boolean(this._preferredEntityId);
     const selected = selectTargetDevice(
       targets,
       this._selectedDevice,
-      this._preferredDeviceId,
+      this._preferredEntityId,
+      this._legacyPreferredDeviceId,
     );
     this._selectedDevice = selected;
-    this._deviceControl.hidden = hasPreferredDevice;
+    this._deviceControl.hidden =
+      hasPreferredEntity || Boolean(this._legacyPreferredDeviceId);
 
     this.shadowRoot.querySelector(".title").textContent = text.title;
     this.shadowRoot.querySelector(".device-label").textContent = text.device;
@@ -742,9 +769,10 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
       this._description = this.shadowRoot.querySelector(".description");
       this._form.addEventListener("value-changed", (event) => {
         const config = { ...this._config, ...event.detail.value };
-        if (!config.device_id) {
-          delete config.device_id;
+        if (!config.entity) {
+          delete config.entity;
         }
+        delete config.device_id;
         this._config = config;
         this.dispatchEvent(
           new CustomEvent("config-changed", {
@@ -757,13 +785,33 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
     }
 
     this._form.hass = this._hass;
-    this._form.data = { device_id: this._config.device_id };
-    this._description.textContent = localize(this._hass).cardDeviceDescription;
+    const targets = Object.entries(this._hass.states || {})
+      .filter(([, state]) => state.attributes?.thermostat_device_id)
+      .map(([entityId]) => entityId);
+    const legacyEntityId = this._config.device_id
+      ? Object.entries(this._hass.states || {}).find(
+          ([, state]) =>
+            state.attributes?.thermostat_device_id === this._config.device_id,
+        )?.[0]
+      : undefined;
+    const entityId =
+      this._config.entity || legacyEntityId || "";
+    const includeEntities = [...new Set([
+      ...targets,
+      entityId,
+    ].filter(Boolean))];
+    this._form.data = { entity: entityId };
+    this._description.textContent = localize(this._hass).cardEntityDescription;
     this._form.schema = [
       {
-        name: "device_id",
-        label: localize(this._hass).device,
-        selector: { device: { integration: DOMAIN } },
+        name: "entity",
+        label: localize(this._hass).programSensor,
+        selector: {
+          entity: {
+            include_entities: includeEntities,
+            filter: [{ domain: "sensor", integration: DOMAIN }],
+          },
+        },
       },
     ];
     this._form.computeLabel = (schema) => schema.label;
@@ -792,11 +840,19 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     if (!config || typeof config !== "object" || Array.isArray(config)) {
       throw new Error("Card configuration must be an object");
     }
-    if (config.device_id !== undefined && typeof config.device_id !== "string") {
+    if (config.entity !== undefined && typeof config.entity !== "string") {
+      throw new Error("entity must be a string");
+    }
+    if (
+      config.device_id !== undefined &&
+      typeof config.device_id !== "string"
+    ) {
       throw new Error("device_id must be a string");
     }
-    this._preferredDeviceId = config.device_id || "";
-    this._editor.preferredDeviceId = this._preferredDeviceId;
+    this._preferredEntityId = config.entity || "";
+    this._legacyPreferredDeviceId = config.device_id || "";
+    this._editor.preferredEntityId = this._preferredEntityId;
+    this._editor.legacyPreferredDeviceId = this._legacyPreferredDeviceId;
   }
 
   set hass(hass) {
