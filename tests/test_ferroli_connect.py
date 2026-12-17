@@ -140,6 +140,11 @@ def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
         if isinstance(node, ast.FunctionDef)
         and node.name == "_format_raw_boiler_points_log"
     )
+    raw_mode_point = next(
+        node for node in runtime_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_raw_boiler_mode_point"
+    )
     runtime_class = next(
         node for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
@@ -156,7 +161,10 @@ def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
     }
     exec(
         compile(
-            ast.Module(body=[*assignments, safe_payload, format_log], type_ignores=[]),
+            ast.Module(
+                body=[*assignments, safe_payload, format_log, raw_mode_point],
+                type_ignores=[],
+            ),
             str(ROOT / "runtime.py"),
             "exec",
         ),
@@ -182,6 +190,9 @@ def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
     assert json.loads(formatted.split("\n", maxsplit=1)[1]) == sanitized
     assert "secret-token" not in formatted
     assert "private-owner" not in formatted
+    assert namespace["_raw_boiler_mode_point"](payload) == (True, "01")
+    assert namespace["_raw_boiler_mode_point"]({"2018": 2}) == (True, 2)
+    assert namespace["_raw_boiler_mode_point"]({"points": {}}) == (False, None)
     assert payload["results"]["2024"] == "12345678"
     assert not any(
         isinstance(node, ast.Call)

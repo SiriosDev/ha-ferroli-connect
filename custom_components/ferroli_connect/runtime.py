@@ -78,6 +78,20 @@ def _format_raw_boiler_points_log(payload, phase):
     )
 
 
+def _raw_boiler_mode_point(payload):
+    if not isinstance(payload, dict):
+        return False, None
+    for wrapper in ("boiler_points", "points", "results", "data", "values"):
+        candidate = payload.get(wrapper)
+        if isinstance(candidate, dict):
+            payload = candidate
+            break
+    for key in ("2018", "0x2018"):
+        if key in payload:
+            return True, payload[key]
+    return False, None
+
+
 def _render(template: str, product: str, device: str, client_id: str) -> str:
     result = (template.replace("{product_code}", product).replace("{device_code}", device)
               .replace("{app_client_id}", client_id))
@@ -333,6 +347,17 @@ class FerroliRuntime:
                     self.on_update(dict(self.state))
                 raw_points = await self._api.boiler_points(slug)
                 update = parse_boiler_points(raw_points)
+                mode_present, raw_mode = _raw_boiler_mode_point(raw_points)
+                if isinstance(raw_mode, str):
+                    raw_mode = raw_mode[:16]
+                elif not isinstance(raw_mode, (int, float, bool, type(None))):
+                    raw_mode = f"<{type(raw_mode).__name__}>"
+                _LOGGER.debug(
+                    "Ferroli REST winter/summer point 2018: present=%s raw=%r decoded=%r",
+                    mode_present,
+                    raw_mode,
+                    update.get("winter_summer_mode"),
+                )
                 if self._mqtt_water_pressure_seen:
                     update.pop("water_pressure", None)
                 if update:
