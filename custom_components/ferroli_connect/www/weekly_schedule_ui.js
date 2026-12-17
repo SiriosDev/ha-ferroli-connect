@@ -17,11 +17,10 @@ const UI_TEXT = {
     day: "Day",
     send: "Send full week",
     read: "Refresh sensor",
-    legend: "Drag a lever or click a level to set each half-hour.",
+    legend: "Drag across a level or click a zone to set each half-hour.",
     loading: "Loading thermostat devices…",
     noTargets: "No thermostat with weekly schedule sending enabled was found.",
     newSchedule: "New local schedule starts with T2. It has not been sent.",
-    loadedSchedule: "Showing the last schedule sent in this session; it is not device readback.",
     readback: "Showing the schedule read from the thermostat.",
     reading: "Refreshing thermostat sensor…",
     refreshFailed: "Sensor refresh failed",
@@ -50,7 +49,6 @@ const UI_TEXT = {
     loading: "Cargando termostatos…",
     noTargets: "No se encontró ningún termostato con el envío semanal activado.",
     newSchedule: "El nuevo programa local comienza en T2. Aún no se ha enviado.",
-    loadedSchedule: "Último programa enviado en esta sesión; no es una lectura del dispositivo.",
     readback: "Mostrando el programa leído del termostato.",
     reading: "Actualizando el sensor del termostato…",
     refreshFailed: "Error al actualizar el sensor",
@@ -75,11 +73,10 @@ const UI_TEXT = {
     day: "Giorno",
     send: "Invia l'intera settimana",
     read: "Ricarica sensore",
-    legend: "Trascina la leva o tocca il livello desiderato per ogni mezz'ora.",
+    legend: "Trascina sulla zona desiderata o toccala per ogni mezz'ora.",
     loading: "Caricamento termostati…",
     noTargets: "Nessun termostato con invio settimanale abilitato.",
     newSchedule: "Il nuovo programma locale parte da T2. Non è stato inviato.",
-    loadedSchedule: "Ultimo programma inviato in questa sessione; non è una lettura del dispositivo.",
     readback: "Programmazione letta dal termostato.",
     reading: "Aggiornamento del sensore del termostato…",
     refreshFailed: "Aggiornamento del sensore non riuscito",
@@ -108,7 +105,6 @@ const UI_TEXT = {
     loading: "Φόρτωση θερμοστατών…",
     noTargets: "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την εβδομαδιαία αποστολή.",
     newSchedule: "Το νέο τοπικό πρόγραμμα ξεκινά με T2. Δεν έχει αποσταλεί.",
-    loadedSchedule: "Το τελευταίο πρόγραμμα που στάλθηκε σε αυτήν τη συνεδρία· δεν είναι ανάγνωση συσκευής.",
     sent: "Στάλθηκε. Η αποθήκευση στη συσκευή δεν επιβεβαιώνεται.",
     sendFailed: "Αποτυχία αποστολής",
     band: "Επίπεδο",
@@ -132,7 +128,6 @@ const UI_TEXT = {
     loading: "Wczytywanie termostatów…",
     noTargets: "Nie znaleziono termostatu z włączoną wysyłką harmonogramu.",
     newSchedule: "Nowy lokalny program zaczyna się od T2. Nie został wysłany.",
-    loadedSchedule: "Ostatni program wysłany w tej sesji; to nie jest odczyt urządzenia.",
     sent: "Wysłano. Zapis w urządzeniu nie jest potwierdzony.",
     sendFailed: "Wysyłanie nie powiodło się",
     band: "Poziom",
@@ -156,7 +151,6 @@ const UI_TEXT = {
     loading: "Se încarcă termostatele…",
     noTargets: "Nu a fost găsit niciun termostat cu trimiterea săptămânală activată.",
     newSchedule: "Programul local nou începe cu T2. Nu a fost trimis.",
-    loadedSchedule: "Ultimul program trimis în această sesiune; nu este o citire a dispozitivului.",
     sent: "Trimis. Salvarea pe dispozitiv nu este confirmată.",
     sendFailed: "Trimiterea a eșuat",
     band: "Nivel",
@@ -241,6 +235,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._readbackDays = new Map();
     this._partialReadback = new Set();
     this._readbackPending = new Set();
+    this._dragPointerId = null;
+    this._dragSlots = [];
+    this._slotSetters = [];
     this._notice = "";
     this._noticeError = false;
   }
@@ -277,17 +274,19 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .legend, .notice { margin: 14px 0 8px; }
         .notice.error { color: var(--error-color); }
         .chart { overflow-x: auto; margin-top: 12px; }
-        .chart-content { min-width: 1000px; }
-        .grid, .time-axis { display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
-        .slot { position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: none; }
+        .chart-content { display: grid; grid-template-columns: 44px minmax(1000px, 1fr); }
+        .levels { position: sticky; left: 0; z-index: 2; display: grid; grid-template-rows: repeat(3, 1fr); height: 126px; background: var(--card-background-color); }
+        .level { display: flex; align-items: center; padding-left: 7px; font-size: 12px; font-weight: 600; }
+        .level-t3 { background: color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent); }
+        .level-t2 { background: color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent); }
+        .level-t1 { background: color-mix(in srgb, var(--info-color, #3498db) 28%, transparent); }
+        .grid, .time-axis { grid-column: 2; display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
+        .grid { grid-row: 1; }
+        .slot { box-sizing: border-box; position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: none; }
         .slot::before { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: var(--fill-height); border-radius: 3px 3px 0 0; background: var(--band-color); opacity: .8; pointer-events: none; }
-        .slot::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--handle-position); height: 4px; border: 1px solid var(--primary-text-color); border-width: 1px 0; background: var(--card-background-color); box-shadow: 0 1px 3px #0008; pointer-events: none; }
         .slot:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; z-index: 1; }
         .time-axis { height: 20px; margin-top: 5px; font-size: 10px; }
         .time-axis span { white-space: nowrap; }
-        .key { display: inline-flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-        .key span { display: inline-flex; align-items: center; gap: 5px; }
-        .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
       </style>
       <div class="content">
         <h2 class="title"></h2>
@@ -298,14 +297,14 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
           <button class="secondary read" type="button"></button>
         </div>
         <p class="legend"></p>
-        <div class="key">
-          <span><i class="swatch bar-0"></i><span class="band-label band-1"></span></span>
-          <span><i class="swatch bar-1"></i><span class="band-label band-2"></span></span>
-          <span><i class="swatch bar-2"></i><span class="band-label band-3"></span></span>
-        </div>
         <p class="notice" role="status"></p>
         <div class="chart">
           <div class="chart-content">
+            <div class="levels" aria-hidden="true">
+              <span class="level level-t3">T3</span>
+              <span class="level level-t2">T2</span>
+              <span class="level level-t1">T1</span>
+            </div>
             <div class="grid" role="group"></div>
             <div class="time-axis" aria-hidden="true"></div>
           </div>
@@ -315,6 +314,42 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._deviceSelect = this.shadowRoot.querySelector(".device");
     this._daySelect = this.shadowRoot.querySelector(".day");
     this._grid = this.shadowRoot.querySelector(".grid");
+    this._grid.addEventListener("pointerdown", (event) => {
+      const slot = event.target.closest?.(".slot");
+      if (!slot) {
+        return;
+      }
+      event.preventDefault();
+      this._dragPointerId = event.pointerId;
+      this._dragSlots = Array.from(this._grid.children, (element) => ({
+        element,
+        bounds: element.getBoundingClientRect(),
+      }));
+      this._grid.setPointerCapture(event.pointerId);
+      this._setBandFromPointer(slot, event.clientY);
+    });
+    this._grid.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== this._dragPointerId) {
+        return;
+      }
+      const target = this._dragSlots.find(({ bounds }) =>
+        event.clientX >= bounds.left &&
+        event.clientX <= bounds.right &&
+        event.clientY >= bounds.top &&
+        event.clientY <= bounds.bottom
+      );
+      if (target) {
+        this._setBandFromPointer(target.element, event.clientY);
+      }
+    });
+    const stopDragging = (event) => {
+      if (event.pointerId === this._dragPointerId) {
+        this._dragPointerId = null;
+        this._dragSlots = [];
+      }
+    };
+    this._grid.addEventListener("pointerup", stopDragging);
+    this._grid.addEventListener("pointercancel", stopDragging);
     this._sendButton = this.shadowRoot.querySelector(".send");
     this._readButton = this.shadowRoot.querySelector(".read");
     this._noticeElement = this.shadowRoot.querySelector(".notice");
@@ -365,9 +400,6 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this.shadowRoot.querySelector(".legend").textContent = text.legend;
     this._sendButton.textContent = text.send;
     this._readButton.textContent = text.read;
-    for (const [index, band] of text.bands.entries()) {
-      this.shadowRoot.querySelector(`.band-${index + 1}`).textContent = band;
-    }
     this._daySelect.replaceChildren(
       ...DAYS.map((day, index) => {
         const option = document.createElement("option");
@@ -439,7 +471,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         }
       } else {
         this._partialReadback.delete(this._selectedDevice);
-        this._notice = localize(this._hass).loadedSchedule;
+        this._notice = "";
       }
     } else {
       this._drafts.set(this._selectedDevice, defaultProgram());
@@ -480,30 +512,29 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       return;
     }
     const slots = program[this._selectedDay];
+    this._slotSetters = [];
     slots.forEach((value, index) => {
-      const lever = document.createElement("div");
-      lever.className = "slot";
-      lever.dataset.slot = String(index);
-      lever.setAttribute("role", "slider");
-      lever.setAttribute("tabindex", "0");
-      lever.setAttribute("aria-valuemin", "1");
-      lever.setAttribute("aria-valuemax", "3");
+      const slot = document.createElement("div");
+      slot.className = "slot";
+      slot.dataset.slot = String(index);
+      slot.setAttribute("role", "slider");
+      slot.setAttribute("tabindex", "0");
+      slot.setAttribute("aria-valuemin", "1");
+      slot.setAttribute("aria-valuemax", "3");
       const hour = String(Math.floor(index / 2)).padStart(2, "0");
       const time = `${hour}:${index % 2 ? "30" : "00"}`;
       const setBand = (nextValue, userChange = true) => {
         value = Math.min(3, Math.max(1, nextValue));
         slots[index] = value;
-        lever.style.setProperty("--level", String(value));
-        lever.style.setProperty("--fill-height", `${value * 100 / 3}%`);
-        lever.style.setProperty("--handle-position", `${(value - 0.5) * 100 / 3}%`);
-        lever.style.setProperty(
+        slot.style.setProperty("--fill-height", `${value * 100 / 3}%`);
+        slot.style.setProperty(
           "--band-color",
           ["var(--info-color, #3498db)", "var(--warning-color, #f1c40f)", "var(--error-color, #e74c3c)"][value - 1],
         );
-        lever.setAttribute("aria-valuenow", String(value));
-        lever.setAttribute("aria-valuetext", text.bands[value - 1]);
-        lever.setAttribute("aria-label", `${time}, ${text.band} ${text.bands[value - 1]}`);
-        lever.title = `${time} — ${text.bands[value - 1]}`;
+        slot.setAttribute("aria-valuenow", String(value));
+        slot.setAttribute("aria-valuetext", text.bands[value - 1]);
+        slot.setAttribute("aria-label", `${time}, ${text.band} ${text.bands[value - 1]}`);
+        slot.title = `${time} — ${text.bands[value - 1]}`;
         if (userChange) {
           this._dirty.add(this._selectedDevice);
           this._notice = this._partialReadback.has(this._selectedDevice)
@@ -515,28 +546,15 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         }
       };
       setBand(value, false);
-      const setFromPointer = (event) => {
-        const bounds = lever.getBoundingClientRect();
-        const position = (event.clientY - bounds.top) / bounds.height;
-        setBand(bandAtPosition(position));
-      };
-      lever.addEventListener("pointerdown", (event) => {
-        lever.setPointerCapture(event.pointerId);
-        setFromPointer(event);
-      });
-      lever.addEventListener("pointermove", (event) => {
-        if (lever.hasPointerCapture(event.pointerId)) {
-          setFromPointer(event);
-        }
-      });
-      lever.addEventListener("keydown", (event) => {
+      this._slotSetters.push(setBand);
+      slot.addEventListener("keydown", (event) => {
         const increments = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 };
         if (Object.hasOwn(increments, event.key)) {
           event.preventDefault();
           setBand(value + increments[event.key]);
         }
       });
-      this._grid.append(lever);
+      this._grid.append(slot);
     });
     const axis = this.shadowRoot.querySelector(".time-axis");
     axis.replaceChildren(
@@ -554,6 +572,12 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     }
     this._noticeElement.textContent = this._notice;
     this._noticeElement.classList.toggle("error", this._noticeError);
+  }
+
+  _setBandFromPointer(slot, clientY) {
+    const bounds = slot.getBoundingClientRect();
+    const position = (clientY - bounds.top) / bounds.height;
+    this._slotSetters[Number(slot.dataset.slot)]?.(bandAtPosition(position));
   }
 
   async _refresh() {
