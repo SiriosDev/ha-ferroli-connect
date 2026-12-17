@@ -61,6 +61,16 @@ test("send keeps the selected thermostat id in scope through confirmation", () =
   assert.match(sendMethod, /this\._dirty\.delete\(deviceId\)/);
 });
 
+test("actions use the refresh icon and keep a fixed confirmation area", () => {
+  assert.match(source, /send: "Conferma programmazione"/);
+  assert.match(source, /class="actions"/);
+  assert.match(source, /icon="mdi:refresh"/);
+  assert.match(source, /select\.day \{ width: max-content; \}/);
+  assert.match(source, /\.notice \{[^}]*height: 3\.4em;[^}]*overflow-y: auto;/);
+  assert.match(source, /\.notice\.success \{/);
+  assert.match(source, /this\._noticeSuccess = true;/);
+});
+
 test("new programs initialize to 336 local T2 slots", () => {
   const program = helpers.defaultProgram();
   assert.equal(program.length, 7);

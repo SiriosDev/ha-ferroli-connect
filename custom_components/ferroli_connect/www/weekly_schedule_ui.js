@@ -15,8 +15,9 @@ const UI_TEXT = {
     device: "Thermostat",
     chooseDevice: "Select a thermostat",
     day: "Day",
-    send: "Send full week",
+    send: "Confirm schedule",
     read: "Refresh sensor",
+    refreshed: "Refresh complete.",
     legend: "Drag across a level or click a zone to set each half-hour.",
     loading: "Loading thermostat devices…",
     noTargets: "No thermostat with weekly schedule sending enabled was found.",
@@ -41,8 +42,9 @@ const UI_TEXT = {
     device: "Termostato",
     chooseDevice: "Selecciona un termostato",
     day: "Día",
-    send: "Enviar semana completa",
+    send: "Confirmar programación",
     read: "Actualizar sensor",
+    refreshed: "Actualización completada.",
     legend: "Arrastra por la zona deseada o púlsala para cada media hora.",
     loading: "Cargando termostatos…",
     noTargets: "No se encontró ningún termostato con el envío semanal activado.",
@@ -67,8 +69,9 @@ const UI_TEXT = {
     device: "Termostato",
     chooseDevice: "Seleziona un termostato",
     day: "Giorno",
-    send: "Invia l'intera settimana",
+    send: "Conferma programmazione",
     read: "Ricarica sensore",
+    refreshed: "Ricarica completata.",
     legend: "Trascina sulla zona desiderata o toccala per ogni mezz'ora.",
     loading: "Caricamento termostati…",
     noTargets: "Nessun termostato con invio settimanale abilitato.",
@@ -93,9 +96,10 @@ const UI_TEXT = {
     device: "Θερμοστάτης",
     chooseDevice: "Επιλέξτε θερμοστάτη",
     day: "Ημέρα",
-    send: "Αποστολή ολόκληρης εβδομάδας",
+    send: "Επιβεβαίωση προγράμματος",
     legend: "Σύρετε στην επιθυμητή ζώνη ή πατήστε την για κάθε μισή ώρα.",
     read: "Ανανέωση αισθητήρα",
+    refreshed: "Η ανανέωση ολοκληρώθηκε.",
     loading: "Φόρτωση θερμοστατών…",
     noTargets: "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την εβδομαδιαία αποστολή.",
     sent: "Στάλθηκε. Η αποθήκευση στη συσκευή δεν επιβεβαιώνεται.",
@@ -115,9 +119,10 @@ const UI_TEXT = {
     device: "Termostat",
     chooseDevice: "Wybierz termostat",
     day: "Dzień",
-    send: "Wyślij cały tydzień",
+    send: "Zatwierdź program",
     legend: "Przeciągnij po wybranym poziomie lub kliknij go dla każdego przedziału.",
     read: "Odśwież czujnik",
+    refreshed: "Odświeżanie zakończone.",
     loading: "Wczytywanie termostatów…",
     noTargets: "Nie znaleziono termostatu z włączoną wysyłką harmonogramu.",
     sent: "Wysłano. Zapis w urządzeniu nie jest potwierdzony.",
@@ -137,9 +142,10 @@ const UI_TEXT = {
     device: "Termostat",
     chooseDevice: "Selectați un termostat",
     day: "Zi",
-    send: "Trimiteți săptămâna completă",
+    send: "Confirmați programul",
     legend: "Trageți în zona dorită sau apăsați-o pentru fiecare jumătate de oră.",
     read: "Reîmprospătați senzorul",
+    refreshed: "Reîmprospătarea s-a încheiat.",
     loading: "Se încarcă termostatele…",
     noTargets: "Nu a fost găsit niciun termostat cu trimiterea săptămânală activată.",
     sent: "Trimis. Salvarea pe dispozitiv nu este confirmată.",
@@ -231,6 +237,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._slotSetters = [];
     this._notice = "";
     this._noticeError = false;
+    this._noticeSuccess = false;
   }
 
   set hass(hass) {
@@ -256,14 +263,21 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .content { padding: 16px; }
         .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
         label { display: grid; gap: 6px; min-width: 180px; }
+        label.day-control { width: max-content; min-width: 0; }
         select, button { font: inherit; color: inherit; }
         select { min-height: 40px; padding: 6px 10px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
+        select.day { width: max-content; }
         button { cursor: pointer; }
         button:disabled { cursor: not-allowed; opacity: .55; }
         .action { min-height: 40px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--primary-color); color: var(--text-primary-color, white); }
         .secondary { min-height: 40px; padding: 8px 14px; border: 1px solid var(--divider-color); border-radius: 6px; background: var(--card-background-color); }
-        .legend, .notice { margin: 14px 0 8px; }
+        .actions { display: flex; align-items: end; gap: 8px; margin-left: auto; }
+        .icon-button { display: grid; width: 40px; height: 40px; padding: 8px; place-items: center; }
+        .icon-button ha-icon { --mdc-icon-size: 20px; }
+        .legend { margin: 14px 0 8px; }
+        .notice { box-sizing: border-box; height: 3.4em; margin: 14px 0 8px; overflow-y: auto; line-height: 1.4; }
         .notice.error { color: var(--error-color); }
+        .notice.success { color: var(--success-color, var(--primary-color)); }
         .chart-layout { display: grid; grid-template-columns: 44px minmax(0, 1fr); margin-top: 12px; }
         .chart { min-width: 0; overflow-x: auto; }
         .chart-content { min-width: 1000px; }
@@ -283,9 +297,13 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         <h2 class="title"></h2>
         <div class="controls">
           <label><span class="device-label"></span><select class="device"></select></label>
-          <label><span class="day-label"></span><select class="day"></select></label>
-          <button class="action send" type="button"></button>
-          <button class="secondary read" type="button"></button>
+          <label class="day-control"><span class="day-label"></span><select class="day"></select></label>
+          <div class="actions">
+            <button class="action send" type="button"></button>
+            <button class="secondary icon-button read" type="button">
+              <ha-icon icon="mdi:refresh"></ha-icon>
+            </button>
+          </div>
         </div>
         <p class="legend"></p>
         <div class="chart-layout">
@@ -351,11 +369,15 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       this._selectedDay = todayIndex();
       this._notice = "";
       this._noticeError = false;
+      this._noticeSuccess = false;
       this._loadDraft();
       this._renderProgram();
     });
     this._daySelect.addEventListener("change", () => {
       this._selectedDay = Number(this._daySelect.value);
+      this._notice = "";
+      this._noticeError = false;
+      this._noticeSuccess = false;
       this._renderProgram();
     });
     this._sendButton.addEventListener("click", () => this._send());
@@ -393,7 +415,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this.shadowRoot.querySelector(".day-label").textContent = text.day;
     this.shadowRoot.querySelector(".legend").textContent = text.legend;
     this._sendButton.textContent = text.send;
-    this._readButton.textContent = text.read;
+    this._readButton.setAttribute("aria-label", text.read);
+    this._readButton.title = text.read;
     this._daySelect.replaceChildren(
       ...DAYS.map((day, index) => {
         const option = document.createElement("option");
@@ -458,20 +481,24 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       if (isDeviceReadback) {
         if (availableDays.size === DAYS.length) {
           this._partialReadback.delete(this._selectedDevice);
-          this._notice = "";
+          if (this._notice === localize(this._hass).partialRead) {
+            this._notice = "";
+            this._noticeError = false;
+            this._noticeSuccess = false;
+          }
         } else {
           this._partialReadback.add(this._selectedDevice);
           this._notice = localize(this._hass).partialRead;
+          this._noticeError = false;
+          this._noticeSuccess = false;
         }
       } else {
         this._partialReadback.delete(this._selectedDevice);
-        this._notice = "";
       }
     } else {
       this._drafts.set(this._selectedDevice, defaultProgram());
       this._readbackDays.set(this._selectedDevice, new Set());
       this._partialReadback.delete(this._selectedDevice);
-      this._notice = "";
     }
   }
 
@@ -493,16 +520,19 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     if (!program) {
       this._noticeElement.textContent = this._notice;
       this._noticeElement.classList.toggle("error", this._noticeError);
+      this._noticeElement.classList.toggle("success", this._noticeSuccess);
       return;
     }
     if (this._readbackPending.has(this._selectedDevice)) {
       this._noticeElement.textContent = text.reading;
       this._noticeElement.classList.remove("error");
+      this._noticeElement.classList.remove("success");
       return;
     }
     if (missingReadbackDay) {
       this._noticeElement.textContent = `${text.noDayData} ${this._notice}`;
       this._noticeElement.classList.remove("error");
+      this._noticeElement.classList.remove("success");
       return;
     }
     const slots = program[this._selectedDay];
@@ -535,8 +565,10 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
             ? text.partialRead
             : "";
           this._noticeError = false;
+          this._noticeSuccess = false;
           this._noticeElement.textContent = "";
           this._noticeElement.classList.remove("error");
+          this._noticeElement.classList.remove("success");
         }
       };
       setBand(value, false);
@@ -566,6 +598,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     }
     this._noticeElement.textContent = this._notice;
     this._noticeElement.classList.toggle("error", this._noticeError);
+    this._noticeElement.classList.toggle("success", this._noticeSuccess);
   }
 
   _setBandFromPointer(slot, clientY) {
@@ -584,6 +617,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._busy = true;
     this._readbackPending.add(deviceId);
     this._noticeError = false;
+    this._noticeSuccess = false;
+    this._notice = "";
     this._renderProgram();
     try {
       if (!target) {
@@ -594,9 +629,12 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       });
       this._dirty.delete(deviceId);
       this._loadDraft();
+      this._notice = text.refreshed;
+      this._noticeSuccess = true;
     } catch (error) {
       this._notice = `${text.refreshFailed}: ${error?.message || String(error)}`;
       this._noticeError = true;
+      this._noticeSuccess = false;
     } finally {
       this._readbackPending.delete(deviceId);
       this._busy = false;
@@ -619,6 +657,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._sendButton.disabled = true;
     this._notice = "";
     this._noticeError = false;
+    this._noticeSuccess = false;
     this._renderProgram();
     try {
       const result = await this._hass.callService(
@@ -637,9 +676,11 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       }
       this._dirty.delete(deviceId);
       this._notice = text.sent;
+      this._noticeSuccess = true;
     } catch (error) {
       this._notice = `${text.sendFailed}: ${error?.message || String(error)}`;
       this._noticeError = true;
+      this._noticeSuccess = false;
     } finally {
       this._busy = false;
       this._renderProgram();
