@@ -318,6 +318,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .content { padding: 16px; container-type: inline-size; }
         :host([narrow]) .content { padding: 12px; }
         .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        :host([card-mode]) .heading { margin-bottom: 8px; }
         .title { min-width: 0; margin: 0; }
         .controls {
           display: grid;
@@ -534,7 +535,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       ? [
           {
             name: "entity",
-            label: this.hasAttribute("card-mode") ? "" : text.thermostat,
+            label: "",
             required: false,
             selector: {
               entity: {
