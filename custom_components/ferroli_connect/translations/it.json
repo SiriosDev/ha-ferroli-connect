@@ -133,7 +133,7 @@
       "name": "Riscaldamento"
     },
     "domestic_hot_water": {
-      "name": "Acqua calda sanitaria"
+      "name": "Acqua Calda Sanitaria"
     }
   },
   "entity": {

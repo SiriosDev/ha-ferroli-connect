@@ -1654,7 +1654,7 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
     assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
         "Bruciatore attivo"
     assert italian["device"]["domestic_hot_water"]["name"] == \
-        "Acqua calda sanitaria"
+        "Acqua Calda Sanitaria"
     assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
         "Temperatura acqua"
     assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
