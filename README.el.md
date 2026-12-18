@@ -222,6 +222,15 @@ entity: sensor.thermostat_program_temperature # προαιρετικό· επι�
 
 - Η ενσωμάτωση επικοινωνεί με τις υπηρεσίες cloud Ferroli Connect· δεν
   χρειάζεται τοπικός MQTT broker.
+- Αυτή η ενσωμάτωση συνδέεται στους ίδιους διακομιστές με την εφαρμογή Ferroli
+  Connect. Όπως και η εφαρμογή, η λειτουργία της εξαρτάται άμεσα από τη
+  σύνδεση στο Internet με αυτές τις υπηρεσίες. Αν διαθέτετε τις τεχνικές
+  γνώσεις και τον εξοπλισμό για να εκτελέσετε ανακατεύθυνση DNS, μπορείτε να
+  χρησιμοποιήσετε αυτήν την τοπική εναλλακτική λύση:
+
+  [![Αποθετήριο GitHub της Τοπικής Εναλλακτικής](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  [![Άμεσος σύνδεσμος της Τοπικής Εναλλακτικής στο Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
+
 - Ο κωδικός πρόσβασης δεν αποθηκεύεται, αλλά αποθηκεύεται το διακριτικό
   πρόσβασης. Προστατεύστε τα αρχεία και τα αντίγραφα ασφαλείας του Home
   Assistant.

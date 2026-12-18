@@ -214,6 +214,15 @@ dispozitivului.
 
 - Integrarea comunică cu serviciile cloud Ferroli Connect; nu este necesară
   configurarea unui broker MQTT local.
+- Această integrare se conectează la aceleași servere ca aplicația Ferroli
+  Connect. La fel ca aplicația, funcționarea sa depinde direct de conexiunea
+  la Internet către aceste servicii. Dacă ai cunoștințele tehnice și
+  hardware-ul necesar pentru a executa o redirecționare DNS, poți folosi această
+  alternativă locală:
+
+  [![Repository GitHub al Alternativei Locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  [![Link direct al Alternativei Locale în Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
+
 - Parola nu este stocată, însă tokenul de acces este. Protejează fișierele și
   copiile de siguranță Home Assistant.
 - Este un proiect comunitar; nu au fost verificate toate combinațiile de

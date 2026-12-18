@@ -213,6 +213,14 @@ urządzenia.
 
 - Integracja komunikuje się z usługami chmurowymi Ferroli Connect; nie trzeba
   konfigurować lokalnego brokera MQTT.
+- Ta integracja łączy się z tymi samymi serwerami co aplikacja Ferroli
+  Connect. Podobnie jak aplikacja, jej działanie zależy bezpośrednio od
+  połączenia internetowego z tymi usługami. Jeśli masz wiedzę techniczną i
+  sprzęt do wykonania przekierowania DNS, możesz użyć tej lokalnej alternatywy:
+
+  [![Repozytorium GitHub lokalnej alternatywy](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  [![Bezpośredni link lokalnej alternatywy w Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
+
 - Hasło nie jest przechowywane, ale token dostępu tak. Chroń pliki i kopie
   zapasowe Home Assistant.
 - To projekt społecznościowy; nie zweryfikowano wszystkich kombinacji kotła,

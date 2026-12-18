@@ -217,6 +217,14 @@ continua a fornire i valori letti dal dispositivo.
 
 - L'integrazione comunica con i servizi cloud Ferroli Connect; non richiede la
   configurazione di un broker MQTT locale.
+- Questa integrazione si collega agli stessi server dell'app Ferroli Connect.
+  Come l'app, anche la sua funzionalità dipende direttamente dalla connessione
+  Internet verso questi servizi. Se hai le competenze tecniche e l'hardware
+  per eseguire un reindirizzamento DNS, puoi usare questa alternativa locale:
+
+  [![Repository GitHub dell'Alternativa Locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  [![Link diretto dell'Alternativa Locale nel Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
+
 - La password non viene memorizzata. Il token di accesso sì: proteggi i file e
   i backup di Home Assistant.
 - Il progetto è comunitario e non tutte le combinazioni di caldaia,

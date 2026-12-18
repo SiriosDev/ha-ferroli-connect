@@ -207,6 +207,14 @@ integration reloads, and polling continues to provide device readings.
 
 - The integration communicates with Ferroli Connect cloud services; you do not
   need to configure a local MQTT broker.
+- This integration connects to the same servers as the Ferroli Connect app.
+  Like the app, its functionality depends directly on an Internet connection
+  to those services. If you have the technical experience and hardware to execute
+  a DNS redirection, you can use this local alternative:
+
+  [![GitHub repository of the Local Alternative](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  [![Direct link of the Local Alternative in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
+
 - Your password is not stored, but the access token is. Protect Home Assistant
   files and backups.
 - This is a community project; not every boiler, thermostat, or firmware
