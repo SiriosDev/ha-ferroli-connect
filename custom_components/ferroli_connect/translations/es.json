@@ -133,7 +133,7 @@
       "name": "Calefacción"
     },
     "domestic_hot_water": {
-      "name": "Agua Caliente Sanitaria (ACS)"
+      "name": "Agua Caliente Sanitaria"
     }
   },
   "entity": {
