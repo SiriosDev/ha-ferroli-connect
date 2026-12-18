@@ -1,4 +1,4 @@
-"""Small async client for the API contract observed in Ferroli Connect 1.5.2."""
+"""Small async client for the API contract observed in Ferroli Connect 1.5.3."""
 from __future__ import annotations
 
 import asyncio

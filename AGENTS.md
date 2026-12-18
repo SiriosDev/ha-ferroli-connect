@@ -73,12 +73,13 @@ followed by the README. Do not copy unverified assumptions or old TODOs forward.
 ## Weekly-program protocol research
 
 The following format and caller flow have been reported from analysis of the
-decompiled Ferroli Connect 1.5.2 / Topband SDK. Treat them as evidence of the
-SDK serialization, not as proof of compatibility with every device firmware;
-schedule writes are opt-in and write-only, and must report only that a packet
-was sent. Do not claim that a program was saved or verified. The query details
-below are based on the reported SDK request flow; hardware compatibility should
-still be checked when possible.
+decompiled Ferroli Connect 1.5.3 / Topband SDK. Treat them as evidence of the
+SDK serialization, not as proof of compatibility with every device firmware.
+Schedule and T1/T2/T3 values are also read through REST point polling, but a
+successful publish only reports that a packet was sent; do not claim that the
+write itself saved or verified the value. The query details below are based on
+the reported SDK request flow; hardware compatibility should still be checked
+when possible.
 
 - A week has seven daily programs, Sunday first, each with 48 half-hour slots.
   Slot values are `0` (T1/Frost), `1` (T2/Economy), or `2` (T3/Comfort).
@@ -154,9 +155,10 @@ still be checked when possible.
   above; the shared parser validates the 22-byte packet header and each message
   length before decoding the requested day's 26-byte payload. Only received
   days enter the device-readback state; absent responses are per-day errors,
-  never empty schedules. After a schedule write, confirmation still requires a
-  new Query of each modified day and comparison of all 48 returned slots; MQTT
-  QoS 1 delivery alone is not application-level confirmation.
+  never empty schedules. To verify a schedule write, compare a fresh device
+  readback from REST polling or a new Query for each modified day against all
+  48 submitted slots; MQTT QoS 1 delivery alone is not application-level
+  confirmation.
 - A 52-byte packet is only the 22-byte header plus one 30-byte Program message;
   it excludes the separate eight-byte `ThermostatID2` message and is not the
   complete packet emitted by the app's save flow. The full structure is the
@@ -183,9 +185,10 @@ separate from MQTT transport.
   boiler setpoint control separately gated by their existing config/options
   flags.
 - Thermostat and boiler controls that claim a verified write require their
-  existing REST/MQTT readback. Schedule and T1/T2/T3 writes are the explicit
-  send-only exception: report only `sent`, update a session-local shadow only
-  after publication completes, and never describe it as saved or verified.
+  existing REST/MQTT readback. Schedule and T1/T2/T3 values are also read by
+  REST polling, but a successful publish only reports `sent`; update a
+  session-local shadow only after publication completes and never describe
+  the write itself as saved or verified.
 - Validate current state and supported values before publishing. Preserve the
   supported temperature ranges, units, firmware-specific thermostat point
   selection, and unsupported-mode handling documented in the README and tested
