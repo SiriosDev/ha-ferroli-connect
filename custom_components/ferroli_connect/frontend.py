@@ -13,12 +13,12 @@ FRONTEND_MODULE_URL = f"{STATIC_URL}/weekly_schedule_ui.js?v=17"
 _STATIC_PATHS_REGISTERED = f"{DOMAIN}_static_paths_registered"
 _PANEL_REGISTERED = f"{DOMAIN}_weekly_panel_registered"
 _PANEL_TITLES = {
-    "en": "Program",
-    "es": "Programación",
-    "it": "Programmazione",
-    "el": "Πρόγραμμα",
-    "pl": "Program",
-    "ro": "Program",
+    "en": "Prog.",
+    "es": "Prog.",
+    "it": "Prog.",
+    "el": "Πρόγρ.",
+    "pl": "Prog.",
+    "ro": "Prog.",
 }
 
 

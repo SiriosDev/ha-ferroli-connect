@@ -2696,10 +2696,13 @@ def test_weekly_program_panel_title_uses_home_assistant_language():
         namespace,
     )
     localize = namespace["_localized_panel_title"]
-    assert localize("it-IT") == "Connect Programmazione"
-    assert localize("es") == "Connect Programación"
-    assert localize("ell") == "Connect Πρόγραμμα"
-    assert localize("unknown") == "Connect Program"
+    assert localize("en") == "Connect Prog."
+    assert localize("es") == "Connect Prog."
+    assert localize("it-IT") == "Connect Prog."
+    assert localize("ell") == "Connect Πρόγρ."
+    assert localize("pl") == "Connect Prog."
+    assert localize("ro") == "Connect Prog."
+    assert localize("unknown") == "Connect Prog."
     frontend_source = (ROOT / "frontend.py").read_text()
     assert "sidebar_title=_localized_panel_title(hass.config.language)" in frontend_source
 
