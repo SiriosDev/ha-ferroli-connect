@@ -38,85 +38,144 @@ def test_manifest_and_api_contract():
     assert "SIGNAL_STRENGTH_DECIBELS_MILLIWATT" in sensor
     assert '"outdoor_temperature"' not in sensor
     assert '"water_pressure"' in sensor
-    assert '"winter_summer_mode"' in sensor
-    assert "UnitOfPressure.BAR" in sensor
-
-
-def test_winter_summer_mode_sensor_maps_enum_states():
-    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
-    state_mapping = next(
-        node for node in sensor_tree.body
+    sensor_tree = ast.parse(sensor)
+    sensors = next(
+        node.value for node in sensor_tree.body
         if isinstance(node, ast.Assign)
         and any(
-            isinstance(target, ast.Name)
-            and target.id == "WINTER_SUMMER_MODE_STATES"
+            isinstance(target, ast.Name) and target.id == "SENSORS"
             for target in node.targets
         )
     )
-    sensor_class = next(
-        node for node in sensor_tree.body
-        if isinstance(node, ast.ClassDef) and node.name == "FerroliWaterSensor"
+    assert not any(
+        isinstance(item, ast.Tuple)
+        and isinstance(item.elts[0], ast.Constant)
+        and item.elts[0].value == "winter_summer_mode"
+        for item in sensors.elts
     )
+    assert "UnitOfPressure.BAR" in sensor
+
+
+def test_obsolete_winter_summer_sensor_is_removed_only_for_its_entry():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    cleanup = next(
+        node for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_remove_obsolete_winter_summer_sensor"
+    )
+    registry = None
     namespace = {
-        "SensorEntity": object,
-        "EntityCategory": types.SimpleNamespace(DIAGNOSTIC="diagnostic"),
-        "UnitOfTemperature": types.SimpleNamespace(CELSIUS="°C"),
-        "SensorDeviceClass": types.SimpleNamespace(
-            TEMPERATURE="temperature", PRESSURE="pressure", ENUM="enum"
-        ),
-        "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
-        "UnitOfPressure": types.SimpleNamespace(BAR="bar"),
-        "PERCENTAGE": "%",
         "DOMAIN": "ferroli_connect",
-        "WINTER_SUMMER_MODE_STATES": None,
-        "callback": lambda function: function,
-        "heating_device_info": lambda hass, device: {},
-        "domestic_hot_water_device_info": lambda hass, device: {},
-        "boiler_device_info": lambda hass, device: {},
+        "er": types.SimpleNamespace(async_get=lambda _hass: registry),
+    }
+
+    def remove_for(owner):
+        nonlocal registry
+        removed = []
+        entity_id = "sensor.boiler_winter_summer_mode"
+        registry = types.SimpleNamespace(
+            async_get_entity_id=lambda *args: entity_id,
+            entities={
+                entity_id: types.SimpleNamespace(config_entry_id=owner)
+            },
+            async_remove=removed.append,
+        )
+        exec(
+            compile(
+                ast.Module(body=[cleanup], type_ignores=[]),
+                str(ROOT / "sensor.py"),
+                "exec",
+            ),
+            namespace,
+        )
+        namespace["_remove_obsolete_winter_summer_sensor"](
+            types.SimpleNamespace(),
+            types.SimpleNamespace(
+                entry_id="entry",
+                data={"device": {"slug": "boiler"}},
+            ),
+        )
+        return removed
+
+    assert remove_for("entry") == ["sensor.boiler_winter_summer_mode"]
+    assert remove_for("another-entry") == []
+
+
+def test_winter_summer_sensor_is_added_only_after_valid_mode():
+    sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
+    functions = [
+        node for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name in {
+            "_has_winter_summer_mode",
+            "_setup_winter_summer_mode_sensor",
+        }
+    ]
+    callbacks = {}
+    unsubscribed = []
+    added = []
+
+    def connect(_hass, signal, callback):
+        callbacks[signal] = callback
+
+        def unsubscribe():
+            callbacks.pop(signal, None)
+            unsubscribed.append(signal)
+
+        return unsubscribe
+
+    namespace = {
+        "DOMAIN": "ferroli_connect",
+        "WINTER_SUMMER_MODE_STATES": {
+            0: "summer", 1: "winter", 2: "off",
+        },
+        "FerroliWaterSensor": lambda *args: args,
+        "async_dispatcher_connect": connect,
     }
     exec(
-        compile(
-            ast.Module(body=[state_mapping, sensor_class], type_ignores=[]),
-            str(ROOT / "sensor.py"),
-            "exec",
-        ),
+        compile(ast.Module(body=functions, type_ignores=[]),
+                str(ROOT / "sensor.py"), "exec"),
         namespace,
     )
 
-    hass = types.SimpleNamespace(
-        data={"ferroli_connect": {"entry": types.SimpleNamespace(state={})}}
-    )
+    unload_callbacks = []
     entry = types.SimpleNamespace(
         entry_id="entry",
         data={"device": {"slug": "boiler"}},
+        async_on_unload=unload_callbacks.append,
     )
-    entity = namespace["FerroliWaterSensor"](
-        hass, entry, "winter_summer_mode", "winter_summer_mode",
+    hass = types.SimpleNamespace(
+        data={"ferroli_connect": {"entry": types.SimpleNamespace(state={})}}
+    )
+
+    def add_entities(entities):
+        added.extend(entities)
+
+    namespace["_setup_winter_summer_mode_sensor"](hass, entry, add_entities)
+    assert not added
+    signal = "ferroli_connect_entry_update"
+    update = callbacks[signal]
+    update({"winter_summer_mode": 3})
+    assert not added
+    update({"winter_summer_mode": 1})
+    assert len(added) == 1
+    assert added[0][2:] == (
+        "winter_summer_mode",
+        "winter_summer_mode",
         "winter_summer_mode",
     )
-    pressure_entity = namespace["FerroliWaterSensor"](
-        hass, entry, "water_pressure", "water_pressure", "water_pressure",
-    )
-    assert pressure_entity._attr_entity_registry_enabled_default is False
-    entity.async_write_ha_state = lambda: None
-    assert entity._attr_device_class == "enum"
-    assert entity._attr_options == ["summer", "winter", "off"]
-    for wire_value, expected in ((0, "summer"), (1, "winter"), (2, "off")):
-        entity._handle_update({"winter_summer_mode": wire_value})
-        assert entity._attr_available
-        assert entity._attr_native_value == expected
+    assert unsubscribed == [signal]
+    unload_callbacks[0]()
+    assert unsubscribed == [signal]
+    update({"winter_summer_mode": 2})
+    assert len(added) == 1
 
-    for invalid_value in (3, True, None, "1"):
-        entity._handle_update({"winter_summer_mode": invalid_value})
-        assert not entity._attr_available
-        assert entity._attr_native_value is None
-
-    for locale in ("en", "es", "it", "el", "pl", "ro"):
-        translations = json.loads(
-            (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
-        )
-        states = translations["entity"]["sensor"]["winter_summer_mode"]["state"]
-        assert set(states) == {"summer", "winter", "off"}
+    callbacks.clear()
+    added.clear()
+    hass.data["ferroli_connect"]["entry"].state = {"winter_summer_mode": 0}
+    namespace["_setup_winter_summer_mode_sensor"](hass, entry, add_entities)
+    assert len(added) == 1
+    assert not callbacks
 
 
 def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
@@ -140,11 +199,6 @@ def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
         if isinstance(node, ast.FunctionDef)
         and node.name == "_format_raw_boiler_points_log"
     )
-    raw_mode_point = next(
-        node for node in runtime_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_raw_boiler_mode_point"
-    )
     runtime_class = next(
         node for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
@@ -161,10 +215,7 @@ def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
     }
     exec(
         compile(
-            ast.Module(
-                body=[*assignments, safe_payload, format_log, raw_mode_point],
-                type_ignores=[],
-            ),
+            ast.Module(body=[*assignments, safe_payload, format_log], type_ignores=[]),
             str(ROOT / "runtime.py"),
             "exec",
         ),
@@ -190,9 +241,6 @@ def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
     assert json.loads(formatted.split("\n", maxsplit=1)[1]) == sanitized
     assert "secret-token" not in formatted
     assert "private-owner" not in formatted
-    assert namespace["_raw_boiler_mode_point"](payload) == (True, "01")
-    assert namespace["_raw_boiler_mode_point"]({"2018": 2}) == (True, 2)
-    assert namespace["_raw_boiler_mode_point"]({"points": {}}) == (False, None)
     assert payload["results"]["2024"] == "12345678"
     assert not any(
         isinstance(node, ast.Call)

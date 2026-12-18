@@ -12,6 +12,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import callback
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.event import async_track_time_change
@@ -54,7 +55,6 @@ SENSORS = (
     ("dhw_current_temperature", "domestic_hot_water_temperature", "domestic_hot_water_temperature"),
     ("room_temperature", "room_temperature", "room_temperature"),
     ("water_pressure", "water_pressure", "water_pressure"),
-    ("winter_summer_mode", "winter_summer_mode", "winter_summer_mode"),
     ("heating_modulation", "heating_modulation", "heating_modulation"),
 )
 
@@ -163,6 +163,68 @@ def _boiler_error_code(state):
     return error["display"] if error else None
 
 
+def _remove_obsolete_winter_summer_sensor(hass, entry):
+    device = entry.data.get("device")
+    slug = device.get("slug") if isinstance(device, dict) else None
+    if not isinstance(slug, str) or not slug:
+        return
+    registry = er.async_get(hass)
+    entity_id = registry.async_get_entity_id(
+        "sensor", DOMAIN, f"{slug}_winter_summer_mode"
+    )
+    if entity_id is None:
+        return
+    registry_entry = registry.entities.get(entity_id)
+    if registry_entry is not None and registry_entry.config_entry_id == entry.entry_id:
+        registry.async_remove(entity_id)
+
+
+def _has_winter_summer_mode(state):
+    value = state.get("winter_summer_mode")
+    return (
+        isinstance(value, int)
+        and not isinstance(value, bool)
+        and value in WINTER_SUMMER_MODE_STATES
+    )
+
+
+def _setup_winter_summer_mode_sensor(hass, entry, async_add_entities):
+    runtime = hass.data[DOMAIN][entry.entry_id]
+    entity = FerroliWaterSensor(
+        hass,
+        entry,
+        "winter_summer_mode",
+        "winter_summer_mode",
+        "winter_summer_mode",
+    )
+    if _has_winter_summer_mode(runtime.state):
+        async_add_entities([entity])
+        return
+
+    added = False
+    listener_active = True
+
+    def add_when_available(state):
+        nonlocal added
+        if added or not _has_winter_summer_mode(state):
+            return
+        added = True
+        async_add_entities([entity])
+        remove_listener()
+
+    disconnect = async_dispatcher_connect(
+        hass, f"{DOMAIN}_{entry.entry_id}_update", add_when_available
+    )
+
+    def remove_listener():
+        nonlocal listener_active
+        if listener_active:
+            listener_active = False
+            disconnect()
+
+    entry.async_on_unload(remove_listener)
+
+
 def _localized_error_code_attribution(language):
     locale = (language or "en").split("-", maxsplit=1)[0].lower()
     locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
@@ -222,6 +284,10 @@ async def async_setup_entry(hass, entry, async_add_entities):
             _load_error_code_catalogue, error_code_model
         )
     device = entry.data["device"]
+    runtime = hass.data[DOMAIN][entry.entry_id]
+    if not _has_winter_summer_mode(runtime.state):
+        _remove_obsolete_winter_summer_sensor(hass, entry)
+    _setup_winter_summer_mode_sensor(hass, entry, async_add_entities)
     children = secondary_devices(device)
     entities = [FerroliWaterSensor(hass, entry, *description)
                 for description in SENSORS

@@ -40,7 +40,7 @@ Devices are organized under the gateway: the boiler, domestic-hot-water device, 
 | Boiler error | Binary sensor / diagnostic sensor / repair | Error presence comes from raw `deviceError` (`200E`) being nonzero. The diagnostic sensor shows `0` when there is no error; otherwise, the displayed `A`/`F` prefix is selected from bit 1 of raw `ErrorInfo` (`200D`). Optional model-specific catalogues provide localized fault details where available. Active errors also create a Home Assistant repair with catalogue details when available; unknown codes and devices set to “None / Third Party” receive a generic description. The repair can select a catalogue model or let you confirm that the boiler fault was addressed. |
 | Gateway online / active | Binary sensor | Boolean gateway metadata exposed as binary sensors. |
 | Secondary online | Binary sensor | Boolean status for each thermostat secondary device. |
-| Winter/Summer mode | Sensor | Read-only enum from MQTT boiler telemetry, with REST boiler-points fallback (`2018`: Summer, Winter, or Off). |
+| Winter/Summer mode | Sensor | Created only after MQTT telemetry or REST boiler points return a valid Summer, Winter, or Off mode (`2018`). |
 | Heating modulation | Sensor | Read-only boiler heating modulation percentage from MQTT telemetry (`0–100%`). |
 | Water pressure | Sensor | Read-only boiler pressure in bar; disabled by default and optionally enabled by the user. |
 | Heating water temperature | Sensor | Read-only current heating-water temperature from MQTT telemetry. |
