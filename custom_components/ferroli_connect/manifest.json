@@ -8,15 +8,15 @@
     "climate.thermostats_heating",
     "climate.water_heaters"
   ],
-  "connectivity": [
-    "cloud",
-    "mqtt"
-  ],
   "codeowners": [
     "@SiriosDev",
     "@netcraker01"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud",
+    "mqtt"
+  ],
   "documentation": "https://github.com/netcraker01/ha-ferroli-connect",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/netcraker01/ha-ferroli-connect/issues",
