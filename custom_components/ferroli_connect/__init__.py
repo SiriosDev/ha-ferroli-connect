@@ -98,8 +98,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     except (aiohttp.ClientError, TimeoutError, OSError) as err:
         await runtime.close()
         raise ConfigEntryNotReady("Unable to connect to Ferroli services") from err
-    except Exception:
+    except Exception as err:
         await runtime.close()
+        _LOGGER.critical(
+            "Ferroli integration setup failed unexpectedly (%s)",
+            type(err).__name__,
+            exc_info=(type(err), err, err.__traceback__),
+        )
         raise
     if runtime._api.token != entry.data["token"]:
         hass.config_entries.async_update_entry(entry, data={**entry.data, "token": runtime._api.token})
@@ -139,9 +144,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
             await async_register_frontend(hass)
         await hass.config_entries.async_forward_entry_setups(entry, platforms)
-    except Exception:
+    except Exception as err:
         hass.data[DOMAIN].pop(entry.entry_id, None)
         await runtime.close()
+        _LOGGER.critical(
+            "Ferroli integration platform setup failed unexpectedly (%s)",
+            type(err).__name__,
+            exc_info=(type(err), err, err.__traceback__),
+        )
         if not any(
             get_entry_option(active.entry, CONFIRM_WEEKLY_SCHEDULE)
             for active in hass.data[DOMAIN].values()

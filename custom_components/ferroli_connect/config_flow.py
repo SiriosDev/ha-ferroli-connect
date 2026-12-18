@@ -41,7 +41,7 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await api.login(user_input["username"], user_input["password"])
                 return self.async_update_reload_and_abort(self._get_reauth_entry(), data_updates={
                     "username": user_input["username"], "token": api.token})
-            except Exception:
+            except (ClientError, TimeoutError, PermissionError, ValueError, KeyError):
                 errors["base"] = "invalid_auth"
         return self.async_show_form(step_id="reauth_confirm", data_schema=vol.Schema({
             vol.Required("username", default=self._reauth_username): str,

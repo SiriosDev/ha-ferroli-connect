@@ -178,77 +178,6 @@ def test_winter_summer_sensor_is_added_only_after_valid_mode():
     assert not callbacks
 
 
-def test_dormant_raw_boiler_points_capture_helpers_remain_safe():
-    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
-    assignments = [
-        node for node in runtime_tree.body
-        if isinstance(node, ast.Assign)
-        and any(
-            isinstance(target, ast.Name)
-            and target.id in {"_BOILER_POINT_WRAPPERS", "_BOILER_POINT_KEY"}
-            for target in node.targets
-        )
-    ]
-    safe_payload = next(
-        node for node in runtime_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_safe_boiler_points_payload"
-    )
-    format_log = next(
-        node for node in runtime_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_format_raw_boiler_points_log"
-    )
-    runtime_class = next(
-        node for node in runtime_tree.body
-        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
-    )
-    poll_boiler = next(
-        node for node in runtime_class.body
-        if isinstance(node, ast.AsyncFunctionDef) and node.name == "_poll_boiler"
-    )
-    namespace = {
-        "json": json,
-        "re": re,
-        "datetime": datetime,
-        "timezone": timezone,
-    }
-    exec(
-        compile(
-            ast.Module(body=[*assignments, safe_payload, format_log], type_ignores=[]),
-            str(ROOT / "runtime.py"),
-            "exec",
-        ),
-        namespace,
-    )
-
-    payload = {
-        "results": {
-            "2018": "01",
-            "2002": "0190",
-            "2024": "12345678",
-            "owner_slug": "private-owner",
-            "headers": {"Authorization": "secret-token"},
-        },
-        "token": "secret-token",
-    }
-    sanitized = namespace["_safe_boiler_points_payload"](payload)
-    assert sanitized == {"results": {"2002": "0190", "2018": "01"}}
-    formatted = namespace["_format_raw_boiler_points_log"](payload, "ACS_OPEN")
-    assert formatted.startswith("FERROLI_RAW_BOILER_POINTS timestamp=")
-    assert "phase=ACS_OPEN" in formatted
-    assert re.search(r"timestamp=\d{4}-\d\d-\d\dT[^ ]+\+00:00", formatted)
-    assert json.loads(formatted.split("\n", maxsplit=1)[1]) == sanitized
-    assert "secret-token" not in formatted
-    assert "private-owner" not in formatted
-    assert payload["results"]["2024"] == "12345678"
-    assert not any(
-        isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "_format_raw_boiler_points_log"
-        for node in ast.walk(poll_boiler)
-    )
-
 
 def test_aiomqtt_v2_tls_constructor_contract():
     manifest = json.loads((ROOT / "manifest.json").read_text())
@@ -276,6 +205,7 @@ def test_setup_failure_closes_runtime_and_delegates_reauth_to_home_assistant():
             "HomeAssistant": object, "ConfigEntry": object,
             "FerroliRuntime": lambda *args: runtime, "ConfigEntryAuthFailed": auth_failed,
             "ConfigEntryNotReady": not_ready, "aiohttp": types.SimpleNamespace(ClientError=type("ClientError", (Exception,), {})),
+            "_LOGGER": types.SimpleNamespace(critical=lambda *args, **kwargs: None),
         }
         exec(compile(ast.Module(body=[function], type_ignores=[]), str(ROOT / "__init__.py"),
                      "exec"), namespace)

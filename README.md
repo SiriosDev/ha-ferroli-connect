@@ -271,6 +271,14 @@ logger:
 
 Remove secrets from logs before sharing them.
 
+Log levels are used consistently:
+
+- **DEBUG**: MQTT packet and poll details useful only for diagnostics.
+- **INFO**: normal lifecycle events such as successful MQTT connections.
+- **WARNING**: recoverable failures, such as a temporary poll or credential refresh failure.
+- **ERROR**: a requested operation failed while the integration may remain available.
+- **CRITICAL**: setup or background-task failures that prevent normal operation.
+
 ## Tests
 
 The tests run without Home Assistant or a network connection:

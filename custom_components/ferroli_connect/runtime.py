@@ -2,14 +2,13 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
-import re
 import time
 from collections.abc import Callable
 from datetime import datetime, timezone
 
 import aiomqtt
+import aiohttp
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers import device_registry as dr
 from homeassistant.util.ssl import client_context
@@ -31,51 +30,6 @@ from .const import CONFIRM_WEEKLY_SCHEDULE, DOMAIN, get_entry_option
 from .device_info import boiler_device_info
 
 _LOGGER = logging.getLogger(__name__)
-_BOILER_POINT_WRAPPERS = frozenset(
-    ("boiler_points", "points", "results", "data", "values")
-)
-_BOILER_POINT_KEY = re.compile(r"(?:0x)?[0-9a-fA-F]{4}\Z")
-
-
-# Dormant capture helpers: log the formatted raw_points immediately before parsing.
-def _safe_boiler_points_payload(value):
-    if isinstance(value, dict):
-        safe = {}
-        for key, item in value.items():
-            if not isinstance(key, str):
-                continue
-            lowered = key.lower()
-            if lowered in _BOILER_POINT_WRAPPERS:
-                if isinstance(item, (dict, list)):
-                    safe[key] = _safe_boiler_points_payload(item)
-            elif _BOILER_POINT_KEY.fullmatch(key):
-                flag = lowered.removeprefix("0x")
-                if flag != "2024" and isinstance(
-                    item, (str, int, float, bool, type(None))
-                ):
-                    safe[key] = item
-        return safe
-    if isinstance(value, list):
-        return [
-            _safe_boiler_points_payload(item)
-            for item in value
-            if isinstance(item, (dict, list))
-        ]
-    return {}
-
-
-def _format_raw_boiler_points_log(payload, phase):
-    timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    pretty_json = json.dumps(
-        _safe_boiler_points_payload(payload),
-        ensure_ascii=False,
-        indent=2,
-        sort_keys=True,
-    )
-    return (
-        f"FERROLI_RAW_BOILER_POINTS timestamp={timestamp} phase={phase}\n"
-        f"{pretty_json}"
-    )
 
 
 def _render(template: str, product: str, device: str, client_id: str) -> str:
@@ -187,8 +141,11 @@ class FerroliRuntime:
             return
         error = task.exception()
         if error is not None:
-            _LOGGER.error("Ferroli background task stopped unexpectedly (%s)",
-                          type(error).__name__)
+            _LOGGER.critical(
+                "Ferroli background task stopped unexpectedly (%s)",
+                type(error).__name__,
+                exc_info=(type(error), error, error.__traceback__),
+            )
 
     async def _listen(self) -> None:
         delay = 1
@@ -236,9 +193,11 @@ class FerroliRuntime:
                     if not all(renewed.get(key) for key in ("token", "user_slug", "app_code")):
                         raise ValueError("MQTT token response is incomplete")
                     self._broker["password"] = renewed["token"].encode("utf-8")
-                except Exception:
-                    # Keep retrying with the last valid token during transient cloud outages.
-                    pass
+                except (aiohttp.ClientError, TimeoutError, OSError, ValueError, KeyError) as renewal_err:
+                    _LOGGER.warning(
+                        "Ferroli MQTT credential refresh failed (%s); keeping the last valid token",
+                        type(renewal_err).__name__,
+                    )
                 await asyncio.sleep(delay)
                 delay = min(delay * 2, 60)
 

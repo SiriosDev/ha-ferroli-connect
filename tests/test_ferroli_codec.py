@@ -721,4 +721,3 @@ if __name__ == "__main__":
     test_thermostat_program_temperature_command_vectors_and_validation()
     test_thermostat_program_temperatures_command_matches_sdk_vector()
     test_thermostat_program_temperature_at_local_time()
-    print("Ferroli codec checks passed")
