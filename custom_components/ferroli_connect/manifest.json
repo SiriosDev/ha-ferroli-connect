@@ -1,6 +1,6 @@
 {
-  "domain": "ferroli_connect_cloud",
-  "name": "Ferroli Connect",
+  "domain": "ferroli_connect",
+  "name": "Ferroli Connect Cloud",
   "after_dependencies": [
     "http"
   ],
