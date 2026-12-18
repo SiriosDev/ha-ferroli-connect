@@ -140,7 +140,7 @@ def _runtime_for_device(hass: HomeAssistant, device_id: str):
     runtimes = hass.data.get(DOMAIN, {})
     for runtime in runtimes.values():
         entry = runtime.entry
-        if entry.entry_id not in registered_device.config_entries:
+        if entry.entry_id != registered_device.config_entry_id:
             continue
         device = entry.data.get("device", {})
         if not isinstance(device, dict):

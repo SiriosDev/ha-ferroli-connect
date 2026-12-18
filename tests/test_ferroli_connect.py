@@ -1283,6 +1283,8 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     assert "default=False): bool" in flow
     assert "get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)" in flow
     assert "SupportsResponse.ONLY" in service_source
+    assert "entry.entry_id != registered_device.config_entry_id" in service_source
+    assert "registered_device.config_entries" not in service_source
     assert "_require_enabled(runtime)" in service_source
     assert "exactly 48 slots" in service_source
     assert "read_weekly_program" in service_source
