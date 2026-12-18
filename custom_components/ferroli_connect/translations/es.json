@@ -318,9 +318,7 @@
             "title": "Revisa el error de la caldera",
             "description": "Código detectado: **{error_code}**\n\n{error_details}\n\nEsta información es solo orientativa. Sigue siempre el manual oficial de la caldera. Confirma únicamente después de resolver la avería en la caldera; esta integración no puede repararla ni borrarla de forma remota.",
             "data": {
-              "confirm": {
-                "name": "He resuelto la avería en la caldera"
-              }
+              "confirm": "He resuelto la avería en la caldera"
             }
           }
         },

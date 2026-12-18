@@ -318,9 +318,7 @@
             "title": "Sprawdź błąd kotła",
             "description": "Zgłoszony kod: **{error_code}**\n\n{error_details}\n\nTe informacje mają wyłącznie charakter wskazówek. Zawsze postępuj zgodnie z oficjalną instrukcją kotła. Potwierdź dopiero po usunięciu usterki w kotle — integracja nie może jej zdalnie naprawić ani skasować.",
             "data": {
-              "confirm": {
-                "name": "Usterka kotła została usunięta"
-              }
+              "confirm": "Usterka kotła została usunięta"
             }
           }
         },

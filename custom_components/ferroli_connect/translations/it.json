@@ -318,9 +318,7 @@
             "title": "Verifica l'errore della caldaia",
             "description": "Codice rilevato: **{error_code}**\n\n{error_details}\n\nQueste informazioni sono solo suggerimenti. Segui sempre il manuale ufficiale della caldaia. Conferma solo dopo aver risolto il guasto sulla caldaia: questa integrazione non può ripararlo né cancellarlo da remoto.",
             "data": {
-              "confirm": {
-                "name": "Ho risolto il guasto sulla caldaia"
-              }
+              "confirm": "Ho risolto il guasto sulla caldaia"
             }
           }
         },

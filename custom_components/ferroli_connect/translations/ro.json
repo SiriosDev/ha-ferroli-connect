@@ -318,9 +318,7 @@
             "title": "Verificați eroarea centralei",
             "description": "Cod raportat: **{error_code}**\n\n{error_details}\n\nAceste informații sunt doar sugestii. Urmați întotdeauna manualul oficial al centralei. Confirmați numai după ce defecțiunea a fost remediată la centrală; această integrare nu o poate repara sau șterge de la distanță.",
             "data": {
-              "confirm": {
-                "name": "Am remediat defecțiunea la centrală"
-              }
+              "confirm": "Am remediat defecțiunea la centrală"
             }
           }
         },

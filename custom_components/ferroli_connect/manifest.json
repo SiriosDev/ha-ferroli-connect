@@ -1,6 +1,8 @@
 {
   "domain": "ferroli_connect",
   "name": "Ferroli Connect",
+  "after_dependencies": ["http"],
+  "categories": ["climate.thermostats_heating"],
   "codeowners": ["@netcraker01"],
   "config_flow": true,
   "documentation": "https://github.com/netcraker01/ha-ferroli-connect",

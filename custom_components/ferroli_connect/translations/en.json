@@ -343,9 +343,7 @@
             "title": "Review the boiler error",
             "description": "Reported code: **{error_code}**\n\n{error_details}\n\nThese details are informational suggestions only. Always follow the official boiler manual. Confirm only after the fault has been addressed on the boiler; this integration cannot repair or clear it remotely.",
             "data": {
-              "confirm": {
-                "name": "I have addressed the fault on the boiler"
-              }
+              "confirm": "I have addressed the fault on the boiler"
             }
           }
         },
