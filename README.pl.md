@@ -7,7 +7,7 @@
 
 # Ferroli Connect dla Home Assistant
 
-[English](README.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Ελληνικά](README.el.md) | Polski | [Română](README.ro.md)
+[🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇬🇷Ελληνικά](README.el.md) | 🇵🇱Polski | [🇷🇴Română](README.ro.md)
 
 <p align="center">Połącz kocioł i termostaty Ferroli Connect z Home Assistant: sprawdzaj temperatury i stan urządzeń, ustawiaj temperatury zadane i opcjonalnie wysyłaj tygodniowe harmonogramy.</p>
 

@@ -7,7 +7,7 @@
 
 # Ferroli Connect para Home Assistant
 
-[English](README.md) | Español | [Italiano](README.it.md) | [Ελληνικά](README.el.md) | [Polski](README.pl.md) | [Română](README.ro.md)
+[🇬🇧English](README.md) | 🇪🇦Español | [🇮🇹Italiano](README.it.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
 <p align="center">Integra tu caldera y tus termostatos Ferroli Connect en Home Assistant: consulta temperaturas y estados, gestiona consignas y, si quieres, envía programas semanales.</p>
 

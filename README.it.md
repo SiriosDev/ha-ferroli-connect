@@ -7,7 +7,7 @@
 
 # Ferroli Connect per Home Assistant
 
-[English](README.md) | [Español](README.es.md) | Italiano | [Ελληνικά](README.el.md) | [Polski](README.pl.md) | [Română](README.ro.md)
+[🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | 🇮🇹Italiano | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
 <p align="center">Porta caldaia e termostati Ferroli Connect in Home Assistant: consulta temperature e stati, gestisci i setpoint e, se lo desideri, invia la programmazione settimanale.</p>
 

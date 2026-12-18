@@ -7,7 +7,7 @@
 
 # Ferroli Connect για Home Assistant
 
-[English](README.md) | [Español](README.es.md) | [Italiano](README.it.md) | Ελληνικά | [Polski](README.pl.md) | [Română](README.ro.md)
+[🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | 🇬🇷Ελληνικά | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
 <p align="center">Συνδέστε τον λέβητα και τους θερμοστάτες Ferroli Connect στο Home Assistant: δείτε θερμοκρασίες και κατάσταση, ρυθμίστε θερμοκρασίες-στόχους και, προαιρετικά, στείλτε εβδομαδιαία προγράμματα.</p>
 
