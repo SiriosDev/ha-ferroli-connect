@@ -1,13 +1,27 @@
 {
-  "domain": "ferroli_connect",
+  "domain": "ferroli_connect_cloud",
   "name": "Ferroli Connect",
-  "after_dependencies": ["http"],
-  "categories": ["climate.thermostats_heating"],
-  "codeowners": ["@netcraker01"],
+  "after_dependencies": [
+    "http"
+  ],
+  "categories": [
+    "climate.thermostats_heating",
+    "climate.water_heaters"
+  ],
+  "connectivity": [
+    "cloud",
+    "mqtt"
+  ],
+  "codeowners": [
+    "@SiriosDev",
+    "@netcraker01"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/netcraker01/ha-ferroli-connect",
-  "iot_class": "cloud_push",
+  "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/netcraker01/ha-ferroli-connect/issues",
-  "requirements": ["aiomqtt>=2.5.0,<3"],
-   "version": "0.2.2"
+  "requirements": [
+    "aiomqtt>=2.5.0,<3"
+  ],
+  "version": "0.2.2"
 }
