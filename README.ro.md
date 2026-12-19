@@ -328,6 +328,7 @@ Intervale acceptate pentru temperaturile setate:
   realiza o redirecționare DNS, poți folosi această alternativă locală:
 
   [![Repository GitHub al alternativei locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  
   [![Link direct către alternativa locală din Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Parola nu este stocată, însă tokenul de acces este. Protejează fișierele și

@@ -317,6 +317,7 @@ Supported setpoint ranges:
   a DNS redirection, you can use this local alternative:
 
   [![GitHub repository of the Local Alternative](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  
   [![Direct link of the Local Alternative in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Your password is not stored, but the access token is. Protect Home Assistant

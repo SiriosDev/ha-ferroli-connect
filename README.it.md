@@ -325,6 +325,7 @@ Intervalli dei setpoint supportati:
   DNS, puoi usare questa alternativa locale:
 
   [![Repository GitHub dell'alternativa locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  
   [![Link diretto dell'alternativa locale nel Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - La password non viene memorizzata, ma il token di accesso sì. Proteggi i

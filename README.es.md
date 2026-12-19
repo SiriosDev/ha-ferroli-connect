@@ -324,6 +324,7 @@ Rangos admitidos:
   usar esta alternativa local:
 
   [![Repositorio GitHub de la alternativa local](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  
   [![Enlace directo a la alternativa local en Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - La contraseña no se guarda, pero sí el token de acceso. Protege los archivos

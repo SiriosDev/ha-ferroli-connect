@@ -322,6 +322,7 @@ Obsługiwane zakresy temperatur zadanych:
   możesz skorzystać z tej lokalnej alternatywy:
 
   [![Repozytorium GitHub lokalnej alternatywy](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  
   [![Bezpośredni link do lokalnej alternatywy w Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Hasło nie jest przechowywane, ale token dostępu jest. Chroń pliki i kopie

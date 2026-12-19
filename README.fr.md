@@ -333,6 +333,7 @@ Plages de consigne prises en charge :
   utiliser cette alternative locale :
 
   [![Dépôt GitHub de l’alternative locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  
   [![Lien direct vers l’alternative locale dans Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Votre mot de passe n’est pas conservé, mais le jeton d’accès l’est. Protégez
