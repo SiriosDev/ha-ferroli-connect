@@ -28,7 +28,7 @@ endroit les informations de votre chaudière et de vos thermostats :
 - Consultez et modifiez les programmes hebdomadaires depuis un panneau dédié ou
   une carte de tableau de bord.
 
-> [!INFO]
+> [!TIP]
 >
 > Les relevés sont fournis à titre informatif. Fiez-vous toujours à l’appareil
 > réel et aux instructions du fabricant. Les fonctions disponibles dépendent

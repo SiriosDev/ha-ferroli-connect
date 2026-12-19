@@ -29,7 +29,7 @@ mismo lugar la información de la caldera y los termostatos:
 - consulta y edita programas semanales desde un panel específico o una tarjeta
   de dashboard.
 
-> [!INFO]
+> [!TIP]
 >
 > Las lecturas son informativas: consulta siempre el hardware real y las
 > instrucciones del fabricante. Las funciones disponibles dependen de los

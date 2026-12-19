@@ -27,7 +27,7 @@ sprawdzać informacje o kotle i termostatach:
 - przeglądaj i edytuj harmonogramy tygodniowe za pomocą dedykowanego panelu
   lub karty dashboardu.
 
-> [!INFO]
+> [!TIP]
 >
 > Odczyty mają charakter informacyjny: zawsze polegaj na rzeczywistym
 > urządzeniu i instrukcjach producenta. Dostępne funkcje zależą od danych

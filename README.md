@@ -26,7 +26,7 @@ thermostat information in one place:
   - Including burner activity and modulation or Error Codes with descriptions;
 - View and edit weekly schedules through a dedicated panel or dashboard card.
 
-> [!INFO]
+> [!TIP]
 >
 > Readings are informational, always rely on real hardware and manufacturer instructions, and available features depend on the data supplied
 > by your system and the cloud service.

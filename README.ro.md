@@ -29,7 +29,7 @@ informațiile centralei și termostatelor într-un singur loc:
 - consultă și editează programele săptămânale printr-un panou dedicat sau un
   card de dashboard.
 
-> [!INFO]
+> [!TIP]
 >
 > Citirile sunt informative: bazează-te întotdeauna pe echipamentul real și
 > pe instrucțiunile producătorului. Funcțiile disponibile depind de datele

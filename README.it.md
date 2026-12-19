@@ -29,7 +29,7 @@ unico posto le informazioni della caldaia e dei termostati:
 - visualizza e modifica i programmi settimanali tramite un pannello dedicato
   o una scheda dashboard.
 
-> [!INFO]
+> [!TIP]
 >
 > Le letture sono informative: fai sempre riferimento all'hardware reale e
 > alle istruzioni del produttore. Le funzionalità disponibili dipendono dai
