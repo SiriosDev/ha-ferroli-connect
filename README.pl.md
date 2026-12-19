@@ -182,7 +182,6 @@ show_temperatures: false # optional; defaults to true
 | Odśwież              | Odświeża dane harmonogramu.                                                                                                                                                           |
 | Edycja harmonogramu  | Zmieniaj półgodzinne przedziały za pomocą **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**. Przeciągaj i klikaj strefy, aby je modyfikować.                                  |
 | Edycja temperatury   | Zmieniaj temperaturę dla **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**.                                                                                                      |
-| Wynik wysyłania      | Harmonogram jest oznaczany jako **wysłano** po wysłaniu.                                                                                                                                  |
 
 ##### Akcje
 
@@ -194,7 +193,7 @@ dla T1, `2` dla T2 i `3` dla T3.
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `ferroli_connect.set_schedule`      | Wymaga list dla wszystkich siedmiu dni, każdej zawierającej dokładnie 48 wartości (`1`, `2` lub `3`). Wysyła cały harmonogram.            |
 | `ferroli_connect.set_schedule_slot` | Wymaga dnia, początkowego indeksu przedziału (`0`–`47`) i wartości (`1`–`3`). Opcjonalny końcowy indeks włącznie zmienia cały zakres.      |
-| `ferroli_connect.read_schedule`     | Odczytuje wybrany dzień lub wszystkie siedem dni. Opcjonalny limit czasu wynosi 1–120 sekund na dzień (domyślnie 10).                      |
+| `ferroli_connect.read_schedule`     | Odczytuje wybrany dzień lub cały tydzień. Opcjonalny limit czasu wynosi 1–120 sekund (domyślnie 10).                                       |
 
 ##### `ferroli_connect.set_schedule`
 
@@ -302,8 +301,7 @@ Jeśli opcja nie jest zaznaczona, odpowiadające jej elementy sterujące nie
 zostaną utworzone. Możesz zmienić te ustawienia później w **Konfiguruj**.
 
 Sterowanie termostatem obsługuje tryby **Heat/Off** oraz ustawienia
-**Manual**, **Vacation** i **Schedule**. Niektóre zmiany wymagają, aby
-termostat zgłaszał znany stan i zapisaną ręczną temperaturę zadaną.
+**Manual**, **Vacation** i **Schedule**.
 
 Obsługiwane zakresy temperatur zadanych:
 
@@ -350,9 +348,6 @@ Informacje o usługach, ograniczeniach protokołu i testach znajdziesz w
 - **Polecenie zostało odrzucone:** sprawdź, czy odpowiednia opcja sterowania
   jest włączona. Termostat może też wymagać znanego stanu i zapisanej ręcznej
   temperatury zadanej.
-- **Niekompletny harmonogram:** odśwież odczyty termostatu. Brakujące dni nie
-  są uzupełniane automatycznie; do wysłania całego tygodnia potrzebne są
-  wszystkie siedem dni.
 
 Aby zgłosić problem, utwórz
 [zgłoszenie w GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)

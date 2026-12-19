@@ -175,7 +175,6 @@ show_temperatures: false # optional; defaults to true
 | Refresh              | Refresh the Schedule data.                                                                                                                                                     |
 | Edit schedule        | Change half-hour periods using **T1 – Frost**, **T2 – Economy**, or **T3 – Comfort**. Slide and click on the zones to modify them.                                             |
 | Edit Temperature     | Change the temperature for **T1 – Frost**, **T2 – Economy**, or **T3 – Comfort**.                                             |
-| Send result          | The schedule is reported as **sent** after it is submitted.                                                                                                                        |
 
 ##### Actions
 
@@ -187,7 +186,7 @@ Select the thermostat device in Home Assistant; schedule values use `1` for T1,
 |-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
 | `ferroli_connect.set_schedule`      | Requires all seven day lists, each with exactly 48 values (`1`, `2`, or `3`). Sends the complete schedule;                     |
 | `ferroli_connect.set_schedule_slot` | Requires a day, start slot index (`0`–`47`), and value (`1`–`3`). An optional inclusive end slot index changes the full range. |
-| `ferroli_connect.read_schedule`     | Reads one selected day or all seven days. The optional timeout is 1–120 seconds per day (default 10).                          |
+| `ferroli_connect.read_schedule`     | Reads one selected day or the full week. The optional timeout is 1–120 seconds (default 10).                                   |
 
 ##### `ferroli_connect.set_schedule`
 
@@ -297,8 +296,7 @@ If an option is left unchecked, its controls are not created. You can change
 these choices later in **Configure**.
 
 Thermostat control supports **Heat/Off** and **Manual**, **Vacation**, and
-**Schedule** presets. Some changes require the thermostat to report a known
-state and a saved manual target first.
+**Schedule** presets.
 
 Supported setpoint ranges:
 
@@ -324,8 +322,6 @@ Supported setpoint ranges:
   files and backups.
 - This is a community project; not every boiler, thermostat, or firmware
   combination has been verified.
-- Weekly schedules and T1/T2/T3 values are read by polling, but publishing a
-  change does not itself confirm that the device saved it.
 - Boiler relay control and alarm-history lookup are not available.
 - Home Assistant interface translations are provided in English, Spanish,
   Italian, French, Greek, Polish, and Romanian.
@@ -343,10 +339,7 @@ For service details, protocol boundaries, and test instructions, see the
 - **Entities unavailable:** check Home Assistant's internet connection and
   that the device is reachable through Ferroli Connect. Entity availability
   can vary with the data supplied by the device.
-- **A command is rejected:** check that its control option is enabled. The
-  thermostat may also need to report a known state and saved manual target.
-- **Incomplete schedule:** refresh the thermostat readings. Missing days are
-  not filled automatically; all seven must be available to send the week.
+- **A command is rejected:** check that its control option is enabled.
 
 To report an issue, open a
 [GitHub issue](https://github.com/SiriosDev/ha-ferroli-connect/issues) with

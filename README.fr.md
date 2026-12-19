@@ -186,7 +186,6 @@ show_temperatures: false # facultatif ; true par défaut
 | Actualiser | Actualise les données du programme. |
 | Modifier le programme | Modifiez les créneaux d’une demi-heure avec **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. Faites glisser ou cliquez sur les zones pour les modifier. |
 | Modifier la température | Modifiez la température de **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. |
-| Résultat de l’envoi | Le programme est indiqué comme **envoyé** après sa transmission. |
 
 ##### Actions
 
@@ -198,7 +197,7 @@ du programme sont `1` pour T1, `2` pour T2 et `3` pour T3.
 | --- | --- |
 | `ferroli_connect.set_schedule` | Nécessite les listes des sept jours, chacune contenant exactement 48 valeurs (`1`, `2` ou `3`). Envoie le programme complet. |
 | `ferroli_connect.set_schedule_slot` | Nécessite un jour, un indice de créneau de début (`0`–`47`) et une valeur (`1`–`3`). Un indice de fin inclusif facultatif modifie toute la plage. |
-| `ferroli_connect.read_schedule` | Lit un jour sélectionné ou les sept jours. Le délai d’attente facultatif est de 1 à 120 secondes par jour (10 par défaut). |
+| `ferroli_connect.read_schedule` | Lit un jour sélectionné ou le programme hebdomadaire complet. Le délai d’attente facultatif est de 1 à 120 secondes (10 par défaut). |
 
 ##### `ferroli_connect.set_schedule`
 
@@ -311,9 +310,7 @@ Si une option n’est pas cochée, les commandes correspondantes ne sont pas
 créées. Vous pouvez modifier ces choix ultérieurement dans **Configurer**.
 
 Le contrôle du thermostat prend en charge les modes **Chauffage/Arrêt** et les
-préréglages **Manuel**, **Vacances** et **Programme**. Certaines modifications
-nécessitent que le thermostat transmette un état connu et une consigne manuelle
-enregistrée.
+préréglages **Manuel**, **Vacances** et **Programme**.
 
 Plages de consigne prises en charge :
 
@@ -340,9 +337,6 @@ Plages de consigne prises en charge :
   les fichiers et les sauvegardes de Home Assistant.
 - Il s’agit d’un projet communautaire ; toutes les combinaisons de chaudière,
   thermostat et micrologiciel n’ont pas été vérifiées.
-- Les programmes hebdomadaires et les valeurs T1/T2/T3 sont lus par
-  interrogation périodique, mais leur publication ne confirme pas que
-  l’appareil les a enregistrés.
 - La commande du relais de chaudière et la consultation de l’historique des
   alarmes ne sont pas disponibles.
 - Les traductions de l’interface Home Assistant sont disponibles en anglais,
@@ -362,11 +356,9 @@ consultez la [référence technique](docs/TECHNICAL.md) (en anglais).
   et l’accessibilité de l’appareil via Ferroli Connect. La disponibilité des
   entités dépend des données transmises par l’appareil.
 - **Une commande est refusée :** vérifiez que l’option de commande
-  correspondante est activée. Le thermostat peut également devoir transmettre
-  un état connu et une consigne manuelle enregistrée.
-- **Programme incomplet :** actualisez les relevés du thermostat. Les jours
-  manquants ne sont pas complétés automatiquement ; les sept jours doivent
-  être disponibles pour envoyer la semaine.
+  correspondante est activée.
+- **Programme incomplet :** vérifiez que les sept jours sont disponibles dans
+  l’éditeur avant d’envoyer la semaine complète.
 
 Pour signaler un problème, ouvrez une
 [issue GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues) et

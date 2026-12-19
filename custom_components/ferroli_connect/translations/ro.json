@@ -2,7 +2,7 @@
   "services": {
     "set_schedule": {
       "name": "Trimiteți programul",
-      "description": "Trimite programul pentru șapte zile, fiecare împărțită în 48 de intervale de câte o jumătate de oră. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "description": "Trimite programul pentru șapte zile, cu 48 de intervale de câte o jumătate de oră pe zi.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
         "sunday": {"name": "Duminică", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."},
@@ -16,7 +16,7 @@
     },
     "set_schedule_slot": {
       "name": "Setați intervalul programului",
-      "description": "Modifică unul sau mai multe intervale de câte o jumătate de oră dintr-un program zilnic valid cunoscut de această instanță, apoi trimite programul zilei respective. Zilele valide primite prin interogarea REST sunt păstrate în memorie; dacă nu există un program de bază, integrarea interoghează mai întâi acea zi. Trimiterea nu confirmă salvarea programului pe termostat.",
+      "description": "Modifică unul sau mai multe intervale de câte o jumătate de oră și trimite programul actualizat al zilei.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
         "day": {"name": "Zi"},
@@ -27,11 +27,11 @@
     },
     "read_schedule": {
       "name": "Citiți programul",
-      "description": "Interoghează secvențial o zi sau toate cele șapte zile. Rezultatul include numai zilele returnate de termostat; răspunsurile lipsă sunt raportate în rezultat.",
+      "description": "Citește ziua selectată sau programul complet.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de citit."},
         "day": {"name": "Zi", "description": "Lăsați necompletat pentru a citi toate cele șapte zile."},
-        "timeout": {"name": "Timp de așteptare", "description": "Numărul maxim de secunde de așteptare pentru răspunsul fiecărei zile."}
+        "timeout": {"name": "Timp de așteptare", "description": "Timpul maxim de așteptare în secunde."}
       }
     }
   },

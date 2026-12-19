@@ -184,7 +184,6 @@ show_temperatures: false # optional; defaults to true
 | Reîmprospătare         | Reîmprospătează datele programului.                                                                                                                                              |
 | Editare program        | Modifică intervalele de jumătate de oră folosind **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**. Trage și fă clic pe zone pentru a le modifica.                        |
 | Editare temperatură    | Modifică temperatura pentru **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**.                                                                                             |
-| Rezultatul trimiterii  | Programul este raportat ca **trimis** după trimitere.                                                                                                                                 |
 
 ##### Acțiuni
 
@@ -196,7 +195,7 @@ programului folosesc `1` pentru T1, `2` pentru T2 și `3` pentru T3.
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `ferroli_connect.set_schedule`      | Necesită liste pentru toate cele șapte zile, fiecare cu exact 48 de valori (`1`, `2` sau `3`). Trimite programul complet.                |
 | `ferroli_connect.set_schedule_slot` | Necesită o zi, un index inițial al intervalului (`0`–`47`) și o valoare (`1`–`3`). Indexul final inclusiv este opțional și modifică întregul interval. |
-| `ferroli_connect.read_schedule`     | Citește o zi selectată sau toate cele șapte zile. Timeoutul opțional este 1–120 de secunde pe zi (implicit 10).                          |
+| `ferroli_connect.read_schedule`     | Citește o zi selectată sau întregul program săptămânal. Timeoutul opțional este 1–120 de secunde (implicit 10).                          |
 
 ##### `ferroli_connect.set_schedule`
 
@@ -308,8 +307,7 @@ Dacă o opțiune nu este bifată, comenzile corespunzătoare nu sunt create. Po�
 schimba aceste setări ulterior din **Configurează**.
 
 Controlul termostatului acceptă **Heat/Off** și presetările **Manual**,
-**Vacation** și **Schedule**. Unele modificări necesită ca termostatul să
-raporteze o stare cunoscută și o temperatură manuală salvată.
+**Vacation** și **Schedule**.
 
 Intervale acceptate pentru temperaturile setate:
 
@@ -354,11 +352,7 @@ testare, consultă [referința tehnică](docs/TECHNICAL.md) (în engleză).
   și accesibilitatea dispozitivului prin Ferroli Connect. Disponibilitatea
   poate varia în funcție de datele raportate de dispozitiv.
 - **O comandă este respinsă:** verifică dacă opțiunea de control relevantă
-  este activă. Termostatul poate necesita și o stare cunoscută și o
-  temperatură manuală salvată.
-- **Program incomplet:** actualizează citirile termostatului. Zilele lipsă nu
-  sunt completate automat; toate cele șapte trebuie să fie disponibile pentru
-  trimiterea săptămânii.
+  este activă.
 
 Pentru a raporta o problemă, deschide o
 [sesizare GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)

@@ -5,14 +5,34 @@
 This repository contains an unofficial Home Assistant custom integration for
 Ferroli Connect. It authenticates with the Ferroli cloud, reads room and boiler
 telemetry, and exposes Home Assistant entities. Consult [README.md](README.md)
-for user-facing setup, entity behaviour, supported modes, protocol evidence,
-and troubleshooting; keep it in sync when a change affects those topics.
+for user-facing setup, entity behaviour, supported modes, and troubleshooting;
+keep it in sync when a change affects those topics.
 
 `riassunto_da_chat.md` contains useful historical reverse-engineering notes
 about the Android app and Topband protocol. Treat it as background, not as the
 current specification: it predates MQTT support and verified controls. When
 notes conflict, the current implementation and its tests are authoritative,
 followed by the README. Do not copy unverified assumptions or old TODOs forward.
+
+## Readbacks and user-facing documentation
+
+- Treat readback mechanics and the distinction between publishing a schedule
+  and the device applying it as implementation details. Explain them only in
+  `docs/TECHNICAL.md`; do not include them in user guides, translations,
+  service descriptions, interface copy, release notes, or other user-facing
+  files.
+- Internally, boiler and thermostat control state is reconciled with the
+  corresponding REST or MQTT telemetry. Schedule and T1/T2/T3 device values
+  are read from REST points; individual schedule days can also be requested
+  over MQTT. Only valid days actually returned by the device count as
+  readback. A successful publish means the packet was sent, not that the
+  device applied or saved it. Keep device readback separate from any
+  session-local sent shadow, which is updated only after publication and is
+  lost on reload.
+- Keep user-facing text focused on the available actions and ordinary status
+  feedback. Do not ask users to inspect polling, queries, readback state, or
+  transport delivery, and do not claim a value was applied or saved without
+  the corresponding device readback.
 
 ## Repository map
 

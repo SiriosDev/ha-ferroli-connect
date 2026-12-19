@@ -183,7 +183,6 @@ show_temperatures: false # optional; defaults to true
 | Actualizar               | Actualiza los datos del programa.                                                                                                                                                     |
 | Editar programa          | Cambia los intervalos de media hora con **T1 – Antihielo**, **T2 – Económica** o **T3 – Confort**. Arrastra y haz clic en las zonas para modificarlas.                              |
 | Editar temperatura       | Cambia la temperatura de **T1 – Antihielo**, **T2 – Económica** o **T3 – Confort**.                                                                                                  |
-| Resultado del envío      | El programa se informa como **enviado** después de enviarlo.                                                                                                                                |
 
 ##### Acciones
 
@@ -195,7 +194,7 @@ valores del programa usan `1` para T1, `2` para T2 y `3` para T3.
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `ferroli_connect.set_schedule`      | Requiere las listas de los siete días, cada una con exactamente 48 valores (`1`, `2` o `3`). Envía el programa completo.           |
 | `ferroli_connect.set_schedule_slot` | Requiere un día, un índice inicial (`0`–`47`) y un valor (`1`–`3`). El índice final inclusivo es opcional y modifica todo el rango. |
-| `ferroli_connect.read_schedule`     | Lee un día seleccionado o los siete. El tiempo de espera opcional es de 1–120 segundos por día (10 de forma predeterminada).       |
+| `ferroli_connect.read_schedule`     | Lee un día seleccionado o la programación semanal completa. El tiempo de espera opcional es de 1–120 segundos (10 de forma predeterminada). |
 
 ##### `ferroli_connect.set_schedule`
 
@@ -303,8 +302,7 @@ Si una opción no está marcada, no se crean sus controles. Puedes cambiar la
 selección más tarde en **Configurar**.
 
 El control del termostato admite **Heat/Off** y los preajustes **Manual**,
-**Vacation** y **Schedule**. Algunos cambios requieren que el termostato
-comunique un estado conocido y una consigna manual guardada.
+**Vacation** y **Schedule**.
 
 Rangos admitidos:
 
@@ -352,9 +350,6 @@ prueba, consulta la [referencia técnica](docs/TECHNICAL.md) (en inglés).
 - **Se rechaza un comando:** comprueba que la opción de control correspondiente
   esté activada. El termostato también puede necesitar comunicar un estado
   conocido y una consigna manual guardada.
-- **Programa incompleto:** actualiza las lecturas del termostato. Los días
-  que faltan no se completan automáticamente; deben estar disponibles los
-  siete para enviar la semana.
 
 Para informar de un problema, abre una
 [incidencia en GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)

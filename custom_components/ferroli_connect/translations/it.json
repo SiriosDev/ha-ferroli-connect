@@ -2,7 +2,7 @@
   "services": {
     "set_schedule": {
       "name": "Invia programmazione",
-      "description": "Invia la programmazione dei sette giorni, divisa in 48 intervalli di mezz'ora per ogni giorno. L'invio non conferma il salvataggio sul termostato.",
+      "description": "Invia la programmazione dei sette giorni, con 48 intervalli di mezz'ora al giorno.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
         "sunday": {"name": "Domenica", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."},
@@ -16,7 +16,7 @@
     },
     "set_schedule_slot": {
       "name": "Imposta un intervallo del programma",
-      "description": "Modifica uno o più intervalli di mezz'ora in un programma giornaliero valido noto a questa istanza, quindi invia il programma del giorno. I giorni validi restituiti dal polling REST vengono conservati in memoria; se manca una base, l'integrazione interroga prima quel giorno. L'invio non conferma il salvataggio sul termostato.",
+      "description": "Modifica uno o più intervalli di mezz'ora e invia il programma aggiornato del giorno.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
         "day": {"name": "Giorno"},
@@ -27,11 +27,11 @@
     },
     "read_schedule": {
       "name": "Leggi programmazione",
-      "description": "Interroga un giorno o tutti e sette in sequenza. Il risultato include solo i giorni restituiti dal termostato; le risposte mancanti sono indicate nel risultato.",
+      "description": "Legge un giorno selezionato o l'intera programmazione.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da leggere."},
         "day": {"name": "Giorno", "description": "Lascia vuoto per leggere tutti e sette i giorni."},
-        "timeout": {"name": "Timeout di risposta", "description": "Numero massimo di secondi di attesa per la risposta di ciascun giorno."}
+        "timeout": {"name": "Timeout di risposta", "description": "Tempo massimo di attesa in secondi."}
       }
     }
   },

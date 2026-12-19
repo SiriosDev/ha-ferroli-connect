@@ -2,7 +2,7 @@
   "services": {
     "set_schedule": {
       "name": "Envoyer le programme",
-      "description": "Envoie le programme des sept jours, divisés en 48 créneaux d’une demi-heure par jour. L’envoi ne confirme pas que le thermostat a enregistré le programme.",
+      "description": "Envoie le programme des sept jours, avec 48 créneaux d’une demi-heure par jour.",
       "fields": {
         "device_id": {
           "name": "Thermostat",
@@ -19,7 +19,7 @@
     },
     "set_schedule_slot": {
       "name": "Définir une plage horaire",
-      "description": "Modifie un ou plusieurs créneaux d’une demi-heure dans un programme journalier valide connu de cette instance, puis envoie le programme du jour. Les jours valides reçus par interrogation REST sont conservés en mémoire ; si aucune base n’est disponible, l’intégration interroge d’abord le thermostat pour ce jour. L’envoi ne confirme pas que le thermostat a enregistré le programme.",
+      "description": "Modifie un ou plusieurs créneaux d’une demi-heure, puis envoie le programme mis à jour pour ce jour.",
       "fields": {
         "device_id": {
           "name": "Thermostat",
@@ -43,7 +43,7 @@
     },
     "read_schedule": {
       "name": "Lire le programme",
-      "description": "Interroge un jour ou les sept jours séquentiellement. Seuls les jours renvoyés par le thermostat sont inclus ; les réponses manquantes sont signalées dans le résultat.",
+      "description": "Lit un jour sélectionné ou le programme complet.",
       "fields": {
         "device_id": {
           "name": "Thermostat",
@@ -55,7 +55,7 @@
         },
         "timeout": {
           "name": "Délai d’attente",
-          "description": "Nombre maximal de secondes d’attente pour la réponse de chaque jour."
+          "description": "Durée d’attente maximale en secondes."
         }
       }
     }

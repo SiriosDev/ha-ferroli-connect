@@ -2,7 +2,7 @@
   "services": {
     "set_schedule": {
       "name": "Wyślij program",
-      "description": "Wysyła program obejmujący siedem dni, z których każdy jest podzielony na 48 półgodzinnych przedziałów. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "description": "Wysyła program na siedem dni, z 48 półgodzinnymi przedziałami każdego dnia.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
         "sunday": {"name": "Niedziela", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."},
@@ -16,7 +16,7 @@
     },
     "set_schedule_slot": {
       "name": "Ustaw przedział programu",
-      "description": "Zmienia jeden lub więcej półgodzinnych przedziałów w prawidłowym programie dnia znanym tej instancji, a następnie wysyła program tego dnia. Prawidłowe dni zwrócone przez odpytywanie REST są przechowywane w pamięci; jeśli brak programu bazowego, integracja najpierw odpytuje ten dzień. Wysłanie nie potwierdza zapisania programu w termostacie.",
+      "description": "Zmienia jeden lub więcej półgodzinnych przedziałów i wysyła zaktualizowany program danego dnia.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do zaktualizowania."},
         "day": {"name": "Dzień"},
@@ -27,11 +27,11 @@
     },
     "read_schedule": {
       "name": "Odczytaj program",
-      "description": "Odpytuje kolejno jeden dzień lub wszystkie siedem. Wynik zawiera tylko dni zwrócone przez termostat; brakujące odpowiedzi są zgłaszane w wyniku.",
+      "description": "Odczytuje wybrany dzień lub cały program.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Wybierz termostat do odczytu."},
         "day": {"name": "Dzień", "description": "Pozostaw puste, aby odczytać wszystkie siedem dni."},
-        "timeout": {"name": "Limit czasu odpowiedzi", "description": "Maksymalny czas oczekiwania na odpowiedź każdego dnia w sekundach."}
+        "timeout": {"name": "Limit czasu odpowiedzi", "description": "Maksymalny czas oczekiwania w sekundach."}
       }
     }
   },
