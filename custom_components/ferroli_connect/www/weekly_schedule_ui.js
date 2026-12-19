@@ -1,5 +1,5 @@
 const DOMAIN = "ferroli_connect";
-const SEND_SERVICE = "send_weekly_program";
+const SEND_SERVICE = "set_schedule";
 const DAYS = [
   "sunday",
   "monday",
@@ -13,6 +13,7 @@ const UI_TEXT = {
   en: {
     title: "Schedule",
     customTitle: "Custom title",
+    showTemperatures: "Show T1/T2/T3 temperature controls",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
     day: "Day",
@@ -41,6 +42,7 @@ const UI_TEXT = {
   es: {
     title: "Programación",
     customTitle: "Título personalizado",
+    showTemperatures: "Mostrar controles de temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
     day: "Día",
@@ -69,6 +71,7 @@ const UI_TEXT = {
   it: {
     title: "Programmazione",
     customTitle: "Titolo personalizzato",
+    showTemperatures: "Mostra i controlli temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
     day: "Giorno",
@@ -97,6 +100,7 @@ const UI_TEXT = {
   el: {
     title: "Πρόγραμμα",
     customTitle: "Προσαρμοσμένος τίτλος",
+    showTemperatures: "Εμφάνιση ελέγχων θερμοκρασίας T1/T2/T3",
     thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
     day: "Ημέρα",
@@ -121,6 +125,7 @@ const UI_TEXT = {
   pl: {
     title: "Program",
     customTitle: "Własny tytuł",
+    showTemperatures: "Pokaż ustawienia temperatur T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
     day: "Dzień",
@@ -145,6 +150,7 @@ const UI_TEXT = {
   ro: {
     title: "Program",
     customTitle: "Titlu personalizat",
+    showTemperatures: "Afișați comenzile de temperatură T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
     day: "Zi",
@@ -206,6 +212,18 @@ function selectTargetDevice(
   return targets.some((target) => target.deviceId === selectedDeviceId)
     ? selectedDeviceId
     : targets[0]?.deviceId || "";
+}
+
+function selectProgramTemperatureEntity(states, deviceId, band) {
+  if (!deviceId || !Number.isInteger(band) || band < 1 || band > 3) {
+    return "";
+  }
+  return Object.entries(states || {}).find(
+    ([entityId, state]) =>
+      entityId.startsWith("number.") &&
+      state.attributes?.thermostat_device_id === deviceId &&
+      state.attributes?.program_temperature_band === band,
+  )?.[0] || "";
 }
 
 function localize(hass) {
@@ -308,6 +326,10 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this.toggleAttribute("panel-mode", Boolean(panelMode));
   }
 
+  set showTemperatures(showTemperatures) {
+    this.toggleAttribute("hide-temperatures", !Boolean(showTemperatures));
+  }
+
   set narrow(narrow) {
     this.toggleAttribute("narrow", Boolean(narrow));
   }
@@ -326,26 +348,25 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .controls {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
-          grid-template-areas: "sensor" "day";
+          grid-template-areas: "sensor" "schedule-controls";
           align-items: end;
           gap: 8px;
         }
         ha-form.sensor-form { grid-area: sensor; min-width: 0; }
-        ha-form.day-form { grid-area: day; min-width: 0; width: 100%; }
-        ha-form[hidden] { display: none; }
-        :host([entity-configured]) .controls { grid-template-areas: "day"; }
-        :host([panel-mode]) .controls {
+        .schedule-controls {
+          grid-area: schedule-controls;
+          display: grid;
           grid-template-columns: minmax(0, 1fr) minmax(150px, 220px);
-          grid-template-areas: "sensor day";
+          align-items: end;
           gap: 8px 12px;
         }
-        :host([panel-mode][entity-configured]) .controls { grid-template-areas: ". day"; }
+        .temperature-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+        ha-form.temperature-form, ha-form.day-form { min-width: 0; width: 100%; }
+        ha-form[hidden] { display: none; }
+        :host([hide-temperatures]) .schedule-controls { grid-template-columns: minmax(0, 1fr); }
+        :host([hide-temperatures]) .temperature-controls { display: none; }
         @container (max-width: 640px) {
-          :host([panel-mode]) .controls {
-            grid-template-columns: minmax(0, 1fr);
-            grid-template-areas: "sensor" "day";
-          }
-          :host([panel-mode][entity-configured]) .controls { grid-template-areas: "day"; }
+          .schedule-controls { grid-template-columns: minmax(0, 1fr); }
         }
         button { font: inherit; color: inherit; cursor: pointer; }
         button:disabled { cursor: not-allowed; opacity: .55; }
@@ -383,7 +404,14 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         </div>
         <div class="controls">
           <ha-form class="sensor-form"></ha-form>
-          <ha-form class="day-form"></ha-form>
+          <div class="schedule-controls">
+            <div class="temperature-controls">
+              <ha-form class="temperature-form"></ha-form>
+              <ha-form class="temperature-form"></ha-form>
+              <ha-form class="temperature-form"></ha-form>
+            </div>
+            <ha-form class="day-form"></ha-form>
+          </div>
         </div>
         <p class="legend"></p>
         <div class="chart-layout">
@@ -409,6 +437,13 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     `;
     this._sensorForm = this.shadowRoot.querySelector(".sensor-form");
     this._dayForm = this.shadowRoot.querySelector(".day-form");
+    this._temperatureForms = [
+      ...this.shadowRoot.querySelectorAll(".temperature-form"),
+    ];
+    this._temperatureEntityIds = ["", "", ""];
+    this._temperatureControls = this.shadowRoot.querySelector(
+      ".temperature-controls",
+    );
     this._grid = this.shadowRoot.querySelector(".grid");
     this._grid.addEventListener("pointerdown", (event) => {
       const slot = event.target.closest?.(".slot");
@@ -515,6 +550,17 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         this._renderProgram();
       }
     });
+    this._temperatureForms.forEach((form, band) => {
+      form.addEventListener("value-changed", (event) => {
+        const value = Number(event.detail.value.temperature);
+        if (Number.isFinite(value)) {
+          this._setProgramTemperature(
+            this._temperatureEntityIds[band],
+            value,
+          );
+        }
+      });
+    });
     this._sendButton.addEventListener("click", () => this._send());
     this._readButton.addEventListener("click", () => this._refresh());
   }
@@ -595,6 +641,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     ];
     this._dayForm.computeLabel = (field) => field.label;
     this._dayForm.data = { day: String(this._selectedDay) };
+    this._updateTemperatureControls(text);
     this._sendButton.disabled = !selected || this._busy;
     this._readButton.disabled = !selected || this._busy;
 
@@ -605,6 +652,46 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       this._notice = text.noTargets;
     }
     this._renderProgram();
+  }
+
+  _updateTemperatureControls(text = localize(this._hass)) {
+    const states = this._hass?.states || {};
+    let availableControls = 0;
+    this._temperatureForms.forEach((form, band) => {
+      const entityId = selectProgramTemperatureEntity(
+        states,
+        this._selectedDevice,
+        band + 1,
+      );
+      this._temperatureEntityIds[band] = entityId;
+      const state = entityId ? states[entityId] : null;
+      const value = state ? Number(state.state) : NaN;
+      form.hass = this._hass;
+      form.schema = [
+        {
+          name: "temperature",
+          label: text.bands[band],
+          required: false,
+          selector: {
+            number: {
+              min: 5,
+              max: 35,
+              step: 0.5,
+              mode: "box",
+              unit_of_measurement: "°C",
+            },
+          },
+        },
+      ];
+      form.computeLabel = (field) => field.label;
+      form.data = Number.isFinite(value) ? { temperature: value } : {};
+      form.disabled = !entityId || this._busy;
+      form.hidden = !entityId;
+      if (entityId) {
+        availableControls += 1;
+      }
+    });
+    this._temperatureControls.hidden = availableControls !== 3;
   }
 
   _loadDraft() {
@@ -800,6 +887,33 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     }
   }
 
+  async _setProgramTemperature(entityId, temperature) {
+    if (!entityId || !this._selectedDevice || this._busy) {
+      return;
+    }
+    const text = localize(this._hass);
+    this._busy = true;
+    this._updateTemperatureControls(text);
+    this._renderProgram();
+    try {
+      await this._hass.callService("number", "set_value", {
+        entity_id: entityId,
+        value: temperature,
+      });
+      this._notice = text.sent;
+      this._noticeError = false;
+      this._noticeSuccess = true;
+    } catch (error) {
+      this._notice = `${text.sendFailed}: ${error?.message || String(error)}`;
+      this._noticeError = true;
+      this._noticeSuccess = false;
+    } finally {
+      this._busy = false;
+      this._updateTemperatureControls(text);
+      this._renderProgram();
+    }
+  }
+
   async _send() {
     if (
       !this._selectedDevice ||
@@ -887,6 +1001,7 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
         } else {
           config.title = config.title.trim();
         }
+        config.show_temperatures = config.show_temperatures !== false;
         delete config.device_id;
         this._config = config;
         this.dispatchEvent(
@@ -918,6 +1033,7 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
     this._form.data = {
       entity: entityId,
       title: this._config.title || "",
+      show_temperatures: this._config.show_temperatures !== false,
     };
     this._description.textContent = localize(this._hass).cardEntityDescription;
     this._form.schema = [
@@ -937,6 +1053,12 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
             filter: [{ domain: "sensor", integration: DOMAIN }],
           },
         },
+      },
+      {
+        name: "show_temperatures",
+        label: localize(this._hass).showTemperatures,
+        required: false,
+        selector: { boolean: {} },
       },
     ];
     this._form.computeLabel = (schema) => schema.label;
@@ -978,12 +1100,20 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     ) {
       throw new Error("device_id must be a string");
     }
+    if (
+      config.show_temperatures !== undefined &&
+      typeof config.show_temperatures !== "boolean"
+    ) {
+      throw new Error("show_temperatures must be a boolean");
+    }
     this._preferredEntityId = config.entity || "";
     this._legacyPreferredDeviceId = config.device_id || "";
     this._title = config.title?.trim() || "";
+    this._showTemperatures = config.show_temperatures !== false;
     this._editor.preferredEntityId = this._preferredEntityId;
     this._editor.legacyPreferredDeviceId = this._legacyPreferredDeviceId;
     this._editor.title = this._title;
+    this._editor.showTemperatures = this._showTemperatures;
   }
 
   set hass(hass) {
@@ -1055,7 +1185,7 @@ window.customCards = window.customCards || [];
 if (!window.customCards.some((card) => card.type === "ferroli-weekly-schedule")) {
   window.customCards.push({
     type: "ferroli-weekly-schedule",
-    name: "Ferroli schedule",
+    name: "Connect Schedule",
     description: "Edit and send a Ferroli thermostat schedule.",
   });
 }
@@ -1067,6 +1197,7 @@ window.FerroliWeeklyScheduleHelpers = {
   bandAtPosition,
   isTapGesture,
   selectTargetDevice,
+  selectProgramTemperatureEntity,
   todayIndex,
   toServiceProgram,
 };

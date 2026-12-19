@@ -4,6 +4,7 @@ import time
 from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
 
@@ -136,6 +137,16 @@ class FerroliProgramTemperatureNumber(NumberEntity):
         self._attr_device_info = secondary_device_info(
             hass, entry.data["device"], child
         )
+        registered_device = next(
+            (
+                device for device in dr.async_get(hass).devices
+                if device.identifiers == self._attr_device_info["identifiers"]
+            ),
+            None,
+        )
+        self.thermostat_device_id = (
+            registered_device.id if registered_device is not None else None
+        )
         self._attr_native_value = None
         self._attr_available = True
         self._attr_extra_state_attributes = None
@@ -169,13 +180,14 @@ class FerroliProgramTemperatureNumber(NumberEntity):
             if isinstance(sources, (list, tuple)) and len(sources) == 3
             else None
         )
-        self._attr_extra_state_attributes = (
-            {"write_status": "sent"}
-            if source == "sent_unconfirmed"
-            else {"value_source": "device_readback"}
-            if source == "device_readback"
-            else None
-        )
+        attributes = {"program_temperature_band": self.band + 1}
+        if self.thermostat_device_id is not None:
+            attributes["thermostat_device_id"] = self.thermostat_device_id
+        if source == "sent_unconfirmed":
+            attributes["write_status"] = "sent"
+        elif source == "device_readback":
+            attributes["value_source"] = "device_readback"
+        self._attr_extra_state_attributes = attributes
         self.async_write_ha_state()
 
     async def async_set_native_value(self, value):

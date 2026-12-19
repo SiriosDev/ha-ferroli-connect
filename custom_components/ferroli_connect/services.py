@@ -8,9 +8,9 @@ from homeassistant.helpers import device_registry as dr
 from .const import CONFIRM_WEEKLY_SCHEDULE, DOMAIN, get_entry_option
 from .device_info import secondary_device_identifier, secondary_devices
 
-SERVICE_SEND_WEEKLY_PROGRAM = "send_weekly_program"
-SERVICE_SET_PROGRAM_SLOT = "set_program_slot"
-SERVICE_READ_WEEKLY_PROGRAM = "read_weekly_program"
+SERVICE_SET_SCHEDULE = "set_schedule"
+SERVICE_SET_SCHEDULE_SLOT = "set_schedule_slot"
+SERVICE_READ_SCHEDULE = "read_schedule"
 
 DAY_NAMES = (
     "sunday",
@@ -99,7 +99,7 @@ def _normalize_weekly_program_data(value):
     }
 
 
-_SEND_WEEKLY_PROGRAM_SCHEMA = vol.All(
+_SET_SCHEDULE_SCHEMA = vol.All(
     vol.Schema(
         {
             vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
@@ -110,7 +110,7 @@ _SEND_WEEKLY_PROGRAM_SCHEMA = vol.All(
     ),
     _normalize_weekly_program_data,
 )
-_SET_PROGRAM_SLOT_SCHEMA = vol.Schema({
+_SET_SCHEDULE_SLOT_SCHEMA = vol.Schema({
     vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
     vol.Required("day"): vol.In(DAY_NAMES),
     vol.Optional("slot"): _slot_index,
@@ -121,8 +121,8 @@ _SET_PROGRAM_SLOT_SCHEMA = vol.Schema({
 }, extra=vol.PREVENT_EXTRA, required=True)
 
 
-_SET_PROGRAM_SLOT_SCHEMA = vol.All(_SET_PROGRAM_SLOT_SCHEMA, _slot_range)
-_READ_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
+_SET_SCHEDULE_SLOT_SCHEMA = vol.All(_SET_SCHEDULE_SLOT_SCHEMA, _slot_range)
+_READ_SCHEDULE_SCHEMA = vol.Schema({
     vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
     vol.Optional("day"): vol.In(DAY_NAMES),
     vol.Optional("timeout", default=10): vol.All(
@@ -171,7 +171,7 @@ def _require_enabled(runtime) -> None:
         )
 
 
-async def _async_send_weekly_program(call: ServiceCall) -> dict[str, int | str]:
+async def _async_set_schedule(call: ServiceCall) -> dict[str, int | str]:
     runtime, sdid = _runtime_for_device(call.hass, call.data["device_id"])
     _require_enabled(runtime)
     programs = {
@@ -181,7 +181,7 @@ async def _async_send_weekly_program(call: ServiceCall) -> dict[str, int | str]:
     return await runtime.send_thermostat_weekly_program(sdid, programs)
 
 
-async def _async_set_program_slot(call: ServiceCall) -> dict[str, int | str]:
+async def _async_set_schedule_slot(call: ServiceCall) -> dict[str, int | str]:
     runtime, sdid = _runtime_for_device(call.hass, call.data["device_id"])
     _require_enabled(runtime)
     return await runtime.send_thermostat_program_slot(
@@ -193,7 +193,7 @@ async def _async_set_program_slot(call: ServiceCall) -> dict[str, int | str]:
     )
 
 
-async def _async_read_weekly_program(call: ServiceCall) -> dict:
+async def _async_read_schedule(call: ServiceCall) -> dict:
     runtime, sdid = _runtime_for_device(call.hass, call.data["device_id"])
     _require_enabled(runtime)
     result = await runtime.read_thermostat_weekly_program(
@@ -221,19 +221,19 @@ async def _async_read_weekly_program(call: ServiceCall) -> dict:
 def async_setup_services(hass: HomeAssistant) -> None:
     definitions = (
         (
-            SERVICE_SEND_WEEKLY_PROGRAM,
-            _async_send_weekly_program,
-            _SEND_WEEKLY_PROGRAM_SCHEMA,
+            SERVICE_SET_SCHEDULE,
+            _async_set_schedule,
+            _SET_SCHEDULE_SCHEMA,
         ),
         (
-            SERVICE_SET_PROGRAM_SLOT,
-            _async_set_program_slot,
-            _SET_PROGRAM_SLOT_SCHEMA,
+            SERVICE_SET_SCHEDULE_SLOT,
+            _async_set_schedule_slot,
+            _SET_SCHEDULE_SLOT_SCHEMA,
         ),
         (
-            SERVICE_READ_WEEKLY_PROGRAM,
-            _async_read_weekly_program,
-            _READ_WEEKLY_PROGRAM_SCHEMA,
+            SERVICE_READ_SCHEDULE,
+            _async_read_schedule,
+            _READ_SCHEDULE_SCHEMA,
         ),
     )
     for service, handler, schema in definitions:

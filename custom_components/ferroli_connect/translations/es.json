@@ -1,6 +1,6 @@
 {
   "services": {
-    "send_weekly_program": {
+    "set_schedule": {
       "name": "Enviar programación",
       "description": "Envía la programación de los siete días, con cada día dividido en 48 intervalos de media hora. El envío no confirma que el termostato la haya guardado.",
       "fields": {
@@ -14,7 +14,7 @@
         "saturday": {"name": "Sábado", "description": "Introduce una lista de 48 valores, uno por cada media hora del día, por ejemplo: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
-    "set_program_slot": {
+    "set_schedule_slot": {
       "name": "Establecer un intervalo del programa",
       "description": "Modifica uno o varios intervalos de media hora de un programa diario válido conocido por esta instancia y, después, envía el programa de ese día. Los días válidos devueltos por la consulta REST se guardan en memoria; si no hay una base disponible, la integración consulta primero ese día. El envío no confirma que el termostato haya guardado el programa.",
       "fields": {
@@ -25,7 +25,7 @@
         "value": {"name": "Nivel del programa"}
       }
     },
-    "read_weekly_program": {
+    "read_schedule": {
       "name": "Leer programación",
       "description": "Consulta un día o los siete días secuencialmente. El resultado solo incluye los días devueltos por el termostato; las respuestas que falten se indican en el resultado.",
       "fields": {

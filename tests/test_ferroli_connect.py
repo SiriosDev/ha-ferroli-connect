@@ -1064,12 +1064,16 @@ def test_program_temperature_numbers_are_settable_before_first_send():
     entity = types.SimpleNamespace(
         child_sdid="child",
         band=0,
+        thermostat_device_id="thermostat-device",
         async_write_ha_state=lambda: None,
     )
     namespace["_handle_update"](entity, {"thermostat_schedules": {}})
     assert entity._attr_available
     assert entity._attr_native_value is None
-    assert entity._attr_extra_state_attributes is None
+    assert entity._attr_extra_state_attributes == {
+        "program_temperature_band": 1,
+        "thermostat_device_id": "thermostat-device",
+    }
 
     namespace["_handle_update"](entity, {
         "thermostat_schedules": {
@@ -1081,7 +1085,11 @@ def test_program_temperature_numbers_are_settable_before_first_send():
     })
     assert entity._attr_available
     assert entity._attr_native_value == 18.5
-    assert entity._attr_extra_state_attributes == {"write_status": "sent"}
+    assert entity._attr_extra_state_attributes == {
+        "program_temperature_band": 1,
+        "thermostat_device_id": "thermostat-device",
+        "write_status": "sent",
+    }
 
 
 def test_program_temperature_sensor_forecasts_from_last_sent_week():
@@ -1258,11 +1266,11 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     service_source = (ROOT / "services.py").read_text()
     service_docs = (ROOT / "services.yaml").read_text()
     service_strings = json.loads((ROOT / "strings.json").read_text())["services"]
-    weekly_fields = service_docs.split("send_weekly_program:\n", 1)[1].split(
-        "\n  set_program_slot:", 1
+    weekly_fields = service_docs.split("set_schedule:\n", 1)[1].split(
+        "\nset_schedule_slot:", 1
     )[0]
     default_day = re.search(
-        r"(?m)^      default: &default_weekday \[([0-9, ]+)\]$",
+        r"(?m)^      default: (?:&default_weekday )?\[([0-9, ]+)\]$",
         weekly_fields,
     )
     assert default_day is not None
@@ -1283,16 +1291,19 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     assert "default=False): bool" in flow
     assert "get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)" in flow
     assert "SupportsResponse.ONLY" in service_source
+    assert 'SERVICE_SET_SCHEDULE = "set_schedule"' in service_source
+    assert 'SERVICE_SET_SCHEDULE_SLOT = "set_schedule_slot"' in service_source
+    assert 'SERVICE_READ_SCHEDULE = "read_schedule"' in service_source
     assert "entry.entry_id != registered_device.config_entry_id" in service_source
     assert "registered_device.config_entries" not in service_source
     assert "_require_enabled(runtime)" in service_source
     assert "exactly 48 slots" in service_source
-    assert "read_weekly_program" in service_source
+    assert "read_schedule" in service_source
     assert "timeout" in service_docs
     assert 'return {"status": "sent"' in runtime
     assert "readback" not in service_source.lower()
     assert "does not confirm that the thermostat saved" in service_strings[
-        "send_weekly_program"
+        "set_schedule"
     ]["description"]
     assert re.search(r"^\s+(name|description):", service_docs, re.MULTILINE) is None
 
@@ -1614,11 +1625,11 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert program_attributes["temperature_write_status"]["name"]
         services = translation["services"]
         assert set(services) == {
-            "send_weekly_program", "set_program_slot", "read_weekly_program"
+            "set_schedule", "set_schedule_slot", "read_schedule"
         }
-        assert services["set_program_slot"]["fields"]["start_time"]["name"]
-        assert services["set_program_slot"]["fields"]["end_time"]["name"]
-        assert services["set_program_slot"]["fields"]["end_time"]["description"]
+        assert services["set_schedule_slot"]["fields"]["start_time"]["name"]
+        assert services["set_schedule_slot"]["fields"]["end_time"]["name"]
+        assert services["set_schedule_slot"]["fields"]["end_time"]["description"]
         for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                     "gateway_wifi_signal", "gateway_mcu_software",
                     "gateway_wifi_software"):
@@ -1721,9 +1732,9 @@ def test_weekly_services_and_selectors_are_translated_for_every_locale():
             (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
         )
         assert set(translation["services"]) == {
-            "send_weekly_program", "set_program_slot", "read_weekly_program"
+            "set_schedule", "set_schedule_slot", "read_schedule"
         }
-        assert set(translation["services"]["set_program_slot"]["fields"]) == {
+        assert set(translation["services"]["set_schedule_slot"]["fields"]) == {
             "device_id", "day", "start_time", "end_time", "value"
         }
         assert set(translation["selector"]["weekly_program_day"]["options"]) == {

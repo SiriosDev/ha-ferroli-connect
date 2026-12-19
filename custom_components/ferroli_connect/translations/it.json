@@ -1,6 +1,6 @@
 {
   "services": {
-    "send_weekly_program": {
+    "set_schedule": {
       "name": "Invia programmazione",
       "description": "Invia la programmazione dei sette giorni, divisa in 48 intervalli di mezz'ora per ogni giorno. L'invio non conferma il salvataggio sul termostato.",
       "fields": {
@@ -14,7 +14,7 @@
         "saturday": {"name": "Sabato", "description": "Inserisci una lista di 48 valori, uno per ogni mezz’ora del giorno, ad esempio: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
-    "set_program_slot": {
+    "set_schedule_slot": {
       "name": "Imposta un intervallo del programma",
       "description": "Modifica uno o più intervalli di mezz'ora in un programma giornaliero valido noto a questa istanza, quindi invia il programma del giorno. I giorni validi restituiti dal polling REST vengono conservati in memoria; se manca una base, l'integrazione interroga prima quel giorno. L'invio non conferma il salvataggio sul termostato.",
       "fields": {
@@ -25,7 +25,7 @@
         "value": {"name": "Fascia del programma"}
       }
     },
-    "read_weekly_program": {
+    "read_schedule": {
       "name": "Leggi programmazione",
       "description": "Interroga un giorno o tutti e sette in sequenza. Il risultato include solo i giorni restituiti dal termostato; le risposte mancanti sono indicate nel risultato.",
       "fields": {

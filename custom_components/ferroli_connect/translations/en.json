@@ -1,6 +1,6 @@
 {
   "services": {
-    "send_weekly_program": {
+    "set_schedule": {
       "name": "Send schedule",
       "description": "Send a schedule for all seven days, each divided into 48 half-hour periods. Sending does not confirm that the thermostat saved the schedule.",
       "fields": {
@@ -17,7 +17,7 @@
         "saturday": {"name": "Saturday", "description": "Enter a list of 48 values, one for each half-hour of the day, for example: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
-    "set_program_slot": {
+    "set_schedule_slot": {
       "name": "Set schedule time range",
       "description": "Set one or more half-hour periods in a valid daily schedule known to this integration instance, then send that day's schedule. Valid days returned by REST polling are kept in memory; if no day baseline is available, the integration queries that day first. Sending does not confirm that the thermostat saved the schedule.",
       "fields": {
@@ -41,7 +41,7 @@
         }
       }
     },
-    "read_weekly_program": {
+    "read_schedule": {
       "name": "Read schedule",
       "description": "Query one day or all seven days sequentially. Only days returned by the thermostat are included; missing responses are reported in the result.",
       "fields": {

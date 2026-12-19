@@ -1,6 +1,6 @@
 {
   "services": {
-    "send_weekly_program": {
+    "set_schedule": {
       "name": "Wyślij program",
       "description": "Wysyła program obejmujący siedem dni, z których każdy jest podzielony na 48 półgodzinnych przedziałów. Wysłanie nie potwierdza zapisania programu w termostacie.",
       "fields": {
@@ -14,7 +14,7 @@
         "saturday": {"name": "Sobota", "description": "Wpisz listę 48 wartości, po jednej na każde pół godziny dnia, na przykład: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
-    "set_program_slot": {
+    "set_schedule_slot": {
       "name": "Ustaw przedział programu",
       "description": "Zmienia jeden lub więcej półgodzinnych przedziałów w prawidłowym programie dnia znanym tej instancji, a następnie wysyła program tego dnia. Prawidłowe dni zwrócone przez odpytywanie REST są przechowywane w pamięci; jeśli brak programu bazowego, integracja najpierw odpytuje ten dzień. Wysłanie nie potwierdza zapisania programu w termostacie.",
       "fields": {
@@ -25,7 +25,7 @@
         "value": {"name": "Poziom programu"}
       }
     },
-    "read_weekly_program": {
+    "read_schedule": {
       "name": "Odczytaj program",
       "description": "Odpytuje kolejno jeden dzień lub wszystkie siedem. Wynik zawiera tylko dni zwrócone przez termostat; brakujące odpowiedzi są zgłaszane w wyniku.",
       "fields": {

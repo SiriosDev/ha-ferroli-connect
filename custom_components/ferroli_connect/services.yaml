@@ -1,4 +1,4 @@
-send_weekly_program:
+set_schedule:
   fields:
     device_id:
       required: true
@@ -7,7 +7,7 @@ send_weekly_program:
           integration: ferroli_connect
     sunday:
       required: true
-      default: &default_weekday [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+      default: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
       selector:
         object: {}
     monday:
@@ -41,7 +41,7 @@ send_weekly_program:
       selector:
         object: {}
 
-set_program_slot:
+set_schedule_slot:
   fields:
     device_id:
       required: true
@@ -276,7 +276,7 @@ set_program_slot:
             - label: T3 / Comfort
               value: "3"
 
-read_weekly_program:
+read_schedule:
   fields:
     device_id:
       required: true

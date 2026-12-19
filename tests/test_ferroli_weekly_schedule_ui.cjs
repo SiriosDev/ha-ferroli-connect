@@ -56,6 +56,7 @@ test("send keeps the selected thermostat id in scope through confirmation", () =
   const sendStart = source.indexOf("  async _send() {");
   const sendEnd = source.indexOf("\n  }\n}", sendStart);
   const sendMethod = source.slice(sendStart, sendEnd);
+  assert.match(source, /const SEND_SERVICE = "set_schedule";/);
   assert.match(sendMethod, /const deviceId = this\._selectedDevice/);
   assert.match(sendMethod, /device_id: deviceId/);
   assert.match(sendMethod, /this\._dirty\.delete\(deviceId\)/);
@@ -114,6 +115,10 @@ test("schedule titles avoid weekly wording in every supported locale", () => {
   assert.doesNotMatch(source, /Weekly thermostat program|Programmazione settimanale/);
 });
 
+test("card picker name matches the default panel title", () => {
+  assert.equal(window.customCards[0].name, "Connect Schedule");
+});
+
 test("the selected day defaults to the local current weekday", () => {
   assert.equal(helpers.todayIndex(new Date(2024, 3, 7)), 0);
   assert.equal(helpers.todayIndex(new Date(2024, 3, 8)), 1);
@@ -138,18 +143,42 @@ test("card entity preference selects the sensor and hides the internal selector"
   );
   assert.equal(helpers.selectTargetDevice(targets, "first", ""), "first");
   assert.equal(helpers.selectTargetDevice(targets, "", ""), "first");
+  assert.equal(
+    helpers.selectProgramTemperatureEntity({
+      "number.thermostat_t1": {
+        attributes: {
+          thermostat_device_id: "first",
+          program_temperature_band: 1,
+        },
+      },
+      "number.other_t1": {
+        attributes: {
+          thermostat_device_id: "second",
+          program_temperature_band: 1,
+        },
+      },
+    }, "first", 1),
+    "number.thermostat_t1",
+  );
+  assert.equal(
+    helpers.selectProgramTemperatureEntity({}, "first", 1),
+    "",
+  );
   assert.match(source, /<ha-form class="sensor-form"><\/ha-form>/);
   assert.match(source, /<ha-form class="day-form"><\/ha-form>/);
+  assert.equal((source.match(/class="temperature-form"/g) || []).length, 3);
+  assert.match(source, /name: "show_temperatures"/);
+  assert.match(source, /config\.show_temperatures !== false/);
+  assert.match(source, /this\._hass\.callService\("number", "set_value"/);
   assert.doesNotMatch(source, /<select\b/);
   assert.match(source, /selector:\s*\{\s*select:\s*\{\s*options:/);
   assert.match(source, /ha-button class="send" appearance="accent"/);
   assert.match(source, /label: "",/);
   assert.match(source, /\.heading \{[^}]*margin-bottom: 8px;/);
-  assert.match(source, /grid-template-areas: "sensor" "day"/);
-  assert.match(source, /:host\(\[entity-configured\]\) \.controls \{ grid-template-areas: "day"; \}/);
-  assert.match(source, /:host\(\[panel-mode\]\) \.controls \{[\s\S]*grid-template-areas: "sensor day";/);
-  assert.match(source, /:host\(\[panel-mode\]\[entity-configured\]\) \.controls \{ grid-template-areas: "\. day"; \}/);
-  assert.match(source, /@container \(max-width: 640px\) \{[\s\S]*:host\(\[panel-mode\]\) \.controls \{[\s\S]*grid-template-areas: "sensor" "day"/);
+  assert.match(source, /grid-template-areas: "sensor" "schedule-controls"/);
+  assert.match(source, /\.schedule-controls \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(150px, 220px\)/);
+  assert.match(source, /\.temperature-controls \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(source, /@container \(max-width: 640px\) \{[\s\S]*\.schedule-controls \{ grid-template-columns: minmax\(0, 1fr\);/);
   assert.match(source, /<div class="heading">[\s\S]*class="secondary icon-button read"[\s\S]*<\/div>\s*<div class="controls">/);
   assert.match(source, /<div class="footer">\s*<p class="notice" role="status"><\/p>\s*<div class="actions">\s*<ha-button class="send"/);
   assert.match(source, /this\._editor\.preferredEntityId = this\._preferredEntityId/);
@@ -172,6 +201,8 @@ test("card editor accepts an optional custom title", () => {
   assert.match(source, /this\._form\.data = \{[\s\S]*title: this\._config\.title \|\| ""/);
   assert.match(source, /this\._title \|\| text\.title/);
   assert.match(source, /this\._editor\.title = this\._title/);
+  assert.match(source, /this\._editor\.showTemperatures = this\._showTemperatures/);
+  assert.match(source, /show_temperatures must be a boolean/);
   assert.match(source, /title must be a string/);
 });
 

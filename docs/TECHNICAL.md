@@ -67,12 +67,12 @@ delivery is not application-level confirmation.
 
 When schedule sending is enabled, these services are registered:
 
-- `ferroli_connect.read_weekly_program` reads a selected day or queries all
+- `ferroli_connect.read_schedule` reads a selected day or queries all
   seven days sequentially. Results contain only received days; missing or
   invalid replies are reported as errors.
-- `ferroli_connect.send_weekly_program` sends a full week of seven 48-slot
+- `ferroli_connect.set_schedule` sends a full week of seven 48-slot
   lists.
-- `ferroli_connect.set_program_slot` changes a selected half-hour slot or
+- `ferroli_connect.set_schedule_slot` changes a selected half-hour slot or
   inclusive range, using a valid cached day or querying it before sending.
 
 ## Protocol and support boundaries

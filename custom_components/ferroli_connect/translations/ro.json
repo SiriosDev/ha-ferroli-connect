@@ -1,6 +1,6 @@
 {
   "services": {
-    "send_weekly_program": {
+    "set_schedule": {
       "name": "Trimiteți programul",
       "description": "Trimite programul pentru șapte zile, fiecare împărțită în 48 de intervale de câte o jumătate de oră. Trimiterea nu confirmă salvarea programului pe termostat.",
       "fields": {
@@ -14,7 +14,7 @@
         "saturday": {"name": "Sâmbătă", "description": "Introduceți o listă de 48 de valori, câte una pentru fiecare jumătate de oră a zilei, de exemplu: [1, 2, 3, ..., 3, 2, 1]."}
       }
     },
-    "set_program_slot": {
+    "set_schedule_slot": {
       "name": "Setați intervalul programului",
       "description": "Modifică unul sau mai multe intervale de câte o jumătate de oră dintr-un program zilnic valid cunoscut de această instanță, apoi trimite programul zilei respective. Zilele valide primite prin interogarea REST sunt păstrate în memorie; dacă nu există un program de bază, integrarea interoghează mai întâi acea zi. Trimiterea nu confirmă salvarea programului pe termostat.",
       "fields": {
@@ -25,7 +25,7 @@
         "value": {"name": "Nivelul programului"}
       }
     },
-    "read_weekly_program": {
+    "read_schedule": {
       "name": "Citiți programul",
       "description": "Interoghează secvențial o zi sau toate cele șapte zile. Rezultatul include numai zilele returnate de termostat; răspunsurile lipsă sunt raportate în rezultat.",
       "fields": {
