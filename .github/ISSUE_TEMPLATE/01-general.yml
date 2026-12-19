@@ -1,0 +1,29 @@
+name: General issue
+description: Report a problem, ask a question, or raise something that does not fit another form.
+title: "[General]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, search existing issues for the same topic. Never include passwords, access tokens, or unredacted personal information.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to report?
+      description: Explain the issue, question, or information you want to share.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Add relevant details, steps, or references.
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your Home Assistant version, integration version, and device model if relevant.
+    validations:
+      required: false

@@ -1,0 +1,69 @@
+name: Troubleshooting
+description: Get help diagnosing an issue with the integration.
+title: "[Troubleshooting]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [README troubleshooting section](https://github.com/SiriosDev/ha-ferroli-connect#troubleshooting) and search existing issues first. Remove passwords, access tokens, email addresses, and other personal information from logs before posting.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is going wrong?
+      description: Describe what you observe and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that lead to the problem, if known.
+    validations:
+      required: false
+  - type: input
+    id: boiler-model
+    attributes:
+      label: Boiler model
+      placeholder: Exact model name, or unknown
+    validations:
+      required: true
+  - type: input
+    id: thermostat-model
+    attributes:
+      label: Thermostat or gateway model
+      description: Include the model when known.
+    validations:
+      required: false
+  - type: input
+    id: firmware
+    attributes:
+      label: Device firmware
+      description: Include firmware versions when available.
+    validations:
+      required: false
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: integration-version
+    attributes:
+      label: Ferroli Connect integration version
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste only the relevant, redacted log lines. Never include credentials, tokens, or full request/response payloads.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you already tried?
+    validations:
+      required: false

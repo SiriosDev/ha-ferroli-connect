@@ -1,0 +1,73 @@
+name: Source release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve tag changelog
+        id: changelog
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          TAG_CHANGELOG=""
+          if [[ "$(git cat-file -t "$TAG")" == "tag" ]]; then
+            TAG_CHANGELOG="$(
+              git cat-file tag "$TAG" | awk '
+                BEGIN { body = 0; count = 0 }
+                body {
+                  sub(/\r$/, "")
+                  if (/^-----BEGIN (PGP|SSH) SIGNATURE-----$/) { stop = 1 }
+                  if (!stop) { lines[++count] = $0 }
+                }
+                !body && /^$/ { body = 1 }
+                END {
+                  while (count > 0 && lines[count] ~ /^[[:space:]]*$/) { count-- }
+                  start = 1
+                  while (start <= count && lines[start] ~ /^[[:space:]]*$/) { start++ }
+                  for (i = start; i <= count; i++) { print lines[i] }
+                }
+              '
+            )"
+          fi
+
+          DELIMITER="RELEASE_CHANGELOG_$(openssl rand -hex 16)"
+          {
+            echo "tag=$TAG"
+            echo "changelog<<$DELIMITER"
+            printf '%s\n' "$TAG_CHANGELOG"
+            echo "$DELIMITER"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.changelog.outputs.tag }}
+          TAG_CHANGELOG: ${{ steps.changelog.outputs.changelog }}
+        shell: bash
+        run: |
+          if [[ -n "$TAG_CHANGELOG" ]]; then
+            gh release create "$TAG" \
+              --verify-tag \
+              --title "Ferroli Connect $TAG" \
+              --notes "$TAG_CHANGELOG"
+          else
+            gh release create "$TAG" \
+              --verify-tag \
+              --title "Ferroli Connect $TAG" \
+              --generate-notes
+          fi

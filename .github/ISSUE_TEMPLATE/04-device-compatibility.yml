@@ -1,0 +1,119 @@
+name: Device compatibility report
+description: Report tested compatibility for a specific boiler, thermostat, or gateway model.
+title: "[Compatibility]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Please search before opening this issue.** To keep evidence for each model together, a new compatibility report for a model that already has an open compatibility issue will be closed as a duplicate. Add your firmware details, test results, and newly verified features to the existing issue instead. Open a separate report only for a genuinely different model.
+        >
+        > Compatibility reports record community testing; they do not guarantee support on every firmware or installation.
+  - type: input
+    id: boiler-model
+    attributes:
+      label: Exact boiler model
+      description: Include the full model designation from the device label.
+    validations:
+      required: true
+  - type: input
+    id: thermostat-model
+    attributes:
+      label: Thermostat model
+      description: Include the model, or state that there is no separate thermostat.
+    validations:
+      required: true
+  - type: input
+    id: gateway-model
+    attributes:
+      label: Gateway model
+      description: Include the gateway model when known.
+    validations:
+      required: false
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware versions
+      description: Include boiler, thermostat, and gateway firmware when available.
+    validations:
+      required: false
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: integration-version
+    attributes:
+      label: Ferroli Connect integration version
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Device setup and telemetry
+      options:
+        - Works
+        - Partially works
+        - Does not work
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: boiler-controls
+    attributes:
+      label: Boiler setpoint controls
+      options:
+        - Works
+        - Partially works
+        - Does not work
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: thermostat-controls
+    attributes:
+      label: Thermostat controls
+      options:
+        - Works
+        - Partially works
+        - Does not work
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: schedule
+    attributes:
+      label: Weekly schedule and T1/T2/T3
+      options:
+        - Works
+        - Partially works
+        - Does not work
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: error-catalogue
+    attributes:
+      label: Error-code catalogue
+      options:
+        - Available
+        - Not available
+        - Not tested
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Test results and limitations
+      description: Say which features you tested, what worked or failed, and any relevant firmware-specific details. A successful send does not by itself confirm that the device saved a change.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or references
+      description: Add relevant redacted logs or documentation references. Remove credentials, tokens, and personal information.
+      render: text
+    validations:
+      required: false
