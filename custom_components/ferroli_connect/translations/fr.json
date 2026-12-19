@@ -1,0 +1,358 @@
+{
+  "services": {
+    "set_schedule": {
+      "name": "Envoyer le programme",
+      "description": "Envoie le programme des sept jours, divisés en 48 créneaux d’une demi-heure par jour. L’envoi ne confirme pas que le thermostat a enregistré le programme.",
+      "fields": {
+        "device_id": {
+          "name": "Thermostat",
+          "description": "Sélectionnez le thermostat à mettre à jour."
+        },
+        "sunday": {"name": "Dimanche", "description": "Saisissez une liste de 48 valeurs, une pour chaque demi-heure de la journée, par exemple : [1, 2, 3, ..., 3, 2, 1]."},
+        "monday": {"name": "Lundi", "description": "Saisissez une liste de 48 valeurs, une pour chaque demi-heure de la journée, par exemple : [1, 2, 3, ..., 3, 2, 1]."},
+        "tuesday": {"name": "Mardi", "description": "Saisissez une liste de 48 valeurs, une pour chaque demi-heure de la journée, par exemple : [1, 2, 3, ..., 3, 2, 1]."},
+        "wednesday": {"name": "Mercredi", "description": "Saisissez une liste de 48 valeurs, une pour chaque demi-heure de la journée, par exemple : [1, 2, 3, ..., 3, 2, 1]."},
+        "thursday": {"name": "Jeudi", "description": "Saisissez une liste de 48 valeurs, une pour chaque demi-heure de la journée, par exemple : [1, 2, 3, ..., 3, 2, 1]."},
+        "friday": {"name": "Vendredi", "description": "Saisissez une liste de 48 valeurs, une pour chaque demi-heure de la journée, par exemple : [1, 2, 3, ..., 3, 2, 1]."},
+        "saturday": {"name": "Samedi", "description": "Saisissez une liste de 48 valeurs, une pour chaque demi-heure de la journée, par exemple : [1, 2, 3, ..., 3, 2, 1]."}
+      }
+    },
+    "set_schedule_slot": {
+      "name": "Définir une plage horaire",
+      "description": "Modifie un ou plusieurs créneaux d’une demi-heure dans un programme journalier valide connu de cette instance, puis envoie le programme du jour. Les jours valides reçus par interrogation REST sont conservés en mémoire ; si aucune base n’est disponible, l’intégration interroge d’abord le thermostat pour ce jour. L’envoi ne confirme pas que le thermostat a enregistré le programme.",
+      "fields": {
+        "device_id": {
+          "name": "Thermostat",
+          "description": "Sélectionnez le thermostat à mettre à jour."
+        },
+        "day": {
+          "name": "Jour"
+        },
+        "start_time": {
+          "name": "Heure de début",
+          "description": "Sélectionnez le premier créneau d’une demi-heure à modifier."
+        },
+        "end_time": {
+          "name": "Heure de fin",
+          "description": "Heure de fin facultative, incluse. Laissez vide pour ne modifier que le créneau de début."
+        },
+        "value": {
+          "name": "Niveau du programme"
+        }
+      }
+    },
+    "read_schedule": {
+      "name": "Lire le programme",
+      "description": "Interroge un jour ou les sept jours séquentiellement. Seuls les jours renvoyés par le thermostat sont inclus ; les réponses manquantes sont signalées dans le résultat.",
+      "fields": {
+        "device_id": {
+          "name": "Thermostat",
+          "description": "Sélectionnez le thermostat à interroger."
+        },
+        "day": {
+          "name": "Jour",
+          "description": "Laissez vide pour lire les sept jours."
+        },
+        "timeout": {
+          "name": "Délai d’attente",
+          "description": "Nombre maximal de secondes d’attente pour la réponse de chaque jour."
+        }
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ferroli Connect",
+        "description": "Connectez-vous avec votre compte Ferroli Connect.",
+        "data": {
+          "username": "Nom d’utilisateur",
+          "password": "Mot de passe"
+        }
+      },
+      "device": {
+        "title": "Sélectionner un appareil",
+        "description": "Choisissez un appareil et, si vous le souhaitez, activez les commandes. Les trois autorisations sont indépendantes et aucune commande n’est activée automatiquement. Le contrôle du thermostat ajoute les commandes de température de consigne et de mode de la pièce. Le contrôle des consignes de la chaudière ajoute les consignes de chauffage et d’eau chaude sanitaire. Le contrôle du programme ajoute les commandes de température T1/T2/T3, l’éditeur et l’envoi du programme. Sélectionnez le modèle de chaudière utilisé pour les codes d’erreur ; vous pourrez le modifier ultérieurement dans les options de l’intégration.",
+        "data": {
+          "device": "Appareil",
+          "error_code_model": "Modèle de chaudière pour les codes d’erreur",
+          "confirm_control": "Je comprends, activer le contrôle de la température de consigne et du mode du thermostat d’ambiance",
+          "confirm_boiler_setpoints": "Je comprends, activer le contrôle des consignes de chauffage et d’eau chaude sanitaire",
+          "confirm_weekly_schedule": "Je comprends, activer l’envoi du programme et des températures T1/T2/T3"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Réauthentification",
+        "data": {
+          "username": "Nom d’utilisateur",
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de se connecter ou de récupérer les appareils.",
+      "no_devices": "Aucun appareil trouvé.",
+      "invalid_auth": "Nom d’utilisateur ou mot de passe invalide."
+    },
+    "abort": {
+      "reauth_successful": "Réauthentification réussie"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Commandes de sécurité",
+        "description": "Les trois autorisations sont indépendantes. Le contrôle du thermostat ajoute les commandes de température de consigne et de mode de la pièce. Le contrôle des consignes de la chaudière ajoute les consignes de chauffage et d’eau chaude sanitaire. Le contrôle du programme ajoute les commandes de température T1/T2/T3, l’éditeur et l’envoi du programme. Sélectionnez le modèle de chaudière utilisé pour les codes d’erreur.",
+        "data": {
+          "error_code_model": "Modèle de chaudière pour les codes d’erreur",
+          "confirm_control": "Je comprends, activer le contrôle de la température de consigne et du mode du thermostat d’ambiance",
+          "confirm_boiler_setpoints": "Je comprends, activer le contrôle des consignes de chauffage et d’eau chaude sanitaire",
+          "confirm_weekly_schedule": "Je comprends, activer l’envoi du programme et des températures T1/T2/T3"
+        }
+      }
+    }
+  },
+  "selector": {
+    "weekly_program_day": {
+      "options": {
+        "sunday": "Dimanche",
+        "monday": "Lundi",
+        "tuesday": "Mardi",
+        "wednesday": "Mercredi",
+        "thursday": "Jeudi",
+        "friday": "Vendredi",
+        "saturday": "Samedi"
+      }
+    },
+    "weekly_program_band": {
+      "options": {
+        "1": "T1 / Hors gel",
+        "2": "T2 / Économique",
+        "3": "T3 / Confort"
+      }
+    },
+    "error_code_model": {
+      "options": {
+        "none": "Aucun / Autre marque",
+        "bluehelix_hitech_rrt_c": "BLUEHELIX HITECH RRT C",
+        "bluehelix_alpha_c": "BLUEHELIX ALPHA C",
+        "bluehelix_hitech_rrt_k_50": "BLUEHELIX HITECH RRT K 50",
+        "bluehelix_theta_24_c": "BLUEHELIX THETA 24 C",
+        "bluehelix_hitech_b_34_k_50": "BLUEHELIX HITECH B 34 K 50"
+      }
+    }
+  },
+  "device": {
+    "gateway": {
+      "name": "Passerelle"
+    },
+    "boiler": {
+      "name": "Chaudière"
+    },
+    "thermostat": {
+      "name": "Thermostat"
+    },
+    "thermostat_named": {
+      "name": "Thermostat {name}"
+    },
+    "heating": {
+      "name": "Chauffage"
+    },
+    "domestic_hot_water": {
+      "name": "Eau chaude sanitaire"
+    }
+  },
+  "entity": {
+    "climate": {
+      "room_thermostat": {
+        "name": "Thermostat d’ambiance",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Manuel",
+              "vacation": "Vacances",
+              "programming": "Programme"
+            }
+          },
+          "effective_room_target_temperature": {
+            "name": "Température de consigne effective de la pièce"
+          },
+          "overridden_room_target_temperature": {
+            "name": "Température de consigne de la pièce modifiée"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "heating_active": {
+        "name": "Chauffage actif"
+      },
+      "burner_active": {
+        "name": "Brûleur"
+      },
+      "gateway_online": {
+        "name": "En ligne"
+      },
+      "gateway_is_active": {
+        "name": "Actif"
+      },
+      "child_device_online": {
+        "name": "En ligne"
+      }
+    },
+    "sensor": {
+      "heating_water_temperature": {
+        "name": "Température de l’eau"
+      },
+      "domestic_hot_water_temperature": {
+        "name": "Température de l’eau"
+      },
+      "room_temperature": {
+        "name": "Température ambiante"
+      },
+      "program_temperature": {
+        "name": "Température programmée",
+        "state_attributes": {
+          "sunday": {"name": "Programme du dimanche"},
+          "monday": {"name": "Programme du lundi"},
+          "tuesday": {"name": "Programme du mardi"},
+          "wednesday": {"name": "Programme du mercredi"},
+          "thursday": {"name": "Programme du jeudi"},
+          "friday": {"name": "Programme du vendredi"},
+          "saturday": {"name": "Programme du samedi"},
+          "slot_value_mapping": {"name": "Correspondance des valeurs de créneau"},
+          "thermostat_device_id": {"name": "Identifiant de l’appareil thermostat"},
+          "schedule_source": {"name": "Source du programme"},
+          "write_status": {"name": "État du dernier envoi"},
+          "temperature_write_status": {"name": "État de l’envoi des températures"}
+        }
+      },
+      "water_pressure": {
+        "name": "Pression d’eau"
+      },
+      "winter_summer_mode": {
+        "name": "Mode hiver/été",
+        "state": {
+          "summer": "Été",
+          "winter": "Hiver",
+          "off": "Arrêt"
+        }
+      },
+      "heating_modulation": {
+        "name": "Modulation du brûleur"
+      },
+      "device_error_raw": {
+        "name": "deviceError (brut)"
+      },
+      "error_info_raw": {
+        "name": "ErrorInfo (brut)"
+      },
+      "combined_error_code": {
+        "name": "Code d’erreur",
+        "state_attributes": {
+          "anomaly": {
+            "name": "Anomalie"
+          },
+          "extras": {
+            "name": "Informations supplémentaires"
+          },
+          "causes": {
+            "name": "Cause / Solution"
+          }
+        }
+      },
+      "gateway_slug": {
+        "name": "Identifiant"
+      },
+      "gateway_owner_slug": {
+        "name": "Identifiant du propriétaire"
+      },
+      "gateway_wifi_signal": {
+        "name": "Signal Wi-Fi"
+      },
+      "gateway_mcu_hardware": {
+        "name": "Matériel MCU"
+      },
+      "gateway_mcu_protocol": {
+        "name": "Protocole MCU"
+      },
+      "gateway_mcu_software": {
+        "name": "Logiciel MCU"
+      },
+      "gateway_wifi_hardware": {
+        "name": "Matériel Wi-Fi"
+      },
+      "gateway_wifi_software": {
+        "name": "Logiciel Wi-Fi"
+      },
+      "gateway_extra_info": {
+        "name": "Informations supplémentaires"
+      },
+      "child_device_sdid": {
+        "name": "Identifiant de l’appareil"
+      },
+      "child_device_slug": {
+        "name": "Identifiant"
+      },
+      "boiler_installation_date": {
+        "name": "Date d’installation"
+      },
+      "boiler_wifi_box_slug": {
+        "name": "Identifiant du module Wi-Fi"
+      },
+      "boiler_owner_slug": {
+        "name": "Identifiant du propriétaire"
+      },
+      "boiler_slug": {
+        "name": "Identifiant"
+      },
+      "boiler_create_time": {
+        "name": "Date d’enregistrement"
+      }
+    },
+    "number": {
+      "heating_water_target": {
+        "name": "Température de consigne de l’eau"
+      },
+      "domestic_hot_water_target": {
+        "name": "Température de consigne de l’eau"
+      },
+      "program_temperature_t1": {
+        "name": "Température T1 (hors gel)"
+      },
+      "program_temperature_t2": {
+        "name": "Température T2 (économique)"
+      },
+      "program_temperature_t3": {
+        "name": "Température T3 (confort)"
+      }
+    }
+  },
+  "issues": {
+    "boiler_error": {
+      "title": "Erreur chaudière {error_code}",
+      "fix_flow": {
+        "step": {
+          "select_model": {
+            "title": "Sélectionner le modèle de chaudière",
+            "description": "Code signalé : **{error_code}**\n\n{error_details}\n\nChoisissez le modèle correct pour charger son catalogue disponible. Cela modifie uniquement la description diagnostique ; le défaut de la chaudière n’est ni effacé ni réparé. Consultez toujours le manuel officiel de la chaudière et considérez ces informations comme de simples indications.",
+            "data": {
+              "error_code_model": "Modèle de chaudière"
+            }
+          },
+          "confirm": {
+            "title": "Vérifier l’erreur de la chaudière",
+            "description": "Code signalé : **{error_code}**\n\n{error_details}\n\nCes informations sont uniquement indicatives. Suivez toujours le manuel officiel de la chaudière. Confirmez uniquement après avoir remédié au défaut sur la chaudière ; cette intégration ne peut ni le réparer ni l’effacer à distance.",
+            "data": {
+              "confirm": "J’ai remédié au défaut de la chaudière"
+            }
+          }
+        },
+        "abort": {
+          "not_confirmed": "La résolution de l’erreur de la chaudière n’a pas été confirmée.",
+          "entry_not_found": "L’entrée de l’intégration est introuvable."
+        }
+      }
+    }
+  }
+}

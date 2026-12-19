@@ -7,7 +7,7 @@
 
 # Ferroli Connect for Home Assistant
 
-🇬🇧English | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
+🇬🇧English | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇫🇷Français](README.fr.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
 <p align="center">Bring your Ferroli Connect boiler and thermostats into Home Assistant: check temperatures and status, manage setpoints, and optionally send weekly schedules.</p>
 
@@ -250,6 +250,7 @@ Optional error-code catalogues are available for these boiler models:
 
 - [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
 - [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
+- [BLUEHELIX HITECH B 34 K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_b_34_k_50.pdf)
 - [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
 - [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
 
@@ -323,7 +324,7 @@ Supported setpoint ranges:
   change does not itself confirm that the device saved it.
 - Boiler relay control and alarm-history lookup are not available.
 - Home Assistant interface translations are provided in English, Spanish,
-  Italian, Greek, Polish, and Romanian.
+  Italian, French, Greek, Polish, and Romanian.
 
 For service details, protocol boundaries, and test instructions, see the
 [technical reference](docs/TECHNICAL.md) (English).

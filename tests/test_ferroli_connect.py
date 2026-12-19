@@ -1536,6 +1536,7 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
     )
     expected_models = {
         "bluehelix_alpha_c",
+        "bluehelix_hitech_b_34_k_50",
         "bluehelix_hitech_rrt_k_50",
         "bluehelix_theta_24_c",
     }
@@ -1546,7 +1547,7 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
             *expected_models,
         )
     }
-    for locale in ("en", "es", "it", "pl", "ro", "el"):
+    for locale in ("en", "es", "it", "fr", "pl", "ro", "el"):
         translation = json.loads(
             (ROOT / "translations" / f"{locale}.json").read_text()
         )
@@ -1575,7 +1576,7 @@ def test_initial_control_values_are_fallbacks_but_options_take_precedence():
 
 
 def test_climate_target_attribute_translations_exist_for_all_locales():
-    for locale in ("en", "es", "it"):
+    for locale in ("en", "es", "it", "fr"):
         translation = json.loads((ROOT / "translations" / f"{locale}.json").read_text())
         attributes = translation["entity"]["climate"]["room_thermostat"]["state_attributes"]
         assert attributes["effective_room_target_temperature"]["name"]
@@ -1584,7 +1585,8 @@ def test_climate_target_attribute_translations_exist_for_all_locales():
 
 def test_translation_keys_match_and_only_confirmed_writes_are_described():
     translations = [json.loads((ROOT / path).read_text()) for path in
-                    ("strings.json", "translations/en.json", "translations/es.json")]
+                    ("strings.json", "translations/en.json", "translations/es.json",
+                     "translations/fr.json")]
     def keys(value):
         if isinstance(value, dict):
             return {key: keys(item) for key, item in value.items()}
@@ -1594,8 +1596,15 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert "relay" not in translation["options"]["step"]["init"]["description"].lower()
         description = translation["options"]["step"]["init"]["description"].lower()
         assert ("thermostat" in description or "termostato" in description)
-        assert "heating" in description or "calefacción" in description
-        assert "domestic hot water" in description or "agua caliente sanitaria" in description
+        assert any(term in description for term in ("heating", "calefacción", "chauffage"))
+        assert any(
+            term in description
+            for term in (
+                "domestic hot water",
+                "agua caliente sanitaria",
+                "eau chaude sanitaire",
+            )
+        )
         assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
         assert set(translation["device"]) == {
             "gateway", "boiler", "thermostat", "thermostat_named", "heating",
@@ -1686,6 +1695,7 @@ def test_error_code_name_and_new_locale_strings_are_translated():
         "en": "Error code",
         "es": "Código de error",
         "it": "Codice errore",
+        "fr": "Code d’erreur",
         "el": "Κωδικός σφάλματος",
         "pl": "Kod błędu",
         "ro": "Cod de eroare",
@@ -1727,7 +1737,7 @@ def test_error_code_name_and_new_locale_strings_are_translated():
 
 
 def test_weekly_services_and_selectors_are_translated_for_every_locale():
-    for locale in ("en", "es", "it", "el", "pl", "ro"):
+    for locale in ("en", "es", "it", "fr", "el", "pl", "ro"):
         translation = json.loads(
             (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
         )
@@ -1884,6 +1894,7 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         "en": "Information from Ferroli.com is for guidance only; always consult the official boiler manual.",
         "es": "La información de Ferroli.com es orientativa; consulta siempre el manual oficial de la caldera.",
         "it": "Le informazioni di Ferroli.com sono solo suggerimenti; consulta sempre il manuale ufficiale della caldaia.",
+        "fr": "Les informations de Ferroli.com sont fournies à titre indicatif ; consultez toujours le manuel officiel de la chaudière.",
         "el": "Οι πληροφορίες από το Ferroli.com είναι μόνο ενδεικτικές· να συμβουλεύεστε πάντα το επίσημο εγχειρίδιο του λέβητα.",
         "pl": "Informacje z Ferroli.com mają wyłącznie charakter wskazówek; zawsze korzystaj z oficjalnej instrukcji kotła.",
         "ro": "Informațiile de pe Ferroli.com sunt doar sugestii; consultați întotdeauna manualul oficial al centralei.",
@@ -1941,9 +1952,24 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
             for cause in code["causes"]
         ]
         assert details["extras"] == catalogue["extras"]
-    assert get_attributes("A01", "fr", catalogues) == get_attributes(
-        "A01", "en", catalogues
+    new_catalogues = json.loads(
+        (ROOT / "error_codes" / "bluehelix_hitech_b_34_k_50.json").read_text(
+            encoding="utf-8"
+        )
     )
+    assert set(new_catalogues) == {"en", "es", "it", "pl", "fr"}
+    assert all(
+        set(catalogue["codes"]) == set(new_catalogues["en"]["codes"])
+        for catalogue in new_catalogues.values()
+    )
+    french = get_attributes("A01", "fr-FR", new_catalogues)
+    french_code = new_catalogues["fr"]["codes"]["A01"]
+    french_definitions = new_catalogues["fr"]["definitions"]
+    assert french["anomaly"] == french_code["anomaly"]
+    assert french["causes"][0] == {
+        french_definitions["cause"]: french_code["causes"][0]["cause"],
+        french_definitions["solution"]: french_code["causes"][0]["solutions"],
+    }
     assert get_attributes("UNKNOWN", "it", catalogues) is None
     assert get_attributes("A01", "it", None) is None
 
@@ -1975,7 +2001,7 @@ def test_repair_error_description_uses_catalogue_or_localized_generic_text():
     )
     format_details = namespace["_format_error_details"]
     assert "Non è disponibile" in format_details(None, "it-IT")
-    assert "No description is available" in format_details(None, "fr-FR")
+    assert "Aucune description" in format_details(None, "fr-FR")
     assert "Brak opisu" in format_details(None, "pol")
     assert format_details(
         {
@@ -2060,11 +2086,12 @@ def test_error_code_repair_translations_and_readme_disclaimers():
         "en": "official boiler manual",
         "es": "manual oficial",
         "it": "manuale ufficiale",
+        "fr": "manuel officiel",
         "el": "επίσημο εγχειρίδιο",
         "pl": "oficjalnej instrukcji",
         "ro": "manualul oficial",
     }
-    for locale in ("en", "es", "it", "el", "pl", "ro"):
+    for locale in ("en", "es", "it", "fr", "el", "pl", "ro"):
         translation = json.loads(
             (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
         )
@@ -2075,11 +2102,17 @@ def test_error_code_repair_translations_and_readme_disclaimers():
     readme = (ROOT.parents[1] / "README.md").read_text(encoding="utf-8").lower()
     assert "official manual" in readme
     assert "respective owners" in readme
+    french_readme = (ROOT.parents[1] / "README.fr.md").read_text(
+        encoding="utf-8"
+    ).lower()
+    assert "manuel officiel" in french_readme
+    assert "propriétaires respectifs" in french_readme
 
     labels = {
         "en": ("Fault", "Cause / Solution", "Additional information"),
         "es": ("Anomalía", "Causa / Solución", "Información adicional"),
         "it": ("Anomalia", "Causa / Soluzione", "Informazioni aggiuntive"),
+        "fr": ("Anomalie", "Cause / Solution", "Informations supplémentaires"),
         "el": ("Βλάβη", "Αιτία / Λύση", "Πρόσθετες πληροφορίες"),
         "pl": ("Usterka", "Przyczyna / Rozwiązanie", "Dodatkowe informacje"),
         "ro": ("Anomalie", "Cauză / Soluţie", "Informații suplimentare"),
@@ -2285,7 +2318,7 @@ def test_documented_metadata_values_are_separate_sensor_sources():
         )
         for _, translation_key in field_group
     }
-    for locale in ("en", "es", "it", "el", "pl", "ro"):
+    for locale in ("en", "es", "it", "fr", "el", "pl", "ro"):
         translations = json.loads(
             (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
         )

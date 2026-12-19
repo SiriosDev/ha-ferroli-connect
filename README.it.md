@@ -7,7 +7,7 @@
 
 # Ferroli Connect per Home Assistant
 
-[🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | 🇮🇹Italiano | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
+[🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | 🇮🇹Italiano | [🇫🇷Français](README.fr.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
 <p align="center">Porta la caldaia e i termostati Ferroli Connect in Home Assistant: controlla temperature e stati, gestisci i setpoint e, se vuoi, invia programmi settimanali.</p>
 
@@ -257,6 +257,7 @@ Sono disponibili cataloghi opzionali dei codici di errore per questi modelli:
 
 - [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
 - [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
+- [BLUEHELIX HITECH B 34 K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_b_34_k_50.pdf)
 - [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
 - [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
 

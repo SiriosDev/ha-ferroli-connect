@@ -11,6 +11,7 @@ ERROR_CODE_MODELS = {
     "bluehelix_alpha_c": "BLUEHELIX ALPHA C",
     "bluehelix_hitech_rrt_k_50": "BLUEHELIX HITECH RRT K 50",
     "bluehelix_theta_24_c": "BLUEHELIX THETA 24 C",
+    "bluehelix_hitech_b_34_k_50": "BLUEHELIX HITECH B 34 K 50",
 }
 CONFIRM_CONTROL = "confirm_control"
 CONFIRM_BOILER_SETPOINTS = "confirm_boiler_setpoints"

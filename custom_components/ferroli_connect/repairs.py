@@ -18,6 +18,7 @@ GENERIC_ERROR_DETAILS = {
     "en": "No description is available for this error code and selected boiler model.",
     "es": "No hay una descripción disponible para este código de error y el modelo de caldera seleccionado.",
     "it": "Non è disponibile una descrizione per questo codice errore e per il modello di caldaia selezionato.",
+    "fr": "Aucune description n’est disponible pour ce code d’erreur et le modèle de chaudière sélectionné.",
     "el": "Δεν υπάρχει διαθέσιμη περιγραφή για αυτόν τον κωδικό σφάλματος και το επιλεγμένο μοντέλο λέβητα.",
     "pl": "Brak opisu tego kodu błędu dla wybranego modelu kotła.",
     "ro": "Nu este disponibilă o descriere pentru acest cod de eroare și modelul de centrală selectat.",

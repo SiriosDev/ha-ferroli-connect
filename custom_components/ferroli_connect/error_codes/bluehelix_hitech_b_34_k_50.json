@@ -1,0 +1,4397 @@
+{
+  "en": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Fault",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "No burner ignition",
+        "causes": [
+          {
+            "cause": "No gas",
+            "solutions": [
+              "Check the regular flow of gas to the boiler and that the air has been purged from the pipes."
+            ]
+          },
+          {
+            "cause": "Ignition/detection electrode fault",
+            "solutions": [
+              "Check the wiring of the electrode and that it is correctly positioned and free of any deposits; replace the electrode if necessary."
+            ]
+          },
+          {
+            "cause": "Insufficient gas supply pressure",
+            "solutions": [
+              "Check the gas supply pressure."
+            ]
+          },
+          {
+            "cause": "Trap blocked",
+            "solutions": [
+              "Check the trap and clean it if necessary."
+            ]
+          },
+          {
+            "cause": "Air/fume ducts obstructed",
+            "solutions": [
+              "Remove the obstruction from the flue, fume extraction ducts, air inlet and terminals."
+            ]
+          },
+          {
+            "cause": "Wrong calibration",
+            "solutions": [
+              "Perform the calibration procedure [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Faulty gas valve",
+            "solutions": [
+              "Check the gas valve and replace it if necessary."
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Flame present signal with burner off",
+        "causes": [
+          {
+            "cause": "Electrode fault",
+            "solutions": [
+              "Check the ionization electrode wiring.",
+              "Check the condition of the electrode.",
+              "Electrode shorting to ground.",
+              "Cable shorting ground.",
+              "Check the trap and clean it if necessary."
+            ]
+          },
+          {
+            "cause": "Card fault",
+            "solutions": [
+              "Check the card."
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Fan fault",
+        "causes": [
+          {
+            "cause": "No 230V power supply",
+            "solutions": [
+              "Check the 5-pin connector wiring."
+            ]
+          },
+          {
+            "cause": "Tachometric signal interrupted",
+            "solutions": [
+              "Check the 5-pin connector wiring."
+            ]
+          },
+          {
+            "cause": "Fan damaged",
+            "solutions": [
+              "Check the fan and replace it if necessary."
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "No flame after the ignition phase",
+        "causes": [
+          {
+            "cause": "Ionization electrode fault",
+            "solutions": [
+              "Check the position of the ionization electrode, free it from any encrustations and do the Calibration procedure [AUTO SETUP]. Replace the electrode if necessary."
+            ]
+          },
+          {
+            "cause": "Flame unstable",
+            "solutions": [
+              "Check the burner."
+            ]
+          },
+          {
+            "cause": "Air/fume ducts obstructed",
+            "solutions": [
+              "Remove the obstruction from the flue, fume extraction ducts, air inlet and terminals."
+            ]
+          },
+          {
+            "cause": "Trap blocked",
+            "solutions": [
+              "Check the trap and clean it if necessary."
+            ]
+          },
+          {
+            "cause": "Wrong calibration",
+            "solutions": [
+              "Perform the calibration procedure [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Insufficient gas supply pressure",
+            "solutions": [
+              "Check the gas supply pressure."
+            ]
+          }
+        ]
+      },
+      "A08": {
+        "anomaly": "Overtemperature protection intervention",
+        "causes": [
+          {
+            "cause": "Flow or return sensors incorrectly positioned or damaged",
+            "solutions": [
+              "Check the correct positioning and operation of the sensors and replace them if necessary."
+            ]
+          },
+          {
+            "cause": "No water circulation in the system",
+            "solutions": [
+              "Check the circulating pump."
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system."
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Exchanger protection intervention",
+        "causes": [
+          {
+            "cause": "No water circulation in the system",
+            "solutions": [
+              "Check the circulating pump and heating system."
+            ]
+          },
+          {
+            "cause": "Poor circulation and anomalous flow probe temperature increase",
+            "solutions": [
+              "Vent the system."
+            ]
+          },
+          {
+            "cause": "Blocked exchanger",
+            "solutions": [
+              "Check the exchanger and the system."
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Overtemperature protection intervention",
+        "causes": [
+          {
+            "cause": "Flow sensor damaged",
+            "solutions": [
+              "Check correct positioning and operation of the flow sensor and replace it if necessary."
+            ]
+          },
+          {
+            "cause": "No water circulation in the system",
+            "solutions": [
+              "Check the circulating pump and heating system."
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system."
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Flow sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          }
+        ]
+      },
+      "A11": {
+        "anomaly": "Gas valve connection",
+        "causes": [
+          {
+            "cause": "Gas valve connector not inserted",
+            "solutions": [
+              "Insert the connector."
+            ]
+          },
+          {
+            "cause": "Electrical connection between control unit and gas valve interrupted.",
+            "solutions": [
+              "Check the wiring."
+            ]
+          },
+          {
+            "cause": "Gas valve damaged",
+            "solutions": [
+              "Replace the gas valve."
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Return sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "DHW sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Fume probe fault",
+        "causes": [
+          {
+            "cause": "Probe damaged",
+            "solutions": [
+              "Check the wiring or replace the fume probe."
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the fume probe."
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the fume probe."
+            ]
+          }
+        ]
+      },
+      "A14": {
+        "anomaly": "Fume extraction duct safety device intervention",
+        "causes": [
+          {
+            "cause": "Fault A07 generated 3 times in the last 24 hours",
+            "solutions": [
+              "See fault A07."
+            ]
+          }
+        ]
+      },
+      "F15": {
+        "anomaly": "High fume temperature",
+        "causes": [
+          {
+            "cause": "The fume probe detects an excessive temperature",
+            "solutions": [
+              "Check the exchanger.",
+              "Check the fume probe.",
+              "Check the flue material parameter."
+            ]
+          }
+        ]
+      },
+      "A07": {
+        "anomaly": "High fume temperature",
+        "causes": [
+          {
+            "cause": "The fume probe detects an excessive temperature",
+            "solutions": [
+              "Check the exchanger.",
+              "Check the fume probe.",
+              "Check the flue material parameter."
+            ]
+          }
+        ]
+      },
+      "F19": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check and if necessary change parameter b15 to 3."
+            ]
+          }
+        ]
+      },
+      "F21": {
+        "anomaly": "System pressure slightly high (visible only in the Alarm menu)",
+        "causes": [
+          {
+            "cause": "System water pressure too high",
+            "solutions": [
+              "Partially drain the system to a pressure (shown on the display) of 1÷1.5 bar. Check the expansion tank."
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Pressure sensor fault",
+        "causes": [
+          {
+            "cause": "Wrongly configured parameter",
+            "solutions": [
+              "Check whether parameter b04 is correctly configured."
+            ]
+          },
+          {
+            "cause": "System pressure problems (transducer)",
+            "solutions": [
+              "System pressure value outside set limits (transducer)."
+            ]
+          },
+          {
+            "cause": "b06 set to 3",
+            "solutions": [
+              "System pressure value outside set limits (transducer)."
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Pressure sensor fault",
+        "causes": [
+          {
+            "cause": "Wrongly configured parameter",
+            "solutions": [
+              "Check whether parameter b04 is correctly configured."
+            ]
+          },
+          {
+            "cause": "System pressure problems (transducer)",
+            "solutions": [
+              "System pressure value outside set limits (transducer)."
+            ]
+          },
+          {
+            "cause": "b06 set to 3",
+            "solutions": [
+              "System pressure value outside set limits (transducer)."
+            ]
+          }
+        ]
+      },
+      "F51": {
+        "anomaly": "Pressure sensor fault",
+        "causes": [
+          {
+            "cause": "Wrongly configured parameter",
+            "solutions": [
+              "Check whether parameter b04 is correctly configured."
+            ]
+          },
+          {
+            "cause": "System pressure problems (transducer)",
+            "solutions": [
+              "System pressure value outside set limits (transducer)."
+            ]
+          },
+          {
+            "cause": "b06 set to 3",
+            "solutions": [
+              "System pressure value outside set limits (transducer)."
+            ]
+          }
+        ]
+      },
+      "A26": {
+        "anomaly": "Fault F40 occurs more than 3 times in 24 hours",
+        "causes": [
+          {
+            "cause": "System water pressure too high",
+            "solutions": [
+              "Partially drain the system to a pressure (shown on the display) of 1÷1.5 bar."
+            ]
+          },
+          {
+            "cause": "Expansion tank drained or damaged",
+            "solutions": [
+              "Charge or replace the expansion tank."
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Supply voltage under 180V",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system."
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Wrong supply frequency",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system."
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Incorrect system water pressure",
+        "causes": [
+          {
+            "cause": "Pressure too low",
+            "solutions": [
+              "Fill the system."
+            ]
+          },
+          {
+            "cause": "Pressure transducer not connected or damaged",
+            "solutions": [
+              "Check the pressure transducer."
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "External probe fault",
+        "causes": [
+          {
+            "cause": "Probe damaged or wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor."
+            ]
+          },
+          {
+            "cause": "Probe disconnected after activating the sliding temperature",
+            "solutions": [
+              "Reconnect the external probe or disable the sliding temperature."
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Pressure sensor fault",
+        "causes": [
+          {
+            "cause": "System water pressure too high and parameter P58 not set to default value",
+            "solutions": [
+              "Partially drain the system to a pressure (shown on the display) of 1÷1.5 bar."
+            ]
+          },
+          {
+            "cause": "Expansion tank drained or damaged",
+            "solutions": [
+              "Charge or replace the expansion tank."
+            ]
+          }
+        ]
+      },
+      "A44": {
+        "anomaly": "Multiple requests error",
+        "causes": [
+          {
+            "cause": "Repeated short-term requests",
+            "solutions": [
+              "Check if there are pressure peaks in the DHW circuit. If necessary, edit parameter b11."
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Pressure transducer no communication",
+        "causes": [
+          {
+            "cause": "Pressure transducer not electrically connected",
+            "solutions": [
+              "Check the electrical connection, transducer connector and wiring."
+            ]
+          },
+          {
+            "cause": "Pressure transducer not working",
+            "solutions": [
+              "Replace the pressure transducer."
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Limit thermostat fault with parameter b06 = 1 or 4",
+        "causes": [
+          {
+            "cause": "No/poor water circulation in system",
+            "solutions": [
+              "Check the circulating pump and heating system."
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system."
+            ]
+          },
+          {
+            "cause": "Incorrect parameter",
+            "solutions": [
+              "Check correct parameter setting."
+            ]
+          }
+        ]
+      },
+      "F53": {
+        "anomaly": "Limit thermostat fault with parameter b06 = 1 or 4",
+        "causes": [
+          {
+            "cause": "No/poor water circulation in system",
+            "solutions": [
+              "Check the circulating pump and heating system."
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system."
+            ]
+          },
+          {
+            "cause": "Incorrect parameter",
+            "solutions": [
+              "Check correct parameter setting."
+            ]
+          }
+        ]
+      },
+      "F62": {
+        "anomaly": "Calibration required",
+        "causes": [
+          {
+            "cause": "New card or boiler not yet calibrated",
+            "solutions": [
+              "Perform the calibration procedure [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F64": {
+        "anomaly": "Maximum number of consecutive Resets exceeded",
+        "causes": [
+          {
+            "cause": "Maximum number of consecutive Resets exceeded",
+            "solutions": [
+              "Disconnect the power supply to the boiler for 60 seconds and then reset the boiler."
+            ]
+          }
+        ]
+      },
+      "A65": {
+        "anomaly": "Specific combustion control errors",
+        "causes": [
+          {
+            "cause": "Fume ducts obstructed",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Low gas pressure (A78 - A84)",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Condensate trap blocked",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Fumes recirculation or combustion problem",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          }
+        ]
+      },
+      "A97": {
+        "anomaly": "Specific combustion control errors",
+        "causes": [
+          {
+            "cause": "Fume ducts obstructed",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Low gas pressure (A78 - A84)",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Condensate trap blocked",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Fumes recirculation or combustion problem",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          }
+        ]
+      },
+      "F65": {
+        "anomaly": "Specific combustion control errors",
+        "causes": [
+          {
+            "cause": "Fume ducts obstructed",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Low gas pressure",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Condensate trap blocked",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Fumes recirculation or combustion problem",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          }
+        ]
+      },
+      "F98": {
+        "anomaly": "Specific combustion control errors",
+        "causes": [
+          {
+            "cause": "Fume ducts obstructed",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Low gas pressure",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Condensate trap blocked",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          },
+          {
+            "cause": "Fumes recirculation or combustion problem",
+            "solutions": [
+              "Check that the fume ducts and the condensate trap are not blocked. Check the correct gas supply pressure. Do the CO2 adjustment in TEST mode. Perform the Calibration procedure [AUTO SETUP] if necessary."
+            ]
+          }
+        ]
+      },
+      "A80": {
+        "anomaly": "Parasite flame signal after valve closing",
+        "causes": [
+          {
+            "cause": "Electrode problem",
+            "solutions": [
+              "Check the correct position and condition of the electrode. Check the PCB. Check the gas valve and replace it if necessary."
+            ]
+          },
+          {
+            "cause": "Gas valve problem",
+            "solutions": [
+              "Check the correct position and condition of the electrode. Check the PCB. Check the gas valve and replace it if necessary."
+            ]
+          },
+          {
+            "cause": "PCB problem",
+            "solutions": [
+              "Check the correct position and condition of the electrode. Check the PCB. Check the gas valve and replace it if necessary."
+            ]
+          }
+        ]
+      },
+      "A88": {
+        "anomaly": "Specific combustion control errors or gas valve",
+        "causes": [
+          {
+            "cause": "Calibration activation with burner lit",
+            "solutions": [
+              "Reset the fault and do the Calibration procedure [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Combustion problem, faulty gas valve or PCB",
+            "solutions": [
+              "If necessary, replace the gas valve or PCB."
+            ]
+          }
+        ]
+      },
+      "F96": {
+        "anomaly": "Specific flame combustion error",
+        "causes": [
+          {
+            "cause": "Unstable flame or unstable flame signal after ignition",
+            "solutions": [
+              "Check the gas supply, fume ducts and condensate drain. Check the correct position and state of the electrode After about 3 minutes the error is reset."
+            ]
+          }
+        ]
+      },
+      "A98": {
+        "anomaly": "Too many SW errors or error occurred during board replacement",
+        "causes": [
+          {
+            "cause": "Board replacement",
+            "solutions": [
+              "Reset the fault and proceed with the Calibration procedure [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Fume ducts obstructed",
+            "solutions": [
+              "Initially solve the problem, reset the fault and check correct ignition. Perform the calibration procedure [AUTO SETUP]. Replace the board if necessary."
+            ]
+          },
+          {
+            "cause": "Low gas pressure",
+            "solutions": [
+              "Initially solve the problem, reset the fault and check correct ignition. Perform the calibration procedure [AUTO SETUP]. Replace the board if necessary."
+            ]
+          },
+          {
+            "cause": "Condensate trap blocked",
+            "solutions": [
+              "Initially solve the problem, reset the fault and check correct ignition. Perform the calibration procedure [AUTO SETUP]. Replace the board if necessary."
+            ]
+          },
+          {
+            "cause": "Fumes recirculation or combustion problem",
+            "solutions": [
+              "Initially solve the problem, reset the fault and check correct ignition. Perform the calibration procedure [AUTO SETUP]. Replace the board if necessary."
+            ]
+          }
+        ]
+      },
+      "A99": {
+        "anomaly": "Generic error",
+        "causes": [
+          {
+            "cause": "PCB hardware or software error",
+            "solutions": [
+              "Reset the fault and check for correct ignition. Perform the calibration procedure [AUTO SETUP]. If the problem persists, replace the board."
+            ]
+          }
+        ]
+      },
+      "F99": {
+        "anomaly": "Communication fault between display and control unit",
+        "causes": [
+          {
+            "cause": "Connection cable interrupted or not inserted",
+            "solutions": [
+              "Check the connection."
+            ]
+          },
+          {
+            "cause": "Misalignment of parameters between control unit and display",
+            "solutions": [
+              "Turn the power off and on again."
+            ]
+          },
+          {
+            "cause": "Factory values reset",
+            "solutions": [
+              "Turn the power off and on again."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "es": {
+    "definitions": {
+      "code": "Código",
+      "anomaly": "Anomalía",
+      "cause": "Causa",
+      "solution": "Solución",
+      "extra": "Extra",
+      "description": "Descripción"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "El quemador no se enciende",
+        "causes": [
+          {
+            "cause": "No hay gas",
+            "solutions": [
+              "Controlar que el gas llegue correctamente a la caldera y que no haya aire en los tubos."
+            ]
+          },
+          {
+            "cause": "Anomalía del electrodo de detección/encendido",
+            "solutions": [
+              "Controlar que el electrodo esté bien ubicado y conectado y que no tenga incrustaciones; sustituirlo si es necesario."
+            ]
+          },
+          {
+            "cause": "Presión insuficiente de la red de gas",
+            "solutions": [
+              "Controlar la presión del gas en la red."
+            ]
+          },
+          {
+            "cause": "Sifón obstruido",
+            "solutions": [
+              "Controlar el sifón y limpiarlo si es necesario."
+            ]
+          },
+          {
+            "cause": "Conductos de aire o humo obstruidos",
+            "solutions": [
+              "Desatascar la chimenea, los conductos de salida de humos y entrada de aire y los terminales."
+            ]
+          },
+          {
+            "cause": "Calibración incorrecta",
+            "solutions": [
+              "Realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Válvula del gas averiada",
+            "solutions": [
+              "Controlar la válvula del gas y sustituirla si es necesario."
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Señal de llama presente con quemador apagado",
+        "causes": [
+          {
+            "cause": "Anomalía del electrodo",
+            "solutions": [
+              "Controlar el cableado del electrodo de ionización.",
+              "Controlar el estado del electrodo.",
+              "Electrodo a masa.",
+              "Cable a masa.",
+              "Controlar el sifón y limpiarlo si es necesario."
+            ]
+          },
+          {
+            "cause": "Anomalía de la tarjeta",
+            "solutions": [
+              "Controlar la tarjeta."
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Anomalía del ventilador",
+        "causes": [
+          {
+            "cause": "Falta la tensión de alimentación de 230 V",
+            "solutions": [
+              "Controlar el cableado del conector de 5 polos."
+            ]
+          },
+          {
+            "cause": "Señal taquimétrica interrumpida",
+            "solutions": [
+              "Controlar el cableado del conector de 5 polos."
+            ]
+          },
+          {
+            "cause": "Ventilador averiado",
+            "solutions": [
+              "Controlar el ventilador y sustituirlo si es necesario."
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "No hay llama tras la fase de encendido",
+        "causes": [
+          {
+            "cause": "Anomalía del electrodo de ionización",
+            "solutions": [
+              "Controlar la posición del electrodo de ionización, limpiar las posibles incrustaciones y realizar el procedimiento de calibración [AUTO SETUP]. Sustituir el electrodo si es necesario."
+            ]
+          },
+          {
+            "cause": "Llama inestable",
+            "solutions": [
+              "Controlar el quemador."
+            ]
+          },
+          {
+            "cause": "Conductos de aire o humo obstruidos",
+            "solutions": [
+              "Desatascar la chimenea, los conductos de salida de humos y entrada de aire y los terminales."
+            ]
+          },
+          {
+            "cause": "Sifón obstruido",
+            "solutions": [
+              "Controlar el sifón y limpiarlo si es necesario."
+            ]
+          },
+          {
+            "cause": "Calibración incorrecta",
+            "solutions": [
+              "Realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Presión insuficiente de la red de gas",
+            "solutions": [
+              "Controlar la presión del gas en la red."
+            ]
+          }
+        ]
+      },
+      "A08": {
+        "anomaly": "Actuación de la protección contra sobretemperaturas",
+        "causes": [
+          {
+            "cause": "Sensores de ida o retorno mal colocados o bien dañados",
+            "solutions": [
+              "Controlar la posición y el funcionamiento de los sensores y sustituirlos si es necesario."
+            ]
+          },
+          {
+            "cause": "No circula agua en la instalación.",
+            "solutions": [
+              "Controlar la bomba de circulación."
+            ]
+          },
+          {
+            "cause": "Aire en la instalación",
+            "solutions": [
+              "Purgar la instalación."
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Actuación protección intercambiador",
+        "causes": [
+          {
+            "cause": "No circula agua en la instalación.",
+            "solutions": [
+              "Controlar la bomba de circulación y la instalación de calefacción."
+            ]
+          },
+          {
+            "cause": "Escasa circulación y aumento anómalo de la temperatura de la sonda de ida",
+            "solutions": [
+              "Purgar la instalación."
+            ]
+          },
+          {
+            "cause": "Intercambiador obstruido",
+            "solutions": [
+              "Controlar el intercambiador y la instalación."
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Actuación de la protección contra sobretemperaturas",
+        "causes": [
+          {
+            "cause": "Sensor de ida averiado",
+            "solutions": [
+              "Controlar la posición y el funcionamiento del sensor de ida y sustituirlo si es necesario."
+            ]
+          },
+          {
+            "cause": "No circula agua en la instalación.",
+            "solutions": [
+              "Controlar la bomba de circulación y la instalación de calefacción."
+            ]
+          },
+          {
+            "cause": "Aire en la instalación",
+            "solutions": [
+              "Purgar la instalación."
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalía del sensor de ida",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          }
+        ]
+      },
+      "A11": {
+        "anomaly": "Conexión de la válvula del gas",
+        "causes": [
+          {
+            "cause": "Conector de la válvula del gas no conectado",
+            "solutions": [
+              "Conectar el conector."
+            ]
+          },
+          {
+            "cause": "Conexión eléctrica entre la centralita y la válvula del gas interrumpida.",
+            "solutions": [
+              "Controlar el cableado."
+            ]
+          },
+          {
+            "cause": "Válvula del gas dañada",
+            "solutions": [
+              "Sustituir la válvula del gas."
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalía del sensor de retorno",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalía del sensor de ACS",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Anomalía de la sonda de humos",
+        "causes": [
+          {
+            "cause": "Sonda averiada",
+            "solutions": [
+              "Controlar el cableado o sustituir la sonda de humos."
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o sustituir la sonda de humos."
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o sustituir la sonda de humos."
+            ]
+          }
+        ]
+      },
+      "A14": {
+        "anomaly": "Actuación del dispositivo de seguridad de la salida de humos",
+        "causes": [
+          {
+            "cause": "Anomalía A07 generada 3 veces en las últimas 24 horas",
+            "solutions": [
+              "Véase anomalía A07."
+            ]
+          }
+        ]
+      },
+      "F15": {
+        "anomaly": "Alta temperatura de los humos",
+        "causes": [
+          {
+            "cause": "La sonda de humos detecta una temperatura excesiva",
+            "solutions": [
+              "Controlar el intercambiador.",
+              "Controlar la sonda de humos.",
+              "Controlar el parámetro Material chimenea."
+            ]
+          }
+        ]
+      },
+      "A07": {
+        "anomaly": "Alta temperatura de los humos",
+        "causes": [
+          {
+            "cause": "La sonda de humos detecta una temperatura excesiva",
+            "solutions": [
+              "Controlar el intercambiador.",
+              "Controlar la sonda de humos.",
+              "Controlar el parámetro Material chimenea."
+            ]
+          }
+        ]
+      },
+      "F19": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro b15 y modificarlo en 3 si es necesario."
+            ]
+          }
+        ]
+      },
+      "F21": {
+        "anomaly": "Presión de la instalación ligeramente alta (visible solo en el menú Alarm)",
+        "causes": [
+          {
+            "cause": "Presión de agua en la instalación demasiado alta",
+            "solutions": [
+              "Descargar parcialmente la instalación hasta que en la pantalla se visualice una presión de 1 - 1,5 bar. Controlar el vaso de expansión."
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Anomalía del sensor de presión",
+        "causes": [
+          {
+            "cause": "Parámetro mal configurado",
+            "solutions": [
+              "Controlar si el parámetro b04 está configurado correctamente."
+            ]
+          },
+          {
+            "cause": "Problemas de presión en la instalación (transductor)",
+            "solutions": [
+              "Presión de la instalación fuera de los límites establecidos (transductor)."
+            ]
+          },
+          {
+            "cause": "b06 configurado en 3",
+            "solutions": [
+              "Presión de la instalación fuera de los límites establecidos (transductor)."
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Anomalía del sensor de presión",
+        "causes": [
+          {
+            "cause": "Parámetro mal configurado",
+            "solutions": [
+              "Controlar si el parámetro b04 está configurado correctamente."
+            ]
+          },
+          {
+            "cause": "Problemas de presión en la instalación (transductor)",
+            "solutions": [
+              "Presión de la instalación fuera de los límites establecidos (transductor)."
+            ]
+          },
+          {
+            "cause": "b06 configurado en 3",
+            "solutions": [
+              "Presión de la instalación fuera de los límites establecidos (transductor)."
+            ]
+          }
+        ]
+      },
+      "F51": {
+        "anomaly": "Anomalía del sensor de presión",
+        "causes": [
+          {
+            "cause": "Parámetro mal configurado",
+            "solutions": [
+              "Controlar si el parámetro b04 está configurado correctamente."
+            ]
+          },
+          {
+            "cause": "Problemas de presión en la instalación (transductor)",
+            "solutions": [
+              "Presión de la instalación fuera de los límites establecidos (transductor)."
+            ]
+          },
+          {
+            "cause": "b06 configurado en 3",
+            "solutions": [
+              "Presión de la instalación fuera de los límites establecidos (transductor)."
+            ]
+          }
+        ]
+      },
+      "A26": {
+        "anomaly": "La anomalía F40 se produce más de 3 veces en 24 horas",
+        "causes": [
+          {
+            "cause": "Presión de agua en la instalación demasiado alta",
+            "solutions": [
+              "Descargar parcialmente la instalación hasta que en la pantalla se visualice una presión de 1 - 1,5 bar."
+            ]
+          },
+          {
+            "cause": "Vaso de expansión descargado o averiado",
+            "solutions": [
+              "Cargar o sustituir el vaso de expansión."
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tensión de alimentación inferior a 180 V",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica."
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Frecuencia de alimentación incorrecta",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica."
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Presión incorrecta del agua de la instalación",
+        "causes": [
+          {
+            "cause": "Presión demasiado baja",
+            "solutions": [
+              "Cargar la instalación."
+            ]
+          },
+          {
+            "cause": "Transductor de presión no conectado o dañado",
+            "solutions": [
+              "Controlar el transductor de presión."
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalía de la sonda exterior",
+        "causes": [
+          {
+            "cause": "Sonda averiada o cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor."
+            ]
+          },
+          {
+            "cause": "Sonda desconectada tras activar la temperatura adaptable",
+            "solutions": [
+              "Conectar la sonda exterior o desactivar la temperatura adaptable."
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Anomalía del sensor de presión",
+        "causes": [
+          {
+            "cause": "Presión de agua en la instalación demasiado alta y parámetro P58 no configurado con el valor por defecto",
+            "solutions": [
+              "Descargar parcialmente la instalación hasta que en la pantalla se visualice una presión de 1 - 1,5 bar."
+            ]
+          },
+          {
+            "cause": "Vaso de expansión descargado o averiado",
+            "solutions": [
+              "Cargar o sustituir el vaso de expansión."
+            ]
+          }
+        ]
+      },
+      "A44": {
+        "anomaly": "Error por demandas múltiples",
+        "causes": [
+          {
+            "cause": "Demandas de breve duración repetidas",
+            "solutions": [
+              "Controlar si hay picos de presión en el circuito DHW. Si es necesario, modificar el parámetro b11."
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Falta de comunicación Transductor de presión",
+        "causes": [
+          {
+            "cause": "Transductor de presión no conectado eléctricamente",
+            "solutions": [
+              "Controlar la conexión eléctrica, el conector del transductor y el cableado."
+            ]
+          },
+          {
+            "cause": "Transductor de presión no funciona",
+            "solutions": [
+              "Sustituir el transductor de presión."
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Anomalía del termostato de límite con parámetro b06 = 1 o 4",
+        "causes": [
+          {
+            "cause": "Escasa o nula circulación de agua en la instalación",
+            "solutions": [
+              "Controlar la bomba de circulación y la instalación de calefacción."
+            ]
+          },
+          {
+            "cause": "Aire en la instalación",
+            "solutions": [
+              "Purgar la instalación."
+            ]
+          },
+          {
+            "cause": "Parámetro incorrecto",
+            "solutions": [
+              "Controlar que el parámetro esté bien configurado."
+            ]
+          }
+        ]
+      },
+      "F53": {
+        "anomaly": "Anomalía del termostato de límite con parámetro b06 = 1 o 4",
+        "causes": [
+          {
+            "cause": "Escasa o nula circulación de agua en la instalación",
+            "solutions": [
+              "Controlar la bomba de circulación y la instalación de calefacción."
+            ]
+          },
+          {
+            "cause": "Aire en la instalación",
+            "solutions": [
+              "Purgar la instalación."
+            ]
+          },
+          {
+            "cause": "Parámetro incorrecto",
+            "solutions": [
+              "Controlar que el parámetro esté bien configurado."
+            ]
+          }
+        ]
+      },
+      "F62": {
+        "anomaly": "Solicitud de calibración",
+        "causes": [
+          {
+            "cause": "Tarjeta nueva o caldera aún no calibrada",
+            "solutions": [
+              "Realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F64": {
+        "anomaly": "Superado el número máximo de restablecimientos consecutivos",
+        "causes": [
+          {
+            "cause": "Superado el número máximo de restablecimientos consecutivos",
+            "solutions": [
+              "Desconectar la alimentación de la caldera 60 s y volver a conectarla."
+            ]
+          }
+        ]
+      },
+      "A65": {
+        "anomaly": "Errores específicos del control de la combustión",
+        "causes": [
+          {
+            "cause": "Conductos de humo obstruidos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Baja presión del gas (A78 - A84)",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifón de condensados obstruido",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema de combustión o recirculación de humos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A97": {
+        "anomaly": "Errores específicos del control de la combustión",
+        "causes": [
+          {
+            "cause": "Conductos de humo obstruidos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Baja presión del gas (A78 - A84)",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifón de condensados obstruido",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema de combustión o recirculación de humos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F65": {
+        "anomaly": "Errores específicos del control de la combustión",
+        "causes": [
+          {
+            "cause": "Conductos de humo obstruidos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Baja presión del gas",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifón de condensados obstruido",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema de combustión o recirculación de humos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F98": {
+        "anomaly": "Errores específicos del control de la combustión",
+        "causes": [
+          {
+            "cause": "Conductos de humo obstruidos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Baja presión del gas",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifón de condensados obstruido",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema de combustión o recirculación de humos",
+            "solutions": [
+              "Controlar que los conductos de humos y el sifón de condensados no estén obstruidos. Controlar la presión de alimentación del gas. Regular el CO2 en modo TEST. Si es necesario, realizar el procedimiento de calibración [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A80": {
+        "anomaly": "Señal de llama parásita tras el cierre de la válvula",
+        "causes": [
+          {
+            "cause": "Problema del electrodo",
+            "solutions": [
+              "Controlar la posición y el estado del electrodo. Controlar la tarjeta electrónica. Controlar la válvula del gas y sustituirla si es necesario."
+            ]
+          },
+          {
+            "cause": "Problema de la válvula del gas",
+            "solutions": [
+              "Controlar la posición y el estado del electrodo. Controlar la tarjeta electrónica. Controlar la válvula del gas y sustituirla si es necesario."
+            ]
+          },
+          {
+            "cause": "Problema de la tarjeta electrónica",
+            "solutions": [
+              "Controlar la posición y el estado del electrodo. Controlar la tarjeta electrónica. Controlar la válvula del gas y sustituirla si es necesario."
+            ]
+          }
+        ]
+      },
+      "A88": {
+        "anomaly": "Errores específicos del control de la combustión o de la válvula del gas",
+        "causes": [
+          {
+            "cause": "Activación de la calibración con quemador encendido",
+            "solutions": [
+              "Restablecer la anomalía y realizar el procedimiento de calibración[AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema de combustión, válvula del gas o tarjeta electrónica averiadas",
+            "solutions": [
+              "Si es necesario, sustituir la válvula del gas o la tarjeta electrónica."
+            ]
+          }
+        ]
+      },
+      "F96": {
+        "anomaly": "Errores específicos de la combustión de la llama",
+        "causes": [
+          {
+            "cause": "Llama inestable o señal de llama inestable tras el encendido",
+            "solutions": [
+              "Controlar la alimentación del gas, los conductos de humos y la descarga de condensados. Controlar la posición y el estado del electrodo; después de unos 3 minutos el error se restablece."
+            ]
+          }
+        ]
+      },
+      "A98": {
+        "anomaly": "Demasiados errores SW o error aparecido por sustitución de tarjeta",
+        "causes": [
+          {
+            "cause": "Sustitución de la tarjeta",
+            "solutions": [
+              "Restablecer la anomalía y realizar el procedimiento de calibración[AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Conductos de humo obstruidos",
+            "solutions": [
+              "Resolver el problema, restablecer la anomalía y comprobar el encendido correcto. Realizar el procedimiento de calibración [AUTO SETUP]. Sustituir la tarjeta si es necesario."
+            ]
+          },
+          {
+            "cause": "Baja presión del gas",
+            "solutions": [
+              "Resolver el problema, restablecer la anomalía y comprobar el encendido correcto. Realizar el procedimiento de calibración [AUTO SETUP]. Sustituir la tarjeta si es necesario."
+            ]
+          },
+          {
+            "cause": "Sifón de condensados obstruido",
+            "solutions": [
+              "Resolver el problema, restablecer la anomalía y comprobar el encendido correcto. Realizar el procedimiento de calibración [AUTO SETUP]. Sustituir la tarjeta si es necesario."
+            ]
+          },
+          {
+            "cause": "Problema de combustión o recirculación de humos",
+            "solutions": [
+              "Resolver el problema, restablecer la anomalía y comprobar el encendido correcto. Realizar el procedimiento de calibración [AUTO SETUP]. Sustituir la tarjeta si es necesario."
+            ]
+          }
+        ]
+      },
+      "A99": {
+        "anomaly": "Error genérico",
+        "causes": [
+          {
+            "cause": "Error hardware o software de la tarjeta electrónica",
+            "solutions": [
+              "Resolver la anomalía. y comprobar el encendido correcto. Realizar el procedimiento de calibración [AUTO SETUP]. Si el problema persiste, sustituir las tarjetas."
+            ]
+          }
+        ]
+      },
+      "F99": {
+        "anomaly": "Anomalía de comunicación entre la pantalla y la centralita",
+        "causes": [
+          {
+            "cause": "Cable de conexión interrumpido o no conectado",
+            "solutions": [
+              "Controlar la conexión."
+            ]
+          },
+          {
+            "cause": "Parámetros de la centralita y la pantalla divergentes",
+            "solutions": [
+              "Desconectar y conectar la alimentación eléctrica."
+            ]
+          },
+          {
+            "cause": "Se han restablecido los valores de fábrica",
+            "solutions": [
+              "Desconectar y conectar la alimentación eléctrica."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "it": {
+    "definitions": {
+      "code": "Codice",
+      "anomaly": "Anomalia",
+      "cause": "Causa",
+      "solution": "Soluzione",
+      "extra": "Extra",
+      "description": "Descrizione"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Mancata accensione del bruciatore",
+        "causes": [
+          {
+            "cause": "Mancanza di gas",
+            "solutions": [
+              "Controllare che l’afflusso di gas alla caldaia sia regolare e che sia stata eliminata l’aria dalle tubazioni."
+            ]
+          },
+          {
+            "cause": "Anomalia elettrodo di rivelazione/accensione",
+            "solutions": [
+              "Controllare il cablaggio dell’elettrodo e che lo stesso sia posizionato correttamente e privo di incrostazioni ed eventualmente sostituire l’elettrodo."
+            ]
+          },
+          {
+            "cause": "Pressione gas di rete insufficiente",
+            "solutions": [
+              "Verificare la pressione del gas di rete."
+            ]
+          },
+          {
+            "cause": "Sifone ostruito",
+            "solutions": [
+              "Verificare ed eventualmente pulire il sifone."
+            ]
+          },
+          {
+            "cause": "Condotti aria/fumi ostruiti",
+            "solutions": [
+              "Liberare l’ostruzione da camino, condotti di evacuazione fumi, ingresso aria e terminali."
+            ]
+          },
+          {
+            "cause": "Errata taratura",
+            "solutions": [
+              "Effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Valvola gas difettosa",
+            "solutions": [
+              "Verificare ed eventualmente sostituire la valvola a gas."
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Segnale fiamma presente con bruciatore spento",
+        "causes": [
+          {
+            "cause": "Anomalia elettrodo",
+            "solutions": [
+              "Verificare il cablaggio dell’elettrodo di ionizzazione.",
+              "Controllare l’integrità dell’elettrodo.",
+              "Elettrodo a massa.",
+              "Cavo a massa.",
+              "Verificare ed eventualmente pulire il sifone."
+            ]
+          },
+          {
+            "cause": "Anomalia scheda",
+            "solutions": [
+              "Verificare la scheda."
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Anomalia ventilatore",
+        "causes": [
+          {
+            "cause": "Mancanza di tensione alimentazione 230V",
+            "solutions": [
+              "Verificare il cablaggio del connettore 5 poli."
+            ]
+          },
+          {
+            "cause": "Segnale tachimetrico interrotto",
+            "solutions": [
+              "Verificare il cablaggio del connettore 5 poli."
+            ]
+          },
+          {
+            "cause": "Ventilatore danneggiato",
+            "solutions": [
+              "Verificare il ventilatore ed eventualmente sostituirlo."
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "Mancanza fiamma dopo fase di accensione",
+        "causes": [
+          {
+            "cause": "Anomalia elettrodo di ionizzazione",
+            "solutions": [
+              "Controllare la posizione dell’elettrodo di ionizzazione, liberarlo da eventuale incrostazioni ed effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente sostituire l’elettrodo."
+            ]
+          },
+          {
+            "cause": "Fiamma instabile",
+            "solutions": [
+              "Controllare il bruciatore."
+            ]
+          },
+          {
+            "cause": "Condotti aria/fumi ostruiti",
+            "solutions": [
+              "Liberare l’ostruzione da camino, condotti di evacuazione fumi e ingresso aria e terminali."
+            ]
+          },
+          {
+            "cause": "Sifone ostruito",
+            "solutions": [
+              "Verificare ed eventualmente pulire il sifone."
+            ]
+          },
+          {
+            "cause": "Errata taratura",
+            "solutions": [
+              "Effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Pressione gas di rete insufficiente",
+            "solutions": [
+              "Verificare la pressione del gas di rete."
+            ]
+          }
+        ]
+      },
+      "A08": {
+        "anomaly": "Intervento protezione sovratemperatura",
+        "causes": [
+          {
+            "cause": "Sensori di mandata o ritorno non correttamente posizionati oppure danneggiati",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento dei sensori ed eventualmente sostituirli."
+            ]
+          },
+          {
+            "cause": "Mancanza di circolazione d’acqua nell’impianto",
+            "solutions": [
+              "Verificare il circolatore."
+            ]
+          },
+          {
+            "cause": "Presenza aria nell’impianto",
+            "solutions": [
+              "Sfiatare l’impianto."
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Intervento protezione scambiatore",
+        "causes": [
+          {
+            "cause": "Mancanza di circolazione d’acqua nell’impianto",
+            "solutions": [
+              "Verificare il circolatore e l’impianto di riscaldamento."
+            ]
+          },
+          {
+            "cause": "Scarsa circolazione ed incremento anomalo temperatura sonda di mandata",
+            "solutions": [
+              "Sfiatare l’impianto."
+            ]
+          },
+          {
+            "cause": "Scambiatore ostruito",
+            "solutions": [
+              "Verificare scambiatore ed impianto."
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Intervento protezione sovratemperatura",
+        "causes": [
+          {
+            "cause": "Sensore di mandata danneggiato",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di mandata ed eventualmente sostituirlo."
+            ]
+          },
+          {
+            "cause": "Mancanza di circolazione d’acqua nell’impianto",
+            "solutions": [
+              "Verificare il circolatore e l’impianto di riscaldamento."
+            ]
+          },
+          {
+            "cause": "Presenza aria nell’impianto",
+            "solutions": [
+              "Sfiatare l’impianto."
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalia sensore di mandata",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          }
+        ]
+      },
+      "A11": {
+        "anomaly": "Connessione valvola gas",
+        "causes": [
+          {
+            "cause": "Connettore della valvola a gas non inserito",
+            "solutions": [
+              "Inserire il connettore."
+            ]
+          },
+          {
+            "cause": "Connessione elettrica tra centralina e valvola a gas interrotta.",
+            "solutions": [
+              "Verificare il cablaggio."
+            ]
+          },
+          {
+            "cause": "Valvola a gas danneggiata",
+            "solutions": [
+              "Sostituire la valvola a gas."
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalia sensore ritorno",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalia sensore sanitario",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Anomalia sonda fumi",
+        "causes": [
+          {
+            "cause": "Sonda danneggiata",
+            "solutions": [
+              "Verificare il cablaggio o sostituire la sonda fumi."
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire la sonda fumi."
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire la sonda fumi."
+            ]
+          }
+        ]
+      },
+      "A14": {
+        "anomaly": "Intervento sicurezza condotto evacuazione fumi",
+        "causes": [
+          {
+            "cause": "Anomalia A07 generata 3 volte nelle ultime 24 ore",
+            "solutions": [
+              "Vedi anomalia A07."
+            ]
+          }
+        ]
+      },
+      "F15": {
+        "anomaly": "Temperatura fumi elevata",
+        "causes": [
+          {
+            "cause": "La sonda fumi rileva una temperatura eccessiva",
+            "solutions": [
+              "Controllare lo scambiatore.",
+              "Verificare la sonda fumi.",
+              "Verificare parametro materiale camino."
+            ]
+          }
+        ]
+      },
+      "A07": {
+        "anomaly": "Temperatura fumi elevata",
+        "causes": [
+          {
+            "cause": "La sonda fumi rileva una temperatura eccessiva",
+            "solutions": [
+              "Controllare lo scambiatore.",
+              "Verificare la sonda fumi.",
+              "Verificare parametro materiale camino."
+            ]
+          }
+        ]
+      },
+      "F19": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro b15 a 3."
+            ]
+          }
+        ]
+      },
+      "F21": {
+        "anomaly": "Pressione impianto leggermente alta (visibile solo in menu Alarm)",
+        "causes": [
+          {
+            "cause": "Pressione acqua impianto troppo alta",
+            "solutions": [
+              "Scaricare parzialmente l'impianto fino ad una pressione, visualizzata sul display, di 1÷1,5 bar. Controllare il vaso di espansione."
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Anomalia sensore di pressione",
+        "causes": [
+          {
+            "cause": "Parametro configurato in modo errato",
+            "solutions": [
+              "Controllare se il parametro b04 è configurato correttamente."
+            ]
+          },
+          {
+            "cause": "Problemi pressione impianto (trasduttore)",
+            "solutions": [
+              "Valore pressione impianto fuori i limiti impostati (trasduttore)."
+            ]
+          },
+          {
+            "cause": "b06 impostato a 3",
+            "solutions": [
+              "Valore pressione impianto fuori i limiti impostati (trasduttore)."
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Anomalia sensore di pressione",
+        "causes": [
+          {
+            "cause": "Parametro configurato in modo errato",
+            "solutions": [
+              "Controllare se il parametro b04 è configurato correttamente."
+            ]
+          },
+          {
+            "cause": "Problemi pressione impianto (trasduttore)",
+            "solutions": [
+              "Valore pressione impianto fuori i limiti impostati (trasduttore)."
+            ]
+          },
+          {
+            "cause": "b06 impostato a 3",
+            "solutions": [
+              "Valore pressione impianto fuori i limiti impostati (trasduttore)."
+            ]
+          }
+        ]
+      },
+      "F51": {
+        "anomaly": "Anomalia sensore di pressione",
+        "causes": [
+          {
+            "cause": "Parametro configurato in modo errato",
+            "solutions": [
+              "Controllare se il parametro b04 è configurato correttamente."
+            ]
+          },
+          {
+            "cause": "Problemi pressione impianto (trasduttore)",
+            "solutions": [
+              "Valore pressione impianto fuori i limiti impostati (trasduttore)."
+            ]
+          },
+          {
+            "cause": "b06 impostato a 3",
+            "solutions": [
+              "Valore pressione impianto fuori i limiti impostati (trasduttore)."
+            ]
+          }
+        ]
+      },
+      "A26": {
+        "anomaly": "Intervento dell'anomalia F40 per più di 3 volte in 24 ore",
+        "causes": [
+          {
+            "cause": "Pressione acqua impianto troppo alta",
+            "solutions": [
+              "Scaricare parzialmente l'impianto fino ad una pressione, visualizzata sul display, di 1÷1,5 bar."
+            ]
+          },
+          {
+            "cause": "Vaso di espansione scarico oppure danneggiato",
+            "solutions": [
+              "Caricare oppure sostituire il vaso di espansione."
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tensione di alimentazione inferiore a 180V",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico."
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Frequenza di alimentazione sbagliata",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico."
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pressione acqua impianto non corretta",
+        "causes": [
+          {
+            "cause": "Pressione troppo bassa",
+            "solutions": [
+              "Caricare impianto."
+            ]
+          },
+          {
+            "cause": "Traduttore di pressione non collegato o danneggiato",
+            "solutions": [
+              "Verificare il trasduttore di pressione."
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalia sonda esterna",
+        "causes": [
+          {
+            "cause": "Sonda danneggiata o corto circuito cablaggio",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore."
+            ]
+          },
+          {
+            "cause": "Sonda scollegata dopo aver attivato la temperatura scorrevole",
+            "solutions": [
+              "Ricollegare la sonda esterna o disabilitare la temperatura scorrevole."
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Anomalia sensore pressione",
+        "causes": [
+          {
+            "cause": "Pressione acqua impianto troppo alta e parametro P58 impostato non a default",
+            "solutions": [
+              "Scaricare parzialmente l'impianto fino ad una pressione, visualizzata sul display, di 1÷1,5 bar."
+            ]
+          },
+          {
+            "cause": "Vaso di espansione scarico oppure danneggiato",
+            "solutions": [
+              "Caricare oppure sostituire il vaso di espansione."
+            ]
+          }
+        ]
+      },
+      "A44": {
+        "anomaly": "Errore richieste multiple",
+        "causes": [
+          {
+            "cause": "Ripetute richieste di breve durata",
+            "solutions": [
+              "Verificare se ci sono picchi di pressione nel circuito DHW. Eventualmente modificare il parametro b11."
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Mancata comunicazione Trasduttore di pressione",
+        "causes": [
+          {
+            "cause": "Trasduttore di pressione non collegato elettricamente",
+            "solutions": [
+              "Verificare il collegamento elettrico, connettore del trasduttore e il cablaggio."
+            ]
+          },
+          {
+            "cause": "Trasduttore di pressione non funzionante",
+            "solutions": [
+              "Sostituire trasduttore di pressione."
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Anomalia termostato limite con parametro b06 = 1 o 4",
+        "causes": [
+          {
+            "cause": "Mancanza/scarsa circolazione d'acqua nell'impianto",
+            "solutions": [
+              "Verificare il circolatore e l'impianto di riscaldamento."
+            ]
+          },
+          {
+            "cause": "Presenza aria nell'impianto",
+            "solutions": [
+              "Sfiatare l'impianto."
+            ]
+          },
+          {
+            "cause": "Parametro non corretto",
+            "solutions": [
+              "Verificare corretta impostazione parametro."
+            ]
+          }
+        ]
+      },
+      "F53": {
+        "anomaly": "Anomalia termostato limite con parametro b06 = 1 o 4",
+        "causes": [
+          {
+            "cause": "Mancanza/scarsa circolazione d'acqua nell'impianto",
+            "solutions": [
+              "Verificare il circolatore e l'impianto di riscaldamento."
+            ]
+          },
+          {
+            "cause": "Presenza aria nell'impianto",
+            "solutions": [
+              "Sfiatare l'impianto."
+            ]
+          },
+          {
+            "cause": "Parametro non corretto",
+            "solutions": [
+              "Verificare corretta impostazione parametro."
+            ]
+          }
+        ]
+      },
+      "F62": {
+        "anomaly": "Richiesta calibrazione",
+        "causes": [
+          {
+            "cause": "Scheda nuova oppure caldaia non ancora calibrata",
+            "solutions": [
+              "Effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F64": {
+        "anomaly": "Superamento numero massimo di Reset consecutivi",
+        "causes": [
+          {
+            "cause": "Superamento numero massimo di Reset consecutivi",
+            "solutions": [
+              "Togliere alimentazione alla caldaia per 60 secondi e successivamente ripristinare la caldaia."
+            ]
+          }
+        ]
+      },
+      "A65": {
+        "anomaly": "Errori specifici controllo combustione",
+        "causes": [
+          {
+            "cause": "Condotti fumi ostruiti",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Bassa pressione gas (A78 - A84)",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifone condensa ostruito",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema di combustione o ricircolo fumi",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A97": {
+        "anomaly": "Errori specifici controllo combustione",
+        "causes": [
+          {
+            "cause": "Condotti fumi ostruiti",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Bassa pressione gas (A78 - A84)",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifone condensa ostruito",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema di combustione o ricircolo fumi",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F65": {
+        "anomaly": "Errori specifici controllo combustione",
+        "causes": [
+          {
+            "cause": "Condotti fumi ostruiti",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Bassa pressione gas",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifone condensa ostruito",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema di combustione o ricircolo fumi",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F98": {
+        "anomaly": "Errori specifici controllo combustione",
+        "causes": [
+          {
+            "cause": "Condotti fumi ostruiti",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Bassa pressione gas",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Sifone condensa ostruito",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema di combustione o ricircolo fumi",
+            "solutions": [
+              "Controllare che i condotti fumi e il sifone condensa non siano ostruiti. Controllare la corretta pressione di alimentazione gas. Effettuare la regolazione della CO2 in modalità TEST. Eventualmente effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A80": {
+        "anomaly": "Segnale fiamma parassita dopo chiusura valvola",
+        "causes": [
+          {
+            "cause": "Problema all'elettrodo",
+            "solutions": [
+              "Verificare la corretta posizione e lo stato dell'elettrodo. Verificare la scheda elettronica. Verificare la valvola gas ed eventualmente sostituirla."
+            ]
+          },
+          {
+            "cause": "Problema alla valvola gas",
+            "solutions": [
+              "Verificare la corretta posizione e lo stato dell'elettrodo. Verificare la scheda elettronica. Verificare la valvola gas ed eventualmente sostituirla."
+            ]
+          },
+          {
+            "cause": "Problema alla scheda elettronica",
+            "solutions": [
+              "Verificare la corretta posizione e lo stato dell'elettrodo. Verificare la scheda elettronica. Verificare la valvola gas ed eventualmente sostituirla."
+            ]
+          }
+        ]
+      },
+      "A88": {
+        "anomaly": "Errori specifici controllo combustione o valvola gas",
+        "causes": [
+          {
+            "cause": "Attivazione calibrazione con bruciatore acceso",
+            "solutions": [
+              "Resettare l'anomalia ed effettuare la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problema combustione, guasto valvola gas o scheda elettronica",
+            "solutions": [
+              "Eventualmente sostituire la valvola gas oppure la scheda elettronica."
+            ]
+          }
+        ]
+      },
+      "F96": {
+        "anomaly": "Errore specifici combustione fiamma",
+        "causes": [
+          {
+            "cause": "Fiamma instabile oppure segnale fiamma instabile dopo accensione",
+            "solutions": [
+              "Verificare alimentazione gas, condotti fumi e scarico condensa. Verificare la corretta posizione e lo stato dell'elettrodo Dopo circa 3 minuti l'errore si ripristina."
+            ]
+          }
+        ]
+      },
+      "A98": {
+        "anomaly": "Troppi errori SW o errore comparso per sostituzione scheda",
+        "causes": [
+          {
+            "cause": "Sostituzione Scheda",
+            "solutions": [
+              "Resettare l'anomalia e procedere con la procedura di Calibrazione [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Condotti fumi ostruiti",
+            "solutions": [
+              "Inizialmente risolvere il problema, resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente sostituire la scheda."
+            ]
+          },
+          {
+            "cause": "Bassa pressione gas",
+            "solutions": [
+              "Inizialmente risolvere il problema, resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente sostituire la scheda."
+            ]
+          },
+          {
+            "cause": "Sifone condensa ostruito",
+            "solutions": [
+              "Inizialmente risolvere il problema, resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente sostituire la scheda."
+            ]
+          },
+          {
+            "cause": "Problema di combustione o ricircolo fumi",
+            "solutions": [
+              "Inizialmente risolvere il problema, resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente sostituire la scheda."
+            ]
+          }
+        ]
+      },
+      "A99": {
+        "anomaly": "Errore generico",
+        "causes": [
+          {
+            "cause": "Errore hardware o software della scheda elettronica",
+            "solutions": [
+              "Resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente, se il problema persiste, sostituire la scheda."
+            ]
+          }
+        ]
+      },
+      "F99": {
+        "anomaly": "Anomalia di comunicazione tra display e centralina",
+        "causes": [
+          {
+            "cause": "Cavo di connessione interrotto o non inserito",
+            "solutions": [
+              "Verificare la connessione."
+            ]
+          },
+          {
+            "cause": "Disallineamento parametri tra centralina e display",
+            "solutions": [
+              "Togliere e dare alimentazione."
+            ]
+          },
+          {
+            "cause": "Effettuato reset dei valori di fabbrica",
+            "solutions": [
+              "Togliere e dare alimentazione."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "pl": {
+    "definitions": {
+      "code": "Kod",
+      "anomaly": "Usterka",
+      "cause": "Przyczyna",
+      "solution": "Rozwiązanie",
+      "extra": "Dodatki",
+      "description": "Opis"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Brak zapłonu palnika",
+        "causes": [
+          {
+            "cause": "Brak gazu",
+            "solutions": [
+              "Sprawdzić, czy dopływ gazu do kotła jest regularny i czy z rur zostało usunięte powietrze."
+            ]
+          },
+          {
+            "cause": "Usterka elektrody wykrywania/zapłonu",
+            "solutions": [
+              "Sprawdzić oprzewodowanie elektrody i upewnić się, że jest ona prawidłowo ustawiona i wolna od osadów, a w razie potrzeby wymienić elektrodę."
+            ]
+          },
+          {
+            "cause": "Niewystarczające ciśnienie gazu w sieci",
+            "solutions": [
+              "Sprawdzić ciśnienie gazu w sieci."
+            ]
+          },
+          {
+            "cause": "Syfon zatkany",
+            "solutions": [
+              "Sprawdzić syfon i wyczyścić go, jeśli to konieczne."
+            ]
+          },
+          {
+            "cause": "Kanały powietrzne/ spalinowe są zatkane",
+            "solutions": [
+              "Przywrócić drożność komina, przewodu wyciągowego spalin oraz wlotu powietrza i przyłączy."
+            ]
+          },
+          {
+            "cause": "Nieprawidłowa kalibracja",
+            "solutions": [
+              "Przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Uszkodzony zawór gazu",
+            "solutions": [
+              "Sprawdzić i ewentualnie wymienić zawór gazowy."
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Sygnał obecności płomienia przy wyłączonym palniku",
+        "causes": [
+          {
+            "cause": "Usterka elektrody",
+            "solutions": [
+              "Sprawdzić oprzewodowanie elektrody jonizacyjnej.",
+              "Sprawdzić stan elektrody.",
+              "Elektroda do masy.",
+              "Kabel do masy.",
+              "Sprawdzić syfon i wyczyścić go, jeśli to konieczne."
+            ]
+          },
+          {
+            "cause": "Usterka płytki elektronicznej",
+            "solutions": [
+              "Sprawdzić płytkę."
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Usterka wentylatora",
+        "causes": [
+          {
+            "cause": "Brak zasilania 230V",
+            "solutions": [
+              "Sprawdzić przewody złącza 5-biegunowego."
+            ]
+          },
+          {
+            "cause": "Przerwany sygnał tachometryczny",
+            "solutions": [
+              "Sprawdzić przewody złącza 5-biegunowego."
+            ]
+          },
+          {
+            "cause": "Uszkodzony wentylator",
+            "solutions": [
+              "Sprawdzić wentylator i w razie potrzeby wymienić go."
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "Brak płomienia po fazie zapłonu",
+        "causes": [
+          {
+            "cause": "Usterka elektrody jonizacyjnej",
+            "solutions": [
+              "Sprawdzić położenie elektrody jonizacyjnej, oczyścić ją z wszelkich zanieczyszczeń i wykonać procedurę kalibracji [AUTO SETUP]. W razie potrzeby wymienić elektrodę."
+            ]
+          },
+          {
+            "cause": "Płomień jest niestabilny",
+            "solutions": [
+              "Sprawdzić palnik."
+            ]
+          },
+          {
+            "cause": "Kanały powietrzne/ spalinowe są zatkane",
+            "solutions": [
+              "Usunąć niedrożność komina, przewodu odprowadzania spalin oraz wlotu powietrza i przyłączy."
+            ]
+          },
+          {
+            "cause": "Syfon zatkany",
+            "solutions": [
+              "Sprawdzić syfon i wyczyścić go, jeśli to konieczne."
+            ]
+          },
+          {
+            "cause": "Nieprawidłowa kalibracja",
+            "solutions": [
+              "Przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Niewystarczające ciśnienie gazu w sieci",
+            "solutions": [
+              "Sprawdzić ciśnienie gazu w sieci."
+            ]
+          }
+        ]
+      },
+      "A08": {
+        "anomaly": "Zadziałanie zabezpieczenia przed przegrzaniem",
+        "causes": [
+          {
+            "cause": "Czujniki zasilania lub powrotu nie są prawidłowo umieszczone lub są uszkodzone",
+            "solutions": [
+              "Sprawdzić prawidłowe ustawienie i działanie czujników i w razie potrzeby wymienić je."
+            ]
+          },
+          {
+            "cause": "Brak obiegu wody w instalacji",
+            "solutions": [
+              "Sprawdzić pompę obiegową."
+            ]
+          },
+          {
+            "cause": "Powietrze w instalacji",
+            "solutions": [
+              "Odpowietrzyć instalację."
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Zadziałanie zabezpieczenia wymiennika",
+        "causes": [
+          {
+            "cause": "Brak obiegu wody w instalacji",
+            "solutions": [
+              "Sprawdzić pompę obiegową i instalację grzewczą."
+            ]
+          },
+          {
+            "cause": "Słaba cyrkulacja i nieprawidłowy wzrost temperatury czujnika zasilania instalacji",
+            "solutions": [
+              "Odpowietrzyć instalację."
+            ]
+          },
+          {
+            "cause": "Wymiennik ciepła jest niedrożny",
+            "solutions": [
+              "Sprawdzić wymiennik ciepła i instalację."
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Zadziałanie zabezpieczenia przed przegrzaniem",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik na zasilaniu instalacji",
+            "solutions": [
+              "Sprawdzić prawidłowe ustawienie i działanie czujnika zasilania instalacji i w razie potrzeby wymienić go."
+            ]
+          },
+          {
+            "cause": "Brak obiegu wody w instalacji",
+            "solutions": [
+              "Sprawdzić pompę obiegową i instalację grzewczą."
+            ]
+          },
+          {
+            "cause": "Powietrze w instalacji",
+            "solutions": [
+              "Odpowietrzyć instalację."
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Usterka czujnika zasilania instalacji",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          }
+        ]
+      },
+      "A11": {
+        "anomaly": "Podłączenie zaworu gazowego",
+        "causes": [
+          {
+            "cause": "Złącze zaworu gazowego nie jest założone",
+            "solutions": [
+              "Założyć złącze."
+            ]
+          },
+          {
+            "cause": "Przerwane połączenie elektryczne pomiędzy centralką a zaworem gazu.",
+            "solutions": [
+              "Sprawdzić przewody."
+            ]
+          },
+          {
+            "cause": "Uszkodzony zawór gazowy",
+            "solutions": [
+              "Wymienić zawór gazowy."
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Awaria czujnika powrotu",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Awaria czujnika c.w.u.",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Awaria czujnika spalin",
+        "causes": [
+          {
+            "cause": "Czujnik uszkodzona",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik spalin."
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik spalin."
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik spalin."
+            ]
+          }
+        ]
+      },
+      "A14": {
+        "anomaly": "Zdziałanie urządzenia zabezpieczającego kanał odprowadzania spalin",
+        "causes": [
+          {
+            "cause": "Błąd A07 wygenerowano 3 razy w ciągu ostatnich 24 godzin",
+            "solutions": [
+              "Patrz usterka A07."
+            ]
+          }
+        ]
+      },
+      "F15": {
+        "anomaly": "Wysoka temperatura spalin",
+        "causes": [
+          {
+            "cause": "Sonda spalin wykrywa nadmierną temperaturę",
+            "solutions": [
+              "Sprawdzić wymiennik.",
+              "Sprawdzić czujnik spalin.",
+              "Sprawdzić parametr materiału komina."
+            ]
+          }
+        ]
+      },
+      "A07": {
+        "anomaly": "Wysoka temperatura spalin",
+        "causes": [
+          {
+            "cause": "Sonda spalin wykrywa nadmierną temperaturę",
+            "solutions": [
+              "Sprawdzić wymiennik.",
+              "Sprawdzić czujnik spalin.",
+              "Sprawdzić parametr materiału komina."
+            ]
+          }
+        ]
+      },
+      "F19": {
+        "anomaly": "Nieprawidłowe parametry płytki obwodów drukowanych",
+        "causes": [
+          {
+            "cause": "Błędne ustawienie parametru płytki",
+            "solutions": [
+              "Sprawdzić i ewentualnie zmienić parametr b15 na 3."
+            ]
+          }
+        ]
+      },
+      "F21": {
+        "anomaly": "Lekko podniesione ciśnienie w instalacji (widoczne jedynie w menu Alarm)",
+        "causes": [
+          {
+            "cause": "Zbyt wysokie ciśnienie wody w instalacji",
+            "solutions": [
+              "Częściowo opróżnić instalację, aby na wyświetlaczu przywrócić ciśnienie w zakresie 1-1,5 bar. Sprawdzić zbiornik wyrównawczy."
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Usterka czujnika zasilania instalacji",
+        "causes": [
+          {
+            "cause": "Nieprawidłowo skonfigurowany parametr",
+            "solutions": [
+              "Sprawdzić, czy parametr b04 jest prawidłowo skonfigurowany."
+            ]
+          },
+          {
+            "cause": "Problemy z ciśnieniem w instalacji (przetwornik)",
+            "solutions": [
+              "Wartość ciśnienia w instalacji poza ustawionymi granicami (przetwornik)."
+            ]
+          },
+          {
+            "cause": "b06 ustawiony na 3",
+            "solutions": [
+              "Wartość ciśnienia w instalacji poza ustawionymi granicami (przetwornik)."
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Usterka czujnika zasilania instalacji",
+        "causes": [
+          {
+            "cause": "Nieprawidłowo skonfigurowany parametr",
+            "solutions": [
+              "Sprawdzić, czy parametr b04 jest prawidłowo skonfigurowany."
+            ]
+          },
+          {
+            "cause": "Problemy z ciśnieniem w instalacji (przetwornik)",
+            "solutions": [
+              "Wartość ciśnienia w instalacji poza ustawionymi granicami (przetwornik)."
+            ]
+          },
+          {
+            "cause": "b06 ustawiony na 3",
+            "solutions": [
+              "Wartość ciśnienia w instalacji poza ustawionymi granicami (przetwornik)."
+            ]
+          }
+        ]
+      },
+      "F51": {
+        "anomaly": "Usterka czujnika zasilania instalacji",
+        "causes": [
+          {
+            "cause": "Nieprawidłowo skonfigurowany parametr",
+            "solutions": [
+              "Sprawdzić, czy parametr b04 jest prawidłowo skonfigurowany."
+            ]
+          },
+          {
+            "cause": "Problemy z ciśnieniem w instalacji (przetwornik)",
+            "solutions": [
+              "Wartość ciśnienia w instalacji poza ustawionymi granicami (przetwornik)."
+            ]
+          },
+          {
+            "cause": "b06 ustawiony na 3",
+            "solutions": [
+              "Wartość ciśnienia w instalacji poza ustawionymi granicami (przetwornik)."
+            ]
+          }
+        ]
+      },
+      "A26": {
+        "anomaly": "Pojawienie się błędu F40 więcej niż 3 razy w ciągu 24 godzin",
+        "causes": [
+          {
+            "cause": "Zbyt wysokie ciśnienie wody w instalacji",
+            "solutions": [
+              "Częściowo opróżnić instalację, aby na wyświetlaczu przywrócić ciśnienie w zakresie 1-1,5 bar."
+            ]
+          },
+          {
+            "cause": "Zbiornik wyrównawczy opróżniony lub uszkodzony",
+            "solutions": [
+              "Napełnić lub wymienić zbiornik wyrównawczy."
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Napięcie zasilania poniżej 180V",
+        "causes": [
+          {
+            "cause": "Problemy z siecią elektryczną",
+            "solutions": [
+              "Sprawdzić instalację elektryczną."
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Nieprawidłowa częstotliwość zasilania",
+        "causes": [
+          {
+            "cause": "Problemy z siecią elektryczną",
+            "solutions": [
+              "Sprawdzić instalację elektryczną."
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Nieprawidłowe ciśnienie wody w układzie",
+        "causes": [
+          {
+            "cause": "Zbyt niskie ciśnienie",
+            "solutions": [
+              "Napełnić instalację."
+            ]
+          },
+          {
+            "cause": "Niepodłączony lub uszkodzony przetwornik ciśnienia",
+            "solutions": [
+              "Sprawdzić przetwornik ciśnienia."
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Awaria sondy zewnętrznej",
+        "causes": [
+          {
+            "cause": "Uszkodzona sonda lub zwarte przewody",
+            "solutions": [
+              "Sprawdzić oprzewodowanie lub wymienić czujnik."
+            ]
+          },
+          {
+            "cause": "Sonda odłączona po aktywacji temperatury płynnej",
+            "solutions": [
+              "Podłączyć czujnik zewnętrzny lub wyłączyć temperaturę płynną."
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Usterka czujnika zasilania instalacji",
+        "causes": [
+          {
+            "cause": "Zbyt wysokie ciśnienie wody w instalacji, a parametr P58 nie jest ustawiony na wartość domyślną",
+            "solutions": [
+              "Częściowo opróżnić instalację, aby na wyświetlaczu przywrócić ciśnienie w zakresie 1-1,5 bar."
+            ]
+          },
+          {
+            "cause": "Zbiornik wyrównawczy opróżniony lub uszkodzony",
+            "solutions": [
+              "Napełnić lub wymienić zbiornik wyrównawczy."
+            ]
+          }
+        ]
+      },
+      "A44": {
+        "anomaly": "Błąd wielu żądań",
+        "causes": [
+          {
+            "cause": "Powtarzające się, krótko trwające żądania",
+            "solutions": [
+              "Sprawdzić, czy w obwodzie c.w.u. nie występują skoki ciśnienia. Ewentualnie edytować parametr b11."
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Brak komunikacji Przetwornik ciśnienia",
+        "causes": [
+          {
+            "cause": "Przetwornik ciśnienia niepodłączony do zasilania",
+            "solutions": [
+              "Sprawdzić podłączenie elektryczne, podłączyć przetwornik oraz oprzewodowanie."
+            ]
+          },
+          {
+            "cause": "Nie działa przetwornik ciśnienia",
+            "solutions": [
+              "Wymienić przetwornik ciśnienia."
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Błąd termostatu bezpieczeństwa z parametrem b06 = 1 lub 4",
+        "causes": [
+          {
+            "cause": "Brak obiegu lub niewystarczający obieg wody w systemie",
+            "solutions": [
+              "Sprawdzić pompę obiegową i instalację grzewczą."
+            ]
+          },
+          {
+            "cause": "Powietrze w instalacji",
+            "solutions": [
+              "Odpowietrzyć instalację."
+            ]
+          },
+          {
+            "cause": "Nieprawidłowy parametr",
+            "solutions": [
+              "Sprawdzić prawidłowe ustawienie parametru."
+            ]
+          }
+        ]
+      },
+      "F53": {
+        "anomaly": "Błąd termostatu bezpieczeństwa z parametrem b06 = 1 lub 4",
+        "causes": [
+          {
+            "cause": "Brak obiegu lub niewystarczający obieg wody w systemie",
+            "solutions": [
+              "Sprawdzić pompę obiegową i instalację grzewczą."
+            ]
+          },
+          {
+            "cause": "Powietrze w instalacji",
+            "solutions": [
+              "Odpowietrzyć instalację."
+            ]
+          },
+          {
+            "cause": "Nieprawidłowy parametr",
+            "solutions": [
+              "Sprawdzić prawidłowe ustawienie parametru."
+            ]
+          }
+        ]
+      },
+      "F62": {
+        "anomaly": "Żądanie kalibracji",
+        "causes": [
+          {
+            "cause": "Nowa płyta lub kocioł nie są jeszcze skalibrowane",
+            "solutions": [
+              "Przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F64": {
+        "anomaly": "Przekroczono maksymalną liczbę kolejnych resetów",
+        "causes": [
+          {
+            "cause": "Przekroczono maksymalną liczbę kolejnych resetów",
+            "solutions": [
+              "Odłączyć zasilanie kotła na 60 sekund, a następnie zresetować kocioł."
+            ]
+          }
+        ]
+      },
+      "A65": {
+        "anomaly": "Błędy specyficzne dla kontroli spalania",
+        "causes": [
+          {
+            "cause": "Niedrożne przewody spalinowe",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Niskie ciśnienie gazu (A78 - A84)",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Syfon kondensatu zatkany",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problem ze spalaniem lub recyrkulacją spalin",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A97": {
+        "anomaly": "Błędy specyficzne dla kontroli spalania",
+        "causes": [
+          {
+            "cause": "Niedrożne przewody spalinowe",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Niskie ciśnienie gazu (A78 - A84)",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Syfon kondensatu zatkany",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problem ze spalaniem lub recyrkulacją spalin",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F65": {
+        "anomaly": "Błędy specyficzne dla kontroli spalania",
+        "causes": [
+          {
+            "cause": "Niedrożne przewody spalinowe",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Niskie ciśnienie gazu",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Syfon kondensatu zatkany",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problem ze spalaniem lub recyrkulacją spalin",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F98": {
+        "anomaly": "Błędy specyficzne dla kontroli spalania",
+        "causes": [
+          {
+            "cause": "Niedrożne przewody spalinowe",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Niskie ciśnienie gazu",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Syfon kondensatu zatkany",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problem ze spalaniem lub recyrkulacją spalin",
+            "solutions": [
+              "Sprawdzić, czy przewody spalinowe i syfon nie są zatkane. Sprawdzić, czy ciśnienie zasilania gazem jest prawidłowe. Przeprowadzić regulację CO2 w trybie TEST. Ewentualnie przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A80": {
+        "anomaly": "Sygnał płomienia pasożytniczego po zamknięciu zaworu",
+        "causes": [
+          {
+            "cause": "Problem z elektrodą",
+            "solutions": [
+              "Sprawdzić prawidłowe położenie i stan elektrody. Sprawdzić płytkę elektroniczną. Sprawdzić zawór gazowy i w razie potrzeby wymienić go."
+            ]
+          },
+          {
+            "cause": "Problem z zaworem gazowym",
+            "solutions": [
+              "Sprawdzić prawidłowe położenie i stan elektrody. Sprawdzić płytkę elektroniczną. Sprawdzić zawór gazowy i w razie potrzeby wymienić go."
+            ]
+          },
+          {
+            "cause": "Problem z płytką elektroniczną",
+            "solutions": [
+              "Sprawdzić prawidłowe położenie i stan elektrody. Sprawdzić płytkę elektroniczną. Sprawdzić zawór gazowy i w razie potrzeby wymienić go."
+            ]
+          }
+        ]
+      },
+      "A88": {
+        "anomaly": "Błędy specyficzne dla kontroli spalania lub zaworu gazowego",
+        "causes": [
+          {
+            "cause": "Aktywacja kalibracji przy zapalonym palniku",
+            "solutions": [
+              "Zresetować usterkę i przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problem spalania, usterka zaworu gazowego lub płyty elektronicznej",
+            "solutions": [
+              "W razie potrzeby wymienić zawór gazowy lub płytkę obwodów drukowanych."
+            ]
+          }
+        ]
+      },
+      "F96": {
+        "anomaly": "Błąd specyficzny dla spalania płomienia",
+        "causes": [
+          {
+            "cause": "Niestabilny płomień lub niestabilny sygnał płomienia po zapłonie",
+            "solutions": [
+              "Sprawdzić dopływ gazu, kanały spalinowe i odprowadzanie kondensatu. Sprawdzić prawidłowe położenie i stan elektrody Po około 3 minutach błąd zostaje zresetowany."
+            ]
+          }
+        ]
+      },
+      "A98": {
+        "anomaly": "Zbyt wiele błędów oprogramowania lub błąd pojawił się w wyniku wymiany płytki",
+        "causes": [
+          {
+            "cause": "Wymiana płytki",
+            "solutions": [
+              "Zresetować usterkę i przeprowadzić procedurę kalibracji [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Niedrożne przewody spalinowe",
+            "solutions": [
+              "Najpierw rozwiązać problem, a potem zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę kalibracji [AUTO SETUP]. Ewentualnie wymienić płytę."
+            ]
+          },
+          {
+            "cause": "Niskie ciśnienie gazu",
+            "solutions": [
+              "Najpierw rozwiązać problem, a potem zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę kalibracji [AUTO SETUP]. Ewentualnie wymienić płytę."
+            ]
+          },
+          {
+            "cause": "Syfon kondensatu zatkany",
+            "solutions": [
+              "Najpierw rozwiązać problem, a potem zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę kalibracji [AUTO SETUP]. Ewentualnie wymienić płytę."
+            ]
+          },
+          {
+            "cause": "Problem ze spalaniem lub recyrkulacją spalin",
+            "solutions": [
+              "Najpierw rozwiązać problem, a potem zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę kalibracji [AUTO SETUP]. Ewentualnie wymienić płytę."
+            ]
+          }
+        ]
+      },
+      "A99": {
+        "anomaly": "Błąd ogólny",
+        "causes": [
+          {
+            "cause": "Błąd sprzętowy lub programowy płytki elektronicznej",
+            "solutions": [
+              "Zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę kalibracji [AUTO SETUP]. Jeśli problem nadal występuje, wymienić płytkę."
+            ]
+          }
+        ]
+      },
+      "F99": {
+        "anomaly": "Awaria komunikacji pomiędzy wyświetlaczem a sterownikiem",
+        "causes": [
+          {
+            "cause": "Przerwany lub niepodłączony przewód połączeniowy",
+            "solutions": [
+              "Sprawdzić połączenie."
+            ]
+          },
+          {
+            "cause": "Niedopasowanie parametrów między sterownikiem a wyświetlaczem",
+            "solutions": [
+              "Odłączyć i ponownie podłączyć zasilanie."
+            ]
+          },
+          {
+            "cause": "Wykonano reset do wartości fabrycznych",
+            "solutions": [
+              "Odłączyć i ponownie podłączyć zasilanie."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fr": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Anomalie",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Le brûleur ne s'allume pas",
+        "causes": [
+          {
+            "cause": "Manque d'alimentation de gaz",
+            "solutions": [
+              "Contrôler l'arrivée régulière du gaz à la chaudière et que l'air est éliminé des tuyaux."
+            ]
+          },
+          {
+            "cause": "Anomalie électrode d'allumage/de détection",
+            "solutions": [
+              "Contrôler le câblage de l’électrode ; vérifier ensuite que l’électrode soit correctement positionnée et sans incrustations calcaires et, éventuellement, la remplacer."
+            ]
+          },
+          {
+            "cause": "Pression gaz du réseau insuffisante",
+            "solutions": [
+              "Vérifier la pression du gaz du réseau."
+            ]
+          },
+          {
+            "cause": "Siphon bouché",
+            "solutions": [
+              "Vérifier et nettoyer éventuellement le siphon."
+            ]
+          },
+          {
+            "cause": "Conduits d’air/de fumée bouchés",
+            "solutions": [
+              "Éliminer l’obstruction de la cheminée, des conduits d’évacuation des fumées, de l’entrée d’air et des terminaux."
+            ]
+          },
+          {
+            "cause": "Étalonnage incorrect",
+            "solutions": [
+              "Procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Vanne de gaz défectueuse",
+            "solutions": [
+              "Vérifier et remplacer éventuellement la vanne de gaz."
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Présence de la flamme brûleur éteint",
+        "causes": [
+          {
+            "cause": "Anomalie électrode",
+            "solutions": [
+              "Vérifier le câblage de l'électrode d'ionisation.",
+              "Contrôler l’état de l’électrode.",
+              "Électrode à la masse.",
+              "Câble à la masse.",
+              "Vérifier et nettoyer éventuellement le siphon."
+            ]
+          },
+          {
+            "cause": "Anomalie carte",
+            "solutions": [
+              "Vérifier la carte."
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Anomalie ventilateur",
+        "causes": [
+          {
+            "cause": "Absence de tension alimentation 230V",
+            "solutions": [
+              "Vérifier le câblage du connecteur 5 pôles."
+            ]
+          },
+          {
+            "cause": "Signal tachymètre interrompu",
+            "solutions": [
+              "Vérifier le câblage du connecteur 5 pôles."
+            ]
+          },
+          {
+            "cause": "Ventilateur endommagé",
+            "solutions": [
+              "Vérifier le ventilateur et remplacer-le éventuellement."
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "Absence de flamme après la phase d'allumage",
+        "causes": [
+          {
+            "cause": "Anomalie électrode d'ionisation",
+            "solutions": [
+              "Vérifier la position de l'électrode d'ionisation, la débarrasser de toute incrustation et effectuer la procédure d’étalonnage [AUTO SETUP]. Si nécessaire, remplacer l'électrode."
+            ]
+          },
+          {
+            "cause": "Flamme instable",
+            "solutions": [
+              "Contrôler le brûleur."
+            ]
+          },
+          {
+            "cause": "Conduits d’air/de fumée bouchés",
+            "solutions": [
+              "Libérer la cheminée, les conduits d'évacuation de fumées et l'entrée de l'air et des terminaux."
+            ]
+          },
+          {
+            "cause": "Siphon bouché",
+            "solutions": [
+              "Vérifier et nettoyer éventuellement le siphon."
+            ]
+          },
+          {
+            "cause": "Étalonnage incorrect",
+            "solutions": [
+              "Procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Pression gaz du réseau insuffisante",
+            "solutions": [
+              "Vérifier la pression du gaz du réseau."
+            ]
+          }
+        ]
+      },
+      "A08": {
+        "anomaly": "Déclenchement de la protection de surtempérature",
+        "causes": [
+          {
+            "cause": "Capteurs de refoulement ou de retour mal positionnés ou endommagés",
+            "solutions": [
+              "Vérifier le bon positionnement et le bon fonctionnement des capteurs et les remplacer si nécessaire."
+            ]
+          },
+          {
+            "cause": "Absence de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur."
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l'installation."
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Déclenchement de la protection échangeur",
+        "causes": [
+          {
+            "cause": "Absence de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur et l’installation de chauffage."
+            ]
+          },
+          {
+            "cause": "Faible circulation et augmentation anormale de la température de la sonde de départ",
+            "solutions": [
+              "Purger l'installation."
+            ]
+          },
+          {
+            "cause": "Échangeur bouché",
+            "solutions": [
+              "Vérifier l’échangeur et l’installation."
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Déclenchement de la protection de surtempérature",
+        "causes": [
+          {
+            "cause": "Capteur de départ endommagé",
+            "solutions": [
+              "Contrôler le positionnement et le fonctionnement corrects du capteur de départ et, éventuellement, le remplacer."
+            ]
+          },
+          {
+            "cause": "Absence de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur et l’installation de chauffage."
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l'installation."
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalie capteur refoulement",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          }
+        ]
+      },
+      "A11": {
+        "anomaly": "Raccordement vanne de gaz",
+        "causes": [
+          {
+            "cause": "Connecteur de la vanne de gaz non inséré",
+            "solutions": [
+              "Insérer le connecteur."
+            ]
+          },
+          {
+            "cause": "Connexion électrique entre l'unité de commande et la vanne de gaz interrompue.",
+            "solutions": [
+              "Vérifier le câblage."
+            ]
+          },
+          {
+            "cause": "Vanne de gaz endommagée",
+            "solutions": [
+              "Remplacer la vanne de gaz."
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalie capteur de retour",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalie capteur d'eau chaude sanitaire",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Anomalie sonde fumées",
+        "causes": [
+          {
+            "cause": "Sonde endommagée",
+            "solutions": [
+              "Contrôler le câblage ou remplacer la sonde de fumées."
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer la sonde de fumées."
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer la sonde de fumées."
+            ]
+          }
+        ]
+      },
+      "A14": {
+        "anomaly": "Intervention sécurité du conduit d'évacuation des fumées",
+        "causes": [
+          {
+            "cause": "Anomalie A07 générée 3 fois ces dernières 24 heures",
+            "solutions": [
+              "Voir anomalie A07."
+            ]
+          }
+        ]
+      },
+      "F15": {
+        "anomaly": "Température fumées élevée",
+        "causes": [
+          {
+            "cause": "La sonde des fumées relève une température excessive",
+            "solutions": [
+              "Contrôler l’échangeur.",
+              "Vérifier la sonde des fumées.",
+              "Vérifier le paramètre matériau cheminée."
+            ]
+          }
+        ]
+      },
+      "A07": {
+        "anomaly": "Température fumées élevée",
+        "causes": [
+          {
+            "cause": "La sonde des fumées relève une température excessive",
+            "solutions": [
+              "Contrôler l’échangeur.",
+              "Vérifier la sonde des fumées.",
+              "Vérifier le paramètre matériau cheminée."
+            ]
+          }
+        ]
+      },
+      "F19": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et éventuellement modifier le paramètre b15 à 3."
+            ]
+          }
+        ]
+      },
+      "F21": {
+        "anomaly": "Pression installation légèrement élevée (visible uniquement dans le menu Alarme)",
+        "causes": [
+          {
+            "cause": "Pression d'eau de l’installation trop élevée",
+            "solutions": [
+              "Vidanger partiellement l'installation jusqu'à une pression affichée à l'écran de 1 ÷ 1,5 bar. Vérifier le vase d'expansion."
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Anomalie capteur de pression",
+        "causes": [
+          {
+            "cause": "Configuration incorrecte du paramètre",
+            "solutions": [
+              "Vérifier si le paramètre b04 est configuré correctement."
+            ]
+          },
+          {
+            "cause": "Problèmes de pression installation (transducteur)",
+            "solutions": [
+              "Valeur de pression installation hors-limites prédéfinies (transducteur)."
+            ]
+          },
+          {
+            "cause": "b06 réglé à 3",
+            "solutions": [
+              "Valeur de pression installation hors-limites prédéfinies (transducteur)."
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Anomalie capteur de pression",
+        "causes": [
+          {
+            "cause": "Configuration incorrecte du paramètre",
+            "solutions": [
+              "Vérifier si le paramètre b04 est configuré correctement."
+            ]
+          },
+          {
+            "cause": "Problèmes de pression installation (transducteur)",
+            "solutions": [
+              "Valeur de pression installation hors-limites prédéfinies (transducteur)."
+            ]
+          },
+          {
+            "cause": "b06 réglé à 3",
+            "solutions": [
+              "Valeur de pression installation hors-limites prédéfinies (transducteur)."
+            ]
+          }
+        ]
+      },
+      "F51": {
+        "anomaly": "Anomalie capteur de pression",
+        "causes": [
+          {
+            "cause": "Configuration incorrecte du paramètre",
+            "solutions": [
+              "Vérifier si le paramètre b04 est configuré correctement."
+            ]
+          },
+          {
+            "cause": "Problèmes de pression installation (transducteur)",
+            "solutions": [
+              "Valeur de pression installation hors-limites prédéfinies (transducteur)."
+            ]
+          },
+          {
+            "cause": "b06 réglé à 3",
+            "solutions": [
+              "Valeur de pression installation hors-limites prédéfinies (transducteur)."
+            ]
+          }
+        ]
+      },
+      "A26": {
+        "anomaly": "Intervention de l'anomalie F40 plus de 3 fois en 24 h",
+        "causes": [
+          {
+            "cause": "Pression d'eau de l’installation trop élevée",
+            "solutions": [
+              "Vidanger partiellement l'installation jusqu'à une pression affichée à l'écran de 1 ÷ 1,5 bar."
+            ]
+          },
+          {
+            "cause": "Vase d'expansion vide ou endommagé",
+            "solutions": [
+              "Remplir ou remplacer le vase d'expansion."
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tension d'alimentation inférieure à 180 V",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique."
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Fréquence d’alimentation incorrecte",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique."
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pression d'eau de l’installation incorrecte",
+        "causes": [
+          {
+            "cause": "Pression trop basse",
+            "solutions": [
+              "Remplir l'installation."
+            ]
+          },
+          {
+            "cause": "Transducteur de pression non connecté ou endommagé",
+            "solutions": [
+              "Vérifier le transducteur de pression."
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalie sonde extérieure",
+        "causes": [
+          {
+            "cause": "Sonde endommagée ou court-circuit du câblage",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur."
+            ]
+          },
+          {
+            "cause": "Sonde débranchée après l'activation de la fonction « température évolutive »",
+            "solutions": [
+              "Rebrancher la sonde extérieure ou désactiver la fonction « température évolutive »."
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Anomalie capteur de pression",
+        "causes": [
+          {
+            "cause": "Pression d'eau de l’installation trop élevée et paramètre P58 non réglé sur la valeur par défaut",
+            "solutions": [
+              "Vidanger partiellement l'installation jusqu'à une pression affichée à l'écran de 1 ÷ 1,5 bar."
+            ]
+          },
+          {
+            "cause": "Vase d'expansion vide ou endommagé",
+            "solutions": [
+              "Remplir ou remplacer le vase d'expansion."
+            ]
+          }
+        ]
+      },
+      "A44": {
+        "anomaly": "Erreur demandes multiples",
+        "causes": [
+          {
+            "cause": "Demandes répétées de courte durée",
+            "solutions": [
+              "Vérifier la présence de pics de pression dans le circuit DHW. Modifier éventuellement le paramètre b11."
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Pas de communication transducteur de pression",
+        "causes": [
+          {
+            "cause": "Transducteur de pression non connecté électriquement",
+            "solutions": [
+              "Vérifier la connexion électrique, le connecteur du transducteur et le câblage."
+            ]
+          },
+          {
+            "cause": "Le transducteur de pression ne fonctionne pas",
+            "solutions": [
+              "Remplacer le transducteur de pression."
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Anomalie thermostat avec le paramètre b06 = 1 ou 4",
+        "causes": [
+          {
+            "cause": "Absence/insuffisance de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur et l’installation de chauffage."
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l’installation."
+            ]
+          },
+          {
+            "cause": "Paramètre incorrect",
+            "solutions": [
+              "Vérifier sa configuration correcte."
+            ]
+          }
+        ]
+      },
+      "F53": {
+        "anomaly": "Anomalie thermostat avec le paramètre b06 = 1 ou 4",
+        "causes": [
+          {
+            "cause": "Absence/insuffisance de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur et l’installation de chauffage."
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l’installation."
+            ]
+          },
+          {
+            "cause": "Paramètre incorrect",
+            "solutions": [
+              "Vérifier sa configuration correcte."
+            ]
+          }
+        ]
+      },
+      "F62": {
+        "anomaly": "Demande d’étalonnage",
+        "causes": [
+          {
+            "cause": "Carte neuve ou étalonnage de la chaudière pas encore effectué",
+            "solutions": [
+              "Procédure d’étalonnage [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F64": {
+        "anomaly": "Dépassement du nombre maximum de Reset consécutifs",
+        "causes": [
+          {
+            "cause": "Dépassement du nombre maximum de Reset consécutifs",
+            "solutions": [
+              "Couper la tension d’alimentation électrique de la chaudière pendant 60 secondes, puis la rétablir."
+            ]
+          }
+        ]
+      },
+      "A65": {
+        "anomaly": "Erreurs spécifiques contrôle de la combustion",
+        "causes": [
+          {
+            "cause": "Conduits de fumée bouchés",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Basse pression du gaz (A78 - A84)",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Siphon des condensats bouché",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problème de combustion ou de recirculation des fumées",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A97": {
+        "anomaly": "Erreurs spécifiques contrôle de la combustion",
+        "causes": [
+          {
+            "cause": "Conduits de fumée bouchés",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Basse pression du gaz (A78 - A84)",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Siphon des condensats bouché",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problème de combustion ou de recirculation des fumées",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F65": {
+        "anomaly": "Erreurs spécifiques contrôle de la combustion",
+        "causes": [
+          {
+            "cause": "Conduits de fumée bouchés",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Basse pression du gaz",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Siphon des condensats bouché",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problème de combustion ou de recirculation des fumées",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "F98": {
+        "anomaly": "Erreurs spécifiques contrôle de la combustion",
+        "causes": [
+          {
+            "cause": "Conduits de fumée bouchés",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Basse pression du gaz",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Siphon des condensats bouché",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problème de combustion ou de recirculation des fumées",
+            "solutions": [
+              "Contrôler que les conduits de fumées et le siphon des condensats ne sont pas bouchés. Contrôler la pression correcte d'alimentation du gaz. Effectuer le réglage du CO2 en mode TEST. Au besoin, effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          }
+        ]
+      },
+      "A80": {
+        "anomaly": "Signalisation flamme parasite après la fermeture de la vanne",
+        "causes": [
+          {
+            "cause": "Problème au niveau de l’électrode",
+            "solutions": [
+              "Vérifier la position correcte et l’état apparent de l’électrode. Vérifier la carte électronique. Vérifier la vanne de gaz et la remplacer éventuellement."
+            ]
+          },
+          {
+            "cause": "Problème au niveau de la vanne de gaz",
+            "solutions": [
+              "Vérifier la position correcte et l’état apparent de l’électrode. Vérifier la carte électronique. Vérifier la vanne de gaz et la remplacer éventuellement."
+            ]
+          },
+          {
+            "cause": "Problème au niveau de la carte électronique",
+            "solutions": [
+              "Vérifier la position correcte et l’état apparent de l’électrode. Vérifier la carte électronique. Vérifier la vanne de gaz et la remplacer éventuellement."
+            ]
+          }
+        ]
+      },
+      "A88": {
+        "anomaly": "Erreurs spécifiques contrôle de la combustion ou vanne de gaz",
+        "causes": [
+          {
+            "cause": "Activation de l’étalonnage avec le brûleur allumé",
+            "solutions": [
+              "Réinitialiser l'anomalie et effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Problème de combustion, dysfonctionnement vanne de gaz ou carte électronique",
+            "solutions": [
+              "Remplacer éventuellement la vanne de gaz ou la carte électronique."
+            ]
+          }
+        ]
+      },
+      "F96": {
+        "anomaly": "Erreur spécifique combustion de la flamme",
+        "causes": [
+          {
+            "cause": "Flamme instable ou signalisation flamme instable après l’allumage",
+            "solutions": [
+              "Vérifier l’alimentation gaz, les conduits de fumée et l’évacuation des condensats. Vérifier la position correcte et l’état de l’électrode. Après approximativement 3 minutes, l’erreur se réinitialise."
+            ]
+          }
+        ]
+      },
+      "A98": {
+        "anomaly": "Trop d’erreurs SW ou erreur apparue pour le remplacement de la carte",
+        "causes": [
+          {
+            "cause": "Remplacement de la carte",
+            "solutions": [
+              "Réinitialiser l'anomalie et effectuer la procédure d’étalonnage [AUTO SETUP]."
+            ]
+          },
+          {
+            "cause": "Conduits de fumée bouchés",
+            "solutions": [
+              "Résoudre d’abord le problème, puis réinitialiser l’anomalie et vérifier enfin l’allumage correct. Procédure d’étalonnage [AUTO SETUP]. Si nécessaire, remplacer la carte."
+            ]
+          },
+          {
+            "cause": "Basse pression du gaz",
+            "solutions": [
+              "Résoudre d’abord le problème, puis réinitialiser l’anomalie et vérifier enfin l’allumage correct. Procédure d’étalonnage [AUTO SETUP]. Si nécessaire, remplacer la carte."
+            ]
+          },
+          {
+            "cause": "Siphon des condensats bouché",
+            "solutions": [
+              "Résoudre d’abord le problème, puis réinitialiser l’anomalie et vérifier enfin l’allumage correct. Procédure d’étalonnage [AUTO SETUP]. Si nécessaire, remplacer la carte."
+            ]
+          },
+          {
+            "cause": "Problème de combustion ou de recirculation des fumées",
+            "solutions": [
+              "Résoudre d’abord le problème, puis réinitialiser l’anomalie et vérifier enfin l’allumage correct. Procédure d’étalonnage [AUTO SETUP]. Si nécessaire, remplacer la carte."
+            ]
+          }
+        ]
+      },
+      "A99": {
+        "anomaly": "Erreur générique",
+        "causes": [
+          {
+            "cause": "Erreur matérielle (hardware) ou logicielle (software) de la carte électronique",
+            "solutions": [
+              "Réinitialiser l’anomalie et vérifier l’allumage correct. Procédure d’étalonnage [AUTO SETUP]. Si nécessaire, si le problème persiste, remplacer la carte."
+            ]
+          }
+        ]
+      },
+      "F99": {
+        "anomaly": "Défaut de communication entre l'afficheur et l'unité de contrôle",
+        "causes": [
+          {
+            "cause": "Câble de connexion interrompu ou non branché",
+            "solutions": [
+              "Vérifier la connexion."
+            ]
+          },
+          {
+            "cause": "Désalignement des paramètres entre l'unité de contrôle et l'affichage",
+            "solutions": [
+              "Couper et remettre sous tension."
+            ]
+          },
+          {
+            "cause": "Réinitialisation des valeurs d'usine effectuée",
+            "solutions": [
+              "Couper et remettre sous tension."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
