@@ -271,6 +271,9 @@ Sono disponibili cataloghi opzionali dei codici di errore per questi modelli:
 <details>
 <summary>Contribuisci a un catalogo di codici di errore</summary>
 
+Consulta la [guida ai contributi](CONTRIBUTING.md) per struttura del catalogo,
+fonti e verifiche richieste.
+
 Hai un modello di caldaia non presente nell'elenco? Aiuta ad ampliare i
 cataloghi contribuendo con un file JSON conforme alla struttura di un
 [catalogo esistente](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
@@ -357,7 +360,8 @@ Per segnalare un problema, apri una
 [issue GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)
 indicando il modello della caldaia e le versioni di Home Assistant e
 dell'integrazione. Rimuovi password, token e credenziali dai log prima di
-condividerli.
+condividerli. Scegli il modulo issue più adatto e consulta la
+[guida ai contributi](CONTRIBUTING.md) prima di aprire una pull request.
 
 ## Uso dell'IA
 

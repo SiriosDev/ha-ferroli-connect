@@ -285,6 +285,8 @@ data:
 κατάλογοι συνεισφέροντας αρχείο JSON που ακολουθεί τη δομή ενός
 [υπάρχοντος καταλόγου](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
 μαζί με τις τοπικοποιημένες ενότητες `definitions`, `extras` και `codes`.
+Για τις απαιτήσεις δομής, πηγών και ελέγχου, ανατρέξτε στον
+[οδηγό συνεισφοράς](CONTRIBUTING.md).
 Ανοίξτε pull request με τον κατάλογο και καταχωρίστε το μοντέλο στο
 [`const.py`](custom_components/ferroli_connect/const.py)· αν χρειάζεστε
 βοήθεια, ανοίξτε [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
@@ -372,7 +374,8 @@ data:
 [GitHub issue](https://github.com/SiriosDev/ha-ferroli-connect/issues) και
 αναφέρετε το μοντέλο λέβητα και τις εκδόσεις Home Assistant και ενσωμάτωσης.
 Αφαιρέστε κωδικούς πρόσβασης, διακριτικά και διαπιστευτήρια από τα αρχεία
-καταγραφής πριν τα κοινοποιήσετε.
+καταγραφής πριν τα κοινοποιήσετε. Επιλέξτε το κατάλληλο πρότυπο issue και
+συμβουλευτείτε τον [οδηγό συνεισφοράς](CONTRIBUTING.md) πριν ανοίξετε pull request.
 
 ## Χρήση τεχνητής νοημοσύνης
 

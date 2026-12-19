@@ -280,6 +280,8 @@ inclusiv secțiunile localizate `definitions`, `extras` și `codes`. Deschide
 un pull request cu catalogul și înregistrează modelul în
 [`const.py`](custom_components/ferroli_connect/const.py); dacă ai nevoie de
 ajutor, deschide un [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
+Consultă [ghidul pentru contribuții](CONTRIBUTING.md) pentru cerințele privind
+structura, sursele și verificarea.
 
 </details>
 
@@ -361,7 +363,9 @@ Pentru a raporta o problemă, deschide o
 [sesizare GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)
 și menționează modelul centralei și versiunile Home Assistant și ale
 integrării. Elimină parolele, tokenurile și datele de autentificare din
-jurnale înainte de a le distribui.
+jurnale înainte de a le distribui. Alege formularul de issue potrivit și
+consultă [ghidul pentru contribuții](CONTRIBUTING.md) înainte de a deschide un
+pull request.
 
 ## Utilizarea AI
 

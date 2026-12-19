@@ -264,6 +264,9 @@ Optional error-code catalogues are available for these boiler models:
 <details>
 <summary>Contribute an error-code catalogue</summary>
 
+See the [contribution guide](CONTRIBUTING.md) for the catalogue structure,
+source and validation requirements.
+
 Have a boiler model that is not listed? Help expand the catalogues by
 contributing a JSON file that follows the structure of an
 [existing catalogue](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
@@ -347,7 +350,9 @@ For service details, protocol boundaries, and test instructions, see the
 To report an issue, open a
 [GitHub issue](https://github.com/SiriosDev/ha-ferroli-connect/issues) with
 your boiler model and Home Assistant and integration versions. Remove
-passwords, tokens, and credentials from logs before sharing them.
+passwords, tokens, and credentials from logs before sharing them. Choose the
+matching issue form, and read the [contribution guide](CONTRIBUTING.md) before
+opening a pull request.
 
 ## AI Usage
 

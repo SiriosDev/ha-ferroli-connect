@@ -277,6 +277,8 @@ w tym z przetłumaczonymi sekcjami `definitions`, `extras` i `codes`. Otwórz
 pull request z katalogiem i zarejestruj model w
 [`const.py`](custom_components/ferroli_connect/const.py); jeśli potrzebujesz
 pomocy, otwórz [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
+Zapoznaj się z [przewodnikiem dla współtwórców](CONTRIBUTING.md), aby poznać
+wymagania dotyczące struktury katalogu, źródeł i weryfikacji.
 
 </details>
 
@@ -354,7 +356,9 @@ Informacje o usługach, ograniczeniach protokołu i testach znajdziesz w
 Aby zgłosić problem, utwórz
 [zgłoszenie w GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)
 i podaj model kotła oraz wersje Home Assistant i integracji. Przed
-udostępnieniem logów usuń z nich hasła, tokeny i dane logowania.
+udostępnieniem logów usuń z nich hasła, tokeny i dane logowania. Wybierz
+odpowiedni formularz issue, a przed utworzeniem pull requesta zapoznaj się
+z [przewodnikiem dla współtwórców](CONTRIBUTING.md).
 
 ## Wykorzystanie AI
 

@@ -277,6 +277,8 @@ incluidas sus secciones localizadas `definitions`, `extras` y `codes`. Abre
 una pull request con el catálogo y registra el modelo en
 [`const.py`](custom_components/ferroli_connect/const.py); si necesitas ayuda,
 abre una [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
+Consulta la [guía de contribución](CONTRIBUTING.md) para conocer los
+requisitos de estructura, fuentes y validación.
 
 </details>
 
@@ -357,7 +359,8 @@ Para informar de un problema, abre una
 [incidencia en GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)
 e indica el modelo de la caldera y las versiones de Home Assistant y de la
 integración. Elimina las contraseñas, los tokens y las credenciales de los
-registros antes de compartirlos.
+registros antes de compartirlos. Elige la plantilla de issue adecuada y
+consulta la [guía de contribución](CONTRIBUTING.md) antes de abrir una pull request.
 
 ## Uso de IA
 
