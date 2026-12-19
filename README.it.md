@@ -9,76 +9,72 @@
 
 [🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | 🇮🇹Italiano | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
-<p align="center">Porta caldaia e termostati Ferroli Connect in Home Assistant: consulta temperature e stati, gestisci i setpoint e, se lo desideri, invia la programmazione settimanale.</p>
+<p align="center">Porta la caldaia e i termostati Ferroli Connect in Home Assistant: controlla temperature e stati, gestisci i setpoint e, se vuoi, invia programmi settimanali.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Ultima release">
+  <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Ultima versione">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licenza MIT">
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Testato con Home Assistant 2026.10">
 </p>
 
-> **Integrazione community non ufficiale.** Questo progetto non è prodotto,
-> approvato, sponsorizzato o supportato da Ferroli e non è affiliato
-> all'azienda. Ferroli e tutti gli altri nomi di prodotto, loghi e marchi
-> appartengono ai rispettivi proprietari. La compatibilità dipende dai tuoi
-> dispositivi e dai dati disponibili tramite Ferroli Connect.
-
 ## Cosa puoi fare
 
-Collega il tuo account Ferroli Connect a Home Assistant per avere in un unico
-posto le informazioni della caldaia e dei termostati:
+Collega il tuo account Ferroli Connect a Home Assistant per consultare in un
+unico posto le informazioni della caldaia e dei termostati:
 
-- controllare la temperatura della stanza e gli stati del termostato;
-- consultare temperature di riscaldamento e acqua calda sanitaria, attività e
-  stato di errore della caldaia;
-- regolare, dopo averli abilitati, i setpoint del termostato e della caldaia;
-- consultare e modificare la programmazione settimanale con un pannello e una
-  scheda dedicati.
+- controlla e modifica le temperature ambiente e dell'acqua oppure lo stato
+  del termostato;
+  - incluse l'attività e la modulazione del bruciatore e i codici di errore
+    con descrizioni;
+- visualizza e modifica i programmi settimanali tramite un pannello dedicato
+  o una scheda dashboard.
 
-Le letture sono informative: le funzioni disponibili dipendono dai dati forniti
-dal tuo impianto e dal servizio cloud. Non sono disponibili comandi per
-accendere o spegnere il relè della caldaia.
+> [!INFO]
+>
+> Le letture sono informative: fai sempre riferimento all'hardware reale e
+> alle istruzioni del produttore. Le funzionalità disponibili dipendono dai
+> dati forniti dal sistema e dal servizio cloud.
 
 ## Installazione
 
-È necessario Home Assistant e un account Ferroli Connect con almeno un
-dispositivo visibile nell'app. Home Assistant deve poter raggiungere i servizi
-Ferroli Connect. La versione testata è Home Assistant Core 2026.10.x; al
-momento non è dichiarata una versione minima.
+Servono Home Assistant e un account Ferroli Connect con almeno un dispositivo
+visibile nell'app. Home Assistant deve poter raggiungere i servizi Ferroli
+Connect. L'integrazione è stata testata con Home Assistant Core 2026.10.x;
+al momento non è dichiarata una versione minima.
 
 ### 1. Installa dal Marketplace
 
 1. Apri **Marketplace** in Home Assistant.
 2. Cerca **Ferroli Connect**.
 3. Apri la scheda dell'integrazione e seleziona **Installa**.
-4. Segui le istruzioni per completare l'installazione o riavviare Home Assistant.
+4. Segui le istruzioni per completare la configurazione o riavviare Home Assistant.
 
-Se non trovi l'integrazione, aggiungi il repository
+Se non è presente, aggiungi
 `https://github.com/netcraker01/ha-ferroli-connect` da
-**HACS → Aggiungi dal collegamento**. 
+**Marketplace → Aggiungi da link**.
 Scarica quindi Ferroli Connect e, se necessario, riavvia Home Assistant.
 
-### 2. Installa con HACS (2026.11 e precedenti)
+### 2. Installa con HACS (2026.11 e versioni precedenti)
 
 Se Ferroli Connect non è disponibile nel Marketplace, puoi usare HACS:
 
 1. Apri **HACS → Integrazioni → Esplora e scarica**.
-2. Cerca **Ferroli Connect**, apri la scheda e seleziona **Scarica**.
+2. Cerca **Ferroli Connect**, apri la relativa pagina e seleziona **Scarica**.
 3. Riavvia Home Assistant.
 
-Se non trovi l'integrazione, aggiungi il repository
+Se non è presente, aggiungi
 `https://github.com/netcraker01/ha-ferroli-connect` da
 **HACS → ⋮ → Repository personalizzati**, scegliendo la categoria
 **Integrazione**. Scarica quindi Ferroli Connect e riavvia Home Assistant.
 
 ### 3. Installazione manuale
 
-1. Scarica l'ultima versione dalla pagina
+1. Scarica l'ultima versione da
    [GitHub Releases](https://github.com/netcraker01/ha-ferroli-connect/releases/latest).
-2. Nella cartella di configurazione di Home Assistant (quella che contiene
+2. Nella directory di configurazione di Home Assistant (quella che contiene
    `configuration.yaml`), crea `custom_components` se non esiste.
 3. Copia la cartella `custom_components/ferroli_connect` dai file scaricati
-   dentro quella directory. Il percorso finale deve essere
+   in quella directory. Il percorso finale deve essere
    `custom_components/ferroli_connect/manifest.json`.
 4. Riavvia Home Assistant.
 
@@ -88,182 +84,303 @@ dell'integrazione con quella della nuova versione e riavvia Home Assistant.
 ## Configurazione
 
 1. Vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione**.
-2. Cerca **Ferroli Connect** e inserisci username e password dell'account.
-3. Scegli il dispositivo da aggiungere.
-4. Se vuoi, seleziona il modello della caldaia per le informazioni sui codici
-   di errore.
+2. Cerca **Ferroli Connect** e inserisci nome utente e password del tuo account.
+3. Seleziona il dispositivo da aggiungere.
+4. Se vuoi, seleziona il modello della caldaia per visualizzare informazioni
+   sui codici di errore.
 
-La password viene usata per accedere e non viene conservata. Home Assistant
-memorizza il nome utente e un token di accesso per mantenere la connessione:
-proteggi la configurazione di Home Assistant e i relativi backup.
+La password viene usata per accedere e non viene memorizzata. Home Assistant
+conserva il nome utente e un token di accesso per mantenere la connessione.
+Proteggi la configurazione e i backup di Home Assistant.
 
 Se il token scade, Home Assistant ti chiederà di accedere di nuovo. Inserisci
-le credenziali Ferroli Connect e l'integrazione si aggiornerà.
+le credenziali Ferroli Connect per rinnovare la connessione.
 
 ## Funzionalità
 
 ### Monitoraggio
 
-Senza attivare i controlli, Home Assistant può mostrare temperatura e stato
-del termostato, temperature dell'acqua di riscaldamento e dell'acqua calda
-sanitaria, attività di riscaldamento e bruciatore, pressione dell'acqua,
-modulazione e modalità Estate/Inverno se comunicata dal dispositivo. Alcune
-letture ed entità diagnostiche dipendono dai dati forniti dal modello.
+L'integrazione crea entità di monitoraggio basate sui dati comunicati dal
+gateway, dalla caldaia e dai termostati. Alcune letture dipendono dal modello
+o sono disponibili solo quando il dispositivo comunica un valore valido.
 
-### Cataloghi dei codici errore
+| Entità                        | Dato riportato                                                                                                                                                                        | Dipende dal dispositivo |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Termostato ambiente           | Temperatura ambiente attuale, temperatura obiettivo e stati: `Off` (tramite `State` dell'entità **Climate**) e `Manual`, `Vacation` o `Schedule` (tramite `Preset` dell'entità **Climate**). | ❌                      |
+| Temperatura ambiente          | Temperatura attuale comunicata da ciascun termostato.                                                                                                                                  | ❌                      |
+| Temperatura acqua riscaldamento | Temperatura attuale dell'acqua di riscaldamento.                                                                                                                                      | ❌                      |
+| Temperatura acqua calda sanitaria | Temperatura attuale dell'acqua calda sanitaria.                                                                                                                                     | ❌                      |
+| Attività bruciatore           | Indica se il bruciatore è acceso.                                                                                                                                                      | ❌                      |
+| Modulazione bruciatore        | Modulazione del bruciatore in percentuale.                                                                                                                                             | ✔️                      |
+| Attività acqua riscaldamento  | Indica se l'attività dell'acqua di riscaldamento è attiva.                                                                                                                             | ✔️                      |
+| Attività acqua calda sanitaria | Indica se l'attività dell'acqua calda sanitaria è attiva.                                                                                                                            | ✔️                      |
+| Pressione acqua               | Pressione in bar, se comunicata. (Disattivata per impostazione predefinita.)                                                                                                           | ✔️                      |
+| Errore caldaia                | Indicatore di errore con codice e, se disponibile, breve descrizione dell'anomalia, della causa e della possibile soluzione. [⚠️](#informazioni-sugli-errori-della-caldaia)           | ✔️                      |
+| Modalità inverno/estate       | Estate, Inverno o Off (solo se supportata dal dispositivo).                                                                                                                            | ✔️                      |
+| Diagnostica dispositivo       | Identificativi, versioni, segnale e altri metadati di gateway, caldaia e termostato, se disponibili. (Disattivata per impostazione predefinita.)                                       | ✔️                      |
 
-Sono disponibili cataloghi opzionali per questi modelli:
+### Controlli
+
+> [!WARNING]
+>
+> I controlli vengono creati solo quando la relativa autorizzazione è abilitata
+> durante la configurazione o nelle opzioni dell'integrazione. Consulta
+> [I controlli richiedono la tua autorizzazione esplicita](#i-controlli-richiedono-la-tua-autorizzazione-esplicita)
+> per permessi e intervalli supportati.
+
+| Controllo                          | Funzione                                                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Termostato ambiente               | Imposta la temperatura obiettivo e la modalità tramite Off (**Mode** dell'entità Climate), Manual, Vacation e Schedule (**Preset** dell'entità Climate).      |
+| Obiettivo acqua riscaldamento     | Imposta l'obiettivo dell'acqua di riscaldamento della caldaia da 25–85 °C, a passi di 1 °C.                                                                  |
+| Obiettivo acqua calda sanitaria   | Imposta l'obiettivo ACS della caldaia da 30–65 °C, a passi di 1 °C.                                                                                           |
+| Programma settimanale             | Modifica e invia programmi del termostato tramite pannello, scheda dashboard o azioni qui sotto.                                                             |
+| Temperature programma / zone riscaldamento | Imposta le temperature Antigelo, Economica e Comfort da 5–35 °C, a passi di 0,5 °C.                                                                 |
+
+Il relè interno della caldaia non è controllabile tramite Connect™. Questo
+controllo non viene fornito.
+
+A seconda della gestione del comando da parte del gateway, il comando
+potrebbe essere consegnato senza essere applicato. Per modifiche importanti,
+come programmi o temperature dell'acqua, verifica il risultato dopo il
+successivo aggiornamento del polling o ricarica l'integrazione. Per i
+programmi puoi anche usare il pulsante di aggiornamento nella scheda o nel
+pannello.
+
+#### Programma settimanale
+
+| Dettaglio programma    | Comportamento                                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Settimana e fasce orarie | Sette giorni, a partire da domenica, con 48 intervalli di mezz'ora al giorno.                                           |
+| Temperature programma  | `1` = T1/Antigelo, `2` = T2/Economica e `3` = T3/Comfort. Le temperature delle tre fasce si configurano separatamente. |
+| Invio                  | Per inviare l'intera settimana sono necessari tutti e sette i giorni.                                                    |
+
+##### Scheda e pannello
+
+Dopo aver abilitato l'invio dei programmi, apri **Connect Schedule** nella
+barra laterale di Home Assistant oppure aggiungi la scheda personalizzata a
+una dashboard. La scheda può seguire un termostato specifico.
+
+```yaml
+type: custom:ferroli-weekly-schedule
+title: Heating schedule # optional
+entity: sensor.thermostat_program_temperature # optional; select in the visual editor
+show_temperatures: false # optional; defaults to true
+# device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
+```
+
+| Opzione YAML        | Obbligatoria | Descrizione                                                                                                                                                           |
+| ------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`              | Sì           | Deve essere `custom:ferroli-weekly-schedule`.                                                                                                                        |
+| `title`             | No           | Modifica il titolo della scheda.                                                                                                                                      |
+| `entity`            | No           | Seleziona il sensore della temperatura programmata di un termostato. Se impostato, nasconde il selettore del termostato nella scheda; si può scegliere anche nell'editor visuale. |
+| `device_id`         | No           | Compatibilità con dashboard esistenti. Per le nuove schede è preferibile `entity`.                                                                                   |
+| `show_temperatures` | No           | Mostra i controlli delle temperature T1/T2/T3 accanto al selettore del giorno. Il valore predefinito è `true`.                                                        |
+
+| Funzione scheda/pannello | Comportamento                                                                                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Selettore termostato     | Scegli un termostato tramite la relativa entità programma; si nasconde automaticamente quando la scheda è configurata con un solo termostato.                         |
+| Selettore giorno         | Scegli un giorno della settimana, da domenica a sabato; per impostazione predefinita viene mostrato il giorno corrente.                                                |
+| Controlli temperatura    | Imposta le temperature T1/Antigelo, T2/Economica e T3/Comfort accanto al selettore del giorno. La scheda può nasconderli con `show_temperatures: false`; il pannello li mostra sempre. |
+| Aggiorna                 | Aggiorna i dati del programma.                                                                                                                                         |
+| Modifica programma       | Modifica gli intervalli di mezz'ora con **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**. Trascina e fai clic sulle zone per modificarle.                      |
+| Modifica temperatura     | Modifica la temperatura di **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**.                                                                                   |
+| Esito invio              | Il programma viene indicato come **inviato** dopo l'invio.                                                                                                               |
+
+##### Azioni
+
+Questi servizi con risposta sono disponibili quando l'invio dei programmi è
+abilitato. Seleziona il dispositivo termostato in Home Assistant; i valori
+del programma usano `1` per T1, `2` per T2 e `3` per T3.
+
+| Servizio                            | Campi e comportamento                                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `ferroli_connect.set_schedule`      | Richiede gli elenchi di tutti e sette i giorni, ciascuno con esattamente 48 valori (`1`, `2` o `3`). Invia il programma completo.   |
+| `ferroli_connect.set_schedule_slot` | Richiede giorno, indice iniziale dello slot (`0`–`47`) e valore (`1`–`3`). L'indice finale inclusivo opzionale modifica l'intervallo. |
+| `ferroli_connect.read_schedule`     | Legge un giorno selezionato o tutti e sette. Il timeout facoltativo è 1–120 secondi per giorno (predefinito 10).                      |
+
+##### `ferroli_connect.set_schedule`
+
+| Campo               | Obbligatorio | Descrizione                                                                                                                                                  |
+| ------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Dispositivo target  | Sì           | Seleziona il dispositivo termostato in Home Assistant.                                                                                                       |
+| `sunday`–`saturday` | Sì           | Fornisci gli elenchi di tutti e sette i giorni. Ognuno deve contenere esattamente 48 valori di mezz'ora: `1` per T1/Antigelo, `2` per T2/Economica o `3` per T3/Comfort, in ordine da domenica a sabato. |
+
+Esempio:
+
+```yaml
+service: ferroli_connect.set_schedule
+target:
+  device_id: "0123ABCD"
+data:
+  sunday:
+    - 1 # 00:00–00:30
+    - 2 # 00:30–01:00
+    - 3 # 01:00–01:30
+    # ... 45 more values ...
+  monday: # Same as sunday
+  tuesday: # Same as sunday
+  wednesday: # Same as sunday
+  thursday: # Same as sunday
+  friday: # Same as sunday
+  saturday: # Same as sunday
+```
+
+##### `ferroli_connect.set_schedule_slot`
+
+| Campo          | Obbligatorio | Descrizione                                                                                          |
+| -------------- | ------------ | ---------------------------------------------------------------------------------------------------- |
+| Dispositivo target | Sì        | Seleziona il dispositivo termostato in Home Assistant.                                               |
+| `day`          | Sì           | Giorno da modificare: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` o `saturday`. |
+| `start_time`   | Sì           | Indice dello slot di mezz'ora da `0` a `47`; ad esempio, `13` corrisponde alle 06:30.                |
+| `end_time`     | No           | Indice finale inclusivo facoltativo da `0` a `47`.                                                   |
+| `value`        | Sì           | Fascia di temperatura: `1` per T1/Antigelo, `2` per T2/Economica o `3` per T3/Comfort.                |
+
+Esempio:
+
+```yaml
+service: ferroli_connect.set_schedule_slot
+target:
+  device_id: "0123ABCD"
+data:
+  day: monday
+  start_time: 13
+  end_time: 16 # optional, inclusive; omit to change only slot 13
+  value: 2
+```
+
+Il servizio usa un programma noto e valido per quel giorno. Se non è
+disponibile una base, legge il giorno prima di modificare lo slot richiesto.
+
+### Informazioni sugli errori della caldaia
+
+Sono disponibili cataloghi opzionali dei codici di errore per questi modelli:
 
 - [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
 - [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
 - [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
 - [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
 
-Le descrizioni sono indicative, non costituiscono una diagnosi. Consulta
-sempre il manuale ufficiale della caldaia e un tecnico qualificato. Confermare
-una riparazione in Home Assistant chiude solo la notifica: non invia comandi
-alla caldaia e non verifica che il guasto sia stato risolto.
+> [!WARNING]
+>
+> Le descrizioni sono indicazioni, non diagnosi. Consulta sempre i manuali
+> ufficiali della caldaia e del gateway e/o un tecnico qualificato. Confermare
+> una riparazione in Home Assistant chiude solo la notifica: non invia comandi
+> alla caldaia né verifica che il guasto sia stato risolto.
 
 <details>
-<summary>Contribuisci a un catalogo di codici errore</summary>
+<summary>Contribuisci a un catalogo di codici di errore</summary>
 
-Hai un modello di caldaia non presente nell'elenco? Aiutaci ad ampliare i
-cataloghi contribuendo un file JSON che segua la struttura di un
+Hai un modello di caldaia non presente nell'elenco? Aiuta ad ampliare i
+cataloghi contribuendo con un file JSON conforme alla struttura di un
 [catalogo esistente](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
-con le sezioni localizzate `definitions`, `extras` e `codes`. Apri una pull
-request con il catalogo e registra il modello in
-[`const.py`](custom_components/ferroli_connect/const.py); se ti serve una mano,
+comprese le sezioni localizzate `definitions`, `extras` e `codes`. Apri una
+pull request con il catalogo e registra il modello in
+[`const.py`](custom_components/ferroli_connect/const.py); se ti serve aiuto,
 apri una [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+
 </details>
 
 ## I controlli richiedono la tua autorizzazione esplicita
 
-L'aggiunta dell'integrazione abilita solo le letture. **Nessun controllo viene
-autorizzato automaticamente.** Durante la configurazione del dispositivo,
-seleziona esplicitamente ogni opzione desiderata oppure attivala in seguito
-da **Impostazioni → Dispositivi e servizi → Ferroli Connect → Configura**.
-Le tre autorizzazioni sono indipendenti:
+Per la natura di questi controlli e il possibile impatto sul sistema, è
+necessaria un'autorizzazione esplicita prima di poterli usare. Aggiungere
+l'integrazione abilita solo le letture. **Nessun controllo viene autorizzato
+automaticamente.** Durante la configurazione del dispositivo seleziona
+esplicitamente ogni opzione desiderata oppure attivala in seguito da
+**Impostazioni → Dispositivi e servizi → Ferroli Connect → Configura**. Le
+tre autorizzazioni sono indipendenti:
 
-- **«Ho capito, abilita il controllo tramite termostato»** — aggiunge i
-  controlli di temperatura e modalità del termostato stanza. Home Assistant
-  attende una lettura aggiornata che corrisponda al comando.
+- **«Ho capito, abilita il controllo del termostato»** — aggiunge i controlli
+  di temperatura e modalità del termostato ambiente.
 - **«Ho capito, abilita il controllo dei setpoint della caldaia»** — aggiunge
-  i controlli target per l'acqua di riscaldamento e l'acqua calda sanitaria.
-  Home Assistant attende una telemetria corrispondente.
-- **«Ho capito, abilita invio programmazione e temperature T1 / T2 / T3»** —
-  aggiunge temperature programma, editor e invio degli orari. L'esito indica
-  **inviato**, ma non conferma il salvataggio o l'applicazione sul termostato.
+  i controlli obiettivo per acqua di riscaldamento e acqua calda sanitaria.
+- **«Ho capito, abilita l'invio del programma e delle temperature T1/T2/T3»**
+  — aggiunge i controlli di temperatura del programma, l'editor e l'invio.
 
-Se un'opzione resta deselezionata, i relativi controlli non vengono creati.
-Puoi modificare le scelte da **Configura**; Home Assistant ricaricherà
-l'integrazione dopo il salvataggio.
+Se un'opzione non è selezionata, i relativi controlli non vengono creati. Puoi
+modificare queste scelte in seguito da **Configura**.
 
-Il controllo del termostato supporta le modalità **Heat/Off** e le modalità
-**Manuale**, **Vacanza** e **Programmazione**. Per alcune modifiche il
-termostato deve prima comunicare uno stato e un target manuale validi.
+Il controllo del termostato supporta **Heat/Off** e i preset **Manual**,
+**Vacation** e **Schedule**. Alcune modifiche richiedono che il termostato
+comunichi uno stato noto e un obiettivo manuale salvato.
 
-I setpoint della caldaia accettano questi intervalli:
+Intervalli dei setpoint supportati:
 
 - acqua di riscaldamento: **25–85 °C**, a passi di 1 °C;
-- acqua calda sanitaria: **30–65 °C**, a passi di 1 °C.
+- acqua calda sanitaria: **30–65 °C**, a passi di 1 °C;
+- obiettivo ambiente: **5–35 °C**, a passi di 0,5 °C;
+- temperature programma T1/T2/T3: **5–35 °C**, a passi di 0,5 °C.
 
-La temperatura target del termostato stanza supporta **5–35 °C**, a passi di
-0,5 °C. Le temperature T1/T2/T3 della programmazione supportano **5–35 °C**,
-a passi di 0,5 °C.
+## Privacy e limitazioni
 
-## Programma settimanale
+- L'integrazione comunica con i servizi cloud Ferroli Connect; non è
+  necessario configurare un broker MQTT locale.
+- Questa integrazione si connette agli stessi server dell'app Ferroli Connect.
+  Come l'app, dipende direttamente da una connessione Internet a tali servizi.
+  Se hai le competenze tecniche e l'hardware per eseguire un reindirizzamento
+  DNS, puoi usare questa alternativa locale:
 
-Abilita **«Ho capito, abilita invio programmazione e temperature T1 / T2 /
-T3»** nelle opzioni dell'integrazione. Puoi aprire il pannello
-**Connect Programmazione** dalla barra laterale oppure aggiungere la scheda
-al dashboard. La scheda include un **editor visuale** con titolo opzionale e
-selettore dell'entità sensore del programma. È possibile configurarla anche
-in YAML:
+  [![Repository GitHub dell'alternativa locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  [![Link diretto dell'alternativa locale nel Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
-```yaml
-type: custom:ferroli-weekly-schedule
-title: Programma riscaldamento # facoltativo
-entity: sensor.thermostat_program_temperature # facoltativo; selezionabile dall'editor visuale
-# device_id: "0123ABCD" # compatibilità con vecchie schede; per le nuove usa entity
-```
+- La password non viene memorizzata, ma il token di accesso sì. Proteggi i
+  file e i backup di Home Assistant.
+- È un progetto della community; non sono state verificate tutte le
+  combinazioni di caldaia, termostato e firmware.
+- Il controllo del relè della caldaia e la consultazione dello storico degli
+  allarmi non sono disponibili.
+- Le traduzioni dell'interfaccia di Home Assistant sono disponibili in
+  inglese, spagnolo, italiano, greco, polacco e rumeno.
 
-`type` è obbligatorio. `title` cambia il titolo della scheda. `entity`
-seleziona il sensore della temperatura programmata del termostato; se
-impostato, il selettore del termostato interno alla scheda viene nascosto.
-Entrambi i campi facoltativi sono disponibili nell'editor visuale. Le schede
-esistenti possono mantenere il campo legacy `device_id`.
-
-La scheda permette di scegliere un termostato e un giorno, aggiornare le
-letture e modificare gli intervalli di mezz'ora. Le tre fasce sono:
-
-- **T1 – Antigelo**
-- **T2 – Economica**
-- **T3 – Comfort**
-
-Il programma letto viene mostrato solo per i giorni effettivamente restituiti
-dal termostato. Per inviare l'intera settimana devono essere disponibili tutti
-i sette giorni. Se non è ancora disponibile una programmazione da mostrare, la
-bozza iniziale usa T2 per tutte le fasce: **non viene inviata finché non
-selezioni esplicitamente l'invio**.
-
-Il polling periodico legge dal termostato i programmi e le temperature
-T1/T2/T3. La conferma che un invio è stato effettuato non prova, da sola, che
-il termostato abbia salvato o applicato la modifica. Quando è disponibile, il
-valore inviato viene mostrato come **inviato / non confermato**; l'indicazione
-è temporanea e viene persa se l'integrazione viene ricaricata. Il polling
-continua a fornire i valori letti dal dispositivo.
-
-## Privacy e limiti
-
-- L'integrazione comunica con i servizi cloud Ferroli Connect; non richiede la
-  configurazione di un broker MQTT locale.
-- Questa integrazione si collega agli stessi server dell'app Ferroli Connect.
-  Come l'app, anche la sua funzionalità dipende direttamente dalla connessione
-  Internet verso questi servizi. Se hai le competenze tecniche e l'hardware
-  per eseguire un reindirizzamento DNS, puoi usare questa alternativa locale:
-
-  [![Repository GitHub dell'Alternativa Locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  [![Link diretto dell'Alternativa Locale nel Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
-
-- La password non viene memorizzata. Il token di accesso sì: proteggi i file e
-  i backup di Home Assistant.
-- Il progetto è comunitario e non tutte le combinazioni di caldaia,
-  termostato e firmware sono state verificate.
-- La programmazione e le temperature T1/T2/T3 sono funzioni di invio, non
-  scritture confermate.
-- Non sono disponibili il controllo del relè della caldaia e una funzione di
-  consultazione dello storico degli allarmi.
-- L'interfaccia di Home Assistant è tradotta in inglese, spagnolo, italiano,
-  greco, polacco e rumeno.
-
-Per i dettagli sul comportamento, i servizi Home Assistant, i limiti tecnici e
-i test, consulta la [documentazione tecnica](docs/TECHNICAL.md).
+Per i dettagli sui servizi, i limiti del protocollo e le istruzioni di test,
+consulta la [documentazione tecnica](docs/TECHNICAL.md) (in inglese).
 
 ## Risoluzione dei problemi
 
-- **Credenziali non valide:** verifica username e password nell'app Ferroli
-  Connect e riprova. Se la connessione era già configurata, completa la
-  richiesta di nuova autenticazione di Home Assistant.
-- **Nessun dispositivo trovato:** controlla che l'account Ferroli Connect
-  abbia almeno un dispositivo registrato e visibile.
-- **Entità non disponibili:** verifica la connessione di Home Assistant a
-  Internet e che il dispositivo sia raggiungibile tramite Ferroli Connect.
-  La disponibilità delle singole entità può variare in base ai dati del
-  dispositivo.
-- **Un comando non viene accettato:** controlla che la relativa opzione sia
-  attiva. Per il termostato possono essere necessari uno stato noto e un
-  target manuale salvato.
-- **Programmazione incompleta:** aggiorna le letture del termostato. I giorni
-  che non vengono restituiti non sono riempiti automaticamente; per inviare
-  tutta la settimana devono essere presenti tutti e sette.
+- **Credenziali non valide:** controlla username e password Ferroli Connect,
+  quindi riprova. Se l'integrazione è già configurata, completa la richiesta
+  di nuova autenticazione di Home Assistant.
+- **Nessun dispositivo trovato:** verifica che l'account abbia un dispositivo
+  registrato e visibile nell'app Ferroli Connect.
+- **Entità non disponibili:** verifica la connessione Internet di Home
+  Assistant e che il dispositivo sia raggiungibile tramite Ferroli Connect.
+  La disponibilità può variare in base ai dati comunicati dal dispositivo.
+- **Comando rifiutato:** verifica che la relativa opzione di controllo sia
+  abilitata. Il termostato potrebbe dover comunicare uno stato noto e un
+  obiettivo manuale salvato.
+- **Programma incompleto:** aggiorna le letture del termostato. I giorni
+  mancanti non vengono compilati automaticamente; per inviare la settimana
+  devono essere disponibili tutti e sette.
 
 Per segnalare un problema, apri una
-[segnalazione GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues)
-indicando il modello della caldaia, la versione di Home Assistant e quella
-dell'integrazione. Rimuovi sempre password, token e credenziali dai log prima
-di condividerli.
+[issue GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues)
+indicando il modello della caldaia e le versioni di Home Assistant e
+dell'integrazione. Rimuovi password, token e credenziali dai log prima di
+condividerli.
+
+## Uso dell'IA
+
+La fase di reverse engineering di questa integrazione è stata svolta
+interamente con l'assistenza dell'IA e senza supervisione umana dedicata.
+L'IA è stata utilizzata anche per ricercare fonti e documentazione, redigere
+messaggi di commit e assistere nella scrittura del codice durante lo sviluppo.
+I risultati sul protocollo potrebbero essere incompleti o specifici di alcuni
+dispositivi; tratta con cautela i comportamenti non verificati, controllali
+con hardware compatibile quando possibile e segnala eventuali discrepanze
+tramite una issue.
 
 ## Licenza e marchi
 
-Distribuito con licenza [MIT](LICENSE). Ferroli e gli altri marchi citati
-appartengono ai rispettivi proprietari.
+Ferroli Connect Cloud è distribuito con la [licenza MIT](LICENSE).
+
+## Dichiarazione di non responsabilità
+
+Ferroli, Ferroli Connect, Topband e MXCHIP sono marchi o marchi registrati dei rispettivi proprietari.
+
+Ferroli Connect Cloud è un progetto open source indipendente, sviluppato dalla comunità. Non è affiliato, approvato, sponsorizzato né ufficialmente associato a Ferroli, Topband, MXCHIP o alle rispettive filiali.
+
+Tutti i marchi, loghi, nomi di prodotti e brand citati in questo progetto sono proprietà dei rispettivi titolari e vengono utilizzati esclusivamente a fini di identificazione e compatibilità.
+
+L'uso di questi marchi non implica alcuna partnership, approvazione o autorizzazione da parte dei rispettivi titolari.
+
+I collaboratori e i manutentori del progetto non sono responsabili di problemi, danni o responsabilità verso persone o cose derivanti dall'uso di questa integrazione. Gli utenti sono invitati a prestare attenzione e a seguire la documentazione e le linee guida ufficiali fornite da Ferroli, da tecnici professionisti e da altre parti competenti quando utilizzano questa integrazione.

@@ -47,12 +47,12 @@
       },
       "device": {
         "title": "Selecciona el dispositivo",
-        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Los controles permanecen desactivados hasta que se seleccionan. El control del termostato te permite ajustar la temperatura y los modos del termostato. La programación y las temperaturas T1 / T2 / T3 pueden enviarse con la opción correspondiente; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
+        "description": "Selecciona un dispositivo y activa opcionalmente los controles. Los tres permisos son independientes y ningún control se autoriza automáticamente. El control del termostato añade la temperatura objetivo y los controles de modo de la habitación. El control de consignas de la caldera añade los objetivos del agua de calefacción y del agua caliente sanitaria. El control de programación añade los controles de temperatura, el editor y el envío del programa. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
         "data": {
           "device": "Dispositivo",
           "error_code_model": "Modelo de caldera para los códigos de error",
-          "confirm_control": "Entendido, activar el control del termostato",
-          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera",
+          "confirm_control": "Entendido, activar la temperatura objetivo y el modo del termostato de habitación",
+          "confirm_boiler_setpoints": "Entendido, activar los objetivos del agua de calefacción y del agua caliente sanitaria",
           "confirm_weekly_schedule": "Entendido, activar el envío de la programación y las temperaturas T1 / T2 / T3"
         }
       },
@@ -77,11 +77,11 @@
     "step": {
       "init": {
         "title": "Seguridad del control",
-        "description": "El control del termostato te permite ajustar la temperatura y los modos del termostato. La programación y las temperaturas T1 / T2 / T3 pueden enviarse con la opción correspondiente; el envío no confirma que el dispositivo las haya guardado. El control de la caldera te permite configurar los puntos de consigna para la calefacción y el agua caliente sanitaria. Selecciona el modelo de caldera para los códigos de error; podrás cambiarlo más adelante en las opciones de la integración.",
+        "description": "Los tres permisos son independientes. El control del termostato añade la temperatura objetivo y los controles de modo de la habitación. El control de consignas de la caldera añade los objetivos del agua de calefacción y del agua caliente sanitaria. El control de programación añade los controles de temperatura, el editor y el envío del programa.",
         "data": {
           "error_code_model": "Modelo de caldera para los códigos de error",
-          "confirm_control": "Entendido, activar el control del termostato",
-          "confirm_boiler_setpoints": "Entendido, activar el control de los puntos de consigna de la caldera",
+          "confirm_control": "Entendido, activar la temperatura objetivo y el modo del termostato de habitación",
+          "confirm_boiler_setpoints": "Entendido, activar los objetivos del agua de calefacción y del agua caliente sanitaria",
           "confirm_weekly_schedule": "Entendido, activar el envío de la programación y las temperaturas T1 / T2 / T3"
         }
       }

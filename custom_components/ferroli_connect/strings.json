@@ -72,13 +72,13 @@
       },
       "device": {
         "title": "Select device",
-        "description": "Choose a device and optionally enable controls. Controls remain off unless selected. The Thermostat Control allows you to adjust the temperature and thermostat modes. Schedules and T1/T2/T3 temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "Choose a device and optionally enable controls. The three permissions are independent and no control is authorized automatically. Thermostat control adds room target temperature and mode controls. Boiler setpoint control adds heating water and domestic hot water targets. Schedule control adds schedule temperature controls, the editor, and schedule sending. Select the boiler model used for error codes; you can change it later in the integration options.",
         "data": {
           "device": "Device",
           "error_code_model": "Boiler model for error codes",
-          "confirm_control": "I understand, enable thermostat control",
-          "confirm_boiler_setpoints": "I understand, enable boiler setpoint control",
-          "confirm_weekly_schedule": "I understand, enable schedule and T1/T2/T3 temperature sends"
+          "confirm_control": "I understand, enable room thermostat target temperature and mode control",
+          "confirm_boiler_setpoints": "I understand, enable boiler heating water and domestic hot water target control",
+          "confirm_weekly_schedule": "I understand, enable schedule and T1/T2/T3 temperature sending"
         }
       },
       "reauth_confirm": {
@@ -102,12 +102,12 @@
     "step": {
       "init": {
         "title": "Safety control",
-        "description": "The Thermostat Control allows you to adjust the temperature and thermostat modes. Schedules and T1/T2/T3 temperatures can be sent with the separately enabled schedule control; sending does not confirm that the device saved them. The Boiler Control allows you to set the setpoints for heating and domestic hot water. Select the boiler model used for error codes; you can change it later in the integration options.",
+        "description": "The three permissions are independent. Thermostat control adds room target temperature and mode controls. Boiler setpoint control adds heating water and domestic hot water targets. Schedule control adds schedule temperature controls, the editor, and schedule sending. Select the boiler model used for error codes.",
         "data": {
           "error_code_model": "Boiler model for error codes",
-          "confirm_control": "I understand, enable thermostat control",
-          "confirm_boiler_setpoints": "I understand, enable boiler setpoint control",
-          "confirm_weekly_schedule": "I understand, enable schedule and T1/T2/T3 temperature sends"
+          "confirm_control": "I understand, enable room thermostat target temperature and mode control",
+          "confirm_boiler_setpoints": "I understand, enable boiler heating water and domestic hot water target control",
+          "confirm_weekly_schedule": "I understand, enable schedule and T1/T2/T3 temperature sending"
         }
       }
     }

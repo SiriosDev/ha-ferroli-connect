@@ -47,13 +47,13 @@
       },
       "device": {
         "title": "Seleziona dispositivo",
-        "description": "Scegli un dispositivo e, eventualmente, attiva i comandi. I comandi rimangono disattivati a meno che non vengano selezionati. Il controllo del termostato permette di regolare temperatura e modalità. La programmazione e le temperature T1 / T2 / T3 possono essere inviate con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
+        "description": "Scegli un dispositivo e, se vuoi, attiva i comandi. Le tre autorizzazioni sono indipendenti e nessun controllo viene abilitato automaticamente. Il controllo del termostato aggiunge la temperatura obiettivo e i comandi di modalità dell'ambiente. Il controllo dei setpoint della caldaia aggiunge i target dell'acqua di riscaldamento e dell'acqua calda sanitaria. Il controllo della programmazione aggiunge i comandi temperatura, l'editor e l'invio del programma. Seleziona il modello della caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
         "data": {
           "device": "Dispositivo",
           "error_code_model": "Modello caldaia per i codici di errore",
-          "confirm_control": "Ho capito, abilita il controllo tramite termostato",
-          "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia",
-          "confirm_weekly_schedule": "Ho capito, abilita invio programmazione e temperature T1 / T2 / T3"
+          "confirm_control": "Ho capito, abilita temperatura obiettivo e modalità del termostato ambiente",
+          "confirm_boiler_setpoints": "Ho capito, abilita i target dell'acqua di riscaldamento e dell'acqua calda sanitaria",
+          "confirm_weekly_schedule": "Ho capito, abilita l'invio della programmazione e delle temperature T1 / T2 / T3"
         }
       },
       "reauth_confirm": {
@@ -77,12 +77,12 @@
     "step": {
       "init": {
         "title": "Controllo di sicurezza",
-        "description": "Il controllo del termostato permette di regolare temperatura e modalità. La programmazione e le temperature T1 / T2 / T3 possono essere inviate con l'opzione dedicata; l'invio non conferma il salvataggio sul dispositivo. Il controllo della caldaia consente di impostare i setpoint di riscaldamento e acqua calda sanitaria. Seleziona il modello di caldaia per i codici di errore; potrai modificarlo nelle opzioni dell'integrazione.",
+        "description": "Le tre autorizzazioni sono indipendenti. Il controllo del termostato aggiunge la temperatura obiettivo e i comandi di modalità dell'ambiente. Il controllo dei setpoint della caldaia aggiunge i target dell'acqua di riscaldamento e dell'acqua calda sanitaria. Il controllo della programmazione aggiunge i comandi temperatura, l'editor e l'invio del programma.",
         "data": {
           "error_code_model": "Modello caldaia per i codici di errore",
-          "confirm_control": "Ho capito, abilita il controllo tramite termostato",
-          "confirm_boiler_setpoints": "Ho capito, abilita il controllo dei setpoint della caldaia",
-          "confirm_weekly_schedule": "Ho capito, abilita invio programmazione e temperature T1 / T2 / T3"
+          "confirm_control": "Ho capito, abilita temperatura obiettivo e modalità del termostato ambiente",
+          "confirm_boiler_setpoints": "Ho capito, abilita i target dell'acqua di riscaldamento e dell'acqua calda sanitaria",
+          "confirm_weekly_schedule": "Ho capito, abilita l'invio della programmazione e delle temperature T1 / T2 / T3"
         }
       }
     }

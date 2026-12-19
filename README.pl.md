@@ -9,7 +9,7 @@
 
 [🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇬🇷Ελληνικά](README.el.md) | 🇵🇱Polski | [🇷🇴Română](README.ro.md)
 
-<p align="center">Połącz kocioł i termostaty Ferroli Connect z Home Assistant: sprawdzaj temperatury i stan urządzeń, ustawiaj temperatury zadane i opcjonalnie wysyłaj tygodniowe harmonogramy.</p>
+<p align="center">Połącz kocioł i termostaty Ferroli Connect z Home Assistant: sprawdzaj temperatury i stany, zarządzaj temperaturami zadanymi i opcjonalnie wysyłaj tygodniowe harmonogramy.</p>
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Najnowsze wydanie">
@@ -17,46 +17,39 @@
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Testowano z Home Assistant 2026.10">
 </p>
 
-> **Nieoficjalna integracja społeczności.** Projekt nie jest tworzony,
-> zatwierdzony, wspierany ani rekomendowany przez Ferroli i nie jest z tą
-> firmą powiązany. Ferroli oraz wszystkie pozostałe nazwy produktów, logotypy
-> i znaki towarowe należą do ich właścicieli. Zgodność zależy od urządzeń i
-> danych dostępnych przez Ferroli Connect.
-
 ## Co możesz zrobić
 
 Połącz konto Ferroli Connect z Home Assistant, aby w jednym miejscu
 sprawdzać informacje o kotle i termostatach:
 
-- sprawdzaj temperaturę w pomieszczeniu i stan termostatu;
-- przeglądaj temperatury wody grzewczej i ciepłej wody użytkowej, aktywność
-  oraz stan błędu kotła;
-- reguluj temperatury zadane termostatu i kotła po włączeniu ich sterowania;
-- przeglądaj i edytuj tygodniowe harmonogramy za pomocą dedykowanego panelu
-  i karty dashboardu.
+- monitoruj i edytuj temperatury pomieszczenia i wody albo stan termostatu;
+  - w tym aktywność i modulację palnika oraz kody błędów z opisami;
+- przeglądaj i edytuj harmonogramy tygodniowe za pomocą dedykowanego panelu
+  lub karty dashboardu.
 
-Odczyty mają charakter informacyjny, a dostępne funkcje zależą od danych
-udostępnianych przez system i usługę chmurową. Sterowanie przekaźnikiem kotła
-nie jest dostępne.
+> [!INFO]
+>
+> Odczyty mają charakter informacyjny: zawsze polegaj na rzeczywistym
+> urządzeniu i instrukcjach producenta. Dostępne funkcje zależą od danych
+> udostępnianych przez system i usługę chmurową.
 
 ## Instalacja
 
 Potrzebujesz Home Assistant i konta Ferroli Connect z co najmniej jednym
 urządzeniem widocznym w aplikacji. Home Assistant musi mieć dostęp do usług
-Ferroli Connect. Integrację testowano z Home Assistant Core 2026.10.x; nie
-określono jeszcze minimalnej wersji.
+Ferroli Connect. Integrację testowano z Home Assistant Core 2026.10.x; obecnie
+nie określono minimalnej wersji.
 
 ### 1. Instalacja z Marketplace
 
 1. Otwórz **Marketplace** w Home Assistant.
 2. Wyszukaj **Ferroli Connect**.
 3. Otwórz stronę integracji i wybierz **Zainstaluj**.
-4. Wykonaj wyświetlone instrukcje, aby dokończyć instalację lub ponownie
-   uruchomić Home Assistant.
+4. Postępuj zgodnie z instrukcjami, aby dokończyć konfigurację lub ponownie uruchomić Home Assistant.
 
-Jeśli integracji nie ma, dodaj
+Jeśli integracji nie ma na liście, dodaj
 `https://github.com/netcraker01/ha-ferroli-connect` w
-**HACS → Dodaj z linku**.
+**Marketplace → Dodaj z linku**.
 Następnie pobierz Ferroli Connect i, jeśli to konieczne, uruchom ponownie Home
 Assistant.
 
@@ -65,24 +58,23 @@ Assistant.
 Jeśli Ferroli Connect nie jest dostępny w Marketplace, możesz użyć HACS:
 
 1. Otwórz **HACS → Integracje → Eksploruj i pobierz**.
-2. Wyszukaj **Ferroli Connect**, otwórz stronę integracji i wybierz
-   **Pobierz**.
+2. Wyszukaj **Ferroli Connect**, otwórz stronę integracji i wybierz **Pobierz**.
 3. Uruchom ponownie Home Assistant.
 
-Jeśli integracji nie ma w HACS, dodaj
+Jeśli integracji nie ma na liście, dodaj
 `https://github.com/netcraker01/ha-ferroli-connect` w
 **HACS → ⋮ → Repozytoria niestandardowe**, wybierając kategorię
-**Integracja**. Następnie pobierz Ferroli Connect i uruchom ponownie Home
+**Integracja**. Następnie pobierz Ferroli Connect i ponownie uruchom Home
 Assistant.
 
 ### 3. Instalacja ręczna
 
 1. Pobierz najnowsze wydanie ze strony
    [GitHub Releases](https://github.com/netcraker01/ha-ferroli-connect/releases/latest).
-2. W katalogu konfiguracji Home Assistant (tam, gdzie znajduje się
-   `configuration.yaml`), utwórz `custom_components`, jeśli jeszcze go nie ma.
+2. W katalogu konfiguracji Home Assistant (w którym znajduje się
+   `configuration.yaml`) utwórz `custom_components`, jeśli jeszcze go nie ma.
 3. Skopiuj folder `custom_components/ferroli_connect` z pobranych plików do
-   tego katalogu. Końcowa ścieżka powinna wyglądać tak:
+   tego katalogu. Końcowa ścieżka musi być następująca:
    `custom_components/ferroli_connect/manifest.json`.
 4. Uruchom ponownie Home Assistant.
 
@@ -107,25 +99,172 @@ poświadczenia Ferroli Connect, aby odnowić połączenie.
 
 ### Monitorowanie
 
-Bez włączania sterowania Home Assistant może wyświetlać temperaturę i stan
-termostatu, temperatury wody grzewczej i ciepłej wody użytkowej, aktywność
-ogrzewania i palnika, ciśnienie wody, modulację ogrzewania oraz tryb
-Lato/Zima, jeśli zgłasza go urządzenie. Dostępność niektórych odczytów i
-encji diagnostycznych zależy od danych modelu.
+Integracja tworzy encje monitorujące na podstawie danych zgłaszanych przez
+bramkę, kocioł i termostaty. Niektóre odczyty zależą od modelu lub są
+dostępne tylko wtedy, gdy urządzenie zgłasza prawidłową wartość.
 
-### Katalogi kodów błędów kotła
+| Encja                          | Raportowane informacje                                                                                                                                                                     | Zależna od urządzenia |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Termostat pokojowy             | Bieżąca i docelowa temperatura pomieszczenia oraz stany: `Off` (przez `State` encji **Climate**) i `Manual`, `Vacation` lub `Schedule` (przez `Preset` encji **Climate**).                 | ❌                    |
+| Temperatura pomieszczenia      | Bieżąca temperatura zgłaszana przez każdy termostat.                                                                                                                                       | ❌                    |
+| Temperatura wody grzewczej     | Bieżąca temperatura wody grzewczej.                                                                                                                                                         | ❌                    |
+| Temperatura ciepłej wody użytkowej | Bieżąca temperatura ciepłej wody użytkowej.                                                                                                                                              | ❌                    |
+| Aktywność palnika              | Informacja, czy palnik jest włączony.                                                                                                                                                       | ❌                    |
+| Modulacja palnika              | Modulacja palnika w procentach.                                                                                                                                                              | ✔️                    |
+| Aktywność wody grzewczej       | Informacja, czy aktywność wody grzewczej jest włączona.                                                                                                                                     | ✔️                    |
+| Aktywność ciepłej wody użytkowej | Informacja, czy aktywność ciepłej wody użytkowej jest włączona.                                                                                                                           | ✔️                    |
+| Ciśnienie wody                 | Ciśnienie w barach, jeśli jest zgłaszane. (Domyślnie wyłączone.)                                                                                                                            | ✔️                    |
+| Błąd kotła                     | Wskaźnik błędu z kodem oraz, jeśli dostępne, krótkim opisem nieprawidłowości, przyczyny i możliwego rozwiązania. [⚠️](#informacje-o-błędach-kotła)                                        | ✔️                    |
+| Tryb zima/lato                 | Lato, Zima lub Off (tylko jeśli urządzenie obsługuje tę funkcję).                                                                                                                          | ✔️                    |
+| Diagnostyka urządzenia          | Identyfikatory, wersje, sygnał i inne dostępne metadane bramki, kotła i termostatu. (Domyślnie wyłączone.)                                                                                | ✔️                    |
 
-Opcjonalne katalogi są dostępne dla modeli:
+### Sterowanie
+
+> [!WARNING]
+>
+> Elementy sterujące są tworzone tylko po włączeniu odpowiedniej zgody podczas
+> konfiguracji lub w opcjach integracji. Zobacz
+> [Sterowanie wymaga Twojej wyraźnej zgody](#sterowanie-wymaga-twojej-wyraźnej-zgody),
+> aby poznać uprawnienia i obsługiwane zakresy.
+
+| Sterowanie                              | Możliwości                                                                                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Termostat pokojowy                      | Ustawia temperaturę docelową i tryb: Off (**Mode** encji Climate), Manual, Vacation i Schedule (**Preset** encji Climate).                                    |
+| Temperatura zadana wody grzewczej       | Ustawia temperaturę zadaną wody grzewczej kotła w zakresie 25–85 °C, co 1 °C.                                                                                 |
+| Temperatura zadana ciepłej wody użytkowej | Ustawia temperaturę zadaną CWU kotła w zakresie 30–65 °C, co 1 °C.                                                                                            |
+| Harmonogram tygodniowy                  | Edytuje i wysyła harmonogramy termostatu za pomocą panelu, karty dashboardu lub opisanych niżej akcji.                                                        |
+| Temperatury programu/stref grzewczych   | Ustawia temperatury Frost, Economy i Comfort w zakresie 5–35 °C, co 0,5 °C.                                                                                   |
+
+Wewnętrzny przekaźnik kotła nie jest dostępny do bezpośredniego sterowania
+przez Connect™. Ta funkcja sterowania nie jest udostępniana.
+
+W zależności od sposobu obsługi polecenia przez bramkę może ono zostać
+dostarczone, ale nie zastosowane. W przypadku ważnych zmian, takich jak
+harmonogramy lub temperatury wody, sprawdź wynik po następnym odpytywaniu lub
+ponownie załaduj integrację. W przypadku harmonogramów możesz także użyć
+przycisku odświeżania na karcie lub w panelu.
+
+#### Harmonogram tygodniowy
+
+| Szczegóły harmonogramu | Działanie                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Tydzień i przedziały   | Siedem dni, począwszy od niedzieli, po 48 półgodzinnych przedziałów dziennie.                                                      |
+| Temperatury programu   | `1` = T1/Frost, `2` = T2/Economy, `3` = T3/Comfort. Temperatury trzech poziomów ustawia się osobno.                                |
+| Wysyłanie              | Wysłanie całego tygodnia wymaga danych dla wszystkich siedmiu dni.                                                                 |
+
+##### Karta i panel
+
+Po włączeniu wysyłania harmonogramu otwórz **Connect Schedule** na pasku
+bocznym Home Assistant albo dodaj niestandardową kartę do dashboardu. Karta
+może być powiązana z konkretnym termostatem.
+
+```yaml
+type: custom:ferroli-weekly-schedule
+title: Heating schedule # optional
+entity: sensor.thermostat_program_temperature # optional; select in the visual editor
+show_temperatures: false # optional; defaults to true
+# device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
+```
+
+| Opcja YAML         | Wymagana | Opis                                                                                                                                                                                     |
+| ------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`             | Tak      | Musi mieć wartość `custom:ferroli-weekly-schedule`.                                                                                                                                       |
+| `title`            | Nie      | Zmienia nagłówek karty.                                                                                                                                                                   |
+| `entity`           | Nie      | Wybiera encję czujnika zaprogramowanej temperatury termostatu. Po ustawieniu ukrywa selektor termostatu w karcie; można ją także wybrać w edytorze wizualnym.                           |
+| `device_id`        | Nie      | Starsza opcja dla istniejących dashboardów. W nowych kartach zalecane jest `entity`.                                                                                                      |
+| `show_temperatures` | Nie     | Wyświetla elementy sterujące temperaturą T1/T2/T3 obok wyboru dnia. Domyślna wartość to `true`.                                                                                          |
+
+| Funkcja karty/panelu | Działanie                                                                                                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Wybór termostatu     | Wybierz termostat za pomocą jego encji harmonogramu; selektor ukrywa się automatycznie, gdy w konfiguracji karty wybrano jeden termostat.                                           |
+| Wybór dnia           | Wybierz dzień tygodnia od niedzieli do soboty; domyślnie wyświetlany jest bieżący dzień.                                                                                            |
+| Ustawienia temperatury | Ustaw T1/Frost, T2/Economy i T3/Comfort obok wyboru dnia. Karta może je ukryć przez `show_temperatures: false`; panel zawsze je pokazuje.                                            |
+| Odśwież              | Odświeża dane harmonogramu.                                                                                                                                                           |
+| Edycja harmonogramu  | Zmieniaj półgodzinne przedziały za pomocą **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**. Przeciągaj i klikaj strefy, aby je modyfikować.                                  |
+| Edycja temperatury   | Zmieniaj temperaturę dla **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**.                                                                                                      |
+| Wynik wysyłania      | Harmonogram jest oznaczany jako **wysłano** po wysłaniu.                                                                                                                                  |
+
+##### Akcje
+
+Usługi obsługujące odpowiedź są dostępne po włączeniu wysyłania harmonogramu.
+Wybierz urządzenie termostatu w Home Assistant; wartości harmonogramu to `1`
+dla T1, `2` dla T2 i `3` dla T3.
+
+| Usługa                              | Pola i działanie                                                                                                                          |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `ferroli_connect.set_schedule`      | Wymaga list dla wszystkich siedmiu dni, każdej zawierającej dokładnie 48 wartości (`1`, `2` lub `3`). Wysyła cały harmonogram.            |
+| `ferroli_connect.set_schedule_slot` | Wymaga dnia, początkowego indeksu przedziału (`0`–`47`) i wartości (`1`–`3`). Opcjonalny końcowy indeks włącznie zmienia cały zakres.      |
+| `ferroli_connect.read_schedule`     | Odczytuje wybrany dzień lub wszystkie siedem dni. Opcjonalny limit czasu wynosi 1–120 sekund na dzień (domyślnie 10).                      |
+
+##### `ferroli_connect.set_schedule`
+
+| Pole                | Wymagane | Opis                                                                                                                                                                              |
+| ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Urządzenie docelowe | Tak      | Wybierz urządzenie termostatu w Home Assistant.                                                                                                                                  |
+| `sunday`–`saturday` | Tak      | Podaj listy dla wszystkich siedmiu dni. Każda musi zawierać dokładnie 48 półgodzinnych wartości: `1` dla T1/Frost, `2` dla T2/Economy lub `3` dla T3/Comfort, w kolejności od niedzieli do soboty. |
+
+Przykład:
+
+```yaml
+service: ferroli_connect.set_schedule
+target:
+  device_id: "0123ABCD"
+data:
+  sunday:
+    - 1 # 00:00–00:30
+    - 2 # 00:30–01:00
+    - 3 # 01:00–01:30
+    # ... 45 more values ...
+  monday: # Same as sunday
+  tuesday: # Same as sunday
+  wednesday: # Same as sunday
+  thursday: # Same as sunday
+  friday: # Same as sunday
+  saturday: # Same as sunday
+```
+
+##### `ferroli_connect.set_schedule_slot`
+
+| Pole                | Wymagane | Opis                                                                                                                   |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Urządzenie docelowe | Tak      | Wybierz urządzenie termostatu w Home Assistant.                                                                        |
+| `day`               | Tak      | Zmieniany dzień: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` lub `saturday`.                    |
+| `start_time`        | Tak      | Indeks półgodzinnego przedziału od `0` do `47`; na przykład `13` oznacza 06:30.                                       |
+| `end_time`          | Nie      | Opcjonalny końcowy indeks włącznie od `0` do `47`.                                                                    |
+| `value`             | Tak      | Poziom temperatury: `1` dla T1/Frost, `2` dla T2/Economy lub `3` dla T3/Comfort.                                     |
+
+Przykład:
+
+```yaml
+service: ferroli_connect.set_schedule_slot
+target:
+  device_id: "0123ABCD"
+data:
+  day: monday
+  start_time: 13
+  end_time: 16 # optional, inclusive; omit to change only slot 13
+  value: 2
+```
+
+Usługa używa prawidłowego, znanego harmonogramu dla tego dnia. Jeśli nie ma
+dostępnej wartości bazowej, odczytuje dzień przed zmianą wskazanego przedziału.
+
+### Informacje o błędach kotła
+
+Opcjonalne katalogi kodów błędów są dostępne dla modeli:
 
 - [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
 - [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
 - [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
 - [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
 
-Opisy mają charakter informacyjny i nie stanowią diagnozy. Zawsze korzystaj z
-oficjalnej instrukcji kotła i skonsultuj się z wykwalifikowanym serwisantem.
-Potwierdzenie naprawy w Home Assistant zamyka powiadomienie, ale nie wysyła
-polecenia do kotła ani nie sprawdza, czy usterka została usunięta.
+> [!WARNING]
+>
+> Opisy mają charakter pomocniczy i nie stanowią diagnozy. Zawsze korzystaj
+> z oficjalnych instrukcji kotła i bramki lub skonsultuj się z wykwalifikowanym
+> technikiem. Potwierdzenie naprawy w Home Assistant zamyka tylko
+> powiadomienie; nie wysyła polecenia do kotła ani nie sprawdza, czy usterka
+> została usunięta.
 
 <details>
 <summary>Współtwórz katalog kodów błędów</summary>
@@ -133,107 +272,66 @@ polecenia do kotła ani nie sprawdza, czy usterka została usunięta.
 Masz model kotła, którego nie ma na liście? Pomóż rozszerzyć katalogi,
 przygotowując plik JSON zgodny ze strukturą
 [istniejącego katalogu](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
-z przetłumaczonymi sekcjami `definitions`, `extras` i `codes`. Otwórz pull
-request z katalogiem i dodaj model w pliku
+w tym z przetłumaczonymi sekcjami `definitions`, `extras` i `codes`. Otwórz
+pull request z katalogiem i zarejestruj model w
 [`const.py`](custom_components/ferroli_connect/const.py); jeśli potrzebujesz
 pomocy, otwórz [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+
 </details>
 
 ## Sterowanie wymaga Twojej wyraźnej zgody
 
-Dodanie integracji włącza tylko odczyty. **Sterowanie nie jest automatycznie
-autoryzowane.** Podczas konfiguracji urządzenia zaznacz osobno każdą
-wybraną opcję albo włącz ją później w
-**Ustawienia → Urządzenia i usługi → Ferroli Connect → Konfiguruj**. Te trzy
+Ze względu na charakter sterowania i jego możliwy wpływ na system, przed
+użyciem wymagana jest wyraźna zgoda. Dodanie integracji włącza wyłącznie
+odczyty. **Sterowanie nie jest autoryzowane automatycznie.** Podczas
+konfiguracji urządzenia zaznacz każdą wybraną opcję albo włącz ją później w
+**Ustawienia → Urządzenia i usługi → Ferroli Connect → Konfiguruj**. Trzy
 zgody są niezależne:
 
 - **„Rozumiem, włącz sterowanie termostatem”** — dodaje sterowanie
-  temperaturą i trybem termostatu pokojowego. Home Assistant czeka na
-  aktualny odczyt zgodny z poleceniem.
+  temperaturą i trybem termostatu pokojowego.
 - **„Rozumiem, włącz sterowanie temperaturami zadanymi kotła”** — dodaje
-  sterowanie temperaturą zadaną wody grzewczej i ciepłej wody użytkowej.
-  Home Assistant czeka na potwierdzenie w telemetrii.
-- **„Rozumiem, włącz wysyłanie programu i temperatur T1 / T2 / T3”** —
-  dodaje temperatury poziomów programu, edytor harmonogramu i wysyłanie
-  programu. Wynik wysyłania to **wysłano**; nie potwierdza to zapisu ani
-  zastosowania programu w termostacie.
+  sterowanie temperaturami zadanymi wody grzewczej i ciepłej wody użytkowej.
+- **„Rozumiem, włącz wysyłanie harmonogramu i temperatur T1/T2/T3”** —
+  dodaje sterowanie temperaturami poziomów harmonogramu, edytor i wysyłanie.
 
-Jeśli nie zaznaczysz opcji, odpowiadające jej elementy sterujące nie zostaną
-utworzone. Ustawienia możesz zmienić później w **Konfiguruj**; po zapisaniu
-Home Assistant ponownie załaduje integrację.
+Jeśli opcja nie jest zaznaczona, odpowiadające jej elementy sterujące nie
+zostaną utworzone. Możesz zmienić te ustawienia później w **Konfiguruj**.
 
 Sterowanie termostatem obsługuje tryby **Heat/Off** oraz ustawienia
-**Ręczny**, **Wakacje** i **Programowanie**. Niektóre zmiany wymagają, aby
+**Manual**, **Vacation** i **Schedule**. Niektóre zmiany wymagają, aby
 termostat zgłaszał znany stan i zapisaną ręczną temperaturę zadaną.
 
-Obsługiwane zakresy:
+Obsługiwane zakresy temperatur zadanych:
 
 - woda grzewcza: **25–85 °C**, co 1 °C;
 - ciepła woda użytkowa: **30–65 °C**, co 1 °C;
 - temperatura zadana w pomieszczeniu: **5–35 °C**, co 0,5 °C;
-- temperatury programu T1/T2/T3: **5–35 °C**, co 0,5 °C.
-
-## Harmonogram tygodniowy
-
-Włącz **„Rozumiem, włącz wysyłanie programu i temperatur T1 / T2 / T3”** w
-opcjach integracji. Następnie otwórz panel programu z paska bocznego albo
-dodaj kartę do dashboardu. Karta ma **edytor wizualny** z opcjonalnym tytułem
-i selektorem encji czujnika harmonogramu. Możesz też skonfigurować ją w YAML:
-
-```yaml
-type: custom:ferroli-weekly-schedule
-title: Harmonogram ogrzewania # opcjonalnie
-entity: sensor.thermostat_program_temperature # opcjonalnie; dostępne również w edytorze wizualnym
-# device_id: "0123ABCD" # zgodność ze starszymi kartami; w nowych użyj entity
-```
-
-`type` jest wymagane. `title` zmienia nagłówek karty. `entity` wybiera
-czujnik zaprogramowanej temperatury termostatu; po jego ustawieniu selektor
-termostatu wewnątrz karty jest ukryty. Oba pola opcjonalne są dostępne w
-edytorze wizualnym. Istniejące dashboardy mogą nadal używać starszego pola
-`device_id`.
-
-Wybierz termostat i dzień, odśwież jego odczyty i edytuj półgodzinne
-przedziały. Dostępne poziomy to **T1 – Ochrona przed mrozem**,
-**T2 – Ekonomiczny** i **T3 – Komfortowy**.
-
-Integracja odczytuje programy i temperatury T1/T2/T3 podczas okresowego
-odpytywania. Pokazywane są tylko dni zwrócone przez termostat; do wysłania
-pełnego tygodnia potrzebne są wszystkie siedem dni. Jeśli nie ma jeszcze
-dostępnego programu, edytor tworzy wersję roboczą z T2/Ekonomicznym we
-wszystkich przedziałach; **nie zostanie wysłana, dopóki jej nie zatwierdzisz**.
-
-Pomyślne wysłanie potwierdza tylko publikację komunikatu, a nie zapisanie lub
-zastosowanie zmiany przez termostat. Wyświetlana wysłana wartość jest
-oznaczana jako **wysłana / niepotwierdzona**. Lokalne wskaźniki wysłania
-znikają po ponownym załadowaniu integracji; odpytywanie nadal dostarcza odczyty
-urządzenia.
+- temperatury harmonogramu T1/T2/T3: **5–35 °C**, co 0,5 °C.
 
 ## Prywatność i ograniczenia
 
 - Integracja komunikuje się z usługami chmurowymi Ferroli Connect; nie trzeba
   konfigurować lokalnego brokera MQTT.
-- Ta integracja łączy się z tymi samymi serwerami co aplikacja Ferroli
-  Connect. Podobnie jak aplikacja, jej działanie zależy bezpośrednio od
-  połączenia internetowego z tymi usługami. Jeśli masz wiedzę techniczną i
-  sprzęt do wykonania przekierowania DNS, możesz użyć tej lokalnej alternatywy:
+- Integracja łączy się z tymi samymi serwerami co aplikacja Ferroli Connect.
+  Podobnie jak aplikacja, zależy bezpośrednio od połączenia internetowego z
+  tymi usługami. Jeśli masz wiedzę techniczną i sprzęt do przekierowania DNS,
+  możesz skorzystać z tej lokalnej alternatywy:
 
   [![Repozytorium GitHub lokalnej alternatywy](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  [![Bezpośredni link lokalnej alternatywy w Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
+  [![Bezpośredni link do lokalnej alternatywy w Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
-- Hasło nie jest przechowywane, ale token dostępu tak. Chroń pliki i kopie
+- Hasło nie jest przechowywane, ale token dostępu jest. Chroń pliki i kopie
   zapasowe Home Assistant.
 - To projekt społecznościowy; nie zweryfikowano wszystkich kombinacji kotła,
-  termostatu i oprogramowania sprzętowego.
-- Harmonogramy i temperatury T1/T2/T3 są odczytywane przez odpytywanie, ale
-  samo wysłanie zmiany nie potwierdza jej zapisania przez urządzenie.
+  termostatu i firmware.
 - Sterowanie przekaźnikiem kotła i przeglądanie historii alarmów nie są
   dostępne.
 - Tłumaczenia interfejsu Home Assistant są dostępne po angielsku, hiszpańsku,
   włosku, grecku, polsku i rumuńsku.
 
-Szczegóły usług, ograniczenia protokołu i instrukcje testowania opisano w
-[dokumentacji technicznej](docs/TECHNICAL.md) (po angielsku).
+Informacje o usługach, ograniczeniach protokołu i testach znajdziesz w
+[dokumentacji technicznej](docs/TECHNICAL.md) (w języku angielskim).
 
 ## Rozwiązywanie problemów
 
@@ -243,22 +341,42 @@ Szczegóły usług, ograniczenia protokołu i instrukcje testowania opisano w
 - **Nie znaleziono urządzeń:** upewnij się, że konto ma zarejestrowane
   urządzenie widoczne w aplikacji Ferroli Connect.
 - **Encje są niedostępne:** sprawdź połączenie internetowe Home Assistant i
-  dostępność urządzenia przez Ferroli Connect. Dostępność encji zależy od
-  danych zwracanych przez urządzenie.
+  dostępność urządzenia za pośrednictwem Ferroli Connect. Dostępność może
+  zależeć od danych zgłaszanych przez urządzenie.
 - **Polecenie zostało odrzucone:** sprawdź, czy odpowiednia opcja sterowania
   jest włączona. Termostat może też wymagać znanego stanu i zapisanej ręcznej
   temperatury zadanej.
 - **Niekompletny harmonogram:** odśwież odczyty termostatu. Brakujące dni nie
-  są uzupełniane automatycznie; do wysłania tygodnia potrzebne są wszystkie
-  siedem.
+  są uzupełniane automatycznie; do wysłania całego tygodnia potrzebne są
+  wszystkie siedem dni.
 
 Aby zgłosić problem, utwórz
 [zgłoszenie w GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues)
 i podaj model kotła oraz wersje Home Assistant i integracji. Przed
 udostępnieniem logów usuń z nich hasła, tokeny i dane logowania.
 
+## Wykorzystanie AI
+
+Etap inżynierii wstecznej tej integracji przeprowadzono w całości przy
+wsparciu AI i bez dedykowanego nadzoru człowieka. AI wykorzystano również do
+wyszukiwania źródeł i dokumentacji, przygotowywania komunikatów commitów oraz
+wspomagania pisania kodu podczas prac programistycznych. Ustalenia dotyczące
+protokołu mogą być niekompletne lub zależne od urządzenia; niezweryfikowane
+działanie należy traktować ostrożnie, w miarę możliwości sprawdzać na
+zgodnym sprzęcie i zgłaszać rozbieżności w issue.
+
 ## Licencja i znaki towarowe
 
-Projekt jest udostępniany na warunkach [licencji MIT](LICENSE). Ferroli oraz
-wszystkie pozostałe nazwy produktów, logotypy i znaki towarowe należą do ich
-właścicieli.
+Ferroli Connect Cloud jest udostępniany na warunkach [licencji MIT](LICENSE).
+
+## Zastrzeżenie
+
+Ferroli, Ferroli Connect, Topband i MXCHIP są znakami towarowymi lub zarejestrowanymi znakami towarowymi ich właścicieli.
+
+Ferroli Connect Cloud to niezależny, społecznościowy projekt open source. Nie jest powiązany, zatwierdzony, sponsorowany ani oficjalnie związany z Ferroli, Topband, MXCHIP ani żadną z ich spółek zależnych.
+
+Wszystkie znaki towarowe, logotypy, nazwy produktów i marek wymienione w tym projekcie stanowią własność odpowiednich właścicieli i są wykorzystywane wyłącznie w celach identyfikacyjnych i związanych ze zgodnością.
+
+Użycie tych znaków towarowych nie oznacza partnerstwa, poparcia ani upoważnienia ze strony ich właścicieli.
+
+Współtwórcy i opiekunowie projektu nie ponoszą odpowiedzialności za problemy, szkody ani zobowiązania wobec osób i rzeczy, które mogą wyniknąć z używania tej integracji. Użytkownikom zaleca się ostrożność oraz przestrzeganie oficjalnej dokumentacji i wytycznych Ferroli, profesjonalnych techników i innych właściwych podmiotów podczas korzystania z integracji.

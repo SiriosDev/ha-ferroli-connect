@@ -9,7 +9,7 @@
 
 [🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | 🇷🇴Română
 
-<p align="center">Conectează centrala și termostatele Ferroli Connect la Home Assistant: consultă temperaturile și starea, gestionează valorile setate și, opțional, trimite programe săptămânale.</p>
+<p align="center">Conectează centrala și termostatele Ferroli Connect la Home Assistant: verifică temperaturile și stările, gestionează valorile setate și, opțional, trimite programe săptămânale.</p>
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Cea mai recentă versiune">
@@ -17,50 +17,44 @@
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Testat cu Home Assistant 2026.10">
 </p>
 
-> **Integrare comunitară neoficială.** Proiectul nu este creat, aprobat,
-> recomandat sau susținut de Ferroli și nu este afiliat companiei. Ferroli și
-> toate celelalte nume de produse, sigle și mărci comerciale aparțin
-> proprietarilor respectivi. Compatibilitatea depinde de dispozitive și de
-> datele disponibile prin Ferroli Connect.
-
 ## Ce poți face
 
-Conectează contul Ferroli Connect la Home Assistant pentru a consulta într-un
-singur loc informațiile centralei și termostatelor:
+Conectează contul Ferroli Connect la Home Assistant pentru a consulta
+informațiile centralei și termostatelor într-un singur loc:
 
-- verifică temperatura camerei și starea termostatului;
-- consultă temperaturile apei pentru încălzire și apă caldă menajeră,
-  activitatea și starea de eroare a centralei;
-- reglează valorile setate ale termostatului și centralei după activarea
-  comenzilor;
-- consultă și editează programele săptămânale dintr-un panou și un card
-  dedicate.
+- monitorizează și modifică temperaturile camerei și ale apei sau starea
+  termostatului;
+  - inclusiv activitatea și modularea arzătorului, precum și codurile de
+    eroare cu descrieri;
+- consultă și editează programele săptămânale printr-un panou dedicat sau un
+  card de dashboard.
 
-Citirile sunt informative, iar funcțiile disponibile depind de datele oferite
-de sistem și de serviciul cloud. Controlul pornirii sau opririi releului
-centralei nu este disponibil.
+> [!INFO]
+>
+> Citirile sunt informative: bazează-te întotdeauna pe echipamentul real și
+> pe instrucțiunile producătorului. Funcțiile disponibile depind de datele
+> furnizate de sistemul tău și de serviciul cloud.
 
 ## Instalare
 
 Ai nevoie de Home Assistant și de un cont Ferroli Connect cu cel puțin un
 dispozitiv vizibil în aplicație. Home Assistant trebuie să poată accesa
 serviciile Ferroli Connect. Integrarea a fost testată cu Home Assistant Core
-2026.10.x; nu este declarată încă o versiune minimă.
+2026.10.x; momentan nu este declarată o versiune minimă.
 
 ### 1. Instalează din Marketplace
 
 1. Deschide **Marketplace** în Home Assistant.
 2. Caută **Ferroli Connect**.
 3. Deschide pagina integrării și selectează **Instalează**.
-4. Urmează instrucțiunile afișate pentru a finaliza instalarea sau a reporni
-   Home Assistant.
+4. Urmează instrucțiunile pentru a finaliza configurarea sau a reporni Home Assistant.
 
-Dacă integrarea nu apare, adaugă
+Dacă nu apare, adaugă
 `https://github.com/netcraker01/ha-ferroli-connect` în
-**HACS → Adaugă prin link**.
+**Marketplace → Adaugă prin link**.
 Apoi descarcă Ferroli Connect și, dacă este necesar, repornește Home Assistant.
 
-### 2. Instalează prin HACS (2026.11 și versiuni anterioare)
+### 2. Instalează prin HACS (2026.11 și versiunile anterioare)
 
 Dacă Ferroli Connect nu este disponibil în Marketplace, poți folosi HACS:
 
@@ -68,9 +62,9 @@ Dacă Ferroli Connect nu este disponibil în Marketplace, poți folosi HACS:
 2. Caută **Ferroli Connect**, deschide pagina și selectează **Descarcă**.
 3. Repornește Home Assistant.
 
-Dacă integrarea nu apare, adaugă
+Dacă nu apare, adaugă
 `https://github.com/netcraker01/ha-ferroli-connect` în
-**HACS → ⋮ → Depozite personalizate** și selectează categoria
+**HACS → ⋮ → Depozite personalizate**, selectând categoria
 **Integrare**. Apoi descarcă Ferroli Connect și repornește Home Assistant.
 
 ### 3. Instalare manuală
@@ -107,40 +101,191 @@ Introdu datele contului Ferroli Connect pentru a reînnoi conexiunea.
 
 ### Monitorizare
 
-Fără activarea comenzilor, Home Assistant poate afișa temperatura și starea
-termostatului, temperaturile apei pentru încălzire și apă caldă menajeră,
-activitatea încălzirii și a arzătorului, presiunea apei, modularea încălzirii
-și modul Vară/Iarnă, dacă este raportat de dispozitiv. Unele citiri și entități
-de diagnostic depind de datele modelului.
+Integrarea creează entități de monitorizare pe baza datelor raportate de
+gateway, centrală și termostate. Unele citiri depind de model sau apar numai
+când dispozitivul raportează o valoare validă.
 
-### Cataloage de erori ale centralei
+| Entitate                       | Informațiile raportate                                                                                                                                                                        | Depinde de dispozitiv |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Termostat de cameră             | Temperatura actuală și cea țintă a camerei și stări: `Off` (prin `State` al entității **Climate**) și `Manual`, `Vacation` sau `Schedule` (prin `Preset` al entității **Climate**).             | ❌                    |
+| Temperatura camerei             | Temperatura actuală raportată de fiecare termostat.                                                                                                                                           | ❌                    |
+| Temperatura apei pentru încălzire | Temperatura actuală a apei pentru încălzire.                                                                                                                                                 | ❌                    |
+| Temperatura apei calde menajere | Temperatura actuală a apei calde menajere.                                                                                                                                                    | ❌                    |
+| Activitatea arzătorului         | Indică dacă arzătorul este aprins.                                                                                                                                                            | ❌                    |
+| Modularea arzătorului           | Modularea arzătorului, în procente.                                                                                                                                                           | ✔️                    |
+| Activitatea apei pentru încălzire | Indică dacă activitatea apei pentru încălzire este activă.                                                                                                                                  | ✔️                    |
+| Activitatea apei calde menajere | Indică dacă activitatea ACM este activă.                                                                                                                                                      | ✔️                    |
+| Presiunea apei                  | Presiunea în bar, atunci când este raportată. (Dezactivată implicit.)                                                                                                                         | ✔️                    |
+| Eroare centrală                 | Indicator de eroare cu un cod și, dacă este disponibilă, o scurtă descriere a anomaliei, cauzei și soluției posibile. [⚠️](#informații-despre-erorile-centralei)                            | ✔️                    |
+| Mod iarnă/vară                  | Vară, Iarnă sau Off (numai dacă dispozitivul acceptă această funcție).                                                                                                                        | ✔️                    |
+| Diagnosticare dispozitiv        | Identificatori, versiuni, semnal și alte metadate pentru gateway, centrală și termostat, când sunt furnizate. (Dezactivată implicit.)                                                         | ✔️                    |
 
-Sunt disponibile cataloage opționale pentru modelele:
+### Comenzi
+
+> [!WARNING]
+>
+> Comenzile sunt create numai dacă autorizația corespunzătoare este activată
+> în timpul configurării sau în opțiunile integrării. Consultă
+> [Comenzile necesită autorizarea ta explicită](#comenzile-necesită-autorizarea-ta-explicită)
+> pentru permisiuni și intervalele acceptate.
+
+| Comandă                                   | Funcție                                                                                                                                                       |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Termostat de cameră                       | Setează temperatura țintă și modul prin Off (**Mode** al entității Climate), Manual, Vacation și Schedule (**Preset** al entității Climate).                   |
+| Temperatura țintă a apei pentru încălzire | Setează temperatura țintă a apei pentru încălzire a centralei între 25–85 °C, în pași de 1 °C.                                                                |
+| Temperatura țintă a apei calde menajere   | Setează temperatura țintă ACM a centralei între 30–65 °C, în pași de 1 °C.                                                                                   |
+| Program săptămânal                        | Editează și trimite programele termostatului prin panou, cardul de dashboard sau acțiunile de mai jos.                                                        |
+| Temperaturile programului/zonelor de încălzire | Setează temperaturile Frost, Economy și Comfort între 5–35 °C, în pași de 0,5 °C.                                                                        |
+
+Releul intern al centralei nu este disponibil pentru control direct prin
+Connect™. Această comandă nu este oferită.
+
+În funcție de modul în care gateway-ul gestionează o comandă, aceasta poate fi
+livrată fără a fi aplicată. Pentru schimbări importante, precum programele sau
+temperaturile apei, verifică rezultatul după următoarea actualizare prin
+interogare sau reîncarcă integrarea. Pentru programe poți folosi și butonul de
+reîmprospătare din card sau panou.
+
+#### Program săptămânal
+
+| Detalii despre program | Comportament                                                                                                                     |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Săptămână și intervale | Șapte zile, începând cu duminica, cu 48 de intervale de câte o jumătate de oră pe zi.                                            |
+| Temperaturile programului | `1` = T1/Frost, `2` = T2/Economy și `3` = T3/Comfort. Temperaturile celor trei niveluri se configurează separat.                  |
+| Trimitere             | Trimiterea întregii săptămâni necesită toate cele șapte zile.                                                                     |
+
+##### Card și panou
+
+După activarea trimiterii programelor, deschide **Connect Schedule** din bara
+laterală Home Assistant sau adaugă cardul personalizat într-un dashboard.
+Cardul poate urmări un anumit termostat.
+
+```yaml
+type: custom:ferroli-weekly-schedule
+title: Heating schedule # optional
+entity: sensor.thermostat_program_temperature # optional; select in the visual editor
+show_temperatures: false # optional; defaults to true
+# device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
+```
+
+| Opțiune YAML       | Obligatorie | Descriere                                                                                                                                                                      |
+| ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `type`             | Da          | Trebuie să fie `custom:ferroli-weekly-schedule`.                                                                                                                              |
+| `title`            | Nu          | Schimbă titlul cardului.                                                                                                                                                       |
+| `entity`           | Nu          | Selectează senzorul temperaturii programate a unui termostat. Dacă este setat, selectorul de termostat din card este ascuns; se poate alege și în editorul vizual.             |
+| `device_id`        | Nu          | Alternativă veche pentru dashboarduri existente. Pentru carduri noi, este preferat `entity`.                                                                                   |
+| `show_temperatures` | Nu         | Afișează comenzile temperaturilor T1/T2/T3 lângă selectorul zilei. Valoarea implicită este `true`.                                                                            |
+
+| Funcție card/panou     | Comportament                                                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Selector de termostat  | Alege un termostat prin entitatea sa de program; se ascunde automat când în configurarea cardului este selectat un singur termostat.                                           |
+| Selector de zi         | Alege o zi a săptămânii, de duminică până sâmbătă; implicit este afișată ziua curentă.                                                                                           |
+| Comenzi temperatură    | Setează T1/Frost, T2/Economy și T3/Comfort lângă selectorul zilei. Cardul le poate ascunde cu `show_temperatures: false`; panoul le afișează întotdeauna.                      |
+| Reîmprospătare         | Reîmprospătează datele programului.                                                                                                                                              |
+| Editare program        | Modifică intervalele de jumătate de oră folosind **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**. Trage și fă clic pe zone pentru a le modifica.                        |
+| Editare temperatură    | Modifică temperatura pentru **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**.                                                                                             |
+| Rezultatul trimiterii  | Programul este raportat ca **trimis** după trimitere.                                                                                                                                 |
+
+##### Acțiuni
+
+Aceste servicii cu răspuns sunt disponibile când este activată trimiterea
+programelor. Selectează dispozitivul termostatului în Home Assistant; valorile
+programului folosesc `1` pentru T1, `2` pentru T2 și `3` pentru T3.
+
+| Serviciu                            | Câmpuri și comportament                                                                                                                  |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `ferroli_connect.set_schedule`      | Necesită liste pentru toate cele șapte zile, fiecare cu exact 48 de valori (`1`, `2` sau `3`). Trimite programul complet.                |
+| `ferroli_connect.set_schedule_slot` | Necesită o zi, un index inițial al intervalului (`0`–`47`) și o valoare (`1`–`3`). Indexul final inclusiv este opțional și modifică întregul interval. |
+| `ferroli_connect.read_schedule`     | Citește o zi selectată sau toate cele șapte zile. Timeoutul opțional este 1–120 de secunde pe zi (implicit 10).                          |
+
+##### `ferroli_connect.set_schedule`
+
+| Câmp                | Obligatoriu | Descriere                                                                                                                                                                               |
+| ------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dispozitiv țintă    | Da          | Selectează dispozitivul termostatului în Home Assistant.                                                                                                                                |
+| `sunday`–`saturday` | Da          | Furnizează liste pentru toate cele șapte zile. Fiecare listă trebuie să conțină exact 48 de valori de jumătate de oră: `1` pentru T1/Frost, `2` pentru T2/Economy sau `3` pentru T3/Comfort, în ordinea duminică–sâmbătă. |
+
+Exemplu:
+
+```yaml
+service: ferroli_connect.set_schedule
+target:
+  device_id: "0123ABCD"
+data:
+  sunday:
+    - 1 # 00:00–00:30
+    - 2 # 00:30–01:00
+    - 3 # 01:00–01:30
+    # ... 45 more values ...
+  monday: # Same as sunday
+  tuesday: # Same as sunday
+  wednesday: # Same as sunday
+  thursday: # Same as sunday
+  friday: # Same as sunday
+  saturday: # Same as sunday
+```
+
+##### `ferroli_connect.set_schedule_slot`
+
+| Câmp                | Obligatoriu | Descriere                                                                                                                    |
+| ------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Dispozitiv țintă    | Da          | Selectează dispozitivul termostatului în Home Assistant.                                                                     |
+| `day`               | Da          | Ziua de modificat: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` sau `saturday`.                         |
+| `start_time`        | Da          | Indexul intervalului de jumătate de oră între `0` și `47`; de exemplu, `13` înseamnă 06:30.                                |
+| `end_time`          | Nu          | Index final inclusiv opțional între `0` și `47`.                                                                             |
+| `value`             | Da          | Nivelul de temperatură: `1` pentru T1/Frost, `2` pentru T2/Economy sau `3` pentru T3/Comfort.                               |
+
+Exemplu:
+
+```yaml
+service: ferroli_connect.set_schedule_slot
+target:
+  device_id: "0123ABCD"
+data:
+  day: monday
+  start_time: 13
+  end_time: 16 # optional, inclusive; omit to change only slot 13
+  value: 2
+```
+
+Serviciul utilizează un program valid cunoscut pentru ziua respectivă. Dacă
+nu există o valoare de bază, citește ziua înainte de a modifica intervalul
+solicitat.
+
+### Informații despre erorile centralei
+
+Sunt disponibile cataloage opționale de coduri de eroare pentru modelele:
 
 - [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
 - [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
 - [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
 - [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
 
-Descrierile sunt orientative, nu reprezintă un diagnostic. Consultă
-întotdeauna manualul oficial al centralei și un tehnician calificat.
-Confirmarea unei reparații în Home Assistant doar închide notificarea; nu
-trimite comenzi centralei și nu verifică dacă defecțiunea a fost remediată.
+> [!WARNING]
+>
+> Descrierile sunt orientative, nu reprezintă un diagnostic. Consultă
+> întotdeauna manualele oficiale ale centralei și gateway-ului și/sau un
+> tehnician calificat. Confirmarea unei reparații în Home Assistant doar
+> închide notificarea; nu trimite o comandă centralei și nu verifică dacă
+> defecțiunea a fost remediată.
 
 <details>
-<summary>Contribuie la catalogul codurilor de eroare</summary>
+<summary>Contribuie la un catalog de coduri de eroare</summary>
 
-Ai un model de centrală care nu apare în listă? Ajută-ne să extindem
-cataloagele contribuind cu un fișier JSON care urmează structura unui
+Ai un model de centrală care nu apare în listă? Ajută la extinderea
+cataloagelor contribuind cu un fișier JSON conform structurii unui
 [catalog existent](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
-cu secțiunile localizate `definitions`, `extras` și `codes`. Deschide un pull
-request cu catalogul și înregistrează modelul în
+inclusiv secțiunile localizate `definitions`, `extras` și `codes`. Deschide
+un pull request cu catalogul și înregistrează modelul în
 [`const.py`](custom_components/ferroli_connect/const.py); dacă ai nevoie de
 ajutor, deschide un [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+
 </details>
 
 ## Comenzile necesită autorizarea ta explicită
 
+Având în vedere natura acestor comenzi și impactul pe care îl pot avea asupra
+sistemului, este necesară autorizarea explicită înainte de utilizare.
 Adăugarea integrării activează doar citirile. **Nicio comandă nu este
 autorizată automat.** În timpul configurării dispozitivului, bifează explicit
 fiecare opțiune dorită sau activeaz-o ulterior din
@@ -148,120 +293,98 @@ fiecare opțiune dorită sau activeaz-o ulterior din
 trei permisiuni sunt independente:
 
 - **„Am înțeles, activează controlul termostatului”** — adaugă comenzile
-  pentru temperatura și modul termostatului camerei. Home Assistant așteaptă o
-  citire actualizată care corespunde comenzii.
+  pentru temperatura și modul termostatului de cameră.
 - **„Am înțeles, activează controlul temperaturilor țintă ale centralei”** —
-  adaugă comenzile pentru temperaturile țintă ale apei de încălzire și ale
-  apei calde menajere. Home Assistant așteaptă confirmarea prin telemetrie.
-- **„Am înțeles, activează trimiterea programului și temperaturilor T1 / T2 /
-  T3”** — adaugă temperaturile nivelurilor programului, editorul și trimiterea
-  programului. Rezultatul este raportat ca **trimis**, dar nu confirmă că
-  termostatul a salvat sau aplicat modificarea.
+  adaugă comenzile pentru temperaturile țintă ale apei pentru încălzire și
+  apei calde menajere.
+- **„Am înțeles, activează trimiterea programului și a temperaturilor
+  T1/T2/T3”** — adaugă comenzile pentru temperaturile programului, editorul
+  și trimiterea programului.
 
-Dacă lași o opțiune nebifată, comenzile corespunzătoare nu sunt create. Poți
-schimba opțiunile mai târziu din **Configurează**; Home Assistant va reîncărca
-integrarea după salvare.
+Dacă o opțiune nu este bifată, comenzile corespunzătoare nu sunt create. Poți
+schimba aceste setări ulterior din **Configurează**.
 
-Controlul termostatului acceptă modurile **Heat/Off** și presetările
-**Manual**, **Vacanță** și **Programare**. Unele modificări necesită ca
-termostatul să raporteze o stare cunoscută și o valoare manuală salvată.
+Controlul termostatului acceptă **Heat/Off** și presetările **Manual**,
+**Vacation** și **Schedule**. Unele modificări necesită ca termostatul să
+raporteze o stare cunoscută și o temperatură manuală salvată.
 
-Intervale acceptate:
+Intervale acceptate pentru temperaturile setate:
 
 - apă pentru încălzire: **25–85 °C**, în pași de 1 °C;
 - apă caldă menajeră: **30–65 °C**, în pași de 1 °C;
 - temperatura țintă a camerei: **5–35 °C**, în pași de 0,5 °C;
 - temperaturi program T1/T2/T3: **5–35 °C**, în pași de 0,5 °C.
 
-## Program săptămânal
-
-Activează **„Am înțeles, activează trimiterea programului și temperaturilor T1
-/ T2 / T3”** în opțiunile integrării. Apoi poți deschide panoul din bara
-laterală sau poți adăuga cardul în dashboard. Cardul are un **editor vizual**
-cu titlu opțional și selector pentru entitatea senzorului de program. Îl poți
-configura și în YAML:
-
-```yaml
-type: custom:ferroli-weekly-schedule
-title: Program de încălzire # opțional
-entity: sensor.thermostat_program_temperature # opțional; poate fi selectată și în editorul vizual
-# device_id: "0123ABCD" # compatibilitate cu cardurile vechi; folosește entity pentru cele noi
-```
-
-`type` este obligatoriu. `title` schimbă titlul cardului. `entity` selectează
-senzorul temperaturii programate a unui termostat; când este setat, selectorul
-termostatului din card este ascuns. Ambele câmpuri opționale sunt disponibile
-în editorul vizual. Dashboardurile existente pot păstra câmpul vechi
-`device_id`.
-
-Alege un termostat și o zi, actualizează citirile și editează intervalele de
-jumătate de oră. Nivelurile sunt **T1 – Antiîngheț**, **T2 – Economic** și
-**T3 – Confort**.
-
-Integrarea citește programele și temperaturile T1/T2/T3 prin interogarea
-periodică. Sunt afișate numai zilele returnate de termostat; pentru a trimite
-toată săptămâna trebuie să fie disponibile toate cele șapte zile. Dacă nu este
-încă disponibil un program, editorul pornește cu T2/Economic pentru toate
-intervalele; **programul nu este trimis până când nu îl confirmi**.
-
-O trimitere reușită confirmă doar publicarea mesajului, nu faptul că termostatul
-a salvat sau aplicat modificarea. Când este afișată, valoarea trimisă este
-marcată **trimisă / neconfirmată**. Indicatoarele locale de trimitere se pierd
-la reîncărcarea integrării; interogarea continuă să furnizeze citirile
-dispozitivului.
-
 ## Confidențialitate și limitări
 
 - Integrarea comunică cu serviciile cloud Ferroli Connect; nu este necesară
   configurarea unui broker MQTT local.
-- Această integrare se conectează la aceleași servere ca aplicația Ferroli
-  Connect. La fel ca aplicația, funcționarea sa depinde direct de conexiunea
-  la Internet către aceste servicii. Dacă ai cunoștințele tehnice și
-  hardware-ul necesar pentru a executa o redirecționare DNS, poți folosi această
-  alternativă locală:
+- Integrarea se conectează la aceleași servere ca aplicația Ferroli Connect.
+  La fel ca aplicația, depinde direct de o conexiune la Internet către aceste
+  servicii. Dacă ai cunoștințele tehnice și echipamentul necesar pentru a
+  realiza o redirecționare DNS, poți folosi această alternativă locală:
 
-  [![Repository GitHub al Alternativei Locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  [![Link direct al Alternativei Locale în Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
+  [![Repository GitHub al alternativei locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
+  [![Link direct către alternativa locală din Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Parola nu este stocată, însă tokenul de acces este. Protejează fișierele și
   copiile de siguranță Home Assistant.
 - Este un proiect comunitar; nu au fost verificate toate combinațiile de
   centrală, termostat și firmware.
-- Programele și temperaturile T1/T2/T3 sunt citite periodic, dar trimiterea
-  unei modificări nu confirmă singură salvarea acesteia de către dispozitiv.
 - Controlul releului centralei și consultarea istoricului alarmelor nu sunt
   disponibile.
 - Interfața Home Assistant este tradusă în engleză, spaniolă, italiană,
   greacă, poloneză și română.
 
-Pentru detalii despre servicii, limitele protocolului și teste, consultă
-[referința tehnică](docs/TECHNICAL.md) (în engleză).
+Pentru detalii despre servicii, limitele protocolului și instrucțiunile de
+testare, consultă [referința tehnică](docs/TECHNICAL.md) (în engleză).
 
 ## Depanare
 
 - **Date de autentificare incorecte:** verifică numele de utilizator și parola
-  Ferroli Connect și încearcă din nou. Dacă integrarea este deja configurată,
-  finalizează solicitarea de reautentificare din Home Assistant.
+  Ferroli Connect, apoi încearcă din nou. Dacă integrarea este deja
+  configurată, finalizează solicitarea de reautentificare din Home Assistant.
 - **Nu s-au găsit dispozitive:** asigură-te că există un dispozitiv
   înregistrat și vizibil în aplicația Ferroli Connect.
 - **Entități indisponibile:** verifică accesul la Internet al Home Assistant
   și accesibilitatea dispozitivului prin Ferroli Connect. Disponibilitatea
-  depinde de datele furnizate de dispozitiv.
-- **O comandă este respinsă:** verifică dacă opțiunea de control este activă.
-  Termostatul poate necesita și o stare cunoscută și o valoare manuală
-  salvată.
+  poate varia în funcție de datele raportate de dispozitiv.
+- **O comandă este respinsă:** verifică dacă opțiunea de control relevantă
+  este activă. Termostatul poate necesita și o stare cunoscută și o
+  temperatură manuală salvată.
 - **Program incomplet:** actualizează citirile termostatului. Zilele lipsă nu
   sunt completate automat; toate cele șapte trebuie să fie disponibile pentru
   trimiterea săptămânii.
 
 Pentru a raporta o problemă, deschide o
-[sesizare GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues) și
-menționează modelul centralei și versiunile Home Assistant și ale integrării.
-Elimină parolele, tokenurile și datele de autentificare din jurnale înainte de
-a le distribui.
+[sesizare GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues)
+și menționează modelul centralei și versiunile Home Assistant și ale
+integrării. Elimină parolele, tokenurile și datele de autentificare din
+jurnale înainte de a le distribui.
+
+## Utilizarea AI
+
+Etapa de inginerie inversă pentru această integrare a fost realizată în
+întregime cu ajutorul AI și fără supraveghere umană dedicată. AI a fost
+folosită și pentru cercetarea surselor și documentației, redactarea mesajelor
+de commit și asistarea scrierii codului în timpul dezvoltării. Constatările
+despre protocol pot fi incomplete sau specifice anumitor dispozitive;
+comportamentele neverificate trebuie tratate cu prudență, verificate cu
+hardware compatibil atunci când este posibil și raportate printr-un issue
+dacă există discrepanțe.
 
 ## Licență și mărci comerciale
 
-Distribuită conform [licenței MIT](LICENSE). Ferroli și toate celelalte nume
-de produse, sigle și mărci comerciale menționate aparțin proprietarilor
-respectivi.
+Ferroli Connect Cloud este distribuit sub [licența MIT](LICENSE).
+
+## Declarație de declinare a responsabilității
+
+Ferroli, Ferroli Connect, Topband și MXCHIP sunt mărci comerciale sau mărci înregistrate ale proprietarilor respectivi.
+
+Ferroli Connect Cloud este un proiect independent, open-source, dezvoltat de comunitate. Nu este afiliat, aprobat, sponsorizat sau asociat oficial cu Ferroli, Topband, MXCHIP ori cu filialele acestora.
+
+Toate mărcile comerciale, siglele, numele de produse și mărcile menționate în acest proiect sunt proprietatea deținătorilor respectivi și sunt folosite exclusiv în scopuri de identificare și compatibilitate.
+
+Utilizarea acestor mărci comerciale nu implică un parteneriat, o susținere sau o autorizare din partea proprietarilor respectivi.
+
+Contribuitorii și administratorii acestui proiect nu sunt responsabili pentru probleme, daune sau obligații față de persoane ori bunuri care pot apărea ca urmare a utilizării integrării. Utilizatorii sunt sfătuiți să fie precauți și să urmeze documentația și îndrumările oficiale furnizate de Ferroli, de tehnicieni profesioniști și de alte părți relevante atunci când folosesc integrarea.

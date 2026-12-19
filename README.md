@@ -17,26 +17,19 @@
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Tested with Home Assistant 2026.10">
 </p>
 
-> **Unofficial community integration.** This project is not made, approved,
-> endorsed, or supported by Ferroli and is not affiliated with the company.
-> Ferroli and all other product names, logos, and trademarks belong to their
-> respective owners. Compatibility depends on your devices and the data
-> available through Ferroli Connect.
-
 ## What you can do
 
 Connect your Ferroli Connect account to Home Assistant to see boiler and
 thermostat information in one place:
 
-- check room temperature and thermostat status;
-- view heating-water and domestic-hot-water temperatures, activity, and boiler
-  error status;
-- adjust thermostat and boiler setpoints after enabling their controls;
-- view and edit weekly programs with a dedicated panel and dashboard card.
+- Monitor and Edit Room and Water Temperatures or Thermostat Status
+  - Including burner activity and modulation or Error Codes with descriptions;
+- View and edit weekly schedules through a dedicated panel or dashboard card.
 
-Readings are informational, and available features depend on the data supplied
-by your system and the cloud service. Boiler relay on/off control is not
-available.
+> [!INFO]
+>
+> Readings are informational, always rely on real hardware and manufacturer instructions, and available features depend on the data supplied
+> by your system and the cloud service.
 
 ## Installation
 
@@ -102,11 +95,154 @@ Ferroli Connect credentials to renew the connection.
 
 ### Monitoring
 
-Without enabling any controls, Home Assistant can show room temperature and
-thermostat status, heating-water and domestic-hot-water temperatures, heating
-and burner activity, water pressure, heating modulation, and Summer/Winter
-mode when the device reports it. Some readings and diagnostic entities depend
-on the data supplied by your model.
+The integration creates monitoring entities from the data reported by your
+gateway, boiler, and thermostats. Some readings are model-dependent or appear
+only when the device reports a valid value.
+
+| Entity                         | What it reports                                                                                                                                                                   | Depends on Device |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Room Thermostat                | Current room temperature, target temperature, states: `Off` (through **Climtate Entity** `State`) and `Manual`, `Vacation`, or `Schedule` (through **Climtate Entity** `Preset`). | ❌                |
+| Room Temperature               | Current temperature reported by each thermostat.                                                                                                                                  | ❌                |
+| Heating Water Temperature      | Current Heating Water temperature.                                                                                                                                                | ❌                |
+| Domestic Hot Water Temperature | Current Domestic Hot Water temperature.                                                                                                                                           | ❌                |
+| Burner Activity                | Whether the burner is lit.                                                                                                                                                        | ❌                |
+| Burner Modulation              | Burner modulation in percent.                                                                                                                                                     | ✔️                |
+| Heating Water Activity         | Whether Heating Water activity is active.                                                                                                                                         | ✔️                |
+| Domestic Hot Water Activity    | Whether DHW activity is active.                                                                                                                                                   | ✔️                |
+| Water Pressure                 | Pressure in bar, when reported. (Disabled by default.)                                                                                                                            | ✔️                |
+| Boiler error                   | An error indicator with an error code indicator and, when available, a short description of the anomaly, the cause, and the possible solution. [⚠️](#boiler-error-information)    | ✔️                |
+| Winter/Summer mode             | Summer, Winter, or Off (Exist only if the device supports it)                                                                                                                     | ✔️                |
+| Device diagnostics             | Gateway, boiler, and thermostat identifiers, versions, signal, and other metadata when supplied. (Disabled by default.)                                                           | ✔️                |
+
+### Controls
+
+> [!WARNING]
+>
+> Controls are created only when their corresponding authorization is enabled in
+> setup or integration options. See [Controls require your explicit authorization](#controls-require-your-explicit-authorization)
+> for the permissions and supported ranges.
+
+| Control                               | What it allows                                                                                                                                      |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Room Thermostat                       | Set the room target temperature and the mode through Off (**Climate Entity** `Mode`), Manual, Vacation, and Schedule (**Climate Entity** `Preset`). |
+| Heating Water Target                  | Set the boiler Heating Water target from 25–85 °C in 1 °C steps.                                                                                    |
+| Domestic Hot Water Target             | Set the boiler DHW target from 30–65 °C in 1 °C steps.                                                                                              |
+| Weekly Schedule                       | Edit and send thermostat schedules with the panel, dashboard card, or actions below.                                                               |
+| Schedule Temperatures/Heating _Zones_ | Set Frost, Economy, and Comfort temperatures from 5–35 °C in 0.5 °C steps.                                                                          |
+
+Internal Boiler Relay is unavailable for direct control through Connect™. This control is not provided.
+
+Depending on how the gateway handles a control command, it may be delivered
+without being applied. For critical changes, such as schedules or water
+temperatures, verify the result after the next polling update or reload the
+integration. For schedule changes, you can also use the refresh button in the
+schedule card or panel to request updated data.
+
+#### Weekly Schedule
+
+| Schedule detail       | Behavior                                                                                                       |
+|-----------------------|----------------------------------------------------------------------------------------------------------------|
+| Week and time slots   | Seven days, Sunday first, with 48 half-hour periods per day.                                                   |
+| Schedule Temperatures | `1` = T1/Frost, `2` = T2/Economy, and `3` = T3/Comfort. The three band temperatures are configured separately. |
+| Sending               | A full-week send requires all seven days.                                                                      |
+
+##### Card and Panel
+
+After enabling schedule sending, open **Connect Schedule** in the Home Assistant
+sidebar or add the custom card to a dashboard. The card can follow a specific thermostat.
+
+```yaml
+type: custom:ferroli-weekly-schedule
+title: Heating schedule # optional
+entity: sensor.thermostat_program_temperature # optional; select in the visual editor
+show_temperatures: false # optional; defaults to true
+# device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
+```
+
+| YAML option         | Required | Description                                                                                                                                              |
+|---------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`              | Yes      | Must be `custom:ferroli-weekly-schedule`.                                                                                                                |
+| `title`             | No       | Changes the card heading.                                                                                                                                |
+| `entity`            | No       | Selects a thermostat's scheduled-temperature sensor. When set, the in-card thermostat selector is hidden. You can also choose this in the visual editor. |
+| `device_id`         | No       | Legacy fallback for existing dashboards. Prefer `entity` for new cards.                                                                                  |
+| `show_temperatures` | No       | Shows the T1/T2/T3 temperature controls next to the day selector. Defaults to `true`.                                                                    |
+
+| Card/Panel Feature   | Behavior                                                                                                                                                                       |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Thermostat Selector  | Choose a Thermostat (by it's Schedule Entity) through the card's interface; (Auto Hide when a single thermostat is selected in the card configuration)                         |
+| Day Selector         | Choose a Day of the week, Sunday - Saturday, by default it shows the current day.                                                                                              |
+| Temperature Controls | Set T1/Frost, T2/Economy, and T3/Comfort temperatures next to the day selector. The card can hide these controls with `show_temperatures: false`; the panel always shows them. |
+| Refresh              | Refresh the Schedule data.                                                                                                                                                     |
+| Edit schedule        | Change half-hour periods using **T1 – Frost**, **T2 – Economy**, or **T3 – Comfort**. Slide and click on the zones to modify them.                                             |
+| Edit Temperature     | Change the temperature for **T1 – Frost**, **T2 – Economy**, or **T3 – Comfort**.                                             |
+| Send result          | The schedule is reported as **sent** after it is submitted.                                                                                                                        |
+
+##### Actions
+
+These response-enabled services are available when schedule sending is enabled.
+Select the thermostat device in Home Assistant; schedule values use `1` for T1,
+`2` for T2, and `3` for T3.
+
+| Service                             | Fields and behavior                                                                                                            |
+|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `ferroli_connect.set_schedule`      | Requires all seven day lists, each with exactly 48 values (`1`, `2`, or `3`). Sends the complete schedule;                     |
+| `ferroli_connect.set_schedule_slot` | Requires a day, start slot index (`0`–`47`), and value (`1`–`3`). An optional inclusive end slot index changes the full range. |
+| `ferroli_connect.read_schedule`     | Reads one selected day or all seven days. The optional timeout is 1–120 seconds per day (default 10).                          |
+
+##### `ferroli_connect.set_schedule`
+
+| Field               | Required | Description                                                                                                                                                                             |
+|---------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Target device       | Yes      | Select the thermostat device in Home Assistant.                                                                                                                                         |
+| `sunday`–`saturday` | Yes      | Supply all seven day lists. Each list must contain exactly 48 half-hour values: `1` for T1/Frost, `2` for T2/Economy, or `3` for T3/Comfort. The lists follow Sunday-to-Saturday order. |
+
+Example:
+
+```yaml
+service: ferroli_connect.set_schedule
+target:
+  device_id: "0123ABCD"
+data:
+  sunday:
+    - 1 # 00:00–00:30
+    - 2 # 00:30–01:00
+    - 3 # 01:00–01:30
+    # ... 45 more values ...
+  monday: # Same as sunday
+  tuesday: # Same as sunday
+  wednesday: # Same as sunday
+  thursday: # Same as sunday
+  friday: # Same as sunday
+  saturday: # Same as sunday
+```
+
+##### `ferroli_connect.set_schedule_slot`
+
+| Field         | Required | Description                                                                                     |
+|---------------|----------|-------------------------------------------------------------------------------------------------|
+| Target device | Yes      | Select the thermostat device in Home Assistant.                                                 |
+| `day`         | Yes      | Day to change: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday`, or `saturday`. |
+| `start_time`  | Yes      | Half-hour slot index from `0` to `47`; for example, `13` is 06:30.                              |
+| `end_time`    | No       | Optional inclusive end slot index from `0` to `47`.                                             |
+| `value`       | Yes      | Temperature band: `1` for T1/Frost, `2` for T2/Economy, or `3` for T3/Comfort.                  |
+
+Example:
+
+```yaml
+service: ferroli_connect.set_schedule_slot
+target:
+  device_id: "0123ABCD"
+data:
+  day: monday
+  start_time: 13
+  end_time: 16 # optional, inclusive; omit to change only slot 13
+  value: 2
+```
+
+The service uses a valid known schedule for that day. If no baseline is available,
+it reads the day before changing the requested slot.
+
+
 
 ### Boiler error information
 
@@ -117,10 +253,12 @@ Optional error-code catalogues are available for these boiler models:
 - [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
 - [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
 
-Descriptions are guidance only, not a diagnosis. Always consult the official
-boiler manual and a qualified technician. Confirming a repair in Home
-Assistant only dismisses the notification; it does not send a command to the
-boiler or verify that the fault has been fixed.
+> [!WARNING]
+>
+> Descriptions are guidance only, not a diagnosis. Always consult the official manual
+> for the boiler and gateway and/or a qualified technician. Confirming a repair in Home
+> Assistant only dismisses the notification; it does not send a command to the
+> boiler or verify that the fault has been fixed.
 
 <details>
 <summary>Contribute an error-code catalogue</summary>
@@ -132,32 +270,30 @@ including its localized `definitions`, `extras`, and `codes` sections. Open a
 pull request with the catalogue and register its model in
 [`const.py`](custom_components/ferroli_connect/const.py); if you need help,
 open an [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+
 </details>
 
 ## Controls require your explicit authorization
 
-Adding the integration only enables readings. **No control is authorized
-automatically.** During device setup, explicitly tick each option you want,
+Due the nature of these controls, and the potential impact they can have on your system,
+explicit authorization is required before any control can be used.
+Adding the integration only enables readings. **No control is authorized automatically**
+During device setup, explicitly tick each option you want,
 or later open **Settings → Devices & services → Ferroli Connect → Configure**
 and enable it there. The three permissions are independent:
 
 - **“I understand, enable thermostat control”** — adds room thermostat
-  temperature and mode controls. Home Assistant waits for an updated reading
-  that matches a command.
-- **“I understand, enable boiler setpoint control”** — adds heating-water and
-  domestic-hot-water target controls. Home Assistant waits for matching
-  telemetry.
-- **“I understand, enable program and T1/T2/T3 sends”** — adds program
-  temperature controls, the schedule editor, and schedule sending. Sending is
-  reported as **sent**, but this does not confirm the thermostat saved or
-  applied the change.
+  temperature and mode controls.
+- **“I understand, enable boiler setpoint control”** — adds Heating Water and
+  Domestic Hot Water target controls.
+- **“I understand, enable schedule and T1/T2/T3 temperature sends”** — adds schedule
+  temperature controls, the schedule editor, and schedule sending.
 
 If an option is left unchecked, its controls are not created. You can change
-these choices later in **Configure**; Home Assistant reloads the integration
-after the options are saved.
+these choices later in **Configure**.
 
 Thermostat control supports **Heat/Off** and **Manual**, **Vacation**, and
-**Programming** presets. Some changes require the thermostat to report a known
+**Schedule** presets. Some changes require the thermostat to report a known
 state and a saved manual target first.
 
 Supported setpoint ranges:
@@ -165,43 +301,7 @@ Supported setpoint ranges:
 - heating water: **25–85 °C**, in 1 °C steps;
 - domestic hot water: **30–65 °C**, in 1 °C steps;
 - room target: **5–35 °C**, in 0.5 °C steps;
-- T1/T2/T3 program temperatures: **5–35 °C**, in 0.5 °C steps.
-
-## Weekly schedule
-
-Enable **“I understand, enable program and T1/T2/T3 sends”** in the
-integration options. You can then open **Connect Program** from the sidebar or
-add the schedule card to a dashboard. The card has a visual editor with an
-optional title and a selector for the schedule sensor. You can also configure
-it in YAML:
-
-```yaml
-type: custom:ferroli-weekly-schedule
-title: Heating schedule # optional
-entity: sensor.thermostat_program_temperature # optional; select in the visual editor
-# device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
-```
-
-`type` is required. `title` changes the card heading. `entity` selects a
-thermostat's scheduled-temperature sensor; when set, the card's in-card
-thermostat selector is hidden. Both optional fields can be set in the visual
-editor.
-Existing dashboards may continue to use the legacy `device_id` field; for new
-cards, select a schedule sensor with `entity` instead.
-
-Choose a thermostat and day, refresh its readings, and edit half-hour periods.
-The three bands are **T1 – Frost**, **T2 – Economy**, and **T3 – Comfort**.
-
-The integration reads program days and T1/T2/T3 temperatures during polling.
-Only days actually returned by the thermostat are shown, and all seven days
-must be available before sending a complete week. If no schedule is available,
-the editor starts with a T2/Economy draft; it is **not sent unless you submit
-it**.
-
-A successful send confirms publication only; it does not prove that the
-thermostat saved or applied the change. Where shown, a sent value is labelled
-**sent / unconfirmed**. Session-local sent indicators are lost when the
-integration reloads, and polling continues to provide device readings.
+- T1/T2/T3 schedule temperatures: **5–35 °C**, in 0.5 °C steps.
 
 ## Privacy and limitations
 
@@ -219,7 +319,7 @@ integration reloads, and polling continues to provide device readings.
   files and backups.
 - This is a community project; not every boiler, thermostat, or firmware
   combination has been verified.
-- Weekly programs and T1/T2/T3 values are read by polling, but publishing a
+- Weekly schedules and T1/T2/T3 values are read by polling, but publishing a
   change does not itself confirm that the device saved it.
 - Boiler relay control and alarm-history lookup are not available.
 - Home Assistant interface translations are provided in English, Spanish,
@@ -248,7 +348,29 @@ To report an issue, open a
 your boiler model and Home Assistant and integration versions. Remove
 passwords, tokens, and credentials from logs before sharing them.
 
+## AI Usage
+
+The reverse-engineering phase for this integration was carried out entirely
+with AI assistance and without dedicated human supervision. AI was also used
+to research sources and documentation, draft commit messages, and assit code writing
+during development. Protocol findings may be incomplete or device-specific;
+unverified behavior should be treated cautiously and checked against compatible
+hardware where possible and reported through an issue in case of discrepancies.
+
 ## License and trademarks
 
-Released under the [MIT License](LICENSE). Ferroli and all other mentioned
-product names, logos, and trademarks belong to their respective owners.
+Ferroli Connect Cloud is distributed under the [MIT License](LICENSE).
+
+## Disclaimer
+
+Ferroli, Ferroli Connect, Topband, and MXCHIP are trademarks or registered trademarks of their respective owners.
+
+Ferroli Connect Cloud is an independent, community-developed, open-source project. It is not affiliated with, endorsed by, sponsored by, or officially associated with Ferroli, Topband, MXCHIP, or any of their subsidiaries.
+
+All trademarks, logos, product names, and brand names mentioned in this project are the property of their respective owners and are used solely for identification and compatibility purposes.
+
+The use of these trademarks does not imply any partnership, endorsement, or authorization by their respective owners.
+
+Contributors and Maintainers of this project are not responsible for any issues, damages, or liabilities to Humans and Things
+that may arise from the use of this Integration. Users are advised to exercise caution and follow the official documentation
+and guidelines provided by Ferroli, Professional Technicians, and other relevant parties when using this integration.
