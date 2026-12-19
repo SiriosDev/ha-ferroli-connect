@@ -102,9 +102,9 @@ test("touch swipes scroll without changing bands while taps still select one", (
   assert.match(source, /event\.type === "pointerup"[\s\S]*this\._setBandFromPointer\(gesture\.slot, gesture\.clientY\)/);
 });
 
-test("program titles avoid weekly wording in every supported locale", () => {
+test("schedule titles avoid weekly wording in every supported locale", () => {
   for (const title of [
-    'title: "Program"',
+    'title: "Schedule"',
     'title: "Programación"',
     'title: "Programmazione"',
     'title: "Πρόγραμμα"',
@@ -191,12 +191,12 @@ test("incomplete or unsupported programs cannot be sent", () => {
   const incomplete = helpers.defaultProgram();
   incomplete[6].pop();
   assert.equal(helpers.isCompleteProgram(incomplete), false);
-  assert.throws(() => helpers.toServiceProgram(incomplete), /complete 7×48 program/);
+  assert.throws(() => helpers.toServiceProgram(incomplete), /complete 7×48 schedule/);
 
   const invalid = helpers.defaultProgram();
   invalid[0][0] = 4;
   assert.equal(helpers.isCompleteProgram(invalid), false);
-  assert.throws(() => helpers.toServiceProgram(invalid), /complete 7×48 program/);
+  assert.throws(() => helpers.toServiceProgram(invalid), /complete 7×48 schedule/);
 });
 
 test("readback day values require exactly 48 supported bands", () => {

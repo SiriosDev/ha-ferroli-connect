@@ -181,7 +181,7 @@ class FerroliProgramTemperatureNumber(NumberEntity):
     async def async_set_native_value(self, value):
         if not get_entry_option(self.entry, CONFIRM_WEEKLY_SCHEDULE):
             raise RuntimeError(
-                "Enable program sending during setup or in integration options"
+                "Enable schedule sending during setup or in integration options"
             )
         await self.runtime.send_thermostat_program_temperature(
             self.child_sdid, self.band, value

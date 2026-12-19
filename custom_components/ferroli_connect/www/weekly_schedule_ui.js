@@ -11,21 +11,21 @@ const DAYS = [
 ];
 const UI_TEXT = {
   en: {
-    title: "Program",
+    title: "Schedule",
     customTitle: "Custom title",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
     day: "Day",
-    send: "Confirm program",
+    send: "Send schedule",
     read: "Refresh sensor",
     refreshed: "Refresh complete.",
     cardEntityDescription: "Choose the Ferroli scheduled-temperature sensor this card should use. Selecting it hides the in-card thermostat selector.",
     legend: "Drag or tap a zone to set each half-hour. Swipe horizontally on touch to scroll.",
-    noTargets: "No thermostat with program sending enabled was found.",
+    noTargets: "No thermostat with schedule sending enabled was found.",
     reading: "Refreshing thermostat sensor…",
     refreshFailed: "Sensor refresh failed",
-    partialRead: "Program incomplete. All seven days are required to send.",
-    noDayData: "No program is available for this day.",
+    partialRead: "Schedule incomplete. All seven days are required to send.",
+    noDayData: "No schedule is available for this day.",
     sent: "Sent. Device saving is not confirmed.",
     sendFailed: "Send failed",
     band: "Band",
@@ -243,7 +243,7 @@ function isCompleteProgram(program) {
 
 function toServiceProgram(program) {
   if (!isCompleteProgram(program)) {
-    throw new Error("A complete 7×48 program is required");
+    throw new Error("A complete 7×48 schedule is required");
   }
   const days = Array.isArray(program)
     ? program
@@ -1055,8 +1055,8 @@ window.customCards = window.customCards || [];
 if (!window.customCards.some((card) => card.type === "ferroli-weekly-schedule")) {
   window.customCards.push({
     type: "ferroli-weekly-schedule",
-    name: "Ferroli program",
-    description: "Edit and send a Ferroli thermostat program.",
+    name: "Ferroli schedule",
+    description: "Edit and send a Ferroli thermostat schedule.",
   });
 }
 window.FerroliWeeklyScheduleHelpers = {

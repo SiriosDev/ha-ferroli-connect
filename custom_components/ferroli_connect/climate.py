@@ -135,7 +135,7 @@ class FerroliHeating(ClimateEntity):
                 raise RuntimeError("A valid saved manual target is required before changing temperature")
             expected_temperature_key = "room_manual_target_temperature"
         else:
-            raise RuntimeError("Temperature changes require known OFF, manual, or programming mode")
+            raise RuntimeError("Temperature changes require known OFF, manual, or schedule mode")
         value = kwargs.get("temperature")
         if mode == THERMOSTAT_MODE_PROGRAMMING:
             packet = thermostat_override_temperature_command(

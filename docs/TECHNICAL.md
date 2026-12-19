@@ -25,11 +25,11 @@ MAC address, or Wi-Fi box identifiers for them.
 - Boiler heating-water and DHW target number entities are separately
   opt-in. Supported ranges are 25–85 °C and 30–65 °C respectively, in
   integer-degree steps; writes require matching MQTT telemetry readback.
-- Program temperature entities (T1/T2/T3) are opt-in and support 5.0–35.0 °C
+- Schedule temperature entities (T1/T2/T3) are opt-in and support 5.0–35.0 °C
   in 0.5 °C steps. Their device values are read through REST point polling.
   After a successful publish, the session-local value takes precedence in the
   entity and is marked sent/unconfirmed; the shadow is lost on reload.
-- Daily thermostat programs are decoded from valid REST point responses.
+- Daily thermostat schedules are decoded from valid REST point responses.
   Returned days are merged into an in-memory cache; missing or malformed days
   are not synthesized. The calculated scheduled-temperature sensor is
   available only when all seven days and all three band temperatures are
@@ -38,13 +38,13 @@ MAC address, or Wi-Fi box identifiers for them.
   pressure is optional and may be enabled in the entity registry.
 
 The thermostat exposes Home Assistant Heat/Off modes and Manual, Vacation, and
-Programming presets. Unknown or unsupported device states are not mapped to
+Schedule presets. Unknown or unsupported device states are not mapped to
 invented modes. DHW activity, error codes, and other point interpretations
 must follow the parser and tests rather than assumptions based on names.
 
-## Weekly-program behavior
+## Weekly schedule behavior
 
-A program contains seven days, Sunday first, with 48 half-hour slots per day.
+A schedule contains seven days, Sunday first, with 48 half-hour slots per day.
 The integration UI and Home Assistant services use `1` for T1/Frost, `2` for
 T2/Economy, and `3` for T3/Comfort. The wire values are `0`, `1`, and `2`.
 T1/T2/T3 temperatures are separate values and are not encoded in the daily
@@ -56,7 +56,7 @@ sent unless the user submits it. The editor displays only days actually
 returned; sending a complete week is unavailable until all seven days are
 present.
 
-Daily programs and T1/T2/T3 temperatures are also read through regular REST
+Daily schedules and T1/T2/T3 temperatures are also read through regular REST
 point polling. A successful MQTT publication only confirms that the packet was
 sent, not that the thermostat saved or applied the change. Full-week sends and
 T1/T2/T3 writes update session-local shadows; the T1/T2/T3 entity prefers its
@@ -65,7 +65,7 @@ lost on reload. To check a schedule change, compare a fresh device readback
 from polling or an explicit day query against all 48 submitted slots; QoS 1
 delivery is not application-level confirmation.
 
-When program sending is enabled, these services are registered:
+When schedule sending is enabled, these services are registered:
 
 - `ferroli_connect.read_weekly_program` reads a selected day or queries all
   seven days sequentially. Results contain only received days; missing or
@@ -93,7 +93,7 @@ source of truth for exact framing.
 Other support boundaries:
 
 - Thermostat control and boiler setpoints require explicit, separate opt-ins.
-  Do not treat program sends as verified writes.
+  Do not treat schedule sends as verified writes.
 - Boiler relay/master-relay control is not implemented.
 - No alarm-history endpoint has been established.
 - DHW activity is based on tested point `2014` values: `00` and `0A` inactive,

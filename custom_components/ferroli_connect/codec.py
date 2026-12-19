@@ -209,11 +209,11 @@ def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:
 
 def _thermostat_program_data(slots: list[int] | tuple[int, ...]) -> bytes:
     if not isinstance(slots, (list, tuple)) or len(slots) != THERMOSTAT_PROGRAM_SLOT_COUNT:
-        raise ValueError("Thermostat day program must contain exactly 48 slots")
+        raise ValueError("Thermostat day schedule must contain exactly 48 slots")
     packed = bytearray(26)
     for index, value in enumerate(slots):
         if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
-            raise ValueError("Thermostat program slots must be 0, 1, or 2")
+            raise ValueError("Thermostat schedule slots must be 0, 1, or 2")
         byte_index = 23 - index // 2
         if index % 2 == 0:
             packed[byte_index] = value << 4
@@ -263,7 +263,7 @@ def parse_thermostat_program_points(payload) -> dict[int, list[int]]:
 def thermostat_program_query(sdid: str, day: int, **header) -> bytes:
     """Build the SDK Query packet for one thermostat schedule day."""
     if isinstance(day, bool) or not isinstance(day, int) or not 0 <= day < 7:
-        raise ValueError("Thermostat program day must be an integer from 0 to 6")
+        raise ValueError("Thermostat schedule day must be an integer from 0 to 6")
     messages = [
         (THERMOSTAT_ID_FLAG, thermostat_id(sdid)),
         (THERMOSTAT_PROGRAM_FLAGS[day], _thermostat_program_data([0] * 48)),
@@ -277,7 +277,7 @@ def thermostat_program_query(sdid: str, day: int, **header) -> bytes:
 def parse_thermostat_program_response(packet: bytes, day: int) -> list[int]:
     """Extract the requested day's Program from an MQTT response packet."""
     if isinstance(day, bool) or not isinstance(day, int) or not 0 <= day < 7:
-        raise ValueError("Thermostat program day must be an integer from 0 to 6")
+        raise ValueError("Thermostat schedule day must be an integer from 0 to 6")
     _, messages = parse_packet(packet)
     flag = THERMOSTAT_PROGRAM_FLAGS[day]
     if flag not in messages:
@@ -289,17 +289,17 @@ def _thermostat_program_temperature_tenths(
     temperature: float, *, step: float = 0.5
 ) -> int:
     if isinstance(temperature, bool):
-        raise ValueError("Thermostat program temperature must be from 5 to 35 °C")
+        raise ValueError("Thermostat schedule temperature must be from 5 to 35 °C")
     try:
         value = float(temperature)
     except (TypeError, ValueError):
-        raise ValueError("Thermostat program temperature must be from 5 to 35 °C") from None
+        raise ValueError("Thermostat schedule temperature must be from 5 to 35 °C") from None
     if not math.isfinite(value) or not 5 <= value <= 35:
-        raise ValueError("Thermostat program temperature must be from 5 to 35 °C")
+        raise ValueError("Thermostat schedule temperature must be from 5 to 35 °C")
     scaled = value / step
     if abs(scaled - round(scaled)) > 1e-7:
         raise ValueError(
-            f"Thermostat program temperature must use {step:g} °C steps"
+            f"Thermostat schedule temperature must use {step:g} °C steps"
         )
     return round(value * 10)
 
@@ -313,7 +313,7 @@ def thermostat_program_temperature_command(
         or not isinstance(band, int)
         or not 0 <= band < len(THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS)
     ):
-        raise ValueError("Thermostat program temperature band must be 0, 1, or 2")
+        raise ValueError("Thermostat schedule temperature band must be 0, 1, or 2")
     tenths = _thermostat_program_temperature_tenths(temperature)
 
     messages = [
@@ -339,9 +339,9 @@ def thermostat_program_temperatures_command(
         or not isinstance(changed_band, int)
         or not 0 <= changed_band < len(THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS)
     ):
-        raise ValueError("Thermostat program temperature band must be 0, 1, or 2")
+        raise ValueError("Thermostat schedule temperature band must be 0, 1, or 2")
     if not isinstance(temperatures, (list, tuple)) or len(temperatures) != 3:
-        raise ValueError("Thermostat program requires exactly three temperatures")
+        raise ValueError("Thermostat schedule requires exactly three temperatures")
 
     tenths = [
         _thermostat_program_temperature_tenths(
@@ -373,11 +373,11 @@ def thermostat_program_temperature_at(
     ):
         raise ValueError("Thermostat schedule requires an aware local datetime")
     if not isinstance(programs, dict):
-        raise ValueError("Thermostat programs must be a day-to-slot mapping")
+        raise ValueError("Thermostat schedules must be a day-to-slot mapping")
     if temperatures is None:
         return None
     if not isinstance(temperatures, (list, tuple)) or len(temperatures) != 3:
-        raise ValueError("Thermostat program requires exactly three temperatures")
+        raise ValueError("Thermostat schedule requires exactly three temperatures")
 
     temperature_tenths = []
     for band, value in enumerate(temperatures):
@@ -411,13 +411,13 @@ def thermostat_program_command(
 ) -> bytes:
     """Build a schedule write for one or more days; Sunday is day zero."""
     if not isinstance(programs, dict) or not programs:
-        raise ValueError("At least one thermostat day program is required")
+        raise ValueError("At least one thermostat day schedule is required")
     if any(
         isinstance(day, bool) or not isinstance(day, int)
         or not 0 <= day < len(THERMOSTAT_PROGRAM_FLAGS)
         for day in programs
     ):
-        raise ValueError("Thermostat program day must be an integer from 0 to 6")
+        raise ValueError("Thermostat schedule day must be an integer from 0 to 6")
 
     messages = [(THERMOSTAT_ID_FLAG, thermostat_id(sdid))]
     messages.extend(

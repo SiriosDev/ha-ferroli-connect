@@ -335,7 +335,7 @@ class FerroliRuntime:
     def _require_schedule_control(self, sdid: str) -> None:
         if not get_entry_option(self.entry, CONFIRM_WEEKLY_SCHEDULE):
             raise RuntimeError(
-                "Enable program sending during setup or in integration options"
+                "Enable schedule sending during setup or in integration options"
             )
         children = self.entry.data["device"].get("child_devices")
         if not isinstance(children, list) or not any(
@@ -536,9 +536,9 @@ class FerroliRuntime:
         """Publish all seven days; MQTT delivery is not device confirmation."""
         self._require_schedule_control(sdid)
         if not isinstance(programs, dict) or set(programs) != set(range(7)):
-            raise ValueError("A program must contain all seven days")
+            raise ValueError("A schedule must contain all seven days")
         if any(not isinstance(slots, (list, tuple)) for slots in programs.values()):
-            raise ValueError("Each thermostat day program must be a slot sequence")
+            raise ValueError("Each thermostat day schedule must be a slot sequence")
         normalized = {day: list(slots) for day, slots in programs.items()}
         async with self._schedule_control_lock(sdid):
             await self.publish(self._schedule_packet(sdid, normalized))
@@ -611,7 +611,7 @@ class FerroliRuntime:
         if baseline is None:
             raise RuntimeError(
                 "No complete schedule is available for this day; read this day "
-                "or send a complete program first"
+                "or send a complete schedule first"
             )
 
         async with self._schedule_control_lock(sdid):
@@ -657,7 +657,7 @@ class FerroliRuntime:
                 or not isinstance(band, int)
                 or not 0 <= band < 3
             ):
-                raise ValueError("Thermostat program temperature band must be 0, 1, or 2")
+                raise ValueError("Thermostat schedule temperature band must be 0, 1, or 2")
             sent_values = self._thermostat_program_temperatures.get(sdid, [])
             readback_values = self._thermostat_program_temperature_readback.get(
                 sdid, []

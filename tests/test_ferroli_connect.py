@@ -758,7 +758,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     try:
         asyncio.run(runtime.send_thermostat_weekly_program("child", programs))
     except RuntimeError as err:
-        assert "Enable program sending" in str(err)
+        assert "Enable schedule sending" in str(err)
     else:
         raise AssertionError("weekly send accepted while opt-in was disabled")
     runtime.publish.assert_not_awaited()
@@ -2696,18 +2696,18 @@ def test_weekly_program_panel_title_uses_home_assistant_language():
         namespace,
     )
     localize = namespace["_localized_panel_title"]
-    assert localize("en") == "Connect Prog."
+    assert localize("en") == "Connect Schedule"
     assert localize("es") == "Connect Prog."
     assert localize("it-IT") == "Connect Prog."
     assert localize("ell") == "Connect Πρόγρ."
     assert localize("pl") == "Connect Prog."
     assert localize("ro") == "Connect Prog."
-    assert localize("unknown") == "Connect Prog."
+    assert localize("unknown") == "Connect Schedule"
     frontend_source = (ROOT / "frontend.py").read_text()
     assert "sidebar_title=_localized_panel_title(hass.config.language)" in frontend_source
 
 
-def test_translated_interface_uses_program_without_weekly_wording():
+def test_translated_interface_uses_schedule_without_weekly_wording():
     paths = [ROOT / "strings.json", *sorted((ROOT / "translations").glob("*.json"))]
     weekly_terms = re.compile(
         r"\bweekly\b|settiman|semanal|εβδομαδια|tygodni|săptămân|saptaman",

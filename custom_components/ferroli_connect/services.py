@@ -88,11 +88,11 @@ def _normalize_weekly_program_data(value):
     has_program = "program" in value
     has_daily_fields = any(day in value for day in DAY_NAMES)
     if has_program and has_daily_fields:
-        raise vol.Invalid("Provide either program or separate daily fields")
+        raise vol.Invalid("Provide either the `program` field or separate daily schedule fields")
     if has_program:
         return {"device_id": value["device_id"], "program": value["program"]}
     if not all(day in value for day in DAY_NAMES):
-        raise vol.Invalid("Provide all seven daily programs")
+        raise vol.Invalid("Provide all seven daily schedules")
     return {
         "device_id": value["device_id"],
         "program": {day: value[day] for day in DAY_NAMES},
@@ -167,7 +167,7 @@ def _runtime_for_device(hass: HomeAssistant, device_id: str):
 def _require_enabled(runtime) -> None:
     if not get_entry_option(runtime.entry, CONFIRM_WEEKLY_SCHEDULE):
         raise HomeAssistantError(
-            "Enable program sending in the integration options first"
+            "Enable schedule sending in the integration options first"
         )
 
 
