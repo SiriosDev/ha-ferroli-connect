@@ -12,7 +12,7 @@
 <p align="center">Conectează centrala și termostatele Ferroli Connect la Home Assistant: verifică temperaturile și stările, gestionează valorile setate și, opțional, trimite programe săptămânale.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Cea mai recentă versiune">
+  <img src="https://img.shields.io/github/v/release/SiriosDev/ha-ferroli-connect?label=release" alt="Cea mai recentă versiune">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licență MIT">
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Testat cu Home Assistant 2026.10">
 </p>
@@ -50,7 +50,7 @@ serviciile Ferroli Connect. Integrarea a fost testată cu Home Assistant Core
 4. Urmează instrucțiunile pentru a finaliza configurarea sau a reporni Home Assistant.
 
 Dacă nu apare, adaugă
-`https://github.com/netcraker01/ha-ferroli-connect` în
+`https://github.com/SiriosDev/ha-ferroli-connect` în
 **Marketplace → Adaugă prin link**.
 Apoi descarcă Ferroli Connect și, dacă este necesar, repornește Home Assistant.
 
@@ -63,14 +63,14 @@ Dacă Ferroli Connect nu este disponibil în Marketplace, poți folosi HACS:
 3. Repornește Home Assistant.
 
 Dacă nu apare, adaugă
-`https://github.com/netcraker01/ha-ferroli-connect` în
+`https://github.com/SiriosDev/ha-ferroli-connect` în
 **HACS → ⋮ → Depozite personalizate**, selectând categoria
 **Integrare**. Apoi descarcă Ferroli Connect și repornește Home Assistant.
 
 ### 3. Instalare manuală
 
 1. Descarcă cea mai recentă versiune din
-   [GitHub Releases](https://github.com/netcraker01/ha-ferroli-connect/releases/latest).
+   [GitHub Releases](https://github.com/SiriosDev/ha-ferroli-connect/releases/latest).
 2. În directorul de configurare Home Assistant (cel care conține
    `configuration.yaml`), creează `custom_components` dacă nu există.
 3. Copiază folderul `custom_components/ferroli_connect` din fișierele
@@ -279,7 +279,7 @@ cataloagelor contribuind cu un fișier JSON conform structurii unui
 inclusiv secțiunile localizate `definitions`, `extras` și `codes`. Deschide
 un pull request cu catalogul și înregistrează modelul în
 [`const.py`](custom_components/ferroli_connect/const.py); dacă ai nevoie de
-ajutor, deschide un [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+ajutor, deschide un [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 
 </details>
 
@@ -358,7 +358,7 @@ testare, consultă [referința tehnică](docs/TECHNICAL.md) (în engleză).
   trimiterea săptămânii.
 
 Pentru a raporta o problemă, deschide o
-[sesizare GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues)
+[sesizare GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)
 și menționează modelul centralei și versiunile Home Assistant și ale
 integrării. Elimină parolele, tokenurile și datele de autentificare din
 jurnale înainte de a le distribui.

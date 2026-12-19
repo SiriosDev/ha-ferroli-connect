@@ -12,7 +12,7 @@
 <p align="center">Ενσωματώστε τον λέβητα και τους θερμοστάτες Ferroli Connect στο Home Assistant: ελέγξτε θερμοκρασίες και καταστάσεις, διαχειριστείτε τις θερμοκρασίες-στόχους και, προαιρετικά, στείλτε εβδομαδιαία προγράμματα.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Τελευταία έκδοση">
+  <img src="https://img.shields.io/github/v/release/SiriosDev/ha-ferroli-connect?label=release" alt="Τελευταία έκδοση">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Άδεια MIT">
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Δοκιμασμένο με Home Assistant 2026.10">
 </p>
@@ -50,7 +50,7 @@ Core 2026.10.x· προς το παρόν δεν έχει δηλωθεί ελά�
 4. Ακολουθήστε τις οδηγίες για να ολοκληρώσετε τη ρύθμιση ή να επανεκκινήσετε το Home Assistant.
 
 Αν δεν εμφανίζεται, προσθέστε το
-`https://github.com/netcraker01/ha-ferroli-connect` από το
+`https://github.com/SiriosDev/ha-ferroli-connect` από το
 **Marketplace → Προσθήκη από σύνδεσμο**.
 Στη συνέχεια, κατεβάστε το Ferroli Connect και, αν χρειάζεται, επανεκκινήστε
 το Home Assistant.
@@ -66,7 +66,7 @@ Core 2026.10.x· προς το παρόν δεν έχει δηλωθεί ελά�
 3. Επανεκκινήστε το Home Assistant.
 
 Αν δεν εμφανίζεται, προσθέστε το
-`https://github.com/netcraker01/ha-ferroli-connect` από το
+`https://github.com/SiriosDev/ha-ferroli-connect` από το
 **HACS → ⋮ → Προσαρμοσμένα αποθετήρια**, επιλέγοντας την κατηγορία
 **Ενσωμάτωση**. Έπειτα κατεβάστε το Ferroli Connect και επανεκκινήστε το
 Home Assistant.
@@ -74,7 +74,7 @@ Home Assistant.
 ### 3. Χειροκίνητη εγκατάσταση
 
 1. Κατεβάστε την πιο πρόσφατη έκδοση από τις
-   [GitHub Releases](https://github.com/netcraker01/ha-ferroli-connect/releases/latest).
+   [GitHub Releases](https://github.com/SiriosDev/ha-ferroli-connect/releases/latest).
 2. Στον κατάλογο διαμόρφωσης του Home Assistant (εκεί όπου βρίσκεται το
    `configuration.yaml`), δημιουργήστε το `custom_components` αν δεν υπάρχει.
 3. Αντιγράψτε τον φάκελο `custom_components/ferroli_connect` από τα
@@ -287,7 +287,7 @@ data:
 μαζί με τις τοπικοποιημένες ενότητες `definitions`, `extras` και `codes`.
 Ανοίξτε pull request με τον κατάλογο και καταχωρίστε το μοντέλο στο
 [`const.py`](custom_components/ferroli_connect/const.py)· αν χρειάζεστε
-βοήθεια, ανοίξτε [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+βοήθεια, ανοίξτε [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 
 </details>
 
@@ -369,7 +369,7 @@ data:
   ολόκληρης της εβδομάδας.
 
 Για αναφορά προβλήματος, ανοίξτε
-[GitHub issue](https://github.com/netcraker01/ha-ferroli-connect/issues) και
+[GitHub issue](https://github.com/SiriosDev/ha-ferroli-connect/issues) και
 αναφέρετε το μοντέλο λέβητα και τις εκδόσεις Home Assistant και ενσωμάτωσης.
 Αφαιρέστε κωδικούς πρόσβασης, διακριτικά και διαπιστευτήρια από τα αρχεία
 καταγραφής πριν τα κοινοποιήσετε.

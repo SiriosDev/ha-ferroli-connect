@@ -12,7 +12,7 @@
 <p align="center">Bring your Ferroli Connect boiler and thermostats into Home Assistant: check temperatures and status, manage setpoints, and optionally send weekly schedules.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Latest release">
+  <img src="https://img.shields.io/github/v/release/SiriosDev/ha-ferroli-connect?label=release" alt="Latest release">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License">
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Tested with Home Assistant 2026.10">
 </p>
@@ -46,7 +46,7 @@ no minimum version is currently declared.
 4. Follow any prompts to finish setup or restart Home Assistant.
 
 If it is not listed, add
-`https://github.com/netcraker01/ha-ferroli-connect` under
+`https://github.com/SiriosDev/ha-ferroli-connect` under
 **Marketplace → Add from link**.
 Then download Ferroli Connect and, if needed, restart Home Assistant.
 
@@ -59,14 +59,14 @@ If Ferroli Connect is not available in Marketplace, you can use HACS:
 3. Restart Home Assistant.
 
 If it is not listed, add
-`https://github.com/netcraker01/ha-ferroli-connect` under
+`https://github.com/SiriosDev/ha-ferroli-connect` under
 **HACS → ⋮ → Custom repositories**, choosing the **Integration** category.
 Then download Ferroli Connect and restart Home Assistant.
 
 ### 3. Manual installation
 
 1. Download the latest release from
-   [GitHub Releases](https://github.com/netcraker01/ha-ferroli-connect/releases/latest).
+   [GitHub Releases](https://github.com/SiriosDev/ha-ferroli-connect/releases/latest).
 2. In your Home Assistant configuration directory (the directory containing
    `configuration.yaml`), create `custom_components` if it does not exist.
 3. Copy the `custom_components/ferroli_connect` folder from the downloaded
@@ -270,7 +270,7 @@ contributing a JSON file that follows the structure of an
 including its localized `definitions`, `extras`, and `codes` sections. Open a
 pull request with the catalogue and register its model in
 [`const.py`](custom_components/ferroli_connect/const.py); if you need help,
-open an [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+open an [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 
 </details>
 
@@ -345,7 +345,7 @@ For service details, protocol boundaries, and test instructions, see the
   not filled automatically; all seven must be available to send the week.
 
 To report an issue, open a
-[GitHub issue](https://github.com/netcraker01/ha-ferroli-connect/issues) with
+[GitHub issue](https://github.com/SiriosDev/ha-ferroli-connect/issues) with
 your boiler model and Home Assistant and integration versions. Remove
 passwords, tokens, and credentials from logs before sharing them.
 

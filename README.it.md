@@ -12,7 +12,7 @@
 <p align="center">Porta la caldaia e i termostati Ferroli Connect in Home Assistant: controlla temperature e stati, gestisci i setpoint e, se vuoi, invia programmi settimanali.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Ultima versione">
+  <img src="https://img.shields.io/github/v/release/SiriosDev/ha-ferroli-connect?label=release" alt="Ultima versione">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licenza MIT">
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Testato con Home Assistant 2026.10">
 </p>
@@ -50,7 +50,7 @@ al momento non è dichiarata una versione minima.
 4. Segui le istruzioni per completare la configurazione o riavviare Home Assistant.
 
 Se non è presente, aggiungi
-`https://github.com/netcraker01/ha-ferroli-connect` da
+`https://github.com/SiriosDev/ha-ferroli-connect` da
 **Marketplace → Aggiungi da link**.
 Scarica quindi Ferroli Connect e, se necessario, riavvia Home Assistant.
 
@@ -63,14 +63,14 @@ Se Ferroli Connect non è disponibile nel Marketplace, puoi usare HACS:
 3. Riavvia Home Assistant.
 
 Se non è presente, aggiungi
-`https://github.com/netcraker01/ha-ferroli-connect` da
+`https://github.com/SiriosDev/ha-ferroli-connect` da
 **HACS → ⋮ → Repository personalizzati**, scegliendo la categoria
 **Integrazione**. Scarica quindi Ferroli Connect e riavvia Home Assistant.
 
 ### 3. Installazione manuale
 
 1. Scarica l'ultima versione da
-   [GitHub Releases](https://github.com/netcraker01/ha-ferroli-connect/releases/latest).
+   [GitHub Releases](https://github.com/SiriosDev/ha-ferroli-connect/releases/latest).
 2. Nella directory di configurazione di Home Assistant (quella che contiene
    `configuration.yaml`), crea `custom_components` se non esiste.
 3. Copia la cartella `custom_components/ferroli_connect` dai file scaricati
@@ -277,7 +277,7 @@ cataloghi contribuendo con un file JSON conforme alla struttura di un
 comprese le sezioni localizzate `definitions`, `extras` e `codes`. Apri una
 pull request con il catalogo e registra il modello in
 [`const.py`](custom_components/ferroli_connect/const.py); se ti serve aiuto,
-apri una [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+apri una [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 
 </details>
 
@@ -354,7 +354,7 @@ consulta la [documentazione tecnica](docs/TECHNICAL.md) (in inglese).
   devono essere disponibili tutti e sette.
 
 Per segnalare un problema, apri una
-[issue GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues)
+[issue GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)
 indicando il modello della caldaia e le versioni di Home Assistant e
 dell'integrazione. Rimuovi password, token e credenziali dai log prima di
 condividerli.

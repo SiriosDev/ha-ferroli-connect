@@ -12,7 +12,7 @@
 <p align="center">Połącz kocioł i termostaty Ferroli Connect z Home Assistant: sprawdzaj temperatury i stany, zarządzaj temperaturami zadanymi i opcjonalnie wysyłaj tygodniowe harmonogramy.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/netcraker01/ha-ferroli-connect?label=release" alt="Najnowsze wydanie">
+  <img src="https://img.shields.io/github/v/release/SiriosDev/ha-ferroli-connect?label=release" alt="Najnowsze wydanie">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licencja MIT">
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Testowano z Home Assistant 2026.10">
 </p>
@@ -48,7 +48,7 @@ nie określono minimalnej wersji.
 4. Postępuj zgodnie z instrukcjami, aby dokończyć konfigurację lub ponownie uruchomić Home Assistant.
 
 Jeśli integracji nie ma na liście, dodaj
-`https://github.com/netcraker01/ha-ferroli-connect` w
+`https://github.com/SiriosDev/ha-ferroli-connect` w
 **Marketplace → Dodaj z linku**.
 Następnie pobierz Ferroli Connect i, jeśli to konieczne, uruchom ponownie Home
 Assistant.
@@ -62,7 +62,7 @@ Jeśli Ferroli Connect nie jest dostępny w Marketplace, możesz użyć HACS:
 3. Uruchom ponownie Home Assistant.
 
 Jeśli integracji nie ma na liście, dodaj
-`https://github.com/netcraker01/ha-ferroli-connect` w
+`https://github.com/SiriosDev/ha-ferroli-connect` w
 **HACS → ⋮ → Repozytoria niestandardowe**, wybierając kategorię
 **Integracja**. Następnie pobierz Ferroli Connect i ponownie uruchom Home
 Assistant.
@@ -70,7 +70,7 @@ Assistant.
 ### 3. Instalacja ręczna
 
 1. Pobierz najnowsze wydanie ze strony
-   [GitHub Releases](https://github.com/netcraker01/ha-ferroli-connect/releases/latest).
+   [GitHub Releases](https://github.com/SiriosDev/ha-ferroli-connect/releases/latest).
 2. W katalogu konfiguracji Home Assistant (w którym znajduje się
    `configuration.yaml`) utwórz `custom_components`, jeśli jeszcze go nie ma.
 3. Skopiuj folder `custom_components/ferroli_connect` z pobranych plików do
@@ -276,7 +276,7 @@ przygotowując plik JSON zgodny ze strukturą
 w tym z przetłumaczonymi sekcjami `definitions`, `extras` i `codes`. Otwórz
 pull request z katalogiem i zarejestruj model w
 [`const.py`](custom_components/ferroli_connect/const.py); jeśli potrzebujesz
-pomocy, otwórz [issue](https://github.com/netcraker01/ha-ferroli-connect/issues).
+pomocy, otwórz [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 
 </details>
 
@@ -352,7 +352,7 @@ Informacje o usługach, ograniczeniach protokołu i testach znajdziesz w
   wszystkie siedem dni.
 
 Aby zgłosić problem, utwórz
-[zgłoszenie w GitHub](https://github.com/netcraker01/ha-ferroli-connect/issues)
+[zgłoszenie w GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)
 i podaj model kotła oraz wersje Home Assistant i integracji. Przed
 udostępnieniem logów usuń z nich hasła, tokeny i dane logowania.
 
