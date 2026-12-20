@@ -104,6 +104,45 @@ test("new programs initialize to 336 local T2 slots", () => {
   assert.equal(helpers.isCompleteProgram(program), true);
 });
 
+test("active schedule slot follows sensor attributes and updates at the next half-hour", () => {
+  assert.equal(
+    helpers.isActiveScheduleSlot(
+      { active_day: "sunday", active_time_range: "14:30-15:00" },
+      "sunday",
+      "14:30-15:00",
+    ),
+    true,
+  );
+  assert.equal(
+    helpers.isActiveScheduleSlot(
+      { active_day: "sunday", active_time_range: "14:30-15:00" },
+      "monday",
+      "14:30-15:00",
+    ),
+    false,
+  );
+  assert.equal(
+    helpers.isActiveScheduleSlot(
+      { active_day: "sunday", active_time_range: "14:30-15:00" },
+      "sunday",
+      "15:00-15:30",
+    ),
+    false,
+  );
+  assert.equal(
+    helpers.millisecondsUntilNextHalfHour(
+      new Date(2026, 0, 1, 14, 29, 59, 500),
+    ),
+    1500,
+  );
+  assert.match(source, /\.slot\.active-slot \{[^}]*var\(--success-color, #2e7d32\)/);
+  assert.match(source, /slot\.className = isActive \? "slot active-slot" : "slot"/);
+  assert.match(
+    source,
+    /setTimeout\(\(\) => \{\s*this\._renderProgram\(\);\s*this\._scheduleActiveSlotRefresh\(\);/,
+  );
+});
+
 test("schedule drafts use returned days without a schedule-source attribute", () => {
   const Editor = customElements.get("ferroli-weekly-schedule-editor");
   const days = [

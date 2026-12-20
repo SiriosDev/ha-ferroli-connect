@@ -1679,39 +1679,40 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
             "Water Target Temperature"
     spanish = translations[2]
     assert spanish["entity"]["sensor"]["heating_water_temperature"]["name"] == \
-        "Temperatura del agua"
+        "Temperatura Del Agua"
     assert spanish["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
-        "Temperatura del agua"
+        "Temperatura Del Agua"
     assert spanish["entity"]["number"]["heating_water_target"]["name"] == \
-        "Objetivo de temperatura del agua"
+        "Objetivo De Temperatura Del Agua"
     assert spanish["entity"]["number"]["domestic_hot_water_target"]["name"] == \
-        "Objetivo de temperatura del agua"
+        "Objetivo De Temperatura Del Agua"
     italian = json.loads((ROOT / "translations/it.json").read_text())
     assert italian["device"]["boiler"]["name"] == "Caldaia"
-    assert italian["entity"]["sensor"]["heating_modulation"]["name"] == "Modulazione bruciatore"
+    assert italian["entity"]["sensor"]["heating_modulation"]["name"] == \
+        "Modulazione Bruciatore"
     italian_program_attributes = italian["entity"]["sensor"]["program_temperature"][
         "state_attributes"
     ]
     assert "program_temperatures" not in italian_program_attributes
     assert "program_temperature_sources" not in italian_program_attributes
     assert italian_program_attributes["active_band"]["name"] == \
-        "Fascia di temperatura attiva"
-    assert italian_program_attributes["active_day"]["name"] == "Giorno attivo"
+        "Temperatura Attiva"
+    assert italian_program_attributes["active_day"]["name"] == "Giorno Attivo"
     assert italian_program_attributes["active_time_range"]["name"] == \
-        "Fascia oraria attiva"
+        "Ora Attivo"
     assert italian_program_attributes["temperature_write_status"]["name"]
     assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
-        "Bruciatore attivo"
+        "Bruciatore Attivo"
     assert italian["device"]["domestic_hot_water"]["name"] == \
         "Acqua Calda Sanitaria"
     assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
-        "Temperatura acqua"
+        "Temperatura Acqua"
     assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
-        "Temperatura acqua"
+        "Temperatura Acqua"
     assert italian["entity"]["number"]["heating_water_target"]["name"] == \
-        "Temperatura target acqua"
+        "Temperatura Target Acqua"
     assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
-        "Temperatura target acqua"
+        "Temperatura Target Acqua"
     for key in ("device_error_raw", "error_info_raw", "combined_error_code",
                 "gateway_wifi_signal", "gateway_mcu_software",
                 "gateway_wifi_software"):
@@ -2138,13 +2139,13 @@ def test_error_code_repair_translations_and_readme_disclaimers():
     assert "propriétaires respectifs" in french_readme
 
     labels = {
-        "en": ("Fault", "Cause / Solution", "Additional information"),
-        "es": ("Anomalía", "Causa / Solución", "Información adicional"),
-        "it": ("Anomalia", "Causa / Soluzione", "Informazioni aggiuntive"),
-        "fr": ("Anomalie", "Cause / Solution", "Informations supplémentaires"),
-        "el": ("Βλάβη", "Αιτία / Λύση", "Πρόσθετες πληροφορίες"),
-        "pl": ("Usterka", "Przyczyna / Rozwiązanie", "Dodatkowe informacje"),
-        "ro": ("Anomalie", "Cauză / Soluţie", "Informații suplimentare"),
+        "en": ("Fault", "Cause / Solution", "Additional Information"),
+        "es": ("Anomalía", "Causa / Solución", "Información Adicional"),
+        "it": ("Anomalia", "Causa / Soluzione", "Informazioni Aggiuntive"),
+        "fr": ("Anomalie", "Cause / Solution", "Informations Supplémentaires"),
+        "el": ("Βλάβη", "Αιτία / Λύση", "Πρόσθετες Πληροφορίες"),
+        "pl": ("Usterka", "Przyczyna / Rozwiązanie", "Dodatkowe Informacje"),
+        "ro": ("Anomalie", "Cauză / Soluţie", "Informații Suplimentare"),
     }
     for locale, expected in labels.items():
         translation = json.loads(

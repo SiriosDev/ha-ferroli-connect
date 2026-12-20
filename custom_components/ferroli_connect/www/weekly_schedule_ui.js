@@ -253,6 +253,23 @@ function todayIndex(date = new Date()) {
   return date.getDay();
 }
 
+function millisecondsUntilNextHalfHour(date = new Date()) {
+  const minutesUntilBoundary = 30 - (date.getMinutes() % 30);
+  return (
+    minutesUntilBoundary * 60_000 -
+    date.getSeconds() * 1_000 -
+    date.getMilliseconds() +
+    1_000
+  );
+}
+
+function isActiveScheduleSlot(attributes, day, timeRange) {
+  return (
+    attributes?.active_day === day &&
+    attributes?.active_time_range === timeRange
+  );
+}
+
 function selectTargetDevice(
   targets,
   selectedDeviceId,
@@ -351,6 +368,23 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._notice = "";
     this._noticeError = false;
     this._noticeSuccess = false;
+  }
+
+  connectedCallback() {
+    this._scheduleActiveSlotRefresh();
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this._activeSlotRefreshTimer);
+    this._activeSlotRefreshTimer = null;
+  }
+
+  _scheduleActiveSlotRefresh() {
+    clearTimeout(this._activeSlotRefreshTimer);
+    this._activeSlotRefreshTimer = setTimeout(() => {
+      this._renderProgram();
+      this._scheduleActiveSlotRefresh();
+    }, millisecondsUntilNextHalfHour());
   }
 
   set hass(hass) {
@@ -459,6 +493,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .level-t1 { background: color-mix(in srgb, var(--info-color, #3498db) 28%, transparent); }
         .grid, .time-axis { display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
         .slot { box-sizing: border-box; position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: pan-x pan-y; }
+        .slot.active-slot { border: 2px solid var(--success-color, #2e7d32); }
         .slot::before { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: var(--fill-height); border-radius: 3px 3px 0 0; background: var(--band-color); opacity: .8; pointer-events: none; }
         .slot:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; z-index: 1; }
         .time-axis { height: 20px; margin-top: 5px; font-size: 10px; }
@@ -847,17 +882,30 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       return;
     }
     const slots = program[this._selectedDay];
+    const activeAttributes = this._targets().find(
+      (target) => target.deviceId === this._selectedDevice,
+    )?.state.attributes;
     this._slotSetters = [];
     slots.forEach((value, index) => {
       const slot = document.createElement("div");
-      slot.className = "slot";
+      const hour = String(Math.floor(index / 2)).padStart(2, "0");
+      const time = `${hour}:${index % 2 ? "30" : "00"}`;
+      const endMinutes = (index + 1) * 30;
+      const endHour = String(Math.floor(endMinutes / 60)).padStart(2, "0");
+      const endMinute = String(endMinutes % 60).padStart(2, "0");
+      const endTime = `${endHour}:${endMinute}`;
+      const timeRange = `${time}-${endTime}`;
+      const isActive = isActiveScheduleSlot(
+        activeAttributes,
+        DAYS[this._selectedDay],
+        timeRange,
+      );
+      slot.className = isActive ? "slot active-slot" : "slot";
       slot.dataset.slot = String(index);
       slot.setAttribute("role", "slider");
       slot.setAttribute("tabindex", "0");
       slot.setAttribute("aria-valuemin", "1");
       slot.setAttribute("aria-valuemax", "3");
-      const hour = String(Math.floor(index / 2)).padStart(2, "0");
-      const time = `${hour}:${index % 2 ? "30" : "00"}`;
       const setBand = (nextValue, userChange = true) => {
         value = Math.min(3, Math.max(1, nextValue));
         slots[index] = value;
@@ -1367,5 +1415,7 @@ window.FerroliWeeklyScheduleHelpers = {
   selectTargetDevice,
   selectProgramTemperatureEntity,
   todayIndex,
+  millisecondsUntilNextHalfHour,
+  isActiveScheduleSlot,
   toServiceProgram,
 };
