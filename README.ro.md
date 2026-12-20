@@ -9,6 +9,8 @@
 
 [🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇫🇷Français](README.fr.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | 🇷🇴Română
 
+> Mulțumiri speciale lui [@netcraker01](https://github.com/netcraker01) pentru crearea integrării originale și pentru bazele puse acestui proiect.
+
 <p align="center">Conectează centrala și termostatele Ferroli Connect la Home Assistant: verifică temperaturile și stările, gestionează valorile setate și, opțional, trimite programe săptămânale.</p>
 
 <p align="center">

@@ -9,6 +9,8 @@
 
 [🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇫🇷Français](README.fr.md) | 🇬🇷Ελληνικά | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
+> Ένα μεγάλο ευχαριστώ στο [@netcraker01](https://github.com/netcraker01) για τη δημιουργία της αρχικής ενσωμάτωσης και τα θεμέλια που έθεσε για αυτό το έργο.
+
 <p align="center">Ενσωματώστε τον λέβητα και τους θερμοστάτες Ferroli Connect στο Home Assistant: ελέγξτε θερμοκρασίες και καταστάσεις, διαχειριστείτε τις θερμοκρασίες-στόχους και, προαιρετικά, στείλτε εβδομαδιαία προγράμματα.</p>
 
 <p align="center">

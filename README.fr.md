@@ -9,6 +9,8 @@
 
 [🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | 🇫🇷Français | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
+> Un grand merci à [@netcraker01](https://github.com/netcraker01) pour avoir créé l’intégration d’origine et posé les fondations de ce projet.
+
 <p align="center">Connectez votre chaudière et vos thermostats Ferroli Connect à Home Assistant : consultez les températures et l’état, gérez les consignes et, en option, envoyez des programmes hebdomadaires.</p>
 
 <p align="center">

@@ -9,6 +9,8 @@
 
 🇬🇧English | [🇪🇦Español](README.es.md) | [🇮🇹Italiano](README.it.md) | [🇫🇷Français](README.fr.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
+> Special thanks to [@netcraker01](https://github.com/netcraker01) for creating the original integration and laying the foundation for this project.
+
 <p align="center">Bring your Ferroli Connect boiler and thermostats into Home Assistant: check temperatures and status, manage setpoints, and optionally send weekly schedules.</p>
 
 <p align="center">

@@ -9,6 +9,8 @@
 
 [🇬🇧English](README.md) | [🇪🇦Español](README.es.md) | 🇮🇹Italiano | [🇫🇷Français](README.fr.md) | [🇬🇷Ελληνικά](README.el.md) | [🇵🇱Polski](README.pl.md) | [🇷🇴Română](README.ro.md)
 
+> Un ringraziamento speciale a [@netcraker01](https://github.com/netcraker01), che ha creato l'integrazione originale e posto le basi per questo progetto.
+
 <p align="center">Porta la caldaia e i termostati Ferroli Connect in Home Assistant: controlla temperature e stati, gestisci i setpoint e, se vuoi, invia programmi settimanali.</p>
 
 <p align="center">
