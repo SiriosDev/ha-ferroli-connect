@@ -104,6 +104,65 @@ test("new programs initialize to 336 local T2 slots", () => {
   assert.equal(helpers.isCompleteProgram(program), true);
 });
 
+test("schedule drafts use returned days without a schedule-source attribute", () => {
+  const Editor = customElements.get("ferroli-weekly-schedule-editor");
+  const days = [
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+  ];
+  const createEditor = (attributes) => {
+    const editor = Object.create(Editor.prototype);
+    editor._selectedDevice = "thermostat";
+    editor._dirty = new Set();
+    editor._drafts = new Map();
+    editor._readbackDays = new Map();
+    editor._partialReadback = new Set();
+    editor._notice = "";
+    editor._noticeError = false;
+    editor._noticeSuccess = false;
+    editor._hass = { locale: { language: "en" } };
+    editor._targets = () => [{
+      deviceId: "thermostat",
+      state: { attributes },
+    }];
+    return editor;
+  };
+  const programDays = Object.fromEntries(
+    days.map((day) => [day, Array(48).fill(1)]),
+  );
+
+  const sentCache = createEditor({
+    ...programDays,
+    write_status: "sent",
+  });
+  sentCache._loadDraft();
+  assert.equal(sentCache._partialReadback.has("thermostat"), false);
+  assert.equal(sentCache._readbackDays.get("thermostat").size, 7);
+
+  const partialReadback = createEditor({
+    sunday: Array(48).fill(1),
+  });
+  partialReadback._loadDraft();
+  assert.equal(partialReadback._partialReadback.has("thermostat"), true);
+  assert.deepEqual(
+    Array.from(partialReadback._readbackDays.get("thermostat")),
+    [0],
+  );
+
+  const noReturnedDays = createEditor({});
+  noReturnedDays._loadDraft();
+  assert.equal(noReturnedDays._partialReadback.has("thermostat"), false);
+  assert.equal(noReturnedDays._readbackDays.get("thermostat").size, 0);
+  assert.ok(
+    noReturnedDays._drafts.get("thermostat").flat().every((slot) => slot === 2),
+  );
+});
+
 test("chart pointer positions select the matching temperature band", () => {
   assert.deepEqual(
     [

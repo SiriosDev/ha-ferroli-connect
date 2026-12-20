@@ -211,7 +211,7 @@
         "name": "Room Temperature"
       },
       "program_temperature": {
-        "name": "Scheduled Room Temperature",
+        "name": "Schedule Temperature",
         "state_attributes": {
           "sunday": {"name": "Sunday schedule"},
           "monday": {"name": "Monday schedule"},
@@ -221,8 +221,10 @@
           "friday": {"name": "Friday schedule"},
           "saturday": {"name": "Saturday schedule"},
           "slot_value_mapping": {"name": "Slot value mapping"},
+          "active_band": {"name": "Active temperature"},
+          "active_day": {"name": "Active day"},
+          "active_time_range": {"name": "Active time"},
           "thermostat_device_id": {"name": "Thermostat device ID"},
-          "schedule_source": {"name": "Schedule source"},
           "write_status": {"name": "Last write status"},
           "temperature_write_status": {"name": "Temperature write status"}
         }

@@ -221,8 +221,10 @@
           "friday": {"name": "Friday schedule"},
           "saturday": {"name": "Saturday schedule"},
           "slot_value_mapping": {"name": "Slot value mapping"},
+          "active_band": {"name": "Active temperature band"},
+          "active_day": {"name": "Active day"},
+          "active_time_range": {"name": "Active time range"},
           "thermostat_device_id": {"name": "Thermostat device ID"},
-          "schedule_source": {"name": "Schedule source"},
           "write_status": {"name": "Last write status"},
           "temperature_write_status": {"name": "Temperature write status"}
         }

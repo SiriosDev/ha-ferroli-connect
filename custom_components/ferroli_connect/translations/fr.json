@@ -211,7 +211,7 @@
         "name": "Température ambiante"
       },
       "program_temperature": {
-        "name": "Température programmée",
+        "name": "Température Programmation",
         "state_attributes": {
           "sunday": {"name": "Programme du dimanche"},
           "monday": {"name": "Programme du lundi"},
@@ -221,8 +221,10 @@
           "friday": {"name": "Programme du vendredi"},
           "saturday": {"name": "Programme du samedi"},
           "slot_value_mapping": {"name": "Correspondance des valeurs de créneau"},
+          "active_band": {"name": "Température actif"},
+          "active_day": {"name": "Jour actif"},
+          "active_time_range": {"name": "Horaires  active"},
           "thermostat_device_id": {"name": "Identifiant de l’appareil thermostat"},
-          "schedule_source": {"name": "Source du programme"},
           "write_status": {"name": "État du dernier envoi"},
           "temperature_write_status": {"name": "État de l’envoi des températures"}
         }

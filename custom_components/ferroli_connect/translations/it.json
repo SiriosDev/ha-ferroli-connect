@@ -186,7 +186,7 @@
         "name": "Temperatura Stanza"
       },
       "program_temperature": {
-        "name": "Temperatura Programmata",
+        "name": "Temperatura Programmazione",
         "state_attributes": {
           "sunday": {"name": "Programma Domenica"},
           "monday": {"name": "Programma Lunedì"},
@@ -196,8 +196,10 @@
           "friday": {"name": "Programma Venerdì"},
           "saturday": {"name": "Programma Sabato"},
           "slot_value_mapping": {"name": "Mappatura valori"},
+          "active_band": {"name": "Temperatura attiva"},
+          "active_day": {"name": "Giorno attivo"},
+          "active_time_range": {"name": "Ora attivo"},
           "thermostat_device_id": {"name": "ID dispositivo termostato"},
-          "schedule_source": {"name": "Origine del programma"},
           "write_status": {"name": "Stato dell'ultimo invio"},
           "temperature_write_status": {"name": "Stato invio temperature"}
         }

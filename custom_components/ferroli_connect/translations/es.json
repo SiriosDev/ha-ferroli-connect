@@ -186,7 +186,7 @@
         "name": "Temperatura de ambiente"
       },
       "program_temperature": {
-        "name": "Temperatura programada de ambiente",
+        "name": "Temperatura Programación",
         "state_attributes": {
           "sunday": {"name": "Programa del domingo"},
           "monday": {"name": "Programa del lunes"},
@@ -196,8 +196,10 @@
           "friday": {"name": "Programa del viernes"},
           "saturday": {"name": "Programa del sábado"},
           "slot_value_mapping": {"name": "Equivalencia de valores"},
+          "active_band": {"name": "Temperatura activa"},
+          "active_day": {"name": "Día activo"},
+          "active_time_range": {"name": "Hora activa"},
           "thermostat_device_id": {"name": "ID de dispositivo del termostato"},
-          "schedule_source": {"name": "Origen del programa"},
           "write_status": {"name": "Estado del último envío"},
           "temperature_write_status": {"name": "Estado del envío de temperaturas"}
         }

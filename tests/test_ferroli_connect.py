@@ -14,7 +14,10 @@ from unittest.mock import AsyncMock
 
 ROOT = Path(__file__).parents[1] / "custom_components" / "ferroli_connect"
 sys.path.insert(0, str(ROOT))
-from codec import thermostat_program_temperature_at
+from codec import (
+    thermostat_program_active_slot_at,
+    thermostat_program_temperature_at,
+)
 
 
 def test_manifest_and_api_contract():
@@ -1133,6 +1136,7 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
             )
         ),
         "dt_util": types.SimpleNamespace(now=lambda: local_now),
+        "thermostat_program_active_slot_at": thermostat_program_active_slot_at,
         "thermostat_program_temperature_at": thermostat_program_temperature_at,
     }
     exec(
@@ -1173,6 +1177,9 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     })
     assert entity._attr_available
     assert entity._attr_native_value == 17.0
+    assert entity._attr_extra_state_attributes["active_day"] == "sunday"
+    assert entity._attr_extra_state_attributes["active_time_range"] == "00:00-00:30"
+    assert entity._attr_extra_state_attributes["active_band"] == "T1"
     assert len(entity._attr_extra_state_attributes["sunday"]) == 48
     assert entity._attr_extra_state_attributes["sunday"] == [1] * 48
     assert entity._attr_extra_state_attributes["monday"] == [2] * 48
@@ -1182,9 +1189,7 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     )
     assert "program_temperatures" not in entity._attr_extra_state_attributes
     assert "program_temperature_sources" not in entity._attr_extra_state_attributes
-    assert entity._attr_extra_state_attributes["schedule_source"] == (
-        "last_sent_local_cache"
-    )
+    assert "schedule_source" not in entity._attr_extra_state_attributes
     assert entity._attr_extra_state_attributes["write_status"] == "sent"
     assert entity._attr_extra_state_attributes["temperature_write_status"] == (
         "sent_unconfirmed"
@@ -1199,9 +1204,7 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
             }
         }
     })
-    assert entity._attr_extra_state_attributes["schedule_source"] == (
-        "device_readback"
-    )
+    assert "schedule_source" not in entity._attr_extra_state_attributes
     assert "write_status" not in entity._attr_extra_state_attributes
     assert entity._attr_extra_state_attributes["sunday"] == [1] * 48
     assert "monday" not in entity._attr_extra_state_attributes
@@ -1219,9 +1222,7 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
             }
         }
     })
-    assert entity._attr_extra_state_attributes["schedule_source"] == (
-        "device_readback"
-    )
+    assert "schedule_source" not in entity._attr_extra_state_attributes
     assert "write_status" not in entity._attr_extra_state_attributes
     assert "temperature_write_status" not in entity._attr_extra_state_attributes
     assert "program_temperatures" not in entity._attr_extra_state_attributes
@@ -1258,6 +1259,26 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     })
     assert not entity._attr_available
     assert entity._attr_native_value is None
+    assert entity._attr_extra_state_attributes["active_day"] == "sunday"
+    assert entity._attr_extra_state_attributes["active_time_range"] == "00:00-00:30"
+    assert entity._attr_extra_state_attributes["active_band"] == "T1"
+
+    programs[0][1] = 2
+    local_now = datetime(2026, 12, 20, 0, 30, tzinfo=timezone.utc)
+    entity._handle_update({
+        "thermostat_schedules": {
+            "12345678": {
+                "days": programs,
+                "source": "device_readback",
+                "temperatures": [17.0, 20.0, 22.0],
+            }
+        }
+    })
+    assert entity._attr_available
+    assert entity._attr_native_value == 22.0
+    assert entity._attr_extra_state_attributes["active_day"] == "sunday"
+    assert entity._attr_extra_state_attributes["active_time_range"] == "00:30-01:00"
+    assert entity._attr_extra_state_attributes["active_band"] == "T3"
 
 
 def test_weekly_program_services_require_opt_in_and_use_sent_status():
@@ -1631,6 +1652,9 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         ]
         assert "program_temperatures" not in program_attributes
         assert "program_temperature_sources" not in program_attributes
+        assert program_attributes["active_band"]["name"]
+        assert program_attributes["active_day"]["name"]
+        assert program_attributes["active_time_range"]["name"]
         assert program_attributes["temperature_write_status"]["name"]
         services = translation["services"]
         assert set(services) == {
@@ -1670,6 +1694,11 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
     ]
     assert "program_temperatures" not in italian_program_attributes
     assert "program_temperature_sources" not in italian_program_attributes
+    assert italian_program_attributes["active_band"]["name"] == \
+        "Fascia di temperatura attiva"
+    assert italian_program_attributes["active_day"]["name"] == "Giorno attivo"
+    assert italian_program_attributes["active_time_range"]["name"] == \
+        "Fascia oraria attiva"
     assert italian_program_attributes["temperature_write_status"]["name"]
     assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
         "Bruciatore attivo"

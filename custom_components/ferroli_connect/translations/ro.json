@@ -186,7 +186,7 @@
         "name": "Temperatura camerei"
       },
       "program_temperature": {
-        "name": "Temperatura programată a camerei",
+        "name": "Temperatura Programare",
         "state_attributes": {
           "sunday": {"name": "Programul de duminică"},
           "monday": {"name": "Programul de luni"},
@@ -196,8 +196,10 @@
           "friday": {"name": "Programul de vineri"},
           "saturday": {"name": "Programul de sâmbătă"},
           "slot_value_mapping": {"name": "Maparea valorilor"},
+          "active_band": {"name": "Temperatura activă"},
+          "active_day": {"name": "Ziua activă"},
+          "active_time_range": {"name": "Ora activă"},
           "thermostat_device_id": {"name": "ID-ul dispozitivului termostatului"},
-          "schedule_source": {"name": "Sursa programului"},
           "write_status": {"name": "Starea ultimei trimiteri"},
           "temperature_write_status": {"name": "Starea trimiterii temperaturilor"}
         }

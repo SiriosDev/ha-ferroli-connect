@@ -11,7 +11,7 @@
           "preset_mode": {
             "default": "mdi:thermostat",
             "state": {
-              "heat": "mdi:fire",
+              "heat": "mdi:hand-extended",
               "programming": "mdi:calendar-clock",
               "vacation": "mdi:bag-checked"
             }

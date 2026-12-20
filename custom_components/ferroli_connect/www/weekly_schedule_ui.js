@@ -777,8 +777,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         isValidDayProgram(candidate?.[day]) ? [index] : [],
       ),
     );
-    const isDeviceReadback = state?.attributes.schedule_source === "device_readback";
-    if (availableDays.size || isDeviceReadback) {
+    const isDeviceReadback =
+      availableDays.size > 0 && state?.attributes.write_status !== "sent";
+    if (availableDays.size) {
       const program = defaultProgram();
       for (const index of availableDays) {
         program[index] = [...candidate[DAYS[index]]];

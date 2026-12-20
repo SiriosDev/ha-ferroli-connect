@@ -27,7 +27,11 @@ from .const import (
     ERROR_CODE_MODELS,
     get_entry_option,
 )
-from .codec import parse_boiler_error, thermostat_program_temperature_at
+from .codec import (
+    parse_boiler_error,
+    thermostat_program_active_slot_at,
+    thermostat_program_temperature_at,
+)
 from .device_info import (
     boiler_device_info,
     domestic_hot_water_device_info,
@@ -485,10 +489,22 @@ class FerroliProgramTemperatureSensor(SensorEntity):
         programs = schedule.get("days")
         temperatures = schedule.get("temperatures")
         source = schedule.get("source")
+        local_time = dt_util.now()
         attributes = {}
         if self.thermostat_device_id is not None:
             attributes["thermostat_device_id"] = self.thermostat_device_id
         if isinstance(programs, dict):
+            active_slot = thermostat_program_active_slot_at(programs, local_time)
+            if active_slot is not None:
+                active_day, slot, active_band = active_slot
+                start_minutes = slot * 30
+                end_minutes = start_minutes + 30
+                attributes["active_day"] = PROGRAM_DAYS[active_day]
+                attributes["active_time_range"] = (
+                    f"{start_minutes // 60:02d}:{start_minutes % 60:02d}-"
+                    f"{end_minutes // 60:02d}:{end_minutes % 60:02d}"
+                )
+                attributes["active_band"] = f"T{active_band + 1}"
             for day, day_name in enumerate(PROGRAM_DAYS):
                 slots = programs.get(day)
                 if isinstance(slots, (list, tuple)) and len(slots) == 48:
@@ -523,10 +539,9 @@ class FerroliProgramTemperatureSensor(SensorEntity):
             and source in ("last_sent_local_cache", "device_readback")
         ):
             value = thermostat_program_temperature_at(
-                programs, temperatures, dt_util.now()
+                programs, temperatures, local_time
             )
         if isinstance(programs, dict) and isinstance(source, str):
-            attributes["schedule_source"] = source
             if source == "last_sent_local_cache":
                 attributes["write_status"] = "sent"
         self._attr_available = value is not None

@@ -360,6 +360,33 @@ def thermostat_program_temperatures_command(
     return control_packet(messages, **header)
 
 
+def _thermostat_program_active_slot(
+    programs: dict[int, list[int] | tuple[int, ...]], local_time: datetime
+) -> tuple[int, int, int] | None:
+    day = (local_time.weekday() + 1) % 7
+    day_slots = programs.get(day)
+    if day_slots is None:
+        return None
+    _thermostat_program_data(day_slots)
+    slot = local_time.hour * 2 + local_time.minute // 30
+    return day, slot, day_slots[slot]
+
+
+def thermostat_program_active_slot_at(
+    programs: dict[int, list[int] | tuple[int, ...]], local_time: datetime
+) -> tuple[int, int, int] | None:
+    """Return the active Sunday-based day, half-hour slot, and T1/T2/T3 band."""
+    if (
+        not isinstance(local_time, datetime)
+        or local_time.tzinfo is None
+        or local_time.utcoffset() is None
+    ):
+        raise ValueError("Thermostat schedule requires an aware local datetime")
+    if not isinstance(programs, dict):
+        raise ValueError("Thermostat schedules must be a day-to-slot mapping")
+    return _thermostat_program_active_slot(programs, local_time)
+
+
 def thermostat_program_temperature_at(
     programs: dict[int, list[int] | tuple[int, ...]],
     temperatures: list[float] | tuple[float, ...] | None,
@@ -397,13 +424,11 @@ def thermostat_program_temperature_at(
         if abs(numeric_value * 10 - tenths) > 1e-7:
             raise ValueError("Thermostat schedule temperature must use 0.1 °C steps")
         temperature_tenths.append(tenths)
-    day = (local_time.weekday() + 1) % 7
-    day_slots = programs.get(day)
-    if day_slots is None:
+    active_slot = _thermostat_program_active_slot(programs, local_time)
+    if active_slot is None:
         return None
-    _thermostat_program_data(day_slots)
-    slot = local_time.hour * 2 + local_time.minute // 30
-    return temperature_tenths[day_slots[slot]] / 10
+    band = active_slot[2]
+    return temperature_tenths[band] / 10
 
 
 def thermostat_program_command(

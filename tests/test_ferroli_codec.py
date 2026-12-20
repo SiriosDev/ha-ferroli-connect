@@ -12,6 +12,7 @@ from codec import (parse_packet, query_packet, relay_command,
                    thermostat_temperature_command, thermostat_program_command,
                    thermostat_program_temperature_command,
                    thermostat_program_temperatures_command,
+                   thermostat_program_active_slot_at,
                    thermostat_program_temperature_at,
                    parse_thermostat_program_data,
                    parse_thermostat_program_points, thermostat_program_query,
@@ -645,6 +646,18 @@ def test_thermostat_program_temperature_at_local_time():
     sunday[2] = 2
     programs = {0: sunday}
     temperatures = (5.0, 20.0, 23.5)
+    assert thermostat_program_active_slot_at(
+        programs, datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
+    ) == (0, 0, 0)
+    assert thermostat_program_active_slot_at(
+        programs, datetime(2026, 12, 20, 0, 30, tzinfo=timezone.utc)
+    ) == (0, 1, 1)
+    assert thermostat_program_active_slot_at(
+        programs, datetime(2026, 12, 20, 1, 0, tzinfo=timezone.utc)
+    ) == (0, 2, 2)
+    assert thermostat_program_active_slot_at(
+        programs, datetime(2026, 12, 21, 0, 0, tzinfo=timezone.utc)
+    ) is None
     assert thermostat_program_temperature_at(
         programs, temperatures, datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
     ) == 5.0

@@ -186,7 +186,7 @@
         "name": "Θερμοκρασία χώρου"
       },
       "program_temperature": {
-        "name": "Προγραμματισμένη θερμοκρασία χώρου",
+        "name": "Προγραμματισμός Θερμοκρασία ",
         "state_attributes": {
           "sunday": {"name": "Πρόγραμμα Κυριακής"},
           "monday": {"name": "Πρόγραμμα Δευτέρας"},
@@ -196,8 +196,10 @@
           "friday": {"name": "Πρόγραμμα Παρασκευής"},
           "saturday": {"name": "Πρόγραμμα Σαββάτου"},
           "slot_value_mapping": {"name": "Αντιστοίχιση τιμών"},
+          "active_band": {"name": "Ενεργή θερμοκρασία"},
+          "active_day": {"name": "Ενεργή ημέρα"},
+          "active_time_range": {"name": "Ενεργή ώρα"},
           "thermostat_device_id": {"name": "Αναγνωριστικό συσκευής θερμοστάτη"},
-          "schedule_source": {"name": "Πηγή προγράμματος"},
           "write_status": {"name": "Κατάσταση τελευταίας αποστολής"},
           "temperature_write_status": {"name": "Κατάσταση αποστολής θερμοκρασιών"}
         }
