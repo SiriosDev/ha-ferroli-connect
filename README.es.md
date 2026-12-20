@@ -172,7 +172,7 @@ show_title: false # optional; defaults to true
 | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `type`              | Sí          | Debe ser `custom:ferroli-weekly-schedule`.                                                                                                                                     |
 | `title`             | No          | Cambia el encabezado de la tarjeta.                                                                                                                                             |
-| `show_title`        | No          | Muestra el encabezado interno de la tarjeta. Predeterminado `true`; en el panel siempre se oculta y se usa la barra de título de Home Assistant.                                 |
+| `show_title`        | No          | Muestra el encabezado de la tarjeta. Predeterminado `true`; esta opción no afecta a la barra de título del panel.                                                                   |
 | `entity`            | No          | Selecciona el sensor de temperatura programada de un termostato. Al definirlo, se oculta el selector de termostato de la tarjeta; también se puede elegir en el editor visual. |
 | `device_id`         | No          | Alternativa heredada para dashboards existentes. Para tarjetas nuevas, es preferible `entity`.                                                                                  |
 | `show_temperatures` | No          | Muestra los controles T1/T2/T3 junto al selector del día. El valor predeterminado es `true`.                                                                                    |
@@ -182,7 +182,7 @@ show_title: false # optional; defaults to true
 | Selector de termostato   | Elige un termostato mediante su entidad de programa; se oculta automáticamente si la tarjeta está configurada con un solo termostato.                                                 |
 | Selector de día          | Elige un día de la semana, de domingo a sábado; de forma predeterminada se muestra el día actual.                                                                                     |
 | Controles de temperatura | Ajusta T1/Antihielo, T2/Económica y T3/Confort junto al selector del día. La tarjeta puede ocultarlos con `show_temperatures: false`; el panel siempre los muestra.                    |
-| Título interno           | El panel siempre oculta el título interno; usa `show_title: false` para ocultarlo también en la tarjeta.                                                                             |
+| Barra del panel          | Muestra el título del panel y un botón para volver; la acción de actualización permanece a la derecha.                                                                              |
 | Actualizar               | Actualiza los datos del programa.                                                                                                                                                     |
 | Editar programa          | Cambia los intervalos de media hora con **T1 – Antihielo**, **T2 – Económica** o **T3 – Confort**. Arrastra y haz clic en las zonas para modificarlas.                              |
 | Editar temperatura       | Cambia la temperatura de **T1 – Antihielo**, **T2 – Económica** o **T3 – Confort**.                                                                                                  |

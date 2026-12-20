@@ -175,7 +175,7 @@ show_title: false # facultatif ; true par défaut
 | --- | --- | --- |
 | `type` | Oui | Doit être `custom:ferroli-weekly-schedule`. |
 | `title` | Non | Modifie le titre de la carte. |
-| `show_title` | Non | Affiche le titre interne de la carte. Par défaut : `true` ; dans le panneau, ce titre est toujours masqué au profit de la barre de titre de Home Assistant. |
+| `show_title` | Non | Affiche le titre de la carte. Par défaut : `true` ; cette option ne modifie pas la barre de titre du panneau. |
 | `entity` | Non | Sélectionne le capteur de température programmée d’un thermostat. Une fois défini, le sélecteur de thermostat de la carte est masqué. Vous pouvez aussi le choisir dans l’éditeur visuel. |
 | `device_id` | Non | Solution de repli héritée pour les tableaux de bord existants. Préférez `entity` pour les nouvelles cartes. |
 | `show_temperatures` | Non | Affiche les commandes de température T1/T2/T3 près du sélecteur de jour. La valeur par défaut est `true`. |
@@ -185,7 +185,7 @@ show_title: false # facultatif ; true par défaut
 | Sélecteur de thermostat | Choisissez un thermostat à partir de son entité de programme. Le sélecteur est masqué automatiquement si un seul thermostat est configuré pour la carte. |
 | Sélecteur de jour | Choisissez un jour de la semaine, du dimanche au samedi. Le jour actuel est affiché par défaut. |
 | Commandes de température | Définissez les températures T1/Hors gel, T2/Économique et T3/Confort à côté du sélecteur de jour. La carte peut masquer ces commandes avec `show_temperatures: false` ; le panneau les affiche toujours. |
-| Titre interne | Le panneau masque toujours le titre interne ; définissez `show_title: false` pour le masquer également sur la carte. |
+| Barre du panneau | Affiche le titre du panneau et un bouton de retour ; l’actualisation reste à droite. |
 | Actualiser | Actualise les données du programme. |
 | Modifier le programme | Modifiez les créneaux d’une demi-heure avec **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. Faites glisser ou cliquez sur les zones pour les modifier. |
 | Modifier la température | Modifiez la température de **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. |

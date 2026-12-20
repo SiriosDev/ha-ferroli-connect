@@ -217,7 +217,7 @@ test("card editor accepts an optional custom title", () => {
   assert.match(source, /title must be a string/);
 });
 
-test("card title is configurable and always hidden in panel mode", () => {
+test("card title is configurable and the panel has a titled navigation bar", () => {
   const Editor = customElements.get("ferroli-weekly-schedule-editor");
   const editor = Object.create(Editor.prototype);
   editor.attributes = new Set();
@@ -243,10 +243,12 @@ test("card title is configurable and always hidden in panel mode", () => {
     () => defaultCard.setConfig({ show_title: "false" }),
     /show_title must be a boolean/,
   );
-  assert.match(
-    source,
-    /:host\(\[panel-mode\]\) \.title, :host\(\[hide-title\]\) \.title \{ display: none; \}/,
-  );
+  assert.match(source, /:host\(\[hide-title\]\) \.title \{ display: none; \}/);
+  assert.match(source, /:host\(\[panel-mode\]\) \.title \{ display: block;/);
+  assert.match(source, /class="secondary icon-button back"[\s\S]*mdi:arrow-left/);
+  assert.match(source, /:host\(\[panel-mode\]\) \.read \{ grid-column: 3;/);
+  assert.match(source, /window\.history\.back\(\)/);
+  assert.match(source, /\.read \{ margin-left: auto; \}/);
   assert.match(source, /name: "show_title"/);
   assert.match(source, /config\.show_title !== false/);
 });

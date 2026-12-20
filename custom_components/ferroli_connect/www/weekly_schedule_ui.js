@@ -14,6 +14,7 @@ const UI_TEXT = {
     title: "Schedule",
     customTitle: "Custom title",
     showTitle: "Show card title",
+    back: "Back",
     showTemperatures: "Show T1/T2/T3 temperature controls",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
@@ -44,6 +45,7 @@ const UI_TEXT = {
     title: "Programación",
     customTitle: "Título personalizado",
     showTitle: "Mostrar título de la tarjeta",
+    back: "Volver",
     showTemperatures: "Mostrar controles de temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
@@ -74,6 +76,7 @@ const UI_TEXT = {
     title: "Programmazione",
     customTitle: "Titolo personalizzato",
     showTitle: "Mostra il titolo della scheda",
+    back: "Indietro",
     showTemperatures: "Mostra i controlli temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
@@ -104,6 +107,7 @@ const UI_TEXT = {
     title: "Πρόγραμμα",
     customTitle: "Προσαρμοσμένος τίτλος",
     showTitle: "Εμφάνιση τίτλου κάρτας",
+    back: "Πίσω",
     showTemperatures: "Εμφάνιση ελέγχων θερμοκρασίας T1/T2/T3",
     thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
@@ -130,6 +134,7 @@ const UI_TEXT = {
     title: "Program",
     customTitle: "Własny tytuł",
     showTitle: "Pokaż tytuł karty",
+    back: "Wstecz",
     showTemperatures: "Pokaż ustawienia temperatur T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
@@ -156,6 +161,7 @@ const UI_TEXT = {
     title: "Program",
     customTitle: "Titlu personalizat",
     showTitle: "Afișați titlul cardului",
+    back: "Înapoi",
     showTemperatures: "Afișați comenzile de temperatură T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
@@ -355,7 +361,28 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         :host([narrow]) .content { padding: 12px; }
         .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
         .title { min-width: 0; margin: 0; }
-        :host([panel-mode]) .title, :host([hide-title]) .title { display: none; }
+        :host([hide-title]) .title { display: none; }
+        .back { display: none; }
+        .read { margin-left: auto; }
+        :host([panel-mode]) .heading {
+          position: sticky;
+          top: 0;
+          z-index: 4;
+          display: grid;
+          grid-template-columns: 40px minmax(0, 1fr) 40px;
+          box-sizing: border-box;
+          min-height: 56px;
+          margin: -16px -16px 16px;
+          padding: 8px 16px;
+          background: var(--app-header-background-color, var(--card-background-color));
+          border-bottom: 1px solid var(--divider-color);
+        }
+        :host([panel-mode][narrow]) .heading { margin: -12px -12px 12px; padding-inline: 12px; }
+        :host([panel-mode]) .title { display: block; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+        :host([panel-mode]) .back { display: grid; }
+        :host([panel-mode]) .read { grid-column: 3; margin-left: 0; }
+        :host([panel-mode]) .icon-button { border: 0; background: transparent; }
+        .icon-button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
         .controls {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
@@ -408,6 +435,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       </style>
       <div class="content">
         <div class="heading">
+          <button class="secondary icon-button back" type="button">
+            <ha-icon icon="mdi:arrow-left"></ha-icon>
+          </button>
           <h2 class="title"></h2>
           <button class="secondary icon-button read" type="button">
             <ha-icon icon="mdi:refresh"></ha-icon>
@@ -518,6 +548,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._grid.addEventListener("pointercancel", stopDragging);
     this._sendButton = this.shadowRoot.querySelector(".send");
     this._readButton = this.shadowRoot.querySelector(".read");
+    this._backButton = this.shadowRoot.querySelector(".back");
     this._noticeElement = this.shadowRoot.querySelector(".notice");
     this._sensorForm.addEventListener("value-changed", (event) => {
       const { entity } = event.detail.value;
@@ -574,6 +605,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     });
     this._sendButton.addEventListener("click", () => this._send());
     this._readButton.addEventListener("click", () => this._refresh());
+    this._backButton.addEventListener("click", () => window.history.back());
   }
 
   _targets() {
@@ -613,6 +645,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._sendButton.textContent = text.send;
     this._readButton.setAttribute("aria-label", text.read);
     this._readButton.title = text.read;
+    this._backButton.setAttribute("aria-label", text.back);
+    this._backButton.title = text.back;
     this._sensorForm.hass = this._hass;
     this._sensorForm.hidden = !showEntitySelector;
     this._sensorForm.schema = showEntitySelector

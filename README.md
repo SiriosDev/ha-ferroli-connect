@@ -164,7 +164,7 @@ show_title: false # optional; defaults to true
 |---------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `type`              | Yes      | Must be `custom:ferroli-weekly-schedule`.                                                                                                                |
 | `title`             | No       | Changes the card heading.                                                                                                                                |
-| `show_title`        | No       | Shows the in-card heading. Defaults to `true`; the panel always hides its in-card heading and uses Home Assistant's panel title bar.                     |
+| `show_title`        | No       | Shows the card heading. Defaults to `true`; this option does not affect the panel title bar.                                                               |
 | `entity`            | No       | Selects a thermostat's scheduled-temperature sensor. When set, the in-card thermostat selector is hidden. You can also choose this in the visual editor. |
 | `device_id`         | No       | Legacy fallback for existing dashboards. Prefer `entity` for new cards.                                                                                  |
 | `show_temperatures` | No       | Shows the T1/T2/T3 temperature controls next to the day selector. Defaults to `true`.                                                                    |
@@ -174,7 +174,7 @@ show_title: false # optional; defaults to true
 | Thermostat Selector  | Choose a Thermostat (by it's Schedule Entity) through the card's interface; (Auto Hide when a single thermostat is selected in the card configuration)                         |
 | Day Selector         | Choose a Day of the week, Sunday - Saturday, by default it shows the current day.                                                                                              |
 | Temperature Controls | Set T1/Frost, T2/Economy, and T3/Comfort temperatures next to the day selector. The card can hide these controls with `show_temperatures: false`; the panel always shows them. |
-| Heading             | The panel always hides the in-card heading; set `show_title: false` to hide it on a card.                                                                |
+| Panel header        | Shows the panel title and a back button; the refresh action stays on the right.                                                                         |
 | Refresh              | Refresh the Schedule data.                                                                                                                                                     |
 | Edit schedule        | Change half-hour periods using **T1 – Frost**, **T2 – Economy**, or **T3 – Comfort**. Slide and click on the zones to modify them.                                             |
 | Edit Temperature     | Change the temperature for **T1 – Frost**, **T2 – Economy**, or **T3 – Comfort**.                                             |
