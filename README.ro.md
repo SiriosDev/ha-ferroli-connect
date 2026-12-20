@@ -177,12 +177,16 @@ show_title: false # optional; defaults to true
 | `entity`           | Nu          | Selectează senzorul temperaturii programate a unui termostat. Dacă este setat, selectorul de termostat din card este ascuns; se poate alege și în editorul vizual.             |
 | `device_id`        | Nu          | Alternativă veche pentru dashboarduri existente. Pentru carduri noi, este preferat `entity`.                                                                                   |
 | `show_temperatures` | Nu         | Afișează comenzile temperaturilor T1/T2/T3 lângă selectorul zilei. Valoarea implicită este `true`.                                                                            |
+| `show_active_slot` | Nu          | Evidențiază intervalul activ de jumătate de oră. Este activat implicit; poate fi dezactivat în editorul vizual sau setat la `false`.                                          |
+| `t1_color`, `t2_color`, `t3_color` | Nu | Personalizează culorile T1, T2 și T3. Setează fiecare culoare ca listă RGB (de exemplu `[52, 152, 219]`); dacă sunt omise, se folosesc culorile temei Home Assistant. |
+| `active_slot_color` | Nu         | Setează culoarea de evidențiere a intervalului activ ca listă RGB (de exemplu `[46, 125, 50]`). Dacă este omisă, se folosește culoarea temei Home Assistant.                   |
 
 | Funcție card/panou     | Comportament                                                                                                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Selector de termostat  | Alege un termostat prin entitatea sa de program; se ascunde automat când în configurarea cardului este selectat un singur termostat.                                           |
 | Selector de zi         | Alege o zi a săptămânii, de duminică până sâmbătă; implicit este afișată ziua curentă.                                                                                           |
 | Comenzi temperatură    | Setează T1/Frost, T2/Economy și T3/Comfort lângă selectorul zilei. Cardul le poate ascunde cu `show_temperatures: false`; panoul le afișează întotdeauna.                      |
+| Editor vizual          | Permite configurarea evidențierii orei active și a culorilor T1/T2/T3 și de evidențiere.                                                                                          |
 | Bara panoului          | Afișează titlul panoului și un buton de întoarcere; butonul de reîmprospătare rămâne în dreapta.                                                                               |
 | Reîmprospătare         | Reîmprospătează datele programului.                                                                                                                                              |
 | Editare program        | Modifică intervalele de jumătate de oră folosind **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**. Trage și fă clic pe zone pentru a le modifica.                        |

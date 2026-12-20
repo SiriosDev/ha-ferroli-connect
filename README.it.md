@@ -177,12 +177,16 @@ show_title: false # optional; defaults to true
 | `entity`            | No           | Seleziona il sensore della temperatura programmata di un termostato. Se impostato, nasconde il selettore del termostato nella scheda; si può scegliere anche nell'editor visuale. |
 | `device_id`         | No           | Compatibilità con dashboard esistenti. Per le nuove schede è preferibile `entity`.                                                                                   |
 | `show_temperatures` | No           | Mostra i controlli delle temperature T1/T2/T3 accanto al selettore del giorno. Il valore predefinito è `true`.                                                        |
+| `show_active_slot`  | No           | Evidenzia l'intervallo di mezz'ora attivo. Il valore predefinito è `true`; si può disattivare nell'editor visuale o impostare su `false`.                              |
+| `t1_color`, `t2_color`, `t3_color` | No | Personalizzano i colori T1, T2 e T3. Imposta ciascun colore come lista RGB (per esempio `[52, 152, 219]`); se omessi, vengono usati i colori del tema Home Assistant. |
+| `active_slot_color` | No           | Imposta il colore di evidenziazione dell'intervallo attivo come lista RGB (per esempio `[46, 125, 50]`). Se omesso, viene usato il colore del tema Home Assistant.     |
 
 | Funzione scheda/pannello | Comportamento                                                                                                                                                           |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Selettore termostato     | Scegli un termostato tramite la relativa entità programma; si nasconde automaticamente quando la scheda è configurata con un solo termostato.                         |
 | Selettore giorno         | Scegli un giorno della settimana, da domenica a sabato; per impostazione predefinita viene mostrato il giorno corrente.                                                |
 | Controlli temperatura    | Imposta le temperature T1/Antigelo, T2/Economica e T3/Comfort accanto al selettore del giorno. La scheda può nasconderli con `show_temperatures: false`; il pannello li mostra sempre. |
+| Editor visuale           | Permette di configurare l'evidenziazione dell'ora attiva e i colori di T1/T2/T3 e dell'evidenziazione.                                                                     |
 | Barra del pannello       | Mostra il titolo del pannello e il pulsante indietro; il pulsante di aggiornamento resta a destra.                                                                   |
 | Aggiorna                 | Aggiorna i dati del programma.                                                                                                                                         |
 | Modifica programma       | Modifica gli intervalli di mezz'ora con **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**. Trascina e fai clic sulle zone per modificarle.                      |

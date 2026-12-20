@@ -11,6 +11,18 @@ const DAYS = [
   "friday",
   "saturday",
 ];
+const DEFAULT_RGB_COLORS = {
+  t1_color: [52, 152, 219],
+  t2_color: [241, 196, 15],
+  t3_color: [231, 76, 60],
+  active_slot_color: [46, 125, 50],
+};
+const COLOR_VARIABLES = {
+  t1_color: "--ferroli-t1-color",
+  t2_color: "--ferroli-t2-color",
+  t3_color: "--ferroli-t3-color",
+  active_slot_color: "--ferroli-active-slot-color",
+};
 const UI_TEXT = {
   en: {
     title: "Schedule",
@@ -21,6 +33,14 @@ const UI_TEXT = {
     documentation: "Open documentation",
     showTemperatures: "Show T1/T2/T3 temperature controls",
     showTemperaturesDescription: "Turn this off to hide the temperature controls.",
+    showActiveSlot: "Highlight the active time",
+    showActiveSlotDescription: "Turn this off to disable highlighting of the current half-hour period.",
+    t1Color: "T1 color",
+    t2Color: "T2 color",
+    t3Color: "T3 color",
+    activeSlotColor: "Active time highlight color",
+    colorDescription: "Choose a color for this schedule band.",
+    activeSlotColorDescription: "Choose the border color for the active time.",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
     programSensorDescription: "Choose the Ferroli scheduled-temperature sensor to use for this card.",
@@ -55,6 +75,14 @@ const UI_TEXT = {
     documentation: "Abrir documentación",
     showTemperatures: "Mostrar controles de temperatura T1/T2/T3",
     showTemperaturesDescription: "Desactívalo para ocultar los controles de temperatura.",
+    showActiveSlot: "Resaltar la hora activa",
+    showActiveSlotDescription: "Desactívalo para ocultar el resaltado del periodo actual de media hora.",
+    t1Color: "Color de T1",
+    t2Color: "Color de T2",
+    t3Color: "Color de T3",
+    activeSlotColor: "Color del resaltado de la hora activa",
+    colorDescription: "Elige un color para este nivel de temperatura.",
+    activeSlotColorDescription: "Elige el color del borde de la hora activa.",
     thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
     programSensorDescription: "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta.",
@@ -89,6 +117,14 @@ const UI_TEXT = {
     documentation: "Apri la documentazione",
     showTemperatures: "Mostra i controlli temperatura T1/T2/T3",
     showTemperaturesDescription: "Disattiva per nascondere i controlli della temperatura.",
+    showActiveSlot: "Evidenzia l'ora attiva",
+    showActiveSlotDescription: "Disattiva per rimuovere l'evidenziazione della mezz'ora corrente.",
+    t1Color: "Colore T1",
+    t2Color: "Colore T2",
+    t3Color: "Colore T3",
+    activeSlotColor: "Colore evidenziazione ora attiva",
+    colorDescription: "Scegli un colore per questo livello di temperatura.",
+    activeSlotColorDescription: "Scegli il colore del bordo dell'ora attiva.",
     thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
     programSensorDescription: "Scegli il sensore Ferroli della temperatura programmata da usare per questa scheda.",
@@ -123,6 +159,14 @@ const UI_TEXT = {
     documentation: "Άνοιγμα τεκμηρίωσης",
     showTemperatures: "Εμφάνιση ελέγχων θερμοκρασίας T1/T2/T3",
     showTemperaturesDescription: "Απενεργοποιήστε το για να αποκρύψετε τους ελέγχους θερμοκρασίας.",
+    showActiveSlot: "Επισήμανση ενεργής ώρας",
+    showActiveSlotDescription: "Απενεργοποιήστε το για να μην επισημαίνεται το τρέχον ημίωρο.",
+    t1Color: "Χρώμα T1",
+    t2Color: "Χρώμα T2",
+    t3Color: "Χρώμα T3",
+    activeSlotColor: "Χρώμα επισήμανσης ενεργής ώρας",
+    colorDescription: "Επιλέξτε χρώμα για αυτό το επίπεδο θερμοκρασίας.",
+    activeSlotColorDescription: "Επιλέξτε το χρώμα περιγράμματος της ενεργής ώρας.",
     thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
     programSensorDescription: "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας για αυτήν την κάρτα.",
@@ -153,6 +197,14 @@ const UI_TEXT = {
     documentation: "Otwórz dokumentację",
     showTemperatures: "Pokaż ustawienia temperatur T1/T2/T3",
     showTemperaturesDescription: "Wyłącz, aby ukryć ustawienia temperatury.",
+    showActiveSlot: "Wyróżnij aktywną godzinę",
+    showActiveSlotDescription: "Wyłącz, aby nie wyróżniać bieżącego półgodzinnego przedziału.",
+    t1Color: "Kolor T1",
+    t2Color: "Kolor T2",
+    t3Color: "Kolor T3",
+    activeSlotColor: "Kolor wyróżnienia aktywnej godziny",
+    colorDescription: "Wybierz kolor dla tego poziomu temperatury.",
+    activeSlotColorDescription: "Wybierz kolor obramowania aktywnej godziny.",
     thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
     programSensorDescription: "Wybierz czujnik Ferroli zaprogramowanej temperatury dla tej karty.",
@@ -183,6 +235,14 @@ const UI_TEXT = {
     documentation: "Deschideți documentația",
     showTemperatures: "Afișați comenzile de temperatură T1/T2/T3",
     showTemperaturesDescription: "Dezactivați pentru a ascunde comenzile de temperatură.",
+    showActiveSlot: "Evidențiați ora activă",
+    showActiveSlotDescription: "Dezactivați pentru a elimina evidențierea intervalului curent de jumătate de oră.",
+    t1Color: "Culoare T1",
+    t2Color: "Culoare T2",
+    t3Color: "Culoare T3",
+    activeSlotColor: "Culoarea evidențierii orei active",
+    colorDescription: "Alegeți o culoare pentru acest nivel de temperatură.",
+    activeSlotColorDescription: "Alegeți culoarea conturului orei active.",
     thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
     programSensorDescription: "Alegeți senzorul Ferroli de temperatură programată pentru acest card.",
@@ -213,6 +273,14 @@ const UI_TEXT = {
     documentation: "Ouvrir la documentation",
     showTemperatures: "Afficher les commandes de température T1/T2/T3",
     showTemperaturesDescription: "Désactivez pour cacher les commandes de température.",
+    showActiveSlot: "Mettre en évidence l'heure active",
+    showActiveSlotDescription: "Désactivez pour masquer la mise en évidence de la période actuelle de trente minutes.",
+    t1Color: "Couleur T1",
+    t2Color: "Couleur T2",
+    t3Color: "Couleur T3",
+    activeSlotColor: "Couleur de mise en évidence de l'heure active",
+    colorDescription: "Choisissez une couleur pour ce niveau de température.",
+    activeSlotColorDescription: "Choisissez la couleur de la bordure de l'heure active.",
     thermostat: "Thermostats",
     programSensor: "Capteur de température programmée",
     programSensorDescription: "Sélectionnez le capteur Ferroli de température programmée pour cette carte.",
@@ -238,6 +306,16 @@ const UI_TEXT = {
 
 function defaultProgram() {
   return DAYS.map(() => Array(48).fill(2));
+}
+
+function isValidRgbColor(color) {
+  return (
+    Array.isArray(color) &&
+    color.length === 3 &&
+    color.every(
+      (channel) => Number.isInteger(channel) && channel >= 0 && channel <= 255,
+    )
+  );
 }
 
 function bandAtPosition(position) {
@@ -430,6 +508,21 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this.toggleAttribute("hide-title", !Boolean(showTitle));
   }
 
+  set showActiveSlot(showActiveSlot) {
+    this.toggleAttribute("hide-active-slot", !Boolean(showActiveSlot));
+  }
+
+  set scheduleColors(colors) {
+    for (const [key, variable] of Object.entries(COLOR_VARIABLES)) {
+      const color = colors?.[key];
+      if (isValidRgbColor(color)) {
+        this.style.setProperty(variable, `rgb(${color.join(", ")})`);
+      } else {
+        this.style.removeProperty(variable);
+      }
+    }
+  }
+
   set narrow(narrow) {
     this.toggleAttribute("narrow", Boolean(narrow));
   }
@@ -488,12 +581,13 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .chart-content { min-width: 1000px; }
         .levels { position: relative; z-index: 2; display: grid; grid-template-rows: repeat(3, 1fr); height: 126px; background: var(--card-background-color); }
         .level { display: flex; align-items: center; padding-left: 7px; font-size: 12px; font-weight: 600; }
-        .level-t3 { background: color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent); }
-        .level-t2 { background: color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent); }
-        .level-t1 { background: color-mix(in srgb, var(--info-color, #3498db) 28%, transparent); }
+        .level-t3 { background: color-mix(in srgb, var(--ferroli-t3-color, var(--error-color, #e74c3c)) 28%, transparent); }
+        .level-t2 { background: color-mix(in srgb, var(--ferroli-t2-color, var(--warning-color, #f1c40f)) 28%, transparent); }
+        .level-t1 { background: color-mix(in srgb, var(--ferroli-t1-color, var(--info-color, #3498db)) 28%, transparent); }
         .grid, .time-axis { display: grid; grid-template-columns: repeat(48, minmax(12px, 1fr)); gap: 3px; }
-        .slot { box-sizing: border-box; position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--info-color, #3498db) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--warning-color, #f1c40f) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--error-color, #e74c3c) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: pan-x pan-y; }
-        .slot.active-slot { border: 2px solid var(--success-color, #2e7d32); }
+        .slot { box-sizing: border-box; position: relative; height: 126px; border: 1px solid var(--divider-color); border-radius: 4px; background: linear-gradient(to top, color-mix(in srgb, var(--ferroli-t1-color, var(--info-color, #3498db)) 28%, transparent) 0 33.33%, color-mix(in srgb, var(--ferroli-t2-color, var(--warning-color, #f1c40f)) 28%, transparent) 33.33% 66.66%, color-mix(in srgb, var(--ferroli-t3-color, var(--error-color, #e74c3c)) 28%, transparent) 66.66% 100%); cursor: ns-resize; touch-action: pan-x pan-y; }
+        .slot.active-slot { border: 2px solid var(--ferroli-active-slot-color, var(--success-color, #2e7d32)); }
+        :host([hide-active-slot]) .slot.active-slot { border: 1px solid var(--divider-color); }
         .slot::before { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: var(--fill-height); border-radius: 3px 3px 0 0; background: var(--band-color); opacity: .8; pointer-events: none; }
         .slot:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; z-index: 1; }
         .time-axis { height: 20px; margin-top: 5px; font-size: 10px; }
@@ -912,7 +1006,11 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         slot.style.setProperty("--fill-height", `${value * 100 / 3}%`);
         slot.style.setProperty(
           "--band-color",
-          ["var(--info-color, #3498db)", "var(--warning-color, #f1c40f)", "var(--error-color, #e74c3c)"][value - 1],
+          [
+            "var(--ferroli-t1-color, var(--info-color, #3498db))",
+            "var(--ferroli-t2-color, var(--warning-color, #f1c40f))",
+            "var(--ferroli-t3-color, var(--error-color, #e74c3c))",
+          ][value - 1],
         );
         slot.setAttribute("aria-valuenow", String(value));
         slot.setAttribute("aria-valuetext", text.bands[value - 1]);
@@ -1129,6 +1227,26 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
           <ha-form></ha-form>
           <p class="field-description" data-field="show_temperatures"></p>
         </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="show_active_slot"></p>
+        </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="t1_color"></p>
+        </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="t2_color"></p>
+        </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="t3_color"></p>
+        </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="active_slot_color"></p>
+        </div>
       `;
       this._forms = [...this.shadowRoot.querySelectorAll("ha-form")];
       this._fieldDescriptions = Object.fromEntries(
@@ -1149,6 +1267,7 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
           }
           config.show_temperatures = config.show_temperatures !== false;
           config.show_title = config.show_title !== false;
+          config.show_active_slot = config.show_active_slot !== false;
           delete config.device_id;
           this._config = config;
           this.dispatchEvent(
@@ -1212,6 +1331,29 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
         data: this._config.show_temperatures !== false,
         selector: { boolean: {} },
       },
+      {
+        name: "show_active_slot",
+        label: text.showActiveSlot,
+        description: text.showActiveSlotDescription,
+        data: this._config.show_active_slot !== false,
+        selector: { boolean: {} },
+      },
+      ...[
+        ["t1_color", text.t1Color, text.colorDescription],
+        ["t2_color", text.t2Color, text.colorDescription],
+        ["t3_color", text.t3Color, text.colorDescription],
+        [
+          "active_slot_color",
+          text.activeSlotColor,
+          text.activeSlotColorDescription,
+        ],
+      ].map(([name, label, description]) => ({
+        name,
+        label,
+        description,
+        data: this._config[name] || DEFAULT_RGB_COLORS[name],
+        selector: { color_rgb: {} },
+      })),
     ];
     this._forms.forEach((form, index) => {
       const { name, label, description, data, selector } = fields[index];
@@ -1271,16 +1413,33 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     ) {
       throw new Error("show_title must be a boolean");
     }
+    if (
+      config.show_active_slot !== undefined &&
+      typeof config.show_active_slot !== "boolean"
+    ) {
+      throw new Error("show_active_slot must be a boolean");
+    }
+    for (const key of Object.keys(COLOR_VARIABLES)) {
+      if (config[key] !== undefined && !isValidRgbColor(config[key])) {
+        throw new Error(`${key} must be an RGB color with three channels from 0 to 255`);
+      }
+    }
     this._preferredEntityId = config.entity || "";
     this._legacyPreferredDeviceId = config.device_id || "";
     this._title = config.title?.trim() || "";
     this._showTitle = config.show_title !== false;
     this._showTemperatures = config.show_temperatures !== false;
+    this._showActiveSlot = config.show_active_slot !== false;
+    this._scheduleColors = Object.fromEntries(
+      Object.keys(COLOR_VARIABLES).map((key) => [key, config[key]]),
+    );
     this._editor.preferredEntityId = this._preferredEntityId;
     this._editor.legacyPreferredDeviceId = this._legacyPreferredDeviceId;
     this._editor.title = this._title;
     this._editor.showTitle = this._showTitle;
     this._editor.showTemperatures = this._showTemperatures;
+    this._editor.showActiveSlot = this._showActiveSlot;
+    this._editor.scheduleColors = this._scheduleColors;
   }
 
   set hass(hass) {

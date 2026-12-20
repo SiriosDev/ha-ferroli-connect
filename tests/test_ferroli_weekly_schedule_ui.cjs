@@ -335,6 +335,7 @@ test("card editor describes every setting in its own field", () => {
     ["entity", "programSensorDescription"],
     ["show_title", "showTitleDescription"],
     ["show_temperatures", "showTemperaturesDescription"],
+    ["show_active_slot", "showActiveSlotDescription"],
   ]) {
     assert.match(
       template,
@@ -354,6 +355,18 @@ test("card editor describes every setting in its own field", () => {
       `missing description for ${field}`,
     );
   }
+  for (const [field, label] of [
+    ["t1_color", "t1Color"],
+    ["t2_color", "t2Color"],
+    ["t3_color", "t3Color"],
+  ]) {
+    assert.ok(template.includes(`data-field="${field}"`));
+    assert.ok(fields.includes(`["${field}", text.${label}, text.colorDescription]`));
+  }
+  assert.ok(template.includes('data-field="active_slot_color"'));
+  assert.ok(fields.includes('"active_slot_color"'));
+  assert.ok(fields.includes("text.activeSlotColorDescription"));
+  assert.match(fields, /selector: \{ color_rgb: \{\} \}/);
   assert.match(source, /this\._fieldDescriptions\[name\]\.textContent = description;/);
 });
 
@@ -365,9 +378,62 @@ test("card editor accepts an optional custom title", () => {
   assert.match(source, /this\._editor\.title = this\._title/);
   assert.match(source, /this\._editor\.showTitle = this\._showTitle/);
   assert.match(source, /this\._editor\.showTemperatures = this\._showTemperatures/);
+  assert.match(source, /this\._editor\.showActiveSlot = this\._showActiveSlot/);
+  assert.match(source, /this\._editor\.scheduleColors = this\._scheduleColors/);
   assert.match(source, /show_temperatures must be a boolean/);
   assert.match(source, /show_title must be a boolean/);
+  assert.match(source, /show_active_slot must be a boolean/);
   assert.match(source, /title must be a string/);
+});
+
+test("card settings control active-time highlighting and schedule colors", () => {
+  const Card = customElements.get("ferroli-weekly-schedule");
+  const card = Object.create(Card.prototype);
+  card._editor = {};
+  const colors = {
+    t1_color: [1, 2, 3],
+    t2_color: [4, 5, 6],
+    t3_color: [7, 8, 9],
+    active_slot_color: [10, 11, 12],
+  };
+  card.setConfig({ show_active_slot: false, ...colors });
+  assert.equal(card._editor.showActiveSlot, false);
+  assert.equal(
+    JSON.stringify(card._editor.scheduleColors),
+    JSON.stringify(colors),
+  );
+
+  const editor = Object.create(customElements.get(
+    "ferroli-weekly-schedule-editor",
+  ).prototype);
+  editor.attributes = new Set();
+  const styles = new Map();
+  editor.style = {
+    setProperty: (name, value) => styles.set(name, value),
+    removeProperty: (name) => styles.delete(name),
+  };
+  editor.showActiveSlot = false;
+  assert.equal(editor.attributes.has("hide-active-slot"), true);
+  editor.showActiveSlot = true;
+  assert.equal(editor.attributes.has("hide-active-slot"), false);
+  editor.scheduleColors = colors;
+  assert.equal(styles.get("--ferroli-t1-color"), "rgb(1, 2, 3)");
+  assert.equal(styles.get("--ferroli-active-slot-color"), "rgb(10, 11, 12)");
+  editor.scheduleColors = {};
+  assert.equal(styles.size, 0);
+  assert.match(
+    source,
+    /:host\(\[hide-active-slot\]\) \.slot\.active-slot \{ border: 1px solid var\(--divider-color\); \}/,
+  );
+  assert.match(source, /selector: \{ color_rgb: \{\} \}/);
+  assert.throws(
+    () => card.setConfig({ t1_color: [256, 0, 0] }),
+    /t1_color must be an RGB color/,
+  );
+  assert.throws(
+    () => card.setConfig({ show_active_slot: "false" }),
+    /show_active_slot must be a boolean/,
+  );
 });
 
 test("card title is configurable and panel navigation uses the native HA toolbar", () => {

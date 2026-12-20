@@ -175,12 +175,16 @@ show_title: false # optional; defaults to true
 | `entity`           | Nie      | Wybiera encję czujnika zaprogramowanej temperatury termostatu. Po ustawieniu ukrywa selektor termostatu w karcie; można ją także wybrać w edytorze wizualnym.                           |
 | `device_id`        | Nie      | Starsza opcja dla istniejących dashboardów. W nowych kartach zalecane jest `entity`.                                                                                                      |
 | `show_temperatures` | Nie     | Wyświetla elementy sterujące temperaturą T1/T2/T3 obok wyboru dnia. Domyślna wartość to `true`.                                                                                          |
+| `show_active_slot` | Nie      | Wyróżnia aktywny przedział półgodzinny. Domyślnie `true`; można wyłączyć tę opcję w edytorze wizualnym lub ustawić na `false`.                                                           |
+| `t1_color`, `t2_color`, `t3_color` | Nie | Zmieniają kolory T1, T2 i T3. Każdy kolor należy podać jako listę RGB (np. `[52, 152, 219]`); przy braku ustawienia używane są kolory motywu Home Assistant. |
+| `active_slot_color` | Nie      | Ustawia kolor wyróżnienia aktywnego przedziału jako listę RGB (np. `[46, 125, 50]`). Jeśli nie podano wartości, używany jest kolor motywu Home Assistant.                              |
 
 | Funkcja karty/panelu | Działanie                                                                                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Wybór termostatu     | Wybierz termostat za pomocą jego encji harmonogramu; selektor ukrywa się automatycznie, gdy w konfiguracji karty wybrano jeden termostat.                                           |
 | Wybór dnia           | Wybierz dzień tygodnia od niedzieli do soboty; domyślnie wyświetlany jest bieżący dzień.                                                                                            |
 | Ustawienia temperatury | Ustaw T1/Frost, T2/Economy i T3/Comfort obok wyboru dnia. Karta może je ukryć przez `show_temperatures: false`; panel zawsze je pokazuje.                                            |
+| Edytor wizualny        | Pozwala skonfigurować wyróżnienie aktywnej godziny oraz kolory T1/T2/T3 i wyróżnienia.                                                                                               |
 | Pasek panelu           | Wyświetla tytuł panelu i przycisk powrotu; przycisk odświeżania pozostaje po prawej stronie.                                                                                          |
 | Odśwież              | Odświeża dane harmonogramu.                                                                                                                                                           |
 | Edycja harmonogramu  | Zmieniaj półgodzinne przedziały za pomocą **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**. Przeciągaj i klikaj strefy, aby je modyfikować.                                  |

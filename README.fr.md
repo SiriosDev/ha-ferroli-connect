@@ -179,12 +179,16 @@ show_title: false # facultatif ; true par défaut
 | `entity` | Non | Sélectionne le capteur de température programmée d’un thermostat. Une fois défini, le sélecteur de thermostat de la carte est masqué. Vous pouvez aussi le choisir dans l’éditeur visuel. |
 | `device_id` | Non | Solution de repli héritée pour les tableaux de bord existants. Préférez `entity` pour les nouvelles cartes. |
 | `show_temperatures` | Non | Affiche les commandes de température T1/T2/T3 près du sélecteur de jour. La valeur par défaut est `true`. |
+| `show_active_slot` | Non | Met en évidence le créneau actuel de trente minutes. Activé par défaut ; vous pouvez le désactiver dans l’éditeur visuel ou définir `false`. |
+| `t1_color`, `t2_color`, `t3_color` | Non | Personnalisent les couleurs T1, T2 et T3. Définissez chaque couleur comme une liste RGB (par exemple `[52, 152, 219]`) ; les couleurs du thème Home Assistant sont utilisées si elles sont omises. |
+| `active_slot_color` | Non | Définit la couleur de mise en évidence du créneau actif sous forme de liste RGB (par exemple `[46, 125, 50]`). Si elle est omise, la couleur du thème Home Assistant est utilisée. |
 
 | Fonction de la carte/du panneau | Comportement |
 | --- | --- |
 | Sélecteur de thermostat | Choisissez un thermostat à partir de son entité de programme. Le sélecteur est masqué automatiquement si un seul thermostat est configuré pour la carte. |
 | Sélecteur de jour | Choisissez un jour de la semaine, du dimanche au samedi. Le jour actuel est affiché par défaut. |
 | Commandes de température | Définissez les températures T1/Hors gel, T2/Économique et T3/Confort à côté du sélecteur de jour. La carte peut masquer ces commandes avec `show_temperatures: false` ; le panneau les affiche toujours. |
+| Éditeur visuel | Permet de configurer la mise en évidence de l’heure active et les couleurs T1/T2/T3 et de mise en évidence. |
 | Barre du panneau | Affiche le titre du panneau et un bouton de retour ; l’actualisation reste à droite. |
 | Actualiser | Actualise les données du programme. |
 | Modifier le programme | Modifiez les créneaux d’une demi-heure avec **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. Faites glisser ou cliquez sur les zones pour les modifier. |

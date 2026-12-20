@@ -176,12 +176,16 @@ show_title: false # optional; defaults to true
 | `entity`            | No          | Selecciona el sensor de temperatura programada de un termostato. Al definirlo, se oculta el selector de termostato de la tarjeta; también se puede elegir en el editor visual. |
 | `device_id`         | No          | Alternativa heredada para dashboards existentes. Para tarjetas nuevas, es preferible `entity`.                                                                                  |
 | `show_temperatures` | No          | Muestra los controles T1/T2/T3 junto al selector del día. El valor predeterminado es `true`.                                                                                    |
+| `show_active_slot`  | No          | Resalta el intervalo activo de media hora. El valor predeterminado es `true`; se puede desactivar en el editor visual o establecer en `false`.                                  |
+| `t1_color`, `t2_color`, `t3_color` | No | Personalizan los colores T1, T2 y T3. Define cada color como una lista RGB (por ejemplo, `[52, 152, 219]`); si se omiten, se usan los colores del tema de Home Assistant. |
+| `active_slot_color` | No          | Define el color del resaltado del intervalo activo como una lista RGB (por ejemplo, `[46, 125, 50]`). Si se omite, se usa el color del tema de Home Assistant.                |
 
 | Función de tarjeta/panel | Comportamiento                                                                                                                                                                        |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Selector de termostato   | Elige un termostato mediante su entidad de programa; se oculta automáticamente si la tarjeta está configurada con un solo termostato.                                                 |
 | Selector de día          | Elige un día de la semana, de domingo a sábado; de forma predeterminada se muestra el día actual.                                                                                     |
 | Controles de temperatura | Ajusta T1/Antihielo, T2/Económica y T3/Confort junto al selector del día. La tarjeta puede ocultarlos con `show_temperatures: false`; el panel siempre los muestra.                    |
+| Editor visual            | Permite configurar el resaltado de la hora activa y los colores de T1/T2/T3 y del resaltado.                                                                                       |
 | Barra del panel          | Muestra el título del panel y un botón para volver; la acción de actualización permanece a la derecha.                                                                              |
 | Actualizar               | Actualiza los datos del programa.                                                                                                                                                     |
 | Editar programa          | Cambia los intervalos de media hora con **T1 – Antihielo**, **T2 – Económica** o **T3 – Confort**. Arrastra y haz clic en las zonas para modificarlas.                              |
