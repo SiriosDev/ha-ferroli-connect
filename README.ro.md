@@ -165,6 +165,7 @@ type: custom:ferroli-weekly-schedule
 title: Heating schedule # optional
 entity: sensor.thermostat_program_temperature # optional; select in the visual editor
 show_temperatures: false # optional; defaults to true
+show_title: false # optional; defaults to true
 # device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
 ```
 
@@ -172,6 +173,7 @@ show_temperatures: false # optional; defaults to true
 | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `type`             | Da          | Trebuie să fie `custom:ferroli-weekly-schedule`.                                                                                                                              |
 | `title`            | Nu          | Schimbă titlul cardului.                                                                                                                                                       |
+| `show_title`       | Nu          | Afișează titlul intern al cardului. Valoarea implicită este `true`; în panou este întotdeauna ascuns și se folosește bara de titlu Home Assistant.                                |
 | `entity`           | Nu          | Selectează senzorul temperaturii programate a unui termostat. Dacă este setat, selectorul de termostat din card este ascuns; se poate alege și în editorul vizual.             |
 | `device_id`        | Nu          | Alternativă veche pentru dashboarduri existente. Pentru carduri noi, este preferat `entity`.                                                                                   |
 | `show_temperatures` | Nu         | Afișează comenzile temperaturilor T1/T2/T3 lângă selectorul zilei. Valoarea implicită este `true`.                                                                            |
@@ -181,6 +183,7 @@ show_temperatures: false # optional; defaults to true
 | Selector de termostat  | Alege un termostat prin entitatea sa de program; se ascunde automat când în configurarea cardului este selectat un singur termostat.                                           |
 | Selector de zi         | Alege o zi a săptămânii, de duminică până sâmbătă; implicit este afișată ziua curentă.                                                                                           |
 | Comenzi temperatură    | Setează T1/Frost, T2/Economy și T3/Comfort lângă selectorul zilei. Cardul le poate ascunde cu `show_temperatures: false`; panoul le afișează întotdeauna.                      |
+| Titlu intern           | Panoul ascunde întotdeauna titlul intern; setează `show_title: false` pentru a-l ascunde și în card.                                                                           |
 | Reîmprospătare         | Reîmprospătează datele programului.                                                                                                                                              |
 | Editare program        | Modifică intervalele de jumătate de oră folosind **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**. Trage și fă clic pe zone pentru a le modifica.                        |
 | Editare temperatură    | Modifică temperatura pentru **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**.                                                                                             |

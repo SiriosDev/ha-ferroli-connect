@@ -14,6 +14,11 @@ current specification: it predates MQTT support and verified controls. When
 notes conflict, the current implementation and its tests are authoritative,
 followed by the README. Do not copy unverified assumptions or old TODOs forward.
 
+- Keep all root README language versions synchronized. Whenever any README is
+  changed, replicate the corresponding content change in every other README
+  (`README.md` and `README.*.md`) in the same update, translating prose while
+  preserving technical names and configuration keys.
+
 ## Readbacks and user-facing documentation
 
 - Treat readback mechanics and the distinction between publishing a schedule

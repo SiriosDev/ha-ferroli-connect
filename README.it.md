@@ -165,6 +165,7 @@ type: custom:ferroli-weekly-schedule
 title: Heating schedule # optional
 entity: sensor.thermostat_program_temperature # optional; select in the visual editor
 show_temperatures: false # optional; defaults to true
+show_title: false # optional; defaults to true
 # device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
 ```
 
@@ -172,6 +173,7 @@ show_temperatures: false # optional; defaults to true
 | ------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `type`              | Sì           | Deve essere `custom:ferroli-weekly-schedule`.                                                                                                                        |
 | `title`             | No           | Modifica il titolo della scheda.                                                                                                                                      |
+| `show_title`        | No           | Mostra il titolo interno della scheda. Il valore predefinito è `true`; nel pannello è sempre nascosto e viene usata la barra del titolo di Home Assistant.                |
 | `entity`            | No           | Seleziona il sensore della temperatura programmata di un termostato. Se impostato, nasconde il selettore del termostato nella scheda; si può scegliere anche nell'editor visuale. |
 | `device_id`         | No           | Compatibilità con dashboard esistenti. Per le nuove schede è preferibile `entity`.                                                                                   |
 | `show_temperatures` | No           | Mostra i controlli delle temperature T1/T2/T3 accanto al selettore del giorno. Il valore predefinito è `true`.                                                        |
@@ -181,6 +183,7 @@ show_temperatures: false # optional; defaults to true
 | Selettore termostato     | Scegli un termostato tramite la relativa entità programma; si nasconde automaticamente quando la scheda è configurata con un solo termostato.                         |
 | Selettore giorno         | Scegli un giorno della settimana, da domenica a sabato; per impostazione predefinita viene mostrato il giorno corrente.                                                |
 | Controlli temperatura    | Imposta le temperature T1/Antigelo, T2/Economica e T3/Comfort accanto al selettore del giorno. La scheda può nasconderli con `show_temperatures: false`; il pannello li mostra sempre. |
+| Titolo                   | Nel pannello il titolo interno è sempre nascosto; imposta `show_title: false` per nasconderlo anche nella scheda.                                                    |
 | Aggiorna                 | Aggiorna i dati del programma.                                                                                                                                         |
 | Modifica programma       | Modifica gli intervalli di mezz'ora con **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**. Trascina e fai clic sulle zone per modificarle.                      |
 | Modifica temperatura     | Modifica la temperatura di **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**.                                                                                   |

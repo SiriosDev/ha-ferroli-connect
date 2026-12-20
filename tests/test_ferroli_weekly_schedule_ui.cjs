@@ -22,10 +22,19 @@ vm.runInNewContext(source, {
   HTMLElement: class {
     constructor() {
       this.childNodes = [];
+      this.attributes = new Set();
     }
 
     append(child) {
       this.childNodes.push(child);
+    }
+
+    toggleAttribute(name, force) {
+      if (force) {
+        this.attributes.add(name);
+      } else {
+        this.attributes.delete(name);
+      }
     }
   },
   customElements: {
@@ -201,9 +210,45 @@ test("card editor accepts an optional custom title", () => {
   assert.match(source, /this\._form\.data = \{[\s\S]*title: this\._config\.title \|\| ""/);
   assert.match(source, /this\._title \|\| text\.title/);
   assert.match(source, /this\._editor\.title = this\._title/);
+  assert.match(source, /this\._editor\.showTitle = this\._showTitle/);
   assert.match(source, /this\._editor\.showTemperatures = this\._showTemperatures/);
   assert.match(source, /show_temperatures must be a boolean/);
+  assert.match(source, /show_title must be a boolean/);
   assert.match(source, /title must be a string/);
+});
+
+test("card title is configurable and always hidden in panel mode", () => {
+  const Editor = customElements.get("ferroli-weekly-schedule-editor");
+  const editor = Object.create(Editor.prototype);
+  editor.attributes = new Set();
+  editor.showTitle = false;
+  assert.equal(editor.attributes.has("hide-title"), true);
+  editor.showTitle = true;
+  assert.equal(editor.attributes.has("hide-title"), false);
+  editor.panelMode = true;
+  assert.equal(editor.attributes.has("panel-mode"), true);
+
+  const Card = customElements.get("ferroli-weekly-schedule");
+  const card = Object.create(Card.prototype);
+  card._editor = {};
+  card.setConfig({ show_title: false });
+  assert.equal(card._editor.showTitle, false);
+
+  const defaultCard = Object.create(Card.prototype);
+  defaultCard._editor = {};
+  defaultCard.setConfig({});
+  assert.equal(defaultCard._editor.showTitle, true);
+
+  assert.throws(
+    () => defaultCard.setConfig({ show_title: "false" }),
+    /show_title must be a boolean/,
+  );
+  assert.match(
+    source,
+    /:host\(\[panel-mode\]\) \.title, :host\(\[hide-title\]\) \.title \{ display: none; \}/,
+  );
+  assert.match(source, /name: "show_title"/);
+  assert.match(source, /config\.show_title !== false/);
 });
 
 test("service payload uses named days and copies every slot", () => {

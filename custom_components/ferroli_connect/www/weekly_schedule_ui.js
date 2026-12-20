@@ -13,6 +13,7 @@ const UI_TEXT = {
   en: {
     title: "Schedule",
     customTitle: "Custom title",
+    showTitle: "Show card title",
     showTemperatures: "Show T1/T2/T3 temperature controls",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
@@ -42,6 +43,7 @@ const UI_TEXT = {
   es: {
     title: "Programación",
     customTitle: "Título personalizado",
+    showTitle: "Mostrar título de la tarjeta",
     showTemperatures: "Mostrar controles de temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
@@ -71,6 +73,7 @@ const UI_TEXT = {
   it: {
     title: "Programmazione",
     customTitle: "Titolo personalizzato",
+    showTitle: "Mostra il titolo della scheda",
     showTemperatures: "Mostra i controlli temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
@@ -100,6 +103,7 @@ const UI_TEXT = {
   el: {
     title: "Πρόγραμμα",
     customTitle: "Προσαρμοσμένος τίτλος",
+    showTitle: "Εμφάνιση τίτλου κάρτας",
     showTemperatures: "Εμφάνιση ελέγχων θερμοκρασίας T1/T2/T3",
     thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
@@ -125,6 +129,7 @@ const UI_TEXT = {
   pl: {
     title: "Program",
     customTitle: "Własny tytuł",
+    showTitle: "Pokaż tytuł karty",
     showTemperatures: "Pokaż ustawienia temperatur T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
@@ -150,6 +155,7 @@ const UI_TEXT = {
   ro: {
     title: "Program",
     customTitle: "Titlu personalizat",
+    showTitle: "Afișați titlul cardului",
     showTemperatures: "Afișați comenzile de temperatură T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
@@ -330,6 +336,10 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this.toggleAttribute("hide-temperatures", !Boolean(showTemperatures));
   }
 
+  set showTitle(showTitle) {
+    this.toggleAttribute("hide-title", !Boolean(showTitle));
+  }
+
   set narrow(narrow) {
     this.toggleAttribute("narrow", Boolean(narrow));
   }
@@ -345,6 +355,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         :host([narrow]) .content { padding: 12px; }
         .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
         .title { min-width: 0; margin: 0; }
+        :host([panel-mode]) .title, :host([hide-title]) .title { display: none; }
         .controls {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
@@ -1002,6 +1013,7 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
           config.title = config.title.trim();
         }
         config.show_temperatures = config.show_temperatures !== false;
+        config.show_title = config.show_title !== false;
         delete config.device_id;
         this._config = config;
         this.dispatchEvent(
@@ -1033,6 +1045,7 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
     this._form.data = {
       entity: entityId,
       title: this._config.title || "",
+      show_title: this._config.show_title !== false,
       show_temperatures: this._config.show_temperatures !== false,
     };
     this._description.textContent = localize(this._hass).cardEntityDescription;
@@ -1053,6 +1066,12 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
             filter: [{ domain: "sensor", integration: DOMAIN }],
           },
         },
+      },
+      {
+        name: "show_title",
+        label: localize(this._hass).showTitle,
+        required: false,
+        selector: { boolean: {} },
       },
       {
         name: "show_temperatures",
@@ -1106,13 +1125,21 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     ) {
       throw new Error("show_temperatures must be a boolean");
     }
+    if (
+      config.show_title !== undefined &&
+      typeof config.show_title !== "boolean"
+    ) {
+      throw new Error("show_title must be a boolean");
+    }
     this._preferredEntityId = config.entity || "";
     this._legacyPreferredDeviceId = config.device_id || "";
     this._title = config.title?.trim() || "";
+    this._showTitle = config.show_title !== false;
     this._showTemperatures = config.show_temperatures !== false;
     this._editor.preferredEntityId = this._preferredEntityId;
     this._editor.legacyPreferredDeviceId = this._legacyPreferredDeviceId;
     this._editor.title = this._title;
+    this._editor.showTitle = this._showTitle;
     this._editor.showTemperatures = this._showTemperatures;
   }
 

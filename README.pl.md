@@ -163,6 +163,7 @@ type: custom:ferroli-weekly-schedule
 title: Heating schedule # optional
 entity: sensor.thermostat_program_temperature # optional; select in the visual editor
 show_temperatures: false # optional; defaults to true
+show_title: false # optional; defaults to true
 # device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
 ```
 
@@ -170,6 +171,7 @@ show_temperatures: false # optional; defaults to true
 | ------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `type`             | Tak      | Musi mieć wartość `custom:ferroli-weekly-schedule`.                                                                                                                                       |
 | `title`            | Nie      | Zmienia nagłówek karty.                                                                                                                                                                   |
+| `show_title`       | Nie      | Wyświetla wewnętrzny tytuł karty. Domyślnie `true`; w panelu jest zawsze ukryty, a używany jest pasek tytułu Home Assistant.                                                               |
 | `entity`           | Nie      | Wybiera encję czujnika zaprogramowanej temperatury termostatu. Po ustawieniu ukrywa selektor termostatu w karcie; można ją także wybrać w edytorze wizualnym.                           |
 | `device_id`        | Nie      | Starsza opcja dla istniejących dashboardów. W nowych kartach zalecane jest `entity`.                                                                                                      |
 | `show_temperatures` | Nie     | Wyświetla elementy sterujące temperaturą T1/T2/T3 obok wyboru dnia. Domyślna wartość to `true`.                                                                                          |
@@ -179,6 +181,7 @@ show_temperatures: false # optional; defaults to true
 | Wybór termostatu     | Wybierz termostat za pomocą jego encji harmonogramu; selektor ukrywa się automatycznie, gdy w konfiguracji karty wybrano jeden termostat.                                           |
 | Wybór dnia           | Wybierz dzień tygodnia od niedzieli do soboty; domyślnie wyświetlany jest bieżący dzień.                                                                                            |
 | Ustawienia temperatury | Ustaw T1/Frost, T2/Economy i T3/Comfort obok wyboru dnia. Karta może je ukryć przez `show_temperatures: false`; panel zawsze je pokazuje.                                            |
+| Tytuł wewnętrzny       | Panel zawsze ukrywa tytuł wewnętrzny; ustaw `show_title: false`, aby ukryć go również na karcie.                                                                                     |
 | Odśwież              | Odświeża dane harmonogramu.                                                                                                                                                           |
 | Edycja harmonogramu  | Zmieniaj półgodzinne przedziały za pomocą **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**. Przeciągaj i klikaj strefy, aby je modyfikować.                                  |
 | Edycja temperatury   | Zmieniaj temperaturę dla **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**.                                                                                                      |
