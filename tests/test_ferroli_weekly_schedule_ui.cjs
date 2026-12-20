@@ -126,6 +126,10 @@ test("schedule titles avoid weekly wording in every supported locale", () => {
 
 test("card picker name matches the default panel title", () => {
   assert.equal(window.customCards[0].name, "Connect Schedule");
+  assert.equal(
+    window.customCards[0].documentationURL,
+    "https://github.com/SiriosDev/ha-ferroli-connect#card-and-panel",
+  );
 });
 
 test("the selected day defaults to the local current weekday", () => {
@@ -249,6 +253,11 @@ test("card title is configurable and the panel has a titled navigation bar", () 
   assert.match(source, /:host\(\[panel-mode\]\) \.read \{ grid-column: 3;/);
   assert.match(source, /window\.history\.back\(\)/);
   assert.match(source, /\.read \{ margin-left: auto; \}/);
+  assert.match(source, /grid-template-columns: 40px minmax\(0, 1fr\) 40px 40px;/);
+  assert.match(source, /:host\(\[panel-mode\]\) \.read \{ grid-column: 3;/);
+  assert.match(source, /class="icon-button panel-docs" href="\$\{DOCUMENTATION_URL\}"/);
+  assert.match(source, /class="docs-link" href="\$\{DOCUMENTATION_URL\}"/);
+  assert.match(source, /icon="mdi:help-circle-outline"/);
   assert.match(source, /name: "show_title"/);
   assert.match(source, /config\.show_title !== false/);
 });

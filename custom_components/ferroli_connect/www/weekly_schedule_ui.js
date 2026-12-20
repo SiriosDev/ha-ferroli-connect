@@ -1,5 +1,7 @@
 const DOMAIN = "ferroli_connect";
 const SEND_SERVICE = "set_schedule";
+const DOCUMENTATION_URL =
+  "https://github.com/SiriosDev/ha-ferroli-connect#card-and-panel";
 const DAYS = [
   "sunday",
   "monday",
@@ -15,6 +17,7 @@ const UI_TEXT = {
     customTitle: "Custom title",
     showTitle: "Show card title",
     back: "Back",
+    documentation: "Open documentation",
     showTemperatures: "Show T1/T2/T3 temperature controls",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
@@ -46,6 +49,7 @@ const UI_TEXT = {
     customTitle: "Título personalizado",
     showTitle: "Mostrar título de la tarjeta",
     back: "Volver",
+    documentation: "Abrir documentación",
     showTemperatures: "Mostrar controles de temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
@@ -77,6 +81,7 @@ const UI_TEXT = {
     customTitle: "Titolo personalizzato",
     showTitle: "Mostra il titolo della scheda",
     back: "Indietro",
+    documentation: "Apri la documentazione",
     showTemperatures: "Mostra i controlli temperatura T1/T2/T3",
     thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
@@ -108,6 +113,7 @@ const UI_TEXT = {
     customTitle: "Προσαρμοσμένος τίτλος",
     showTitle: "Εμφάνιση τίτλου κάρτας",
     back: "Πίσω",
+    documentation: "Άνοιγμα τεκμηρίωσης",
     showTemperatures: "Εμφάνιση ελέγχων θερμοκρασίας T1/T2/T3",
     thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
@@ -135,6 +141,7 @@ const UI_TEXT = {
     customTitle: "Własny tytuł",
     showTitle: "Pokaż tytuł karty",
     back: "Wstecz",
+    documentation: "Otwórz dokumentację",
     showTemperatures: "Pokaż ustawienia temperatur T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
@@ -162,6 +169,7 @@ const UI_TEXT = {
     customTitle: "Titlu personalizat",
     showTitle: "Afișați titlul cardului",
     back: "Înapoi",
+    documentation: "Deschideți documentația",
     showTemperatures: "Afișați comenzile de temperatură T1/T2/T3",
     thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
@@ -369,7 +377,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
           top: 0;
           z-index: 4;
           display: grid;
-          grid-template-columns: 40px minmax(0, 1fr) 40px;
+          grid-template-columns: 40px minmax(0, 1fr) 40px 40px;
           box-sizing: border-box;
           min-height: 56px;
           margin: -16px -16px 16px;
@@ -381,6 +389,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         :host([panel-mode]) .title { display: block; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
         :host([panel-mode]) .back { display: grid; }
         :host([panel-mode]) .read { grid-column: 3; margin-left: 0; }
+        .panel-docs { display: none; }
+        :host([panel-mode]) .panel-docs { display: grid; grid-column: 4; color: inherit; text-decoration: none; }
         :host([panel-mode]) .icon-button { border: 0; background: transparent; }
         .icon-button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
         .controls {
@@ -442,6 +452,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
           <button class="secondary icon-button read" type="button">
             <ha-icon icon="mdi:refresh"></ha-icon>
           </button>
+          <a class="icon-button panel-docs" href="${DOCUMENTATION_URL}" target="_blank" rel="noopener noreferrer">
+            <ha-icon icon="mdi:help-circle-outline"></ha-icon>
+          </a>
         </div>
         <div class="controls">
           <ha-form class="sensor-form"></ha-form>
@@ -549,6 +562,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._sendButton = this.shadowRoot.querySelector(".send");
     this._readButton = this.shadowRoot.querySelector(".read");
     this._backButton = this.shadowRoot.querySelector(".back");
+    this._panelDocsLink = this.shadowRoot.querySelector(".panel-docs");
     this._noticeElement = this.shadowRoot.querySelector(".notice");
     this._sensorForm.addEventListener("value-changed", (event) => {
       const { entity } = event.detail.value;
@@ -647,6 +661,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._readButton.title = text.read;
     this._backButton.setAttribute("aria-label", text.back);
     this._backButton.title = text.back;
+    this._panelDocsLink.setAttribute("aria-label", text.documentation);
+    this._panelDocsLink.title = text.documentation;
     this._sensorForm.hass = this._hass;
     this._sensorForm.hidden = !showEntitySelector;
     this._sensorForm.schema = showEntitySelector
@@ -1029,13 +1045,23 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
       this.shadowRoot.innerHTML = `
         <style>
           :host { display: block; }
-          .description { margin: 8px 0 0; color: var(--secondary-text-color); }
+          .editor-description { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+          .description { flex: 1 1 auto; margin: 8px 0 0; color: var(--secondary-text-color); }
+          .docs-link { display: grid; flex: 0 0 40px; width: 40px; height: 40px; margin-top: 8px; place-items: center; border-radius: 50%; color: var(--secondary-text-color); }
+          .docs-link:hover { color: var(--primary-color); background: var(--secondary-background-color); }
+          .docs-link:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
         </style>
         <ha-form></ha-form>
-        <p class="description"></p>
+        <div class="editor-description">
+          <p class="description"></p>
+          <a class="docs-link" href="${DOCUMENTATION_URL}" target="_blank" rel="noopener noreferrer">
+            <ha-icon icon="mdi:help-circle-outline"></ha-icon>
+          </a>
+        </div>
       `;
       this._form = this.shadowRoot.querySelector("ha-form");
       this._description = this.shadowRoot.querySelector(".description");
+      this._docsLink = this.shadowRoot.querySelector(".docs-link");
       this._form.addEventListener("value-changed", (event) => {
         const config = { ...this._config, ...event.detail.value };
         if (!config.entity) {
@@ -1083,6 +1109,11 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
       show_temperatures: this._config.show_temperatures !== false,
     };
     this._description.textContent = localize(this._hass).cardEntityDescription;
+    this._docsLink.setAttribute(
+      "aria-label",
+      localize(this._hass).documentation,
+    );
+    this._docsLink.title = localize(this._hass).documentation;
     this._form.schema = [
       {
         name: "title",
@@ -1248,6 +1279,7 @@ if (!window.customCards.some((card) => card.type === "ferroli-weekly-schedule"))
     type: "ferroli-weekly-schedule",
     name: "Connect Schedule",
     description: "Edit and send a Ferroli thermostat schedule.",
+    documentationURL: DOCUMENTATION_URL,
   });
 }
 window.FerroliWeeklyScheduleHelpers = {
