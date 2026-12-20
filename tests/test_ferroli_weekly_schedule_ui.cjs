@@ -16,8 +16,23 @@ const source = fs.readFileSync(sourcePath, "utf8");
 const customElements = new Map();
 const window = { customCards: [] };
 const document = {
-  createElement: (tagName) => ({ tagName }),
+  createElement: (tagName) => new MockElement(tagName),
 };
+class MockElement {
+  constructor(tagName) {
+    this.tagName = tagName;
+    this.childNodes = [];
+    this.listeners = new Map();
+  }
+
+  append(...children) {
+    this.childNodes.push(...children);
+  }
+
+  addEventListener(eventName, listener) {
+    this.listeners.set(eventName, listener);
+  }
+}
 vm.runInNewContext(source, {
   HTMLElement: class {
     constructor() {
@@ -25,8 +40,8 @@ vm.runInNewContext(source, {
       this.attributes = new Set();
     }
 
-    append(child) {
-      this.childNodes.push(child);
+    append(...children) {
+      this.childNodes.push(...children);
     }
 
     toggleAttribute(name, force) {
@@ -190,7 +205,9 @@ test("card entity preference selects the sensor and hides the internal selector"
   assert.match(source, /\.heading \{[^}]*margin-bottom: 8px;/);
   assert.match(source, /grid-template-areas: "sensor" "schedule-controls"/);
   assert.match(source, /\.schedule-controls \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(150px, 220px\)/);
+  assert.match(source, /\.schedule-controls \{[^}]*align-items: stretch;/);
   assert.match(source, /\.temperature-controls \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.doesNotMatch(source, /ha-form\.day-form \{ padding-bottom:/);
   assert.match(source, /@container \(max-width: 640px\) \{[\s\S]*\.schedule-controls \{ grid-template-columns: minmax\(0, 1fr\);/);
   assert.match(source, /<div class="heading">[\s\S]*class="secondary icon-button read"[\s\S]*<\/div>\s*<div class="controls">/);
   assert.match(source, /<div class="footer">\s*<p class="notice" role="status"><\/p>\s*<div class="actions">\s*<ha-button class="send"/);
@@ -198,7 +215,6 @@ test("card entity preference selects the sensor and hides the internal selector"
   assert.match(source, /name: "entity"/);
   assert.match(source, /include_entities: targets\.map\(\(target\) => target\.entityId\)/);
   assert.match(source, /filter: \[\{ domain: "sensor", integration: DOMAIN \}\]/);
-  assert.match(source, /cardEntityDescription:/);
   const Card = customElements.get("ferroli-weekly-schedule");
   assert.equal(Object.keys(Card.getStubConfig()).length, 0);
   assert.match(source, /getGridOptions\(\) \{\s*return \{ columns: 12, rows: "auto" \};/);
@@ -208,10 +224,45 @@ test("card entity preference selects the sensor and hides the internal selector"
   );
 });
 
+test("card editor describes every setting in its own field", () => {
+  const editorStart = source.indexOf("class FerroliWeeklyScheduleCardEditor");
+  const templateStart = source.indexOf("this.shadowRoot.innerHTML = `", editorStart);
+  const templateEnd = source.indexOf("\n      `;", templateStart);
+  const template = source.slice(templateStart, templateEnd);
+  const fieldsStart = source.indexOf("const fields = [", templateEnd);
+  const fieldsEnd = source.indexOf("\n    ];", fieldsStart);
+  const fields = source.slice(fieldsStart, fieldsEnd);
+  for (const [field, description] of [
+    ["title", "customTitleDescription"],
+    ["entity", "programSensorDescription"],
+    ["show_title", "showTitleDescription"],
+    ["show_temperatures", "showTemperaturesDescription"],
+  ]) {
+    assert.match(
+      template,
+      new RegExp(
+        `<div class="editor-field">\\s*<ha-form></ha-form>\\s*<p class="field-description" data-field="${field}"></p>\\s*</div>`,
+      ),
+    );
+    const fieldStart = fields.indexOf(`name: "${field}"`);
+    const nextField = fields.indexOf("\n      {", fieldStart + 1);
+    const fieldDefinition = fields.slice(
+      fieldStart,
+      nextField === -1 ? undefined : nextField,
+    );
+    assert.notEqual(fieldStart, -1, `missing ${field} field`);
+    assert.ok(
+      fieldDefinition.includes(`description: text.${description},`),
+      `missing description for ${field}`,
+    );
+  }
+  assert.match(source, /this\._fieldDescriptions\[name\]\.textContent = description;/);
+});
+
 test("card editor accepts an optional custom title", () => {
   assert.match(source, /name: "title"/);
   assert.match(source, /selector: \{ text: \{ multiline: false \} \}/);
-  assert.match(source, /this\._form\.data = \{[\s\S]*title: this\._config\.title \|\| ""/);
+  assert.match(source, /data: this\._config\.title \|\| ""/);
   assert.match(source, /this\._title \|\| text\.title/);
   assert.match(source, /this\._editor\.title = this\._title/);
   assert.match(source, /this\._editor\.showTitle = this\._showTitle/);
@@ -221,7 +272,7 @@ test("card editor accepts an optional custom title", () => {
   assert.match(source, /title must be a string/);
 });
 
-test("card title is configurable and the panel has a titled navigation bar", () => {
+test("card title is configurable and panel navigation uses the native HA toolbar", () => {
   const Editor = customElements.get("ferroli-weekly-schedule-editor");
   const editor = Object.create(Editor.prototype);
   editor.attributes = new Set();
@@ -248,14 +299,14 @@ test("card title is configurable and the panel has a titled navigation bar", () 
     /show_title must be a boolean/,
   );
   assert.match(source, /:host\(\[hide-title\]\) \.title \{ display: none; \}/);
-  assert.match(source, /:host\(\[panel-mode\]\) \.title \{ display: block;/);
-  assert.match(source, /class="secondary icon-button back"[\s\S]*mdi:arrow-left/);
-  assert.match(source, /:host\(\[panel-mode\]\) \.read \{ grid-column: 3;/);
-  assert.match(source, /window\.history\.back\(\)/);
   assert.match(source, /\.read \{ margin-left: auto; \}/);
-  assert.match(source, /grid-template-columns: 40px minmax\(0, 1fr\) 40px 40px;/);
-  assert.match(source, /:host\(\[panel-mode\]\) \.read \{ grid-column: 3;/);
-  assert.match(source, /class="icon-button panel-docs" href="\$\{DOCUMENTATION_URL\}"/);
+  assert.match(source, /:host\(\[panel-mode\]\) \.heading \{ display: none; \}/);
+  assert.match(source, /document\.createElement\("ha-top-app-bar-fixed"\)/);
+  assert.match(source, /this\._topBar\.backButton = true/);
+  assert.match(source, /this\._topBar\.centerTitle = false/);
+  assert.match(source, /this\._refreshButton\.slot = "actionItems"/);
+  assert.match(source, /this\._helpButton\.slot = "actionItems"/);
+  assert.match(source, /this\._helpButton\.href = DOCUMENTATION_URL/);
   assert.match(source, /class="docs-link" href="\$\{DOCUMENTATION_URL\}"/);
   assert.match(source, /icon="mdi:help-circle-outline"/);
   assert.match(source, /name: "show_title"/);
@@ -293,7 +344,7 @@ test("readback day values require exactly 48 supported bands", () => {
   assert.equal(helpers.isValidDayProgram([...slots.slice(0, 47), 4]), false);
 });
 
-test("panel defers adding its editor until after custom-element construction", () => {
+test("panel wraps the editor in Home Assistant's native top app bar", () => {
   const Panel = customElements.get("ferroli-weekly-program-panel");
   const panel = new Panel();
   assert.equal(panel.childNodes.length, 0);
@@ -301,10 +352,35 @@ test("panel defers adding its editor until after custom-element construction", (
   const hass = { states: {} };
   panel.hass = hass;
   panel.narrow = true;
+  panel.panel = { title: "Connect Schedule" };
   panel.connectedCallback();
   assert.equal(panel.childNodes.length, 1);
-  assert.equal(panel.childNodes[0].tagName, "ferroli-weekly-schedule-editor");
-  assert.equal(panel.childNodes[0].hass, hass);
-  assert.equal(panel.childNodes[0].panelMode, true);
-  assert.equal(panel.childNodes[0].narrow, true);
+  const topBar = panel.childNodes[0];
+  assert.equal(topBar.tagName, "ha-top-app-bar-fixed");
+  assert.equal(topBar.backButton, true);
+  assert.equal(topBar.centerTitle, false);
+  assert.equal(topBar.narrow, true);
+  const [title, refresh, docs, editor] = topBar.childNodes;
+  assert.equal(title.slot, "title");
+  assert.equal(title.textContent, "Connect Schedule");
+  assert.equal(refresh.slot, "actionItems");
+  assert.equal(refresh.childNodes[0].tagName, "ha-icon");
+  assert.equal(refresh.childNodes[0].icon, "mdi:refresh");
+  assert.equal(refresh.path, undefined);
+  assert.equal(refresh.label, "Refresh sensor");
+  assert.equal(docs.slot, "actionItems");
+  assert.equal(docs.href, "https://github.com/SiriosDev/ha-ferroli-connect#card-and-panel");
+  assert.equal(docs.childNodes[0].tagName, "ha-icon");
+  assert.equal(docs.childNodes[0].icon, "mdi:help-circle-outline");
+  assert.equal(editor.tagName, "ferroli-weekly-schedule-editor");
+  assert.equal(editor.hass, hass);
+  assert.equal(editor.panelMode, true);
+  assert.equal(editor.narrow, true);
+
+  let refreshCount = 0;
+  editor.refresh = () => {
+    refreshCount += 1;
+  };
+  refresh.listeners.get("click")();
+  assert.equal(refreshCount, 1);
 });

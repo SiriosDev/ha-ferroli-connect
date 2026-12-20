@@ -15,18 +15,20 @@ const UI_TEXT = {
   en: {
     title: "Schedule",
     customTitle: "Custom title",
+    customTitleDescription: "Leave blank to use the default card title.",
     showTitle: "Show card title",
-    back: "Back",
+    showTitleDescription: "Turn this off to hide the title above the schedule.",
     documentation: "Open documentation",
     showTemperatures: "Show T1/T2/T3 temperature controls",
+    showTemperaturesDescription: "Turn this off to hide the temperature controls.",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
+    programSensorDescription: "Choose the Ferroli scheduled-temperature sensor to use for this card.",
     day: "Day",
     send: "Send schedule",
     read: "Refresh sensor",
     refreshed: "Refresh complete.",
     cardEntityDescription: "Choose the Ferroli scheduled-temperature sensor this card should use. Selecting it hides the in-card thermostat selector.",
-    legend: "Drag or tap a zone to set each half-hour. Swipe horizontally on touch to scroll.",
     noTargets: "No thermostat with schedule sending enabled was found.",
     reading: "Refreshing thermostat sensor…",
     refreshFailed: "Sensor refresh failed",
@@ -47,18 +49,20 @@ const UI_TEXT = {
   es: {
     title: "Programación",
     customTitle: "Título personalizado",
+    customTitleDescription: "Déjalo en blanco para usar el título predeterminado de la tarjeta.",
     showTitle: "Mostrar título de la tarjeta",
-    back: "Volver",
+    showTitleDescription: "Desactívalo para ocultar el título de la programación.",
     documentation: "Abrir documentación",
     showTemperatures: "Mostrar controles de temperatura T1/T2/T3",
+    showTemperaturesDescription: "Desactívalo para ocultar los controles de temperatura.",
     thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
+    programSensorDescription: "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta.",
     day: "Día",
     send: "Confirmar programación",
     read: "Actualizar sensor",
     refreshed: "Actualización completada.",
     cardEntityDescription: "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta. Al seleccionarlo, se oculta el selector interno.",
-    legend: "Arrastra o toca una zona para ajustar cada media hora. Desliza horizontalmente para desplazarte.",
     noTargets: "No se encontró ningún termostato con el envío del programa activado.",
     reading: "Actualizando el sensor del termostato…",
     refreshFailed: "Error al actualizar el sensor",
@@ -79,18 +83,20 @@ const UI_TEXT = {
   it: {
     title: "Programmazione",
     customTitle: "Titolo personalizzato",
+    customTitleDescription: "Lascia vuoto per usare il titolo predefinito della scheda.",
     showTitle: "Mostra il titolo della scheda",
-    back: "Indietro",
+    showTitleDescription: "Disattiva per nascondere il titolo sopra la programmazione.",
     documentation: "Apri la documentazione",
     showTemperatures: "Mostra i controlli temperatura T1/T2/T3",
+    showTemperaturesDescription: "Disattiva per nascondere i controlli della temperatura.",
     thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
+    programSensorDescription: "Scegli il sensore Ferroli della temperatura programmata da usare per questa scheda.",
     day: "Giorno",
     send: "Conferma programmazione",
     read: "Ricarica sensore",
     refreshed: "Ricarica completata.",
     cardEntityDescription: "Scegli il sensore Ferroli della temperatura programmata da usare. Selezionandolo, il selettore interno viene nascosto.",
-    legend: "Trascina o tocca una zona per impostare ogni mezz'ora. Scorri in orizzontale per navigare.",
     noTargets: "Nessun termostato con invio della programmazione abilitato.",
     reading: "Aggiornamento del sensore del termostato…",
     refreshFailed: "Aggiornamento del sensore non riuscito",
@@ -111,15 +117,17 @@ const UI_TEXT = {
   el: {
     title: "Πρόγραμμα",
     customTitle: "Προσαρμοσμένος τίτλος",
+    customTitleDescription: "Αφήστε κενό για να χρησιμοποιηθεί ο προεπιλεγμένος τίτλος της κάρτας.",
     showTitle: "Εμφάνιση τίτλου κάρτας",
-    back: "Πίσω",
+    showTitleDescription: "Απενεργοποιήστε το για να αποκρύψετε τον τίτλο πάνω από το πρόγραμμα.",
     documentation: "Άνοιγμα τεκμηρίωσης",
     showTemperatures: "Εμφάνιση ελέγχων θερμοκρασίας T1/T2/T3",
+    showTemperaturesDescription: "Απενεργοποιήστε το για να αποκρύψετε τους ελέγχους θερμοκρασίας.",
     thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
+    programSensorDescription: "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας για αυτήν την κάρτα.",
     day: "Ημέρα",
     send: "Επιβεβαίωση προγράμματος",
-    legend: "Σύρετε ή πατήστε μια ζώνη για κάθε μισή ώρα. Σύρετε οριζόντια για κύλιση.",
     read: "Ανανέωση αισθητήρα",
     refreshed: "Η ανανέωση ολοκληρώθηκε.",
     cardEntityDescription: "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας. Με την επιλογή, αποκρύπτεται ο εσωτερικός επιλογέας.",
@@ -139,15 +147,17 @@ const UI_TEXT = {
   pl: {
     title: "Program",
     customTitle: "Własny tytuł",
+    customTitleDescription: "Pozostaw puste, aby użyć domyślnego tytułu karty.",
     showTitle: "Pokaż tytuł karty",
-    back: "Wstecz",
+    showTitleDescription: "Wyłącz, aby ukryć tytuł nad programem.",
     documentation: "Otwórz dokumentację",
     showTemperatures: "Pokaż ustawienia temperatur T1/T2/T3",
+    showTemperaturesDescription: "Wyłącz, aby ukryć ustawienia temperatury.",
     thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
+    programSensorDescription: "Wybierz czujnik Ferroli zaprogramowanej temperatury dla tej karty.",
     day: "Dzień",
     send: "Zatwierdź program",
-    legend: "Przeciągnij lub dotknij wybranej strefy, aby ustawić przedział. Przesuń poziomo, aby przewijać.",
     read: "Odśwież czujnik",
     refreshed: "Odświeżanie zakończone.",
     cardEntityDescription: "Wybierz czujnik Ferroli zaprogramowanej temperatury używany przez tę kartę. Po wyborze selektor termostatu zostanie ukryty.",
@@ -167,15 +177,17 @@ const UI_TEXT = {
   ro: {
     title: "Program",
     customTitle: "Titlu personalizat",
+    customTitleDescription: "Lăsați necompletat pentru a folosi titlul implicit al cardului.",
     showTitle: "Afișați titlul cardului",
-    back: "Înapoi",
+    showTitleDescription: "Dezactivați pentru a ascunde titlul de deasupra programului.",
     documentation: "Deschideți documentația",
     showTemperatures: "Afișați comenzile de temperatură T1/T2/T3",
+    showTemperaturesDescription: "Dezactivați pentru a ascunde comenzile de temperatură.",
     thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
+    programSensorDescription: "Alegeți senzorul Ferroli de temperatură programată pentru acest card.",
     day: "Zi",
     send: "Confirmați programul",
-    legend: "Trageți sau atingeți zona dorită pentru fiecare jumătate de oră. Glisați orizontal pentru derulare.",
     read: "Reîmprospătați senzorul",
     refreshed: "Reîmprospătarea s-a încheiat.",
     cardEntityDescription: "Alegeți senzorul Ferroli de temperatură programată folosit de acest card. După selectare, selectorul termostatului este ascuns.",
@@ -191,6 +203,36 @@ const UI_TEXT = {
     thursday: "Joi",
     friday: "Vineri",
     saturday: "Sâmbătă",
+  },
+  fr: {
+    title: "Programme",
+    customTitle: "Titre personnalisé",
+    customTitleDescription: "Laissez vide pour utiliser le titre par défaut de la carte.",
+    showTitle: "Afficher le titre de la carte",
+    showTitleDescription: "Désactivez pour cacher le titre au-dessus du programme.",
+    documentation: "Ouvrir la documentation",
+    showTemperatures: "Afficher les commandes de température T1/T2/T3",
+    showTemperaturesDescription: "Désactivez pour cacher les commandes de température.",
+    thermostat: "Thermostats",
+    programSensor: "Capteur de température programmée",
+    programSensorDescription: "Sélectionnez le capteur Ferroli de température programmée pour cette carte.",
+    day: "Jour",
+    send: "Confirmer le programme",
+    read: "Rafraîchir le capteur",
+    refreshed: "Rafraîchissement terminé.",
+    cardEntityDescription: "Sélectionnez le capteur Ferroli de température programmée utilisé par cette carte. Après sélection, le sélecteur du thermostats est masqué.",
+    noTargets: "Aucun thermostats avec l'envoi du programme activé n'a été trouvé.",
+    sent: "Envoyé",
+    sendFailed: "L'envoi a échoué",
+    band: "Niveau",
+    bands: ["T1 / Anti-gel", "T2 / Économique", "T3 / Confort"],
+    sunday: "Dimanche",
+    monday: "Lundi",
+    tuesday: "Mardi",
+    wednesday: "Mercredi",
+    thursday: "Jeudi",
+    friday: "Vendredi",
+    saturday: "Samedi",
   },
 };
 
@@ -370,28 +412,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
         .title { min-width: 0; margin: 0; }
         :host([hide-title]) .title { display: none; }
-        .back { display: none; }
+        :host([panel-mode]) .heading { display: none; }
         .read { margin-left: auto; }
-        :host([panel-mode]) .heading {
-          position: sticky;
-          top: 0;
-          z-index: 4;
-          display: grid;
-          grid-template-columns: 40px minmax(0, 1fr) 40px 40px;
-          box-sizing: border-box;
-          min-height: 56px;
-          margin: -16px -16px 16px;
-          padding: 8px 16px;
-          background: var(--app-header-background-color, var(--card-background-color));
-          border-bottom: 1px solid var(--divider-color);
-        }
-        :host([panel-mode][narrow]) .heading { margin: -12px -12px 12px; padding-inline: 12px; }
-        :host([panel-mode]) .title { display: block; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
-        :host([panel-mode]) .back { display: grid; }
-        :host([panel-mode]) .read { grid-column: 3; margin-left: 0; }
-        .panel-docs { display: none; }
-        :host([panel-mode]) .panel-docs { display: grid; grid-column: 4; color: inherit; text-decoration: none; }
-        :host([panel-mode]) .icon-button { border: 0; background: transparent; }
         .icon-button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
         .controls {
           display: grid;
@@ -405,8 +427,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
           grid-area: schedule-controls;
           display: grid;
           grid-template-columns: minmax(0, 1fr) minmax(150px, 220px);
-          align-items: end;
-          gap: 8px 12px;
+          align-items: stretch;
+          column-gap: 12px;
         }
         .temperature-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
         ha-form.temperature-form, ha-form.day-form { min-width: 0; width: 100%; }
@@ -424,11 +446,10 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         .icon-button ha-icon { --mdc-icon-size: 20px; }
         .footer { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
         ha-button.send { flex: 0 0 auto; }
-        .legend { display: none; }
         .notice { box-sizing: border-box; flex: 1 1 auto; min-width: 0; height: 3.4em; margin: 0; overflow-y: auto; line-height: 1.4; }
         .notice.error { color: var(--error-color); }
         .notice.success { color: var(--success-color, var(--primary-color)); }
-        .chart-layout { display: grid; grid-template-columns: 44px minmax(0, 1fr); margin-top: 12px; }
+        .chart-layout { display: grid; grid-template-columns: 44px minmax(0, 1fr); margin-top: 10px; }
         .chart { min-width: 0; overflow-x: auto; }
         .chart-content { min-width: 1000px; }
         .levels { position: relative; z-index: 2; display: grid; grid-template-rows: repeat(3, 1fr); height: 126px; background: var(--card-background-color); }
@@ -445,16 +466,10 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       </style>
       <div class="content">
         <div class="heading">
-          <button class="secondary icon-button back" type="button">
-            <ha-icon icon="mdi:arrow-left"></ha-icon>
-          </button>
           <h2 class="title"></h2>
           <button class="secondary icon-button read" type="button">
             <ha-icon icon="mdi:refresh"></ha-icon>
           </button>
-          <a class="icon-button panel-docs" href="${DOCUMENTATION_URL}" target="_blank" rel="noopener noreferrer">
-            <ha-icon icon="mdi:help-circle-outline"></ha-icon>
-          </a>
         </div>
         <div class="controls">
           <ha-form class="sensor-form"></ha-form>
@@ -467,7 +482,6 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
             <ha-form class="day-form"></ha-form>
           </div>
         </div>
-        <p class="legend"></p>
         <div class="chart-layout">
           <div class="levels" aria-hidden="true">
             <span class="level level-t3">T3</span>
@@ -561,8 +575,6 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     this._grid.addEventListener("pointercancel", stopDragging);
     this._sendButton = this.shadowRoot.querySelector(".send");
     this._readButton = this.shadowRoot.querySelector(".read");
-    this._backButton = this.shadowRoot.querySelector(".back");
-    this._panelDocsLink = this.shadowRoot.querySelector(".panel-docs");
     this._noticeElement = this.shadowRoot.querySelector(".notice");
     this._sensorForm.addEventListener("value-changed", (event) => {
       const { entity } = event.detail.value;
@@ -619,7 +631,6 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     });
     this._sendButton.addEventListener("click", () => this._send());
     this._readButton.addEventListener("click", () => this._refresh());
-    this._backButton.addEventListener("click", () => window.history.back());
   }
 
   _targets() {
@@ -655,14 +666,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
 
     this.shadowRoot.querySelector(".title").textContent =
       this._title || text.title;
-    this.shadowRoot.querySelector(".legend").textContent = text.legend;
     this._sendButton.textContent = text.send;
     this._readButton.setAttribute("aria-label", text.read);
     this._readButton.title = text.read;
-    this._backButton.setAttribute("aria-label", text.back);
-    this._backButton.title = text.back;
-    this._panelDocsLink.setAttribute("aria-label", text.documentation);
-    this._panelDocsLink.title = text.documentation;
     this._sensorForm.hass = this._hass;
     this._sensorForm.hidden = !showEntitySelector;
     this._sensorForm.schema = showEntitySelector
@@ -948,6 +954,10 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     }
   }
 
+  refresh() {
+    return this._refresh();
+  }
+
   async _setProgramTemperature(entityId, temperature) {
     if (!entityId || !this._selectedDevice || this._busy) {
       return;
@@ -1041,52 +1051,68 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
     if (!this._hass || !this._config) {
       return;
     }
-    if (!this._form) {
+    if (!this._forms) {
       this.shadowRoot.innerHTML = `
         <style>
           :host { display: block; }
-          .editor-description { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-          .description { flex: 1 1 auto; margin: 8px 0 0; color: var(--secondary-text-color); }
-          .docs-link { display: grid; flex: 0 0 40px; width: 40px; height: 40px; margin-top: 8px; place-items: center; border-radius: 50%; color: var(--secondary-text-color); }
-          .docs-link:hover { color: var(--primary-color); background: var(--secondary-background-color); }
-          .docs-link:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+          .editor-field { margin-bottom: 16px; }
+          .editor-field:last-child { margin-bottom: 0; }
+          .field-description {
+            margin: 4px 0 0;
+            color: var(--secondary-text-color);
+            font-size: var(--ha-font-size-s, 0.875rem);
+            line-height: 1.4;
+          }
         </style>
-        <ha-form></ha-form>
-        <div class="editor-description">
-          <p class="description"></p>
-          <a class="docs-link" href="${DOCUMENTATION_URL}" target="_blank" rel="noopener noreferrer">
-            <ha-icon icon="mdi:help-circle-outline"></ha-icon>
-          </a>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="title"></p>
+        </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="entity"></p>
+        </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="show_title"></p>
+        </div>
+        <div class="editor-field">
+          <ha-form></ha-form>
+          <p class="field-description" data-field="show_temperatures"></p>
         </div>
       `;
-      this._form = this.shadowRoot.querySelector("ha-form");
-      this._description = this.shadowRoot.querySelector(".description");
-      this._docsLink = this.shadowRoot.querySelector(".docs-link");
-      this._form.addEventListener("value-changed", (event) => {
-        const config = { ...this._config, ...event.detail.value };
-        if (!config.entity) {
-          delete config.entity;
-        }
-        if (typeof config.title !== "string" || !config.title.trim()) {
-          delete config.title;
-        } else {
-          config.title = config.title.trim();
-        }
-        config.show_temperatures = config.show_temperatures !== false;
-        config.show_title = config.show_title !== false;
-        delete config.device_id;
-        this._config = config;
-        this.dispatchEvent(
-          new CustomEvent("config-changed", {
-            detail: { config },
-            bubbles: true,
-            composed: true,
-          }),
-        );
+      this._forms = [...this.shadowRoot.querySelectorAll("ha-form")];
+      this._fieldDescriptions = Object.fromEntries(
+        [...this.shadowRoot.querySelectorAll(".field-description")].map(
+          (description) => [description.dataset.field, description],
+        ),
+      );
+      this._forms.forEach((form) => {
+        form.addEventListener("value-changed", (event) => {
+          const config = { ...this._config, ...event.detail.value };
+          if (!config.entity) {
+            delete config.entity;
+          }
+          if (typeof config.title !== "string" || !config.title.trim()) {
+            delete config.title;
+          } else {
+            config.title = config.title.trim();
+          }
+          config.show_temperatures = config.show_temperatures !== false;
+          config.show_title = config.show_title !== false;
+          delete config.device_id;
+          this._config = config;
+          this.dispatchEvent(
+            new CustomEvent("config-changed", {
+              detail: { config },
+              bubbles: true,
+              composed: true,
+            }),
+          );
+        });
       });
     }
 
-    this._form.hass = this._hass;
     const targets = Object.entries(this._hass.states || {})
       .filter(([, state]) => state.attributes?.thermostat_device_id)
       .map(([entityId]) => entityId);
@@ -1102,29 +1128,20 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
       ...targets,
       entityId,
     ].filter(Boolean))];
-    this._form.data = {
-      entity: entityId,
-      title: this._config.title || "",
-      show_title: this._config.show_title !== false,
-      show_temperatures: this._config.show_temperatures !== false,
-    };
-    this._description.textContent = localize(this._hass).cardEntityDescription;
-    this._docsLink.setAttribute(
-      "aria-label",
-      localize(this._hass).documentation,
-    );
-    this._docsLink.title = localize(this._hass).documentation;
-    this._form.schema = [
+    const text = localize(this._hass);
+    const fields = [
       {
         name: "title",
-        label: localize(this._hass).customTitle,
-        required: false,
+        label: text.customTitle,
+        description: text.customTitleDescription,
+        data: this._config.title || "",
         selector: { text: { multiline: false } },
       },
       {
         name: "entity",
-        label: localize(this._hass).programSensor,
-        required: false,
+        label: text.programSensor,
+        description: text.programSensorDescription,
+        data: entityId,
         selector: {
           entity: {
             include_entities: includeEntities,
@@ -1134,18 +1151,27 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
       },
       {
         name: "show_title",
-        label: localize(this._hass).showTitle,
-        required: false,
+        label: text.showTitle,
+        description: text.showTitleDescription,
+        data: this._config.show_title !== false,
         selector: { boolean: {} },
       },
       {
         name: "show_temperatures",
-        label: localize(this._hass).showTemperatures,
-        required: false,
+        label: text.showTemperatures,
+        description: text.showTemperaturesDescription,
+        data: this._config.show_temperatures !== false,
         selector: { boolean: {} },
       },
     ];
-    this._form.computeLabel = (schema) => schema.label;
+    this._forms.forEach((form, index) => {
+      const { name, label, description, data, selector } = fields[index];
+      form.hass = this._hass;
+      form.data = { [name]: data };
+      form.schema = [{ name, label, required: false, selector }];
+      form.computeLabel = (schema) => schema.label;
+      this._fieldDescriptions[name].textContent = description;
+    });
   }
 }
 
@@ -1226,20 +1252,64 @@ class FerroliWeeklySchedulePanel extends HTMLElement {
   constructor() {
     super();
     this._editor = null;
+    this._topBar = null;
   }
 
   connectedCallback() {
-    if (!this._editor) {
-      this._editor = document.createElement("ferroli-weekly-schedule-editor");
-      this._editor.panelMode = true;
-      this.append(this._editor);
-      if (this._hass) {
-        this._editor.hass = this._hass;
-      }
-      if (this._narrow !== undefined) {
-        this._editor.narrow = this._narrow;
-      }
+    if (this._topBar) {
+      return;
     }
+    this._topBar = document.createElement("ha-top-app-bar-fixed");
+    this._topBar.backButton = true;
+    this._topBar.centerTitle = false;
+    this._titleElement = document.createElement("span");
+    this._titleElement.slot = "title";
+    this._refreshButton = document.createElement("ha-icon-button");
+    this._refreshButton.slot = "actionItems";
+    const refreshIcon = document.createElement("ha-icon");
+    refreshIcon.icon = "mdi:refresh";
+    this._refreshButton.append(refreshIcon);
+    this._refreshButton.addEventListener("click", () => this._editor?.refresh());
+    this._helpButton = document.createElement("ha-icon-button");
+    this._helpButton.slot = "actionItems";
+    const helpIcon = document.createElement("ha-icon");
+    helpIcon.icon = "mdi:help-circle-outline";
+    this._helpButton.append(helpIcon);
+    this._helpButton.href = DOCUMENTATION_URL;
+    this._helpButton.target = "_blank";
+    this._helpButton.rel = "noopener noreferrer";
+    this._editor = document.createElement("ferroli-weekly-schedule-editor");
+    this._editor.panelMode = true;
+    this._topBar.append(
+      this._titleElement,
+      this._refreshButton,
+      this._helpButton,
+      this._editor,
+    );
+    this.append(this._topBar);
+    this._updateHeader();
+    if (this._hass) {
+      this._editor.hass = this._hass;
+    }
+    if (this._narrow !== undefined) {
+      this._topBar.narrow = this._narrow;
+      this._editor.narrow = this._narrow;
+    }
+  }
+
+  set panel(panel) {
+    this._panel = panel;
+    this._updateHeader();
+  }
+
+  _updateHeader() {
+    if (!this._topBar) {
+      return;
+    }
+    const text = localize(this._hass);
+    this._titleElement.textContent = this._panel?.title || text.title;
+    this._refreshButton.label = text.read;
+    this._helpButton.label = text.documentation;
   }
 
   set hass(hass) {
@@ -1247,10 +1317,14 @@ class FerroliWeeklySchedulePanel extends HTMLElement {
     if (this._editor) {
       this._editor.hass = hass;
     }
+    this._updateHeader();
   }
 
   set narrow(narrow) {
     this._narrow = Boolean(narrow);
+    if (this._topBar) {
+      this._topBar.narrow = this._narrow;
+    }
     if (this._editor) {
       this._editor.narrow = this._narrow;
     }
