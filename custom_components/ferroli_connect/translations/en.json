@@ -1,7 +1,7 @@
 {
   "services": {
     "set_schedule": {
-      "name": "Send schedule",
+      "name": "Send Schedule",
       "description": "Send a schedule for all seven days, with 48 half-hour periods per day.",
       "fields": {
         "device_id": {
@@ -18,7 +18,7 @@
       }
     },
     "set_schedule_slot": {
-      "name": "Set schedule time range",
+      "name": "Set Schedule Time Range",
       "description": "Change one or more half-hour periods in a daily schedule, then send the updated day.",
       "fields": {
         "device_id": {
@@ -29,20 +29,20 @@
           "name": "Day"
         },
         "start_time": {
-          "name": "Start time",
+          "name": "Start Time",
           "description": "Select the first half-hour period to change."
         },
         "end_time": {
-          "name": "End time",
+          "name": "End Time",
           "description": "Optional inclusive end time. Leave empty to change only the start time."
         },
         "value": {
-          "name": "Schedule band"
+          "name": "Schedule Band"
         }
       }
     },
     "read_schedule": {
-      "name": "Read schedule",
+      "name": "Read Schedule",
       "description": "Read a selected day or the complete schedule.",
       "fields": {
         "device_id": {
@@ -54,7 +54,7 @@
           "description": "Leave empty to read all seven days."
         },
         "timeout": {
-          "name": "Response timeout",
+          "name": "Response Timeout",
           "description": "Maximum wait time in seconds."
         }
       }
@@ -165,7 +165,7 @@
   "entity": {
     "climate": {
       "room_thermostat": {
-        "name": "Room thermostat",
+        "name": "Room Thermostat",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -175,17 +175,17 @@
             }
           },
           "effective_room_target_temperature": {
-            "name": "Effective room target temperature"
+            "name": "Effective Room Target Temperature"
           },
           "overridden_room_target_temperature": {
-            "name": "Overridden room target temperature"
+            "name": "Overridden Room Target Temperature"
           }
         }
       }
     },
     "binary_sensor": {
       "heating_active": {
-        "name": "Heating active"
+        "name": "Heating Active"
       },
       "burner_active": {
         "name": "Burner"
@@ -213,20 +213,20 @@
       "program_temperature": {
         "name": "Schedule Temperature",
         "state_attributes": {
-          "sunday": {"name": "Sunday schedule"},
-          "monday": {"name": "Monday schedule"},
-          "tuesday": {"name": "Tuesday schedule"},
-          "wednesday": {"name": "Wednesday schedule"},
-          "thursday": {"name": "Thursday schedule"},
-          "friday": {"name": "Friday schedule"},
-          "saturday": {"name": "Saturday schedule"},
-          "slot_value_mapping": {"name": "Slot value mapping"},
-          "active_band": {"name": "Active temperature"},
-          "active_day": {"name": "Active day"},
-          "active_time_range": {"name": "Active time"},
-          "thermostat_device_id": {"name": "Thermostat device ID"},
-          "write_status": {"name": "Last write status"},
-          "temperature_write_status": {"name": "Temperature write status"}
+          "sunday": {"name": "Sunday Schedule"},
+          "monday": {"name": "Monday Schedule"},
+          "tuesday": {"name": "Tuesday Schedule"},
+          "wednesday": {"name": "Wednesday Schedule"},
+          "thursday": {"name": "Thursday Schedule"},
+          "friday": {"name": "Friday Schedule"},
+          "saturday": {"name": "Saturday Schedule"},
+          "slot_value_mapping": {"name": "Slot Value Mapping"},
+          "active_band": {"name": "Active Temperature"},
+          "active_day": {"name": "Active Day"},
+          "active_time_range": {"name": "Active Time"},
+          "thermostat_device_id": {"name": "Thermostat Device ID"},
+          "write_status": {"name": "Last Write Status"},
+          "temperature_write_status": {"name": "Temperature Write Status"}
         }
       },
       "water_pressure": {
@@ -244,19 +244,19 @@
         "name": "Burner Modulation"
       },
       "device_error_raw": {
-        "name": "deviceError (raw)"
+        "name": "deviceError (Raw)"
       },
       "error_info_raw": {
-        "name": "ErrorInfo (raw)"
+        "name": "ErrorInfo (Raw)"
       },
       "combined_error_code": {
-        "name": "Error code",
+        "name": "Error Code",
         "state_attributes": {
           "anomaly": {
             "name": "Fault"
           },
           "extras": {
-            "name": "Additional information"
+            "name": "Additional Information"
           },
           "causes": {
             "name": "Cause / Solution"
@@ -270,25 +270,25 @@
         "name": "Owner ID"
       },
       "gateway_wifi_signal": {
-        "name": "Wi-Fi signal"
+        "name": "Wi-Fi Signal"
       },
       "gateway_mcu_hardware": {
-        "name": "MCU hardware"
+        "name": "MCU Hardware"
       },
       "gateway_mcu_protocol": {
-        "name": "MCU protocol"
+        "name": "MCU Protocol"
       },
       "gateway_mcu_software": {
-        "name": "MCU software"
+        "name": "MCU Software"
       },
       "gateway_wifi_hardware": {
-        "name": "Wi-Fi hardware"
+        "name": "Wi-Fi Hardware"
       },
       "gateway_wifi_software": {
-        "name": "Wi-Fi software"
+        "name": "Wi-Fi Software"
       },
       "gateway_extra_info": {
-        "name": "Additional information"
+        "name": "Additional Information"
       },
       "child_device_sdid": {
         "name": "Device ID"
@@ -297,10 +297,10 @@
         "name": "ID"
       },
       "boiler_installation_date": {
-        "name": "Installation date"
+        "name": "Installation Date"
       },
       "boiler_wifi_box_slug": {
-        "name": "Wi-Fi module slug"
+        "name": "Wi-Fi Module Slug"
       },
       "boiler_owner_slug": {
         "name": "Owner ID"
@@ -309,7 +309,7 @@
         "name": "ID"
       },
       "boiler_create_time": {
-        "name": "Registration time"
+        "name": "Registration Time"
       }
     },
     "number": {

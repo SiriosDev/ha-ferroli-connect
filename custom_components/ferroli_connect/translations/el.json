@@ -1,7 +1,7 @@
 {
   "services": {
     "set_schedule": {
-      "name": "Αποστολή προγράμματος",
+      "name": "Αποστολή Προγράμματος",
       "description": "Αποστέλλει το πρόγραμμα για επτά ημέρες, με 48 ημίωρα διαστήματα ανά ημέρα.",
       "fields": {
         "device_id": {"name": "Θερμοστάτης", "description": "Επιλέξτε τον θερμοστάτη προς ενημέρωση."},
@@ -15,23 +15,23 @@
       }
     },
     "set_schedule_slot": {
-      "name": "Ορισμός χρονικού διαστήματος προγράμματος",
+      "name": "Ορισμός Χρονικού Διαστήματος Προγράμματος",
       "description": "Αλλάζει ένα ή περισσότερα ημίωρα διαστήματα και αποστέλλει το ενημερωμένο πρόγραμμα της ημέρας.",
       "fields": {
         "device_id": {"name": "Θερμοστάτης", "description": "Επιλέξτε τον θερμοστάτη προς ενημέρωση."},
         "day": {"name": "Ημέρα"},
-        "start_time": {"name": "Ώρα έναρξης", "description": "Επιλέξτε την πρώτη ημίωρη ζώνη που θα αλλάξει."},
-        "end_time": {"name": "Ώρα λήξης", "description": "Προαιρετική συμπεριλαμβανόμενη ώρα λήξης. Αφήστε κενό για να αλλάξει μόνο η ώρα έναρξης."},
-        "value": {"name": "Ζώνη προγράμματος"}
+        "start_time": {"name": "Ώρα Έναρξης", "description": "Επιλέξτε την πρώτη ημίωρη ζώνη που θα αλλάξει."},
+        "end_time": {"name": "Ώρα Λήξης", "description": "Προαιρετική συμπεριλαμβανόμενη ώρα λήξης. Αφήστε κενό για να αλλάξει μόνο η ώρα έναρξης."},
+        "value": {"name": "Ζώνη Προγράμματος"}
       }
     },
     "read_schedule": {
-      "name": "Ανάγνωση προγράμματος",
+      "name": "Ανάγνωση Προγράμματος",
       "description": "Διαβάζει μια επιλεγμένη ημέρα ή ολόκληρο το πρόγραμμα.",
       "fields": {
         "device_id": {"name": "Θερμοστάτης", "description": "Επιλέξτε τον θερμοστάτη προς ανάγνωση."},
         "day": {"name": "Ημέρα", "description": "Αφήστε κενό για ανάγνωση και των επτά ημερών."},
-        "timeout": {"name": "Χρονικό όριο απάντησης", "description": "Μέγιστος χρόνος αναμονής σε δευτερόλεπτα."}
+        "timeout": {"name": "Χρονικό Όριο Απάντησης", "description": "Μέγιστος χρόνος αναμονής σε δευτερόλεπτα."}
       }
     }
   },
@@ -140,7 +140,7 @@
   "entity": {
     "climate": {
       "room_thermostat": {
-        "name": "Θερμοστάτης χώρου",
+        "name": "Θερμοστάτης Χώρου",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -150,40 +150,40 @@
             }
           },
           "effective_room_target_temperature": {
-            "name": "Ενεργή θερμοκρασία-στόχος χώρου"
+            "name": "Ενεργή Θερμοκρασία-Στόχος Χώρου"
           },
           "overridden_room_target_temperature": {
-            "name": "Θερμοκρασία-στόχος χώρου με παράκαμψη"
+            "name": "Θερμοκρασία-Στόχος Χώρου Με Παράκαμψη"
           }
         }
       }
     },
     "binary_sensor": {
       "heating_active": {
-        "name": "Θέρμανση ενεργή"
+        "name": "Θέρμανση Ενεργή"
       },
       "burner_active": {
         "name": "Καυστήρας"
       },
       "gateway_online": {
-        "name": "Σε σύνδεση"
+        "name": "Σε Σύνδεση"
       },
       "gateway_is_active": {
         "name": "Ενεργό"
       },
       "child_device_online": {
-        "name": "Σε σύνδεση"
+        "name": "Σε Σύνδεση"
       }
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Θερμοκρασία νερού"
+        "name": "Θερμοκρασία Νερού"
       },
       "domestic_hot_water_temperature": {
-        "name": "Θερμοκρασία νερού"
+        "name": "Θερμοκρασία Νερού"
       },
       "room_temperature": {
-        "name": "Θερμοκρασία χώρου"
+        "name": "Θερμοκρασία Χώρου"
       },
       "program_temperature": {
         "name": "Προγραμματισμός Θερμοκρασία ",
@@ -195,20 +195,20 @@
           "thursday": {"name": "Πρόγραμμα Πέμπτης"},
           "friday": {"name": "Πρόγραμμα Παρασκευής"},
           "saturday": {"name": "Πρόγραμμα Σαββάτου"},
-          "slot_value_mapping": {"name": "Αντιστοίχιση τιμών"},
-          "active_band": {"name": "Ενεργή θερμοκρασία"},
-          "active_day": {"name": "Ενεργή ημέρα"},
-          "active_time_range": {"name": "Ενεργή ώρα"},
-          "thermostat_device_id": {"name": "Αναγνωριστικό συσκευής θερμοστάτη"},
-          "write_status": {"name": "Κατάσταση τελευταίας αποστολής"},
-          "temperature_write_status": {"name": "Κατάσταση αποστολής θερμοκρασιών"}
+          "slot_value_mapping": {"name": "Αντιστοίχιση Τιμών"},
+          "active_band": {"name": "Ενεργή Θερμοκρασία"},
+          "active_day": {"name": "Ενεργή Ημέρα"},
+          "active_time_range": {"name": "Ενεργή Ώρα"},
+          "thermostat_device_id": {"name": "Αναγνωριστικό Συσκευής Θερμοστάτη"},
+          "write_status": {"name": "Κατάσταση Τελευταίας Αποστολής"},
+          "temperature_write_status": {"name": "Κατάσταση Αποστολής Θερμοκρασιών"}
         }
       },
       "water_pressure": {
-        "name": "Πίεση νερού"
+        "name": "Πίεση Νερού"
       },
       "winter_summer_mode": {
-        "name": "Λειτουργία χειμώνα / καλοκαιριού",
+        "name": "Λειτουργία Χειμώνα / Καλοκαιριού",
         "state": {
           "summer": "Καλοκαίρι",
           "winter": "Χειμώνας",
@@ -216,22 +216,22 @@
         }
       },
       "heating_modulation": {
-        "name": "Διαμόρφωση καυστήρα"
+        "name": "Διαμόρφωση Καυστήρα"
       },
       "device_error_raw": {
-        "name": "deviceError (ακατέργαστο)"
+        "name": "deviceError (Ακατέργαστο)"
       },
       "error_info_raw": {
-        "name": "ErrorInfo (ακατέργαστο)"
+        "name": "ErrorInfo (Ακατέργαστο)"
       },
       "combined_error_code": {
-        "name": "Κωδικός σφάλματος",
+        "name": "Κωδικός Σφάλματος",
         "state_attributes": {
           "anomaly": {
             "name": "Βλάβη"
           },
           "extras": {
-            "name": "Πρόσθετες πληροφορίες"
+            "name": "Πρόσθετες Πληροφορίες"
           },
           "causes": {
             "name": "Αιτία / Λύση"
@@ -242,7 +242,7 @@
         "name": "Αναγνωριστικό"
       },
       "gateway_owner_slug": {
-        "name": "Αναγνωριστικό ιδιοκτήτη"
+        "name": "Αναγνωριστικό Ιδιοκτήτη"
       },
       "gateway_wifi_signal": {
         "name": "Σήμα Wi-Fi"
@@ -263,36 +263,36 @@
         "name": "Λογισμικό Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Πρόσθετες πληροφορίες"
+        "name": "Πρόσθετες Πληροφορίες"
       },
       "child_device_sdid": {
-        "name": "ID συσκευής"
+        "name": "ID Συσκευής"
       },
       "child_device_slug": {
         "name": "Αναγνωριστικό"
       },
       "boiler_installation_date": {
-        "name": "Ημερομηνία εγκατάστασης"
+        "name": "Ημερομηνία Εγκατάστασης"
       },
       "boiler_wifi_box_slug": {
-        "name": "Αναγνωριστικό μονάδας Wi-Fi"
+        "name": "Αναγνωριστικό Μονάδας Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Αναγνωριστικό ιδιοκτήτη"
+        "name": "Αναγνωριστικό Ιδιοκτήτη"
       },
       "boiler_slug": {
         "name": "Αναγνωριστικό"
       },
       "boiler_create_time": {
-        "name": "Ώρα καταχώρισης"
+        "name": "Ώρα Καταχώρισης"
       }
     },
     "number": {
       "heating_water_target": {
-        "name": "Θερμοκρασία-στόχος νερού"
+        "name": "Θερμοκρασία-Στόχος Νερού"
       },
       "domestic_hot_water_target": {
-        "name": "Θερμοκρασία-στόχος νερού"
+        "name": "Θερμοκρασία-Στόχος Νερού"
       },
       "program_temperature_t1": {
         "name": "Θερμοκρασία T1 (Αντιπαγετική)"

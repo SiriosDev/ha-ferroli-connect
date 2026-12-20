@@ -1,7 +1,7 @@
 {
   "services": {
     "set_schedule": {
-      "name": "Enviar programación",
+      "name": "Enviar Programación",
       "description": "Envía la programación de los siete días, con 48 intervalos de media hora por día.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se actualizará."},
@@ -15,23 +15,23 @@
       }
     },
     "set_schedule_slot": {
-      "name": "Establecer un intervalo del programa",
+      "name": "Establecer Un Intervalo Del Programa",
       "description": "Modifica uno o varios intervalos de media hora de un programa diario y envía el programa actualizado de ese día.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se actualizará."},
         "day": {"name": "Día"},
-        "start_time": {"name": "Hora de inicio", "description": "Selecciona el primer intervalo de media hora que se modificará."},
-        "end_time": {"name": "Hora de fin", "description": "Hora final inclusiva opcional. Déjala vacía para modificar solo la hora de inicio."},
-        "value": {"name": "Nivel del programa"}
+        "start_time": {"name": "Hora De Inicio", "description": "Selecciona el primer intervalo de media hora que se modificará."},
+        "end_time": {"name": "Hora De Fin", "description": "Hora final inclusiva opcional. Déjala vacía para modificar solo la hora de inicio."},
+        "value": {"name": "Nivel Del Programa"}
       }
     },
     "read_schedule": {
-      "name": "Leer programación",
+      "name": "Leer Programación",
       "description": "Lee un día seleccionado o la programación completa.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Selecciona el termostato que se leerá."},
         "day": {"name": "Día", "description": "Déjalo vacío para leer los siete días."},
-        "timeout": {"name": "Tiempo de espera", "description": "Tiempo máximo de espera en segundos."}
+        "timeout": {"name": "Tiempo De Espera", "description": "Tiempo máximo de espera en segundos."}
       }
     }
   },
@@ -140,7 +140,7 @@
   "entity": {
     "climate": {
       "room_thermostat": {
-        "name": "Termostato de ambiente",
+        "name": "Termostato De Ambiente",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -150,17 +150,17 @@
             }
           },
           "effective_room_target_temperature": {
-            "name": "Temperatura objetivo efectiva de la habitación"
+            "name": "Temperatura Objetivo Efectiva De La Habitación"
           },
           "overridden_room_target_temperature": {
-            "name": "Temperatura objetivo anulada de la habitación"
+            "name": "Temperatura Objetivo Anulada De La Habitación"
           }
         }
       }
     },
     "binary_sensor": {
       "heating_active": {
-        "name": "Calefacción activa"
+        "name": "Calefacción Activa"
       },
       "burner_active": {
         "name": "Quemador"
@@ -177,38 +177,38 @@
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Temperatura del agua"
+        "name": "Temperatura Del Agua"
       },
       "domestic_hot_water_temperature": {
-        "name": "Temperatura del agua"
+        "name": "Temperatura Del Agua"
       },
       "room_temperature": {
-        "name": "Temperatura de ambiente"
+        "name": "Temperatura De Ambiente"
       },
       "program_temperature": {
         "name": "Temperatura Programación",
         "state_attributes": {
-          "sunday": {"name": "Programa del domingo"},
-          "monday": {"name": "Programa del lunes"},
-          "tuesday": {"name": "Programa del martes"},
-          "wednesday": {"name": "Programa del miércoles"},
-          "thursday": {"name": "Programa del jueves"},
-          "friday": {"name": "Programa del viernes"},
-          "saturday": {"name": "Programa del sábado"},
-          "slot_value_mapping": {"name": "Equivalencia de valores"},
-          "active_band": {"name": "Temperatura activa"},
-          "active_day": {"name": "Día activo"},
-          "active_time_range": {"name": "Hora activa"},
-          "thermostat_device_id": {"name": "ID de dispositivo del termostato"},
-          "write_status": {"name": "Estado del último envío"},
-          "temperature_write_status": {"name": "Estado del envío de temperaturas"}
+          "sunday": {"name": "Programa Del Domingo"},
+          "monday": {"name": "Programa Del Lunes"},
+          "tuesday": {"name": "Programa Del Martes"},
+          "wednesday": {"name": "Programa Del Miércoles"},
+          "thursday": {"name": "Programa Del Jueves"},
+          "friday": {"name": "Programa Del Viernes"},
+          "saturday": {"name": "Programa Del Sábado"},
+          "slot_value_mapping": {"name": "Equivalencia De Valores"},
+          "active_band": {"name": "Temperatura Activa"},
+          "active_day": {"name": "Día Activo"},
+          "active_time_range": {"name": "Hora Activa"},
+          "thermostat_device_id": {"name": "ID De Dispositivo Del Termostato"},
+          "write_status": {"name": "Estado Del Último Envío"},
+          "temperature_write_status": {"name": "Estado Del Envío De Temperaturas"}
         }
       },
       "water_pressure": {
-        "name": "Presión del agua"
+        "name": "Presión Del Agua"
       },
       "winter_summer_mode": {
-        "name": "Modo invierno / verano",
+        "name": "Modo Invierno / Verano",
         "state": {
           "summer": "Verano",
           "winter": "Invierno",
@@ -216,22 +216,22 @@
         }
       },
       "heating_modulation": {
-        "name": "Modulación del quemador"
+        "name": "Modulación Del Quemador"
       },
       "device_error_raw": {
-        "name": "deviceError (sin procesar)"
+        "name": "deviceError (Sin Procesar)"
       },
       "error_info_raw": {
-        "name": "ErrorInfo (sin procesar)"
+        "name": "ErrorInfo (Sin Procesar)"
       },
       "combined_error_code": {
-        "name": "Código de error",
+        "name": "Código De Error",
         "state_attributes": {
           "anomaly": {
             "name": "Anomalía"
           },
           "extras": {
-            "name": "Información adicional"
+            "name": "Información Adicional"
           },
           "causes": {
             "name": "Causa / Solución"
@@ -242,7 +242,7 @@
         "name": "Identificador"
       },
       "gateway_owner_slug": {
-        "name": "Identificador del propietario"
+        "name": "Identificador Del Propietario"
       },
       "gateway_wifi_signal": {
         "name": "Señal Wi-Fi"
@@ -263,36 +263,36 @@
         "name": "Software Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Información adicional"
+        "name": "Información Adicional"
       },
       "child_device_sdid": {
-        "name": "ID del dispositivo"
+        "name": "ID Del Dispositivo"
       },
       "child_device_slug": {
         "name": "Identificador"
       },
       "boiler_installation_date": {
-        "name": "Fecha de instalación"
+        "name": "Fecha De Instalación"
       },
       "boiler_wifi_box_slug": {
-        "name": "Identificador del módulo Wi-Fi"
+        "name": "Identificador Del Módulo Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identificador del propietario"
+        "name": "Identificador Del Propietario"
       },
       "boiler_slug": {
         "name": "Identificador"
       },
       "boiler_create_time": {
-        "name": "Fecha de registro"
+        "name": "Fecha De Registro"
       }
     },
     "number": {
       "heating_water_target": {
-        "name": "Objetivo de temperatura del agua"
+        "name": "Objetivo De Temperatura Del Agua"
       },
       "domestic_hot_water_target": {
-        "name": "Objetivo de temperatura del agua"
+        "name": "Objetivo De Temperatura Del Agua"
       },
       "program_temperature_t1": {
         "name": "Temperatura T1 (Antihielo)"

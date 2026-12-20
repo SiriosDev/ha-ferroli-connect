@@ -1,7 +1,7 @@
 {
   "services": {
     "set_schedule": {
-      "name": "Invia programmazione",
+      "name": "Invia Programmazione",
       "description": "Invia la programmazione dei sette giorni, con 48 intervalli di mezz'ora al giorno.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
@@ -15,23 +15,23 @@
       }
     },
     "set_schedule_slot": {
-      "name": "Imposta un intervallo del programma",
+      "name": "Imposta Un Intervallo Del Programma",
       "description": "Modifica uno o più intervalli di mezz'ora e invia il programma aggiornato del giorno.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da aggiornare."},
         "day": {"name": "Giorno"},
-        "start_time": {"name": "Ora di inizio", "description": "Seleziona il primo intervallo di mezz'ora da modificare."},
-        "end_time": {"name": "Ora di fine", "description": "Ora finale inclusiva e facoltativa. Lascia vuoto per modificare solo l'ora di inizio."},
-        "value": {"name": "Fascia del programma"}
+        "start_time": {"name": "Ora Di Inizio", "description": "Seleziona il primo intervallo di mezz'ora da modificare."},
+        "end_time": {"name": "Ora Di Fine", "description": "Ora finale inclusiva e facoltativa. Lascia vuoto per modificare solo l'ora di inizio."},
+        "value": {"name": "Fascia Del Programma"}
       }
     },
     "read_schedule": {
-      "name": "Leggi programmazione",
+      "name": "Leggi Programmazione",
       "description": "Legge un giorno selezionato o l'intera programmazione.",
       "fields": {
         "device_id": {"name": "Termostato", "description": "Seleziona il termostato da leggere."},
         "day": {"name": "Giorno", "description": "Lascia vuoto per leggere tutti e sette i giorni."},
-        "timeout": {"name": "Timeout di risposta", "description": "Tempo massimo di attesa in secondi."}
+        "timeout": {"name": "Timeout Di Risposta", "description": "Tempo massimo di attesa in secondi."}
       }
     }
   },
@@ -140,7 +140,7 @@
   "entity": {
     "climate": {
       "room_thermostat": {
-        "name": "Termostato stanza",
+        "name": "Termostato Stanza",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -150,20 +150,20 @@
             }
           },
           "effective_room_target_temperature": {
-            "name": "Temperatura target stanza effettiva"
+            "name": "Temperatura Target Stanza Effettiva"
           },
           "overridden_room_target_temperature": {
-            "name": "Temperatura target stanza sovrascritta"
+            "name": "Temperatura Target Stanza Sovrascritta"
           }
         }
       }
     },
     "binary_sensor": {
       "heating_active": {
-        "name": "Riscaldamento attivo"
+        "name": "Riscaldamento Attivo"
       },
       "burner_active": {
-        "name": "Bruciatore attivo"
+        "name": "Bruciatore Attivo"
       },
       "gateway_online": {
         "name": "Online"
@@ -177,10 +177,10 @@
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Temperatura acqua"
+        "name": "Temperatura Acqua"
       },
       "domestic_hot_water_temperature": {
-        "name": "Temperatura acqua"
+        "name": "Temperatura Acqua"
       },
       "room_temperature": {
         "name": "Temperatura Stanza"
@@ -195,13 +195,13 @@
           "thursday": {"name": "Programma Giovedì"},
           "friday": {"name": "Programma Venerdì"},
           "saturday": {"name": "Programma Sabato"},
-          "slot_value_mapping": {"name": "Mappatura valori"},
-          "active_band": {"name": "Temperatura attiva"},
-          "active_day": {"name": "Giorno attivo"},
-          "active_time_range": {"name": "Ora attivo"},
-          "thermostat_device_id": {"name": "ID dispositivo termostato"},
-          "write_status": {"name": "Stato dell'ultimo invio"},
-          "temperature_write_status": {"name": "Stato invio temperature"}
+          "slot_value_mapping": {"name": "Mappatura Valori"},
+          "active_band": {"name": "Temperatura Attiva"},
+          "active_day": {"name": "Giorno Attivo"},
+          "active_time_range": {"name": "Ora Attivo"},
+          "thermostat_device_id": {"name": "ID Dispositivo Termostato"},
+          "write_status": {"name": "Stato dell'Ultimo Invio"},
+          "temperature_write_status": {"name": "Stato Invio Temperature"}
         }
       },
       "water_pressure": {
@@ -216,22 +216,22 @@
         }
       },
       "heating_modulation": {
-        "name": "Modulazione bruciatore"
+        "name": "Modulazione Bruciatore"
       },
       "device_error_raw": {
-        "name": "deviceError (grezzo)"
+        "name": "deviceError (Grezzo)"
       },
       "error_info_raw": {
-        "name": "ErrorInfo (grezzo)"
+        "name": "ErrorInfo (Grezzo)"
       },
       "combined_error_code": {
-        "name": "Codice errore",
+        "name": "Codice Errore",
         "state_attributes": {
           "anomaly": {
             "name": "Anomalia"
           },
           "extras": {
-            "name": "Informazioni aggiuntive"
+            "name": "Informazioni Aggiuntive"
           },
           "causes": {
             "name": "Causa / Soluzione"
@@ -242,7 +242,7 @@
         "name": "Identificativo"
       },
       "gateway_owner_slug": {
-        "name": "Identificativo proprietario"
+        "name": "Identificativo Proprietario"
       },
       "gateway_wifi_signal": {
         "name": "Segnale Wi-Fi"
@@ -263,36 +263,36 @@
         "name": "Software Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Informazioni aggiuntive"
+        "name": "Informazioni Aggiuntive"
       },
       "child_device_sdid": {
-        "name": "ID dispositivo"
+        "name": "ID Dispositivo"
       },
       "child_device_slug": {
         "name": "Identificativo"
       },
       "boiler_installation_date": {
-        "name": "Data di installazione"
+        "name": "Data Di Installazione"
       },
       "boiler_wifi_box_slug": {
-        "name": "Identificativo modulo Wi-Fi"
+        "name": "Identificativo Modulo Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identificativo proprietario"
+        "name": "Identificativo Proprietario"
       },
       "boiler_slug": {
         "name": "Identificativo"
       },
       "boiler_create_time": {
-        "name": "Data registrazione"
+        "name": "Data Registrazione"
       }
     },
     "number": {
       "heating_water_target": {
-        "name": "Temperatura target acqua"
+        "name": "Temperatura Target Acqua"
       },
       "domestic_hot_water_target": {
-        "name": "Temperatura target acqua"
+        "name": "Temperatura Target Acqua"
       },
       "program_temperature_t1": {
         "name": "Temperatura T1 (Antigelo)"

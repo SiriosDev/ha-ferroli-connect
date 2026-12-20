@@ -1,7 +1,7 @@
 {
   "services": {
     "set_schedule": {
-      "name": "Envoyer le programme",
+      "name": "Envoyer Le Programme",
       "description": "Envoie le programme des sept jours, avec 48 créneaux d’une demi-heure par jour.",
       "fields": {
         "device_id": {
@@ -18,7 +18,7 @@
       }
     },
     "set_schedule_slot": {
-      "name": "Définir une plage horaire",
+      "name": "Définir Une Plage Horaire",
       "description": "Modifie un ou plusieurs créneaux d’une demi-heure, puis envoie le programme mis à jour pour ce jour.",
       "fields": {
         "device_id": {
@@ -29,20 +29,20 @@
           "name": "Jour"
         },
         "start_time": {
-          "name": "Heure de début",
+          "name": "Heure De Début",
           "description": "Sélectionnez le premier créneau d’une demi-heure à modifier."
         },
         "end_time": {
-          "name": "Heure de fin",
+          "name": "Heure De Fin",
           "description": "Heure de fin facultative, incluse. Laissez vide pour ne modifier que le créneau de début."
         },
         "value": {
-          "name": "Niveau du programme"
+          "name": "Niveau Du Programme"
         }
       }
     },
     "read_schedule": {
-      "name": "Lire le programme",
+      "name": "Lire Le Programme",
       "description": "Lit un jour sélectionné ou le programme complet.",
       "fields": {
         "device_id": {
@@ -54,7 +54,7 @@
           "description": "Laissez vide pour lire les sept jours."
         },
         "timeout": {
-          "name": "Délai d’attente",
+          "name": "Délai D’Attente",
           "description": "Durée d’attente maximale en secondes."
         }
       }
@@ -159,13 +159,13 @@
       "name": "Chauffage"
     },
     "domestic_hot_water": {
-      "name": "Eau chaude sanitaire"
+      "name": "Eau Chaude Sanitaire"
     }
   },
   "entity": {
     "climate": {
       "room_thermostat": {
-        "name": "Thermostat d’ambiance",
+        "name": "Thermostat D’Ambiance",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -175,65 +175,65 @@
             }
           },
           "effective_room_target_temperature": {
-            "name": "Température de consigne effective de la pièce"
+            "name": "Température De Consigne Effective De La Pièce"
           },
           "overridden_room_target_temperature": {
-            "name": "Température de consigne de la pièce modifiée"
+            "name": "Température De Consigne De La Pièce Modifiée"
           }
         }
       }
     },
     "binary_sensor": {
       "heating_active": {
-        "name": "Chauffage actif"
+        "name": "Chauffage Actif"
       },
       "burner_active": {
         "name": "Brûleur"
       },
       "gateway_online": {
-        "name": "En ligne"
+        "name": "En Ligne"
       },
       "gateway_is_active": {
         "name": "Actif"
       },
       "child_device_online": {
-        "name": "En ligne"
+        "name": "En Ligne"
       }
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Température de l’eau"
+        "name": "Température De L’Eau"
       },
       "domestic_hot_water_temperature": {
-        "name": "Température de l’eau"
+        "name": "Température De L’Eau"
       },
       "room_temperature": {
-        "name": "Température ambiante"
+        "name": "Température Ambiante"
       },
       "program_temperature": {
         "name": "Température Programmation",
         "state_attributes": {
-          "sunday": {"name": "Programme du dimanche"},
-          "monday": {"name": "Programme du lundi"},
-          "tuesday": {"name": "Programme du mardi"},
-          "wednesday": {"name": "Programme du mercredi"},
-          "thursday": {"name": "Programme du jeudi"},
-          "friday": {"name": "Programme du vendredi"},
-          "saturday": {"name": "Programme du samedi"},
-          "slot_value_mapping": {"name": "Correspondance des valeurs de créneau"},
-          "active_band": {"name": "Température actif"},
-          "active_day": {"name": "Jour actif"},
-          "active_time_range": {"name": "Horaires  active"},
-          "thermostat_device_id": {"name": "Identifiant de l’appareil thermostat"},
-          "write_status": {"name": "État du dernier envoi"},
-          "temperature_write_status": {"name": "État de l’envoi des températures"}
+          "sunday": {"name": "Programme Du Dimanche"},
+          "monday": {"name": "Programme Du Lundi"},
+          "tuesday": {"name": "Programme Du Mardi"},
+          "wednesday": {"name": "Programme Du Mercredi"},
+          "thursday": {"name": "Programme Du Jeudi"},
+          "friday": {"name": "Programme Du Vendredi"},
+          "saturday": {"name": "Programme Du Samedi"},
+          "slot_value_mapping": {"name": "Correspondance Des Valeurs De Créneau"},
+          "active_band": {"name": "Température Actif"},
+          "active_day": {"name": "Jour Actif"},
+          "active_time_range": {"name": "Horaires  Active"},
+          "thermostat_device_id": {"name": "Identifiant De L’Appareil Thermostat"},
+          "write_status": {"name": "État Du Dernier Envoi"},
+          "temperature_write_status": {"name": "État De L’Envoi Des Températures"}
         }
       },
       "water_pressure": {
-        "name": "Pression d’eau"
+        "name": "Pression D’Eau"
       },
       "winter_summer_mode": {
-        "name": "Mode hiver/été",
+        "name": "Mode Hiver/Été",
         "state": {
           "summer": "Été",
           "winter": "Hiver",
@@ -241,22 +241,22 @@
         }
       },
       "heating_modulation": {
-        "name": "Modulation du brûleur"
+        "name": "Modulation Du Brûleur"
       },
       "device_error_raw": {
-        "name": "deviceError (brut)"
+        "name": "deviceError (Brut)"
       },
       "error_info_raw": {
-        "name": "ErrorInfo (brut)"
+        "name": "ErrorInfo (Brut)"
       },
       "combined_error_code": {
-        "name": "Code d’erreur",
+        "name": "Code D’Erreur",
         "state_attributes": {
           "anomaly": {
             "name": "Anomalie"
           },
           "extras": {
-            "name": "Informations supplémentaires"
+            "name": "Informations Supplémentaires"
           },
           "causes": {
             "name": "Cause / Solution"
@@ -267,7 +267,7 @@
         "name": "Identifiant"
       },
       "gateway_owner_slug": {
-        "name": "Identifiant du propriétaire"
+        "name": "Identifiant Du Propriétaire"
       },
       "gateway_wifi_signal": {
         "name": "Signal Wi-Fi"
@@ -288,45 +288,45 @@
         "name": "Logiciel Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Informations supplémentaires"
+        "name": "Informations Supplémentaires"
       },
       "child_device_sdid": {
-        "name": "Identifiant de l’appareil"
+        "name": "Identifiant De L’Appareil"
       },
       "child_device_slug": {
         "name": "Identifiant"
       },
       "boiler_installation_date": {
-        "name": "Date d’installation"
+        "name": "Date D’Installation"
       },
       "boiler_wifi_box_slug": {
-        "name": "Identifiant du module Wi-Fi"
+        "name": "Identifiant Du Module Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identifiant du propriétaire"
+        "name": "Identifiant Du Propriétaire"
       },
       "boiler_slug": {
         "name": "Identifiant"
       },
       "boiler_create_time": {
-        "name": "Date d’enregistrement"
+        "name": "Date D’Enregistrement"
       }
     },
     "number": {
       "heating_water_target": {
-        "name": "Température de consigne de l’eau"
+        "name": "Température De Consigne De L’Eau"
       },
       "domestic_hot_water_target": {
-        "name": "Température de consigne de l’eau"
+        "name": "Température De Consigne De L’Eau"
       },
       "program_temperature_t1": {
-        "name": "Température T1 (hors gel)"
+        "name": "Température T1 (Hors Gel)"
       },
       "program_temperature_t2": {
-        "name": "Température T2 (économique)"
+        "name": "Température T2 (Économique)"
       },
       "program_temperature_t3": {
-        "name": "Température T3 (confort)"
+        "name": "Température T3 (Confort)"
       }
     }
   },

@@ -1,7 +1,7 @@
 {
   "services": {
     "set_schedule": {
-      "name": "Trimiteți programul",
+      "name": "Trimiteți Programul",
       "description": "Trimite programul pentru șapte zile, cu 48 de intervale de câte o jumătate de oră pe zi.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
@@ -15,23 +15,23 @@
       }
     },
     "set_schedule_slot": {
-      "name": "Setați intervalul programului",
+      "name": "Setați Intervalul Programului",
       "description": "Modifică unul sau mai multe intervale de câte o jumătate de oră și trimite programul actualizat al zilei.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de actualizat."},
         "day": {"name": "Zi"},
-        "start_time": {"name": "Ora de început", "description": "Selectați primul interval de jumătate de oră de modificat."},
-        "end_time": {"name": "Ora de sfârșit", "description": "Oră finală opțională, inclusivă. Lăsați necompletat pentru a modifica doar ora de început."},
-        "value": {"name": "Nivelul programului"}
+        "start_time": {"name": "Ora De Început", "description": "Selectați primul interval de jumătate de oră de modificat."},
+        "end_time": {"name": "Ora De Sfârșit", "description": "Oră finală opțională, inclusivă. Lăsați necompletat pentru a modifica doar ora de început."},
+        "value": {"name": "Nivelul Programului"}
       }
     },
     "read_schedule": {
-      "name": "Citiți programul",
+      "name": "Citiți Programul",
       "description": "Citește ziua selectată sau programul complet.",
       "fields": {
         "device_id": {"name": "Termostat", "description": "Selectați termostatul de citit."},
         "day": {"name": "Zi", "description": "Lăsați necompletat pentru a citi toate cele șapte zile."},
-        "timeout": {"name": "Timp de așteptare", "description": "Timpul maxim de așteptare în secunde."}
+        "timeout": {"name": "Timp De Așteptare", "description": "Timpul maxim de așteptare în secunde."}
       }
     }
   },
@@ -140,7 +140,7 @@
   "entity": {
     "climate": {
       "room_thermostat": {
-        "name": "Termostat de cameră",
+        "name": "Termostat De Cameră",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -150,17 +150,17 @@
             }
           },
           "effective_room_target_temperature": {
-            "name": "Temperatura țintă efectivă a camerei"
+            "name": "Temperatura Țintă Efectivă A Camerei"
           },
           "overridden_room_target_temperature": {
-            "name": "Temperatura țintă modificată a camerei"
+            "name": "Temperatura Țintă Modificată A Camerei"
           }
         }
       }
     },
     "binary_sensor": {
       "heating_active": {
-        "name": "Încălzire activă"
+        "name": "Încălzire Activă"
       },
       "burner_active": {
         "name": "Arzător"
@@ -177,38 +177,38 @@
     },
     "sensor": {
       "heating_water_temperature": {
-        "name": "Temperatura apei"
+        "name": "Temperatura Apei"
       },
       "domestic_hot_water_temperature": {
-        "name": "Temperatura apei"
+        "name": "Temperatura Apei"
       },
       "room_temperature": {
-        "name": "Temperatura camerei"
+        "name": "Temperatura Camerei"
       },
       "program_temperature": {
         "name": "Temperatura Programare",
         "state_attributes": {
-          "sunday": {"name": "Programul de duminică"},
-          "monday": {"name": "Programul de luni"},
-          "tuesday": {"name": "Programul de marți"},
-          "wednesday": {"name": "Programul de miercuri"},
-          "thursday": {"name": "Programul de joi"},
-          "friday": {"name": "Programul de vineri"},
-          "saturday": {"name": "Programul de sâmbătă"},
-          "slot_value_mapping": {"name": "Maparea valorilor"},
-          "active_band": {"name": "Temperatura activă"},
-          "active_day": {"name": "Ziua activă"},
-          "active_time_range": {"name": "Ora activă"},
-          "thermostat_device_id": {"name": "ID-ul dispozitivului termostatului"},
-          "write_status": {"name": "Starea ultimei trimiteri"},
-          "temperature_write_status": {"name": "Starea trimiterii temperaturilor"}
+          "sunday": {"name": "Programul De Duminică"},
+          "monday": {"name": "Programul De Luni"},
+          "tuesday": {"name": "Programul De Marți"},
+          "wednesday": {"name": "Programul De Miercuri"},
+          "thursday": {"name": "Programul De Joi"},
+          "friday": {"name": "Programul De Vineri"},
+          "saturday": {"name": "Programul De Sâmbătă"},
+          "slot_value_mapping": {"name": "Maparea Valorilor"},
+          "active_band": {"name": "Temperatura Activă"},
+          "active_day": {"name": "Ziua Activă"},
+          "active_time_range": {"name": "Ora Activă"},
+          "thermostat_device_id": {"name": "ID-Ul Dispozitivului Termostatului"},
+          "write_status": {"name": "Starea Ultimei Trimiteri"},
+          "temperature_write_status": {"name": "Starea Trimiterii Temperaturilor"}
         }
       },
       "water_pressure": {
-        "name": "Presiunea apei"
+        "name": "Presiunea Apei"
       },
       "winter_summer_mode": {
-        "name": "Mod iarnă / vară",
+        "name": "Mod Iarnă / Vară",
         "state": {
           "summer": "Vară",
           "winter": "Iarnă",
@@ -216,22 +216,22 @@
         }
       },
       "heating_modulation": {
-        "name": "Modulația arzătorului"
+        "name": "Modulația Arzătorului"
       },
       "device_error_raw": {
-        "name": "deviceError (brut)"
+        "name": "deviceError (Brut)"
       },
       "error_info_raw": {
-        "name": "ErrorInfo (brut)"
+        "name": "ErrorInfo (Brut)"
       },
       "combined_error_code": {
-        "name": "Cod de eroare",
+        "name": "Cod De Eroare",
         "state_attributes": {
           "anomaly": {
             "name": "Anomalie"
           },
           "extras": {
-            "name": "Informații suplimentare"
+            "name": "Informații Suplimentare"
           },
           "causes": {
             "name": "Cauză / Soluţie"
@@ -242,7 +242,7 @@
         "name": "Identificator"
       },
       "gateway_owner_slug": {
-        "name": "Identificator proprietar"
+        "name": "Identificator Proprietar"
       },
       "gateway_wifi_signal": {
         "name": "Semnal Wi-Fi"
@@ -263,36 +263,36 @@
         "name": "Software Wi-Fi"
       },
       "gateway_extra_info": {
-        "name": "Informații suplimentare"
+        "name": "Informații Suplimentare"
       },
       "child_device_sdid": {
-        "name": "ID dispozitiv"
+        "name": "ID Dispozitiv"
       },
       "child_device_slug": {
         "name": "Identificator"
       },
       "boiler_installation_date": {
-        "name": "Data instalării"
+        "name": "Data Instalării"
       },
       "boiler_wifi_box_slug": {
-        "name": "Identificator modul Wi-Fi"
+        "name": "Identificator Modul Wi-Fi"
       },
       "boiler_owner_slug": {
-        "name": "Identificator proprietar"
+        "name": "Identificator Proprietar"
       },
       "boiler_slug": {
         "name": "Identificator"
       },
       "boiler_create_time": {
-        "name": "Ora înregistrării"
+        "name": "Ora Înregistrării"
       }
     },
     "number": {
       "heating_water_target": {
-        "name": "Temperatura țintă a apei"
+        "name": "Temperatura Țintă A Apei"
       },
       "domestic_hot_water_target": {
-        "name": "Temperatura țintă a apei"
+        "name": "Temperatura Țintă A Apei"
       },
       "program_temperature_t1": {
         "name": "Temperatura T1 (Antiîngheț)"
