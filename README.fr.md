@@ -1,9 +1,29 @@
-<p align="center">
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SiriosDev/ha-ferroli-connect/main/custom_components/ferroli_connect/brand/dark_logo.png">
     <img alt="Ferroli Connect" src="https://raw.githubusercontent.com/SiriosDev/ha-ferroli-connect/main/custom_components/ferroli_connect/brand/logo.png" width="300">
   </picture>
-</p>
+</div>
+<br>
+<div align="center">
+
+[![Dernière version](https://img.shields.io/github/v/release/SiriosDev/ha-ferroli-connect?label=release&style=for-the-badge)][RELEASE_URL]
+[![Licence](https://img.shields.io/github/license/SiriosDev/ha-ferroli-connect?style=for-the-badge)][LICENSE_URL]
+[![Compatible avec Home Assistant 2026.12](https://img.shields.io/badge/Home%20Assistant-2026.12-blue?style=for-the-badge)][HA_URL]
+
+[![Release Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/release-source.yml?style=for-the-badge&label=Release)][RELEASE_WF_URL]
+[![HACS Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hacs.yml?style=for-the-badge&label=HACS)][HACS_WF_URL]
+[![Hassfest Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hassfest.yml?style=for-the-badge&label=Hassfest)][HASSFEST_WF_URL]
+[![Error Catalogue Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/validate-error-catalogues.yml?style=for-the-badge&label=Catalogues)][ERROR_WF_URL]
+</div>
+
+[HA_URL]: https://home-assistant.io/
+[LICENSE_URL]: https://github.com/SiriosDev/ha-ferroli-connect/blob/main/LICENSE
+[RELEASE_URL]: https://github.com/SiriosDev/ha-ferroli-connect/actions/workflows/release.yml
+[RELEASE_WF_URL]: https://github.com/SiriosDev/ha-ferroli-connect/actions/workflows/release-source.yml
+[HACS_WF_URL]: https://github.com/SiriosDev/ha-ferroli-connect/actions/workflows/hacs.yml
+[HASSFEST_WF_URL]: https://github.com/SiriosDev/ha-ferroli-connect/actions/workflows/hassfest.yml
+[ERROR_WF_URL]: https://github.com/SiriosDev/ha-ferroli-connect/actions/workflows/validate-error-catalogues.yml
 
 # Ferroli Connect pour Home Assistant
 
@@ -11,13 +31,7 @@
 
 > Un grand merci à [@netcraker01](https://github.com/netcraker01) pour avoir créé l’intégration d’origine et posé les fondations de ce projet.
 
-<p align="center">Connectez votre chaudière et vos thermostats Ferroli Connect à Home Assistant : consultez les températures et l’état, gérez les consignes et, en option, envoyez des programmes hebdomadaires.</p>
-
-<p align="center">
-  <img src="https://img.shields.io/github/v/release/SiriosDev/ha-ferroli-connect?label=release" alt="Dernière version">
-  <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licence MIT">
-  <img src="https://img.shields.io/badge/Home%20Assistant-2026.10-blue" alt="Testé avec Home Assistant 2026.10">
-</p>
+**Connectez votre chaudière et vos thermostats Ferroli Connect à Home Assistant : consultez les températures et l’état, gérez les consignes et, en option, envoyez des programmes hebdomadaires.**
 
 ## Fonctionnalités
 
