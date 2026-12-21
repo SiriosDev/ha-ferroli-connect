@@ -76,6 +76,72 @@ test("status messages appear after the chart without schedule-source notices", (
   assert.doesNotMatch(source, /(?:newSchedule|readback):/);
 });
 
+test("temperature edits are sent only on Enter or focusout", () => {
+  const Editor = customElements.get("ferroli-weekly-schedule-editor");
+  const editor = Object.create(Editor.prototype);
+  const sent = [];
+  editor._pendingTemperatureValues = [null, null, null];
+  editor._temperatureEditing = [false, false, false];
+  editor._temperatureEditEntityIds = ["", "", ""];
+  editor._temperatureEntityIds = ["number.thermostat_t1", "", ""];
+  editor._updateTemperatureControls = () => {};
+  editor._setProgramTemperature = (entityId, temperature) => {
+    sent.push([entityId, temperature]);
+  };
+  const edit = (type, detail = {}) =>
+    editor._handleTemperatureEdit(0, { type, ...detail });
+
+  edit("value-changed", { detail: { value: { temperature: "2" } } });
+  edit("keydown", { key: "2" });
+  assert.deepEqual(sent, []);
+
+  edit("value-changed", { detail: { value: { temperature: "21" } } });
+  edit("keydown", { key: "Enter" });
+  edit("focusout");
+  assert.deepEqual(sent, [["number.thermostat_t1", 21]]);
+
+  edit("value-changed", { detail: { value: { temperature: "18.5" } } });
+  edit("focusout");
+  assert.deepEqual(sent, [
+    ["number.thermostat_t1", 21],
+    ["number.thermostat_t1", 18.5],
+  ]);
+});
+
+test("temperature controls retain an edited value across Home Assistant updates", () => {
+  const Editor = customElements.get("ferroli-weekly-schedule-editor");
+  const editor = Object.create(Editor.prototype);
+  const forms = [{}, {}, {}];
+  editor._temperatureForms = forms;
+  editor._temperatureControls = {};
+  editor._selectedDevice = "thermostat";
+  editor._temperatureEntityIds = ["", "", ""];
+  editor._pendingTemperatureValues = [2, null, null];
+  editor._temperatureEditing = [true, false, false];
+  editor._temperatureEditEntityIds = ["number.thermostat_t1", "", ""];
+  editor._hass = {
+    states: Object.fromEntries(
+      [1, 2, 3].map((band) => [
+        `number.thermostat_t${band}`,
+        {
+          state: "19",
+          attributes: {
+            thermostat_device_id: "thermostat",
+            program_temperature_band: band,
+          },
+        },
+      ]),
+    ),
+  };
+
+  editor._updateTemperatureControls({
+    bands: ["T1", "T2", "T3"],
+  });
+
+  assert.equal(forms[0].data.temperature, 2);
+  assert.equal(forms[1].data.temperature, 19);
+});
+
 test("send keeps the selected thermostat id in scope through confirmation", () => {
   const sendStart = source.indexOf("  async _send() {");
   const sendEnd = source.indexOf("\n  }\n}", sendStart);

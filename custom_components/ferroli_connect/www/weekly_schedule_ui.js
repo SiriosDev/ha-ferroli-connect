@@ -638,6 +638,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       ...this.shadowRoot.querySelectorAll(".temperature-form"),
     ];
     this._temperatureEntityIds = ["", "", ""];
+    this._pendingTemperatureValues = [null, null, null];
+    this._temperatureEditing = [false, false, false];
+    this._temperatureEditEntityIds = ["", "", ""];
     this._temperatureControls = this.shadowRoot.querySelector(
       ".temperature-controls",
     );
@@ -748,18 +751,53 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       }
     });
     this._temperatureForms.forEach((form, band) => {
-      form.addEventListener("value-changed", (event) => {
-        const value = Number(event.detail.value.temperature);
-        if (Number.isFinite(value)) {
-          this._setProgramTemperature(
-            this._temperatureEntityIds[band],
-            value,
-          );
-        }
-      });
+      form.addEventListener("value-changed", (event) =>
+        this._handleTemperatureEdit(band, event)
+      );
+      form.addEventListener("focusout", (event) =>
+        this._handleTemperatureEdit(band, event)
+      );
+      form.addEventListener("keydown", (event) =>
+        this._handleTemperatureEdit(band, event)
+      );
     });
     this._sendButton.addEventListener("click", () => this._send());
     this._readButton.addEventListener("click", () => this._refresh());
+  }
+
+  _handleTemperatureEdit(band, event) {
+    if (event.type === "value-changed") {
+      const rawValue = event.detail?.value?.temperature;
+      const value =
+        rawValue === "" || rawValue === null || rawValue === undefined
+          ? NaN
+          : Number(rawValue);
+      this._pendingTemperatureValues[band] = Number.isFinite(value)
+        ? value
+        : null;
+      this._temperatureEditing[band] = true;
+      this._temperatureEditEntityIds[band] =
+        this._temperatureEntityIds[band];
+      return;
+    }
+
+    if (
+      (event.type === "keydown" && event.key !== "Enter") ||
+      (event.type !== "keydown" && event.type !== "focusout")
+    ) {
+      return;
+    }
+
+    const temperature = this._pendingTemperatureValues[band];
+    const entityId = this._temperatureEditEntityIds[band];
+    this._pendingTemperatureValues[band] = null;
+    this._temperatureEditing[band] = false;
+    this._temperatureEditEntityIds[band] = "";
+    if (temperature !== null && entityId) {
+      this._setProgramTemperature(entityId, temperature);
+    } else {
+      this._updateTemperatureControls();
+    }
   }
 
   _targets() {
@@ -860,6 +898,14 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         band + 1,
       );
       this._temperatureEntityIds[band] = entityId;
+      if (
+        this._temperatureEditing[band] &&
+        this._temperatureEditEntityIds[band] !== entityId
+      ) {
+        this._pendingTemperatureValues[band] = null;
+        this._temperatureEditing[band] = false;
+        this._temperatureEditEntityIds[band] = "";
+      }
       const state = entityId ? states[entityId] : null;
       const value = state ? Number(state.state) : NaN;
       form.hass = this._hass;
@@ -880,7 +926,14 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         },
       ];
       form.computeLabel = (field) => field.label;
-      form.data = Number.isFinite(value) ? { temperature: value } : {};
+      if (this._temperatureEditing[band]) {
+        const pendingValue = this._pendingTemperatureValues[band];
+        form.data = Number.isFinite(pendingValue)
+          ? { temperature: pendingValue }
+          : {};
+      } else {
+        form.data = Number.isFinite(value) ? { temperature: value } : {};
+      }
       form.disabled = !entityId || this._busy;
       form.hidden = !entityId;
       if (entityId) {
