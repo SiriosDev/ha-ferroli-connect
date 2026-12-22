@@ -32,9 +32,11 @@ const UI_TEXT = {
     showTitleDescription: "Turn this off to hide the title above the schedule.",
     documentation: "Open documentation",
     showTemperatures: "Show T1/T2/T3 temperature controls",
-    showTemperaturesDescription: "Turn this off to hide the temperature controls.",
+    showTemperaturesDescription:
+      "Turn this off to hide the temperature controls.",
     showActiveSlot: "Highlight the active time",
-    showActiveSlotDescription: "Turn this off to disable highlighting of the current half-hour period.",
+    showActiveSlotDescription:
+      "Turn this off to disable highlighting of the current half-hour period.",
     t1Color: "T1 color",
     t2Color: "T2 color",
     t3Color: "T3 color",
@@ -43,12 +45,14 @@ const UI_TEXT = {
     activeSlotColorDescription: "Choose the border color for the active time.",
     thermostat: "Thermostat",
     programSensor: "Scheduled temperature sensor",
-    programSensorDescription: "Choose the Ferroli scheduled-temperature sensor to use for this card.",
+    programSensorDescription:
+      "Choose the Ferroli scheduled-temperature sensor to use for this card.",
     day: "Day",
     send: "Send schedule",
     read: "Refresh sensor",
     refreshed: "Refresh complete.",
-    cardEntityDescription: "Choose the Ferroli scheduled-temperature sensor this card should use. Selecting it hides the in-card thermostat selector.",
+    cardEntityDescription:
+      "Choose the Ferroli scheduled-temperature sensor this card should use. Selecting it hides the in-card thermostat selector.",
     noTargets: "No thermostat with schedule sending enabled was found.",
     reading: "Refreshing thermostat sensor…",
     refreshFailed: "Sensor refresh failed",
@@ -69,14 +73,18 @@ const UI_TEXT = {
   es: {
     title: "Programación",
     customTitle: "Título personalizado",
-    customTitleDescription: "Déjalo en blanco para usar el título predeterminado de la tarjeta.",
+    customTitleDescription:
+      "Déjalo en blanco para usar el título predeterminado de la tarjeta.",
     showTitle: "Mostrar título de la tarjeta",
-    showTitleDescription: "Desactívalo para ocultar el título de la programación.",
+    showTitleDescription:
+      "Desactívalo para ocultar el título de la programación.",
     documentation: "Abrir documentación",
     showTemperatures: "Mostrar controles de temperatura T1/T2/T3",
-    showTemperaturesDescription: "Desactívalo para ocultar los controles de temperatura.",
+    showTemperaturesDescription:
+      "Desactívalo para ocultar los controles de temperatura.",
     showActiveSlot: "Resaltar la hora activa",
-    showActiveSlotDescription: "Desactívalo para ocultar el resaltado del periodo actual de media hora.",
+    showActiveSlotDescription:
+      "Desactívalo para ocultar el resaltado del periodo actual de media hora.",
     t1Color: "Color de T1",
     t2Color: "Color de T2",
     t3Color: "Color de T3",
@@ -85,16 +93,20 @@ const UI_TEXT = {
     activeSlotColorDescription: "Elige el color del borde de la hora activa.",
     thermostat: "Termostato",
     programSensor: "Sensor de temperatura programada",
-    programSensorDescription: "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta.",
+    programSensorDescription:
+      "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta.",
     day: "Día",
     send: "Confirmar programación",
     read: "Actualizar sensor",
     refreshed: "Actualización completada.",
-    cardEntityDescription: "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta. Al seleccionarlo, se oculta el selector interno.",
-    noTargets: "No se encontró ningún termostato con el envío del programa activado.",
+    cardEntityDescription:
+      "Elige el sensor Ferroli de temperatura programada que usará esta tarjeta. Al seleccionarlo, se oculta el selector interno.",
+    noTargets:
+      "No se encontró ningún termostato con el envío del programa activado.",
     reading: "Actualizando el sensor del termostato…",
     refreshFailed: "Error al actualizar el sensor",
-    partialRead: "La programación está incompleta. Se necesitan los siete días para enviarla.",
+    partialRead:
+      "La programación está incompleta. Se necesitan los siete días para enviarla.",
     noDayData: "No hay programación disponible para este día.",
     sent: "Enviado",
     sendFailed: "Error de envío",
@@ -111,14 +123,18 @@ const UI_TEXT = {
   it: {
     title: "Programmazione",
     customTitle: "Titolo personalizzato",
-    customTitleDescription: "Lascia vuoto per usare il titolo predefinito della scheda.",
+    customTitleDescription:
+      "Lascia vuoto per usare il titolo predefinito della scheda.",
     showTitle: "Mostra il titolo della scheda",
-    showTitleDescription: "Disattiva per nascondere il titolo sopra la programmazione.",
+    showTitleDescription:
+      "Disattiva per nascondere il titolo sopra la programmazione.",
     documentation: "Apri la documentazione",
     showTemperatures: "Mostra i controlli temperatura T1/T2/T3",
-    showTemperaturesDescription: "Disattiva per nascondere i controlli della temperatura.",
+    showTemperaturesDescription:
+      "Disattiva per nascondere i controlli della temperatura.",
     showActiveSlot: "Evidenzia l'ora attiva",
-    showActiveSlotDescription: "Disattiva per rimuovere l'evidenziazione della mezz'ora corrente.",
+    showActiveSlotDescription:
+      "Disattiva per rimuovere l'evidenziazione della mezz'ora corrente.",
     t1Color: "Colore T1",
     t2Color: "Colore T2",
     t3Color: "Colore T3",
@@ -127,16 +143,19 @@ const UI_TEXT = {
     activeSlotColorDescription: "Scegli il colore del bordo dell'ora attiva.",
     thermostat: "Termostato",
     programSensor: "Sensore della temperatura programmata",
-    programSensorDescription: "Scegli il sensore Ferroli della temperatura programmata da usare per questa scheda.",
+    programSensorDescription:
+      "Scegli il sensore Ferroli della temperatura programmata da usare per questa scheda.",
     day: "Giorno",
     send: "Conferma programmazione",
     read: "Ricarica sensore",
     refreshed: "Ricarica completata.",
-    cardEntityDescription: "Scegli il sensore Ferroli della temperatura programmata da usare. Selezionandolo, il selettore interno viene nascosto.",
+    cardEntityDescription:
+      "Scegli il sensore Ferroli della temperatura programmata da usare. Selezionandolo, il selettore interno viene nascosto.",
     noTargets: "Nessun termostato con invio della programmazione abilitato.",
     reading: "Aggiornamento del sensore del termostato…",
     refreshFailed: "Aggiornamento del sensore non riuscito",
-    partialRead: "La programmazione è incompleta. Per inviarla servono tutti e sette i giorni.",
+    partialRead:
+      "La programmazione è incompleta. Per inviarla servono tutti e sette i giorni.",
     noDayData: "Nessuna programmazione disponibile per questo giorno.",
     sent: "Inviato",
     sendFailed: "Invio non riuscito",
@@ -153,29 +172,37 @@ const UI_TEXT = {
   el: {
     title: "Πρόγραμμα",
     customTitle: "Προσαρμοσμένος τίτλος",
-    customTitleDescription: "Αφήστε κενό για να χρησιμοποιηθεί ο προεπιλεγμένος τίτλος της κάρτας.",
+    customTitleDescription:
+      "Αφήστε κενό για να χρησιμοποιηθεί ο προεπιλεγμένος τίτλος της κάρτας.",
     showTitle: "Εμφάνιση τίτλου κάρτας",
-    showTitleDescription: "Απενεργοποιήστε το για να αποκρύψετε τον τίτλο πάνω από το πρόγραμμα.",
+    showTitleDescription:
+      "Απενεργοποιήστε το για να αποκρύψετε τον τίτλο πάνω από το πρόγραμμα.",
     documentation: "Άνοιγμα τεκμηρίωσης",
     showTemperatures: "Εμφάνιση ελέγχων θερμοκρασίας T1/T2/T3",
-    showTemperaturesDescription: "Απενεργοποιήστε το για να αποκρύψετε τους ελέγχους θερμοκρασίας.",
+    showTemperaturesDescription:
+      "Απενεργοποιήστε το για να αποκρύψετε τους ελέγχους θερμοκρασίας.",
     showActiveSlot: "Επισήμανση ενεργής ώρας",
-    showActiveSlotDescription: "Απενεργοποιήστε το για να μην επισημαίνεται το τρέχον ημίωρο.",
+    showActiveSlotDescription:
+      "Απενεργοποιήστε το για να μην επισημαίνεται το τρέχον ημίωρο.",
     t1Color: "Χρώμα T1",
     t2Color: "Χρώμα T2",
     t3Color: "Χρώμα T3",
     activeSlotColor: "Χρώμα επισήμανσης ενεργής ώρας",
     colorDescription: "Επιλέξτε χρώμα για αυτό το επίπεδο θερμοκρασίας.",
-    activeSlotColorDescription: "Επιλέξτε το χρώμα περιγράμματος της ενεργής ώρας.",
+    activeSlotColorDescription:
+      "Επιλέξτε το χρώμα περιγράμματος της ενεργής ώρας.",
     thermostat: "Θερμοστάτης",
     programSensor: "Αισθητήρας προγραμματισμένης θερμοκρασίας",
-    programSensorDescription: "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας για αυτήν την κάρτα.",
+    programSensorDescription:
+      "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας για αυτήν την κάρτα.",
     day: "Ημέρα",
     send: "Επιβεβαίωση προγράμματος",
     read: "Ανανέωση αισθητήρα",
     refreshed: "Η ανανέωση ολοκληρώθηκε.",
-    cardEntityDescription: "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας. Με την επιλογή, αποκρύπτεται ο εσωτερικός επιλογέας.",
-    noTargets: "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την αποστολή προγράμματος.",
+    cardEntityDescription:
+      "Επιλέξτε τον αισθητήρα Ferroli προγραμματισμένης θερμοκρασίας. Με την επιλογή, αποκρύπτεται ο εσωτερικός επιλογέας.",
+    noTargets:
+      "Δεν βρέθηκε θερμοστάτης με ενεργοποιημένη την αποστολή προγράμματος.",
     sent: "Στάλθηκε",
     sendFailed: "Αποτυχία αποστολής",
     band: "Επίπεδο",
@@ -198,7 +225,8 @@ const UI_TEXT = {
     showTemperatures: "Pokaż ustawienia temperatur T1/T2/T3",
     showTemperaturesDescription: "Wyłącz, aby ukryć ustawienia temperatury.",
     showActiveSlot: "Wyróżnij aktywną godzinę",
-    showActiveSlotDescription: "Wyłącz, aby nie wyróżniać bieżącego półgodzinnego przedziału.",
+    showActiveSlotDescription:
+      "Wyłącz, aby nie wyróżniać bieżącego półgodzinnego przedziału.",
     t1Color: "Kolor T1",
     t2Color: "Kolor T2",
     t3Color: "Kolor T3",
@@ -207,12 +235,14 @@ const UI_TEXT = {
     activeSlotColorDescription: "Wybierz kolor obramowania aktywnej godziny.",
     thermostat: "Termostat",
     programSensor: "Czujnik zaprogramowanej temperatury",
-    programSensorDescription: "Wybierz czujnik Ferroli zaprogramowanej temperatury dla tej karty.",
+    programSensorDescription:
+      "Wybierz czujnik Ferroli zaprogramowanej temperatury dla tej karty.",
     day: "Dzień",
     send: "Zatwierdź program",
     read: "Odśwież czujnik",
     refreshed: "Odświeżanie zakończone.",
-    cardEntityDescription: "Wybierz czujnik Ferroli zaprogramowanej temperatury używany przez tę kartę. Po wyborze selektor termostatu zostanie ukryty.",
+    cardEntityDescription:
+      "Wybierz czujnik Ferroli zaprogramowanej temperatury używany przez tę kartę. Po wyborze selektor termostatu zostanie ukryty.",
     noTargets: "Nie znaleziono termostatu z włączoną wysyłką programu.",
     sent: "Wysłano",
     sendFailed: "Wysyłanie nie powiodło się",
@@ -229,14 +259,18 @@ const UI_TEXT = {
   ro: {
     title: "Program",
     customTitle: "Titlu personalizat",
-    customTitleDescription: "Lăsați necompletat pentru a folosi titlul implicit al cardului.",
+    customTitleDescription:
+      "Lăsați necompletat pentru a folosi titlul implicit al cardului.",
     showTitle: "Afișați titlul cardului",
-    showTitleDescription: "Dezactivați pentru a ascunde titlul de deasupra programului.",
+    showTitleDescription:
+      "Dezactivați pentru a ascunde titlul de deasupra programului.",
     documentation: "Deschideți documentația",
     showTemperatures: "Afișați comenzile de temperatură T1/T2/T3",
-    showTemperaturesDescription: "Dezactivați pentru a ascunde comenzile de temperatură.",
+    showTemperaturesDescription:
+      "Dezactivați pentru a ascunde comenzile de temperatură.",
     showActiveSlot: "Evidențiați ora activă",
-    showActiveSlotDescription: "Dezactivați pentru a elimina evidențierea intervalului curent de jumătate de oră.",
+    showActiveSlotDescription:
+      "Dezactivați pentru a elimina evidențierea intervalului curent de jumătate de oră.",
     t1Color: "Culoare T1",
     t2Color: "Culoare T2",
     t3Color: "Culoare T3",
@@ -245,13 +279,16 @@ const UI_TEXT = {
     activeSlotColorDescription: "Alegeți culoarea conturului orei active.",
     thermostat: "Termostat",
     programSensor: "Senzor de temperatură programată",
-    programSensorDescription: "Alegeți senzorul Ferroli de temperatură programată pentru acest card.",
+    programSensorDescription:
+      "Alegeți senzorul Ferroli de temperatură programată pentru acest card.",
     day: "Zi",
     send: "Confirmați programul",
     read: "Reîmprospătați senzorul",
     refreshed: "Reîmprospătarea s-a încheiat.",
-    cardEntityDescription: "Alegeți senzorul Ferroli de temperatură programată folosit de acest card. După selectare, selectorul termostatului este ascuns.",
-    noTargets: "Nu a fost găsit niciun termostat cu trimiterea programului activată.",
+    cardEntityDescription:
+      "Alegeți senzorul Ferroli de temperatură programată folosit de acest card. După selectare, selectorul termostatului este ascuns.",
+    noTargets:
+      "Nu a fost găsit niciun termostat cu trimiterea programului activată.",
     sent: "Trimis",
     sendFailed: "Trimiterea a eșuat",
     band: "Nivel",
@@ -267,29 +304,37 @@ const UI_TEXT = {
   fr: {
     title: "Programme",
     customTitle: "Titre personnalisé",
-    customTitleDescription: "Laissez vide pour utiliser le titre par défaut de la carte.",
+    customTitleDescription:
+      "Laissez vide pour utiliser le titre par défaut de la carte.",
     showTitle: "Afficher le titre de la carte",
-    showTitleDescription: "Désactivez pour cacher le titre au-dessus du programme.",
+    showTitleDescription:
+      "Désactivez pour cacher le titre au-dessus du programme.",
     documentation: "Ouvrir la documentation",
     showTemperatures: "Afficher les commandes de température T1/T2/T3",
-    showTemperaturesDescription: "Désactivez pour cacher les commandes de température.",
+    showTemperaturesDescription:
+      "Désactivez pour cacher les commandes de température.",
     showActiveSlot: "Mettre en évidence l'heure active",
-    showActiveSlotDescription: "Désactivez pour masquer la mise en évidence de la période actuelle de trente minutes.",
+    showActiveSlotDescription:
+      "Désactivez pour masquer la mise en évidence de la période actuelle de trente minutes.",
     t1Color: "Couleur T1",
     t2Color: "Couleur T2",
     t3Color: "Couleur T3",
     activeSlotColor: "Couleur de mise en évidence de l'heure active",
     colorDescription: "Choisissez une couleur pour ce niveau de température.",
-    activeSlotColorDescription: "Choisissez la couleur de la bordure de l'heure active.",
+    activeSlotColorDescription:
+      "Choisissez la couleur de la bordure de l'heure active.",
     thermostat: "Thermostats",
     programSensor: "Capteur de température programmée",
-    programSensorDescription: "Sélectionnez le capteur Ferroli de température programmée pour cette carte.",
+    programSensorDescription:
+      "Sélectionnez le capteur Ferroli de température programmée pour cette carte.",
     day: "Jour",
     send: "Confirmer le programme",
     read: "Rafraîchir le capteur",
     refreshed: "Rafraîchissement terminé.",
-    cardEntityDescription: "Sélectionnez le capteur Ferroli de température programmée utilisé par cette carte. Après sélection, le sélecteur du thermostats est masqué.",
-    noTargets: "Aucun thermostats avec l'envoi du programme activé n'a été trouvé.",
+    cardEntityDescription:
+      "Sélectionnez le capteur Ferroli de température programmée utilisé par cette carte. Après sélection, le sélecteur du thermostats est masqué.",
+    noTargets:
+      "Aucun thermostats avec l'envoi du programme activé n'a été trouvé.",
     sent: "Envoyé",
     sendFailed: "L'envoi a échoué",
     band: "Niveau",
@@ -375,12 +420,14 @@ function selectProgramTemperatureEntity(states, deviceId, band) {
   if (!deviceId || !Number.isInteger(band) || band < 1 || band > 3) {
     return "";
   }
-  return Object.entries(states || {}).find(
-    ([entityId, state]) =>
-      entityId.startsWith("number.") &&
-      state.attributes?.thermostat_device_id === deviceId &&
-      state.attributes?.program_temperature_band === band,
-  )?.[0] || "";
+  return (
+    Object.entries(states || {}).find(
+      ([entityId, state]) =>
+        entityId.startsWith("number.") &&
+        state.attributes?.thermostat_device_id === deviceId &&
+        state.attributes?.program_temperature_band === band,
+    )?.[0] || ""
+  );
 }
 
 function localize(hass) {
@@ -392,9 +439,7 @@ function isValidDayProgram(slots) {
   return (
     Array.isArray(slots) &&
     slots.length === 48 &&
-    slots.every(
-      (slot) => Number.isInteger(slot) && slot >= 1 && slot <= 3,
-    )
+    slots.every((slot) => Number.isInteger(slot) && slot >= 1 && slot <= 3)
   );
 }
 
@@ -423,9 +468,7 @@ function toServiceProgram(program) {
   const days = Array.isArray(program)
     ? program
     : DAYS.map((day) => program[day]);
-  return Object.fromEntries(
-    DAYS.map((day, index) => [day, [...days[index]]]),
-  );
+  return Object.fromEntries(DAYS.map((day, index) => [day, [...days[index]]]));
 }
 
 class FerroliWeeklyScheduleEditor extends HTMLElement {
@@ -672,11 +715,12 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       if (event.pointerId !== this._dragPointerId) {
         return;
       }
-      const target = this._dragSlots.find(({ bounds }) =>
-        event.clientX >= bounds.left &&
-        event.clientX <= bounds.right &&
-        event.clientY >= bounds.top &&
-        event.clientY <= bounds.bottom
+      const target = this._dragSlots.find(
+        ({ bounds }) =>
+          event.clientX >= bounds.left &&
+          event.clientX <= bounds.right &&
+          event.clientY >= bounds.top &&
+          event.clientY <= bounds.bottom,
       );
       if (target) {
         this._setBandFromPointer(target.element, event.clientY);
@@ -722,8 +766,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       if (!target) {
         return;
       }
-      const targetChanged =
-        target && target.deviceId !== this._selectedDevice;
+      const targetChanged = target && target.deviceId !== this._selectedDevice;
       if (targetChanged) {
         this._selectedDevice = target.deviceId;
         this._selectedDay = todayIndex();
@@ -752,13 +795,13 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     });
     this._temperatureForms.forEach((form, band) => {
       form.addEventListener("value-changed", (event) =>
-        this._handleTemperatureEdit(band, event)
+        this._handleTemperatureEdit(band, event),
       );
       form.addEventListener("focusout", (event) =>
-        this._handleTemperatureEdit(band, event)
+        this._handleTemperatureEdit(band, event),
       );
       form.addEventListener("keydown", (event) =>
-        this._handleTemperatureEdit(band, event)
+        this._handleTemperatureEdit(band, event),
       );
     });
     this._sendButton.addEventListener("click", () => this._send());
@@ -776,8 +819,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         ? value
         : null;
       this._temperatureEditing[band] = true;
-      this._temperatureEditEntityIds[band] =
-        this._temperatureEntityIds[band];
+      this._temperatureEditEntityIds[band] = this._temperatureEntityIds[band];
       return;
     }
 
@@ -812,8 +854,9 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         name: state.attributes.friendly_name || entityId,
         state,
       }));
-    return [...new Map(targets.map((target) => [target.deviceId, target])).values()]
-      .sort((left, right) => left.name.localeCompare(right.name));
+    return [
+      ...new Map(targets.map((target) => [target.deviceId, target])).values(),
+    ].sort((left, right) => left.name.localeCompare(right.name));
   }
 
   _updateTargets() {
@@ -966,10 +1009,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       for (const index of availableDays) {
         program[index] = [...candidate[DAYS[index]]];
       }
-      this._drafts.set(
-        this._selectedDevice,
-        program,
-      );
+      this._drafts.set(this._selectedDevice, program);
       this._readbackDays.set(this._selectedDevice, availableDays);
       if (isDeviceReadback) {
         if (availableDays.size === DAYS.length) {
@@ -1002,7 +1042,8 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
     const text = localize(this._hass);
     const program = this._drafts.get(this._selectedDevice);
     this._grid.replaceChildren();
-    const readbackDays = this._readbackDays.get(this._selectedDevice) || new Set();
+    const readbackDays =
+      this._readbackDays.get(this._selectedDevice) || new Set();
     const missingReadbackDay =
       this._partialReadback.has(this._selectedDevice) &&
       !readbackDays.has(this._selectedDay);
@@ -1056,7 +1097,7 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       const setBand = (nextValue, userChange = true) => {
         value = Math.min(3, Math.max(1, nextValue));
         slots[index] = value;
-        slot.style.setProperty("--fill-height", `${value * 100 / 3}%`);
+        slot.style.setProperty("--fill-height", `${(value * 100) / 3}%`);
         slot.style.setProperty(
           "--band-color",
           [
@@ -1067,7 +1108,10 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
         );
         slot.setAttribute("aria-valuenow", String(value));
         slot.setAttribute("aria-valuetext", text.bands[value - 1]);
-        slot.setAttribute("aria-label", `${time}, ${text.band} ${text.bands[value - 1]}`);
+        slot.setAttribute(
+          "aria-label",
+          `${time}, ${text.band} ${text.bands[value - 1]}`,
+        );
         slot.title = `${time} — ${text.bands[value - 1]}`;
         if (userChange) {
           this._dirty.add(this._selectedDevice);
@@ -1084,7 +1128,12 @@ class FerroliWeeklyScheduleEditor extends HTMLElement {
       setBand(value, false);
       this._slotSetters.push(setBand);
       slot.addEventListener("keydown", (event) => {
-        const increments = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 };
+        const increments = {
+          ArrowUp: 1,
+          ArrowRight: 1,
+          ArrowDown: -1,
+          ArrowLeft: -1,
+        };
         if (Object.hasOwn(increments, event.key)) {
           event.preventDefault();
           setBand(value + increments[event.key]);
@@ -1343,12 +1392,10 @@ class FerroliWeeklyScheduleCardEditor extends HTMLElement {
             state.attributes?.thermostat_device_id === this._config.device_id,
         )?.[0]
       : undefined;
-    const entityId =
-      this._config.entity || legacyEntityId || "";
-    const includeEntities = [...new Set([
-      ...targets,
-      entityId,
-    ].filter(Boolean))];
+    const entityId = this._config.entity || legacyEntityId || "";
+    const includeEntities = [
+      ...new Set([...targets, entityId].filter(Boolean)),
+    ];
     const text = localize(this._hass);
     const fields = [
       {
@@ -1474,7 +1521,9 @@ class FerroliWeeklyScheduleCard extends HTMLElement {
     }
     for (const key of Object.keys(COLOR_VARIABLES)) {
       if (config[key] !== undefined && !isValidRgbColor(config[key])) {
-        throw new Error(`${key} must be an RGB color with three channels from 0 to 255`);
+        throw new Error(
+          `${key} must be an RGB color with three channels from 0 to 255`,
+        );
       }
     }
     this._preferredEntityId = config.entity || "";
@@ -1530,7 +1579,9 @@ class FerroliWeeklySchedulePanel extends HTMLElement {
     const refreshIcon = document.createElement("ha-icon");
     refreshIcon.icon = "mdi:refresh";
     this._refreshButton.append(refreshIcon);
-    this._refreshButton.addEventListener("click", () => this._editor?.refresh());
+    this._refreshButton.addEventListener("click", () =>
+      this._editor?.refresh(),
+    );
     this._helpButton = document.createElement("ha-icon-button");
     this._helpButton.slot = "actionItems";
     const helpIcon = document.createElement("ha-icon");
@@ -1593,7 +1644,10 @@ class FerroliWeeklySchedulePanel extends HTMLElement {
 }
 
 if (!customElements.get("ferroli-weekly-schedule-editor")) {
-  customElements.define("ferroli-weekly-schedule-editor", FerroliWeeklyScheduleEditor);
+  customElements.define(
+    "ferroli-weekly-schedule-editor",
+    FerroliWeeklyScheduleEditor,
+  );
 }
 if (!customElements.get("ferroli-weekly-schedule-card-editor")) {
   customElements.define(
@@ -1605,11 +1659,16 @@ if (!customElements.get("ferroli-weekly-schedule")) {
   customElements.define("ferroli-weekly-schedule", FerroliWeeklyScheduleCard);
 }
 if (!customElements.get("ferroli-weekly-program-panel")) {
-  customElements.define("ferroli-weekly-program-panel", FerroliWeeklySchedulePanel);
+  customElements.define(
+    "ferroli-weekly-program-panel",
+    FerroliWeeklySchedulePanel,
+  );
 }
 
 window.customCards = window.customCards || [];
-if (!window.customCards.some((card) => card.type === "ferroli-weekly-schedule")) {
+if (
+  !window.customCards.some((card) => card.type === "ferroli-weekly-schedule")
+) {
   window.customCards.push({
     type: "ferroli-weekly-schedule",
     name: "Connect Schedule",

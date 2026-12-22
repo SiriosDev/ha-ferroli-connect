@@ -1,8 +1,8 @@
 """Repairs for Ferroli boiler errors."""
+
 from __future__ import annotations
 
 import voluptuous as vol
-
 from homeassistant.components.repairs import RepairsFlow, RepairsFlowResult
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers import selector

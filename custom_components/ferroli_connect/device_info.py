@@ -1,4 +1,5 @@
 """Device registry information shared by the integration platforms."""
+
 from homeassistant.helpers import device_registry as dr
 
 from .const import DOMAIN
@@ -25,8 +26,14 @@ def gateway_device_info(device):
 def _parent_device_id(hass, device_info):
     identifier = next(iter(device_info["identifiers"]))
     registry = dr.async_get(hass)
-    parent = next((candidate for candidate in registry.devices
-                   if candidate.identifiers == {identifier}), None)
+    parent = next(
+        (
+            candidate
+            for candidate in registry.devices
+            if candidate.identifiers == {identifier}
+        ),
+        None,
+    )
     if parent is None:
         raise RuntimeError("Parent device must be registered before its child devices")
     return parent.id
@@ -45,12 +52,11 @@ def normalize_mac_address(value):
         return None
     text = value.strip()
     compact = text.replace(":", "").replace("-", "")
-    if (len(compact) != 12
-            or any(char not in "0123456789abcdefABCDEF" for char in compact)):
+    if len(compact) != 12 or any(
+        char not in "0123456789abcdefABCDEF" for char in compact
+    ):
         return None
-    return ":".join(
-        compact[index:index + 2].upper() for index in range(0, 12, 2)
-    )
+    return ":".join(compact[index : index + 2].upper() for index in range(0, 12, 2))
 
 
 def boiler_device_info(hass, device, boiler_info=None):
@@ -59,7 +65,8 @@ def boiler_device_info(hass, device, boiler_info=None):
         "translation_key": "boiler",
         "manufacturer": _device_info_text(
             boiler_info.get("brand") if isinstance(boiler_info, dict) else None
-        ) or "Ferroli",
+        )
+        or "Ferroli",
         "via_device_id": _parent_device_id(hass, gateway_device_info(device)),
     }
     if isinstance(boiler_info, dict):
@@ -127,10 +134,12 @@ def secondary_devices(device):
     devices = []
     seen_sdids = set()
     for child in children:
-        if (not isinstance(child, dict)
-                or not isinstance(child.get("sdid"), str)
-                or not child["sdid"]
-                or child["sdid"] in seen_sdids):
+        if (
+            not isinstance(child, dict)
+            or not isinstance(child.get("sdid"), str)
+            or not child["sdid"]
+            or child["sdid"] in seen_sdids
+        ):
             continue
         seen_sdids.add(child["sdid"])
         devices.append(child)

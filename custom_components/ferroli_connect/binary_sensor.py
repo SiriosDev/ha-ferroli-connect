@@ -1,5 +1,9 @@
 """Read-only boiler activity sensors."""
-from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
+
+from homeassistant.components.binary_sensor import (
+    BinarySensorDeviceClass,
+    BinarySensorEntity,
+)
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
@@ -20,19 +24,39 @@ async def async_setup_entry(hass, entry, async_add_entities):
     device = entry.data["device"]
     entities = [
         FerroliActivitySensor(
-            hass, entry, "heating_active", "heating_active", "heating_active",
-            heating_device_info(hass, device)),
+            hass,
+            entry,
+            "heating_active",
+            "heating_active",
+            "heating_active",
+            heating_device_info(hass, device),
+        ),
         FerroliActivitySensor(
-            hass, entry, "burner_active", "burner_active", "burner_active",
-            boiler_device_info(hass, device)),
+            hass,
+            entry,
+            "burner_active",
+            "burner_active",
+            "burner_active",
+            boiler_device_info(hass, device),
+        ),
         FerroliActivitySensor(
-            hass, entry, "dhw_active", "domestic_hot_water_active",
-            None, domestic_hot_water_device_info(hass, device)),
+            hass,
+            entry,
+            "dhw_active",
+            "domestic_hot_water_active",
+            None,
+            domestic_hot_water_device_info(hass, device),
+        ),
         FerroliBoilerErrorSensor(hass, entry),
     ]
     entities.extend(
         FerroliMetadataBinarySensor(
-            hass, entry, "gateway", field, translation_key, device,
+            hass,
+            entry,
+            "gateway",
+            field,
+            translation_key,
+            device,
             gateway_device_info(device),
         )
         for field, translation_key in GATEWAY_BOOLEAN_METADATA
@@ -41,12 +65,20 @@ async def async_setup_entry(hass, entry, async_add_entities):
     children = device.get("child_devices")
     if isinstance(children, list):
         for index, child in enumerate(children):
-            if not isinstance(child, dict) or secondary_device_identifier(child) is None:
+            if (
+                not isinstance(child, dict)
+                or secondary_device_identifier(child) is None
+            ):
                 continue
             entities.extend(
                 FerroliMetadataBinarySensor(
-                    hass, entry, f"child_{index}", field, translation_key,
-                    child, secondary_device_info(hass, device, child),
+                    hass,
+                    entry,
+                    f"child_{index}",
+                    field,
+                    translation_key,
+                    child,
+                    secondary_device_info(hass, device, child),
                 )
                 for field, translation_key in CHILD_BOOLEAN_METADATA
                 if _metadata_boolean_value(child.get(field)) is not None
@@ -70,8 +102,9 @@ class FerroliMetadataBinarySensor(BinarySensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_has_entity_name = True
 
-    def __init__(self, hass, entry, source_key, field, translation_key,
-                 source, device_info):
+    def __init__(
+        self, hass, entry, source_key, field, translation_key, source, device_info
+    ):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
@@ -90,8 +123,11 @@ class FerroliMetadataBinarySensor(BinarySensorEntity):
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
-        self.async_on_remove(async_dispatcher_connect(
-            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update
+            )
+        )
         self._handle_update(self.runtime.state)
 
     @callback
@@ -117,7 +153,9 @@ class FerroliActivitySensor(BinarySensorEntity):
     _attr_has_entity_name = True
     _attr_device_class = BinarySensorDeviceClass.HEAT
 
-    def __init__(self, hass, entry, state_key, unique_suffix, translation_key, device_info):
+    def __init__(
+        self, hass, entry, state_key, unique_suffix, translation_key, device_info
+    ):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
@@ -133,8 +171,11 @@ class FerroliActivitySensor(BinarySensorEntity):
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
-        self.async_on_remove(async_dispatcher_connect(
-            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update
+            )
+        )
         self._handle_update(self.runtime.state)
 
     @callback
@@ -162,8 +203,11 @@ class FerroliBoilerErrorSensor(BinarySensorEntity):
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
-        self.async_on_remove(async_dispatcher_connect(
-            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update
+            )
+        )
         self._handle_update(self.runtime.state)
 
     @callback

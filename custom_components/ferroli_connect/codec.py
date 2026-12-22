@@ -3,11 +3,12 @@
 Frame and TLV layout follows MessagePacket, Message, BoilerID,
 BoilerRelayState, and WarmingWaterTargetTemperature in the APK export.
 """
+
 from __future__ import annotations
 
-from datetime import datetime
-import time
 import math
+import time
+from datetime import datetime
 
 PACKET_CONTROL = 2
 PACKET_QUERY = 1
@@ -46,9 +47,7 @@ THERMOSTAT_PROGRAM_FLAGS = (
 THERMOSTAT_PROGRAM_SLOT_COUNT = 48
 THERMOSTAT_PROGRAM_TEMPERATURE_FLAGS = (0x1006, 0x1005, 0x1004)
 THERMOSTAT_PROGRAM_TEMPERATURE_POINTS = (0x1006, 0x1005, 0x1004)
-THERMOSTAT_POINT_WRAPPERS = (
-    "thermostat_points", "points", "results", "data", "values"
-)
+THERMOSTAT_POINT_WRAPPERS = ("thermostat_points", "points", "results", "data", "values")
 
 THERMOSTAT_MODE_PROGRAMMING = 0
 THERMOSTAT_MODE_MANUAL = 1
@@ -66,7 +65,8 @@ def thermostat_manual_temperature_flag(
     firmware = child.get("version") if isinstance(child, dict) else None
     if isinstance(firmware, str):
         return THERMOSTAT_MANUAL_TEMP_FLAGS_BY_FIRMWARE.get(
-            firmware.lower(), THERMOSTAT_MANUAL_TEMP_FLAG)
+            firmware.lower(), THERMOSTAT_MANUAL_TEMP_FLAG
+        )
     return THERMOSTAT_MANUAL_TEMP_FLAG
 
 
@@ -101,16 +101,22 @@ def parse_thermostat_points(
 
     def temperature(point: str):
         raw = raw_point(point)
-        if (not isinstance(raw, str) or len(raw) != 4 or
-                any(character not in "0123456789abcdefABCDEF" for character in raw)):
+        if (
+            not isinstance(raw, str)
+            or len(raw) != 4
+            or any(character not in "0123456789abcdefABCDEF" for character in raw)
+        ):
             return None
         value = int(raw, 16) / 10
         return value if value <= 100 else None
 
     def byte_value(point: str):
         raw = raw_point(point)
-        if (not isinstance(raw, str) or len(raw) != 2 or
-                any(character not in "0123456789abcdefABCDEF" for character in raw)):
+        if (
+            not isinstance(raw, str)
+            or len(raw) != 2
+            or any(character not in "0123456789abcdefABCDEF" for character in raw)
+        ):
             return None
         return int(raw, 16)
 
@@ -132,8 +138,12 @@ def parse_thermostat_points(
     manual_point = f"{manual_temp_flag:04x}"
     # APK thermostat mode 1 is manual; the manual point depends on firmware.
     mode = byte_value("100F")
-    if mode in (THERMOSTAT_MODE_PROGRAMMING, THERMOSTAT_MODE_MANUAL,
-                THERMOSTAT_MODE_VACATION, THERMOSTAT_MODE_OFF):
+    if mode in (
+        THERMOSTAT_MODE_PROGRAMMING,
+        THERMOSTAT_MODE_MANUAL,
+        THERMOSTAT_MODE_VACATION,
+        THERMOSTAT_MODE_OFF,
+    ):
         parsed["room_mode"] = mode
     manual_target = temperature(manual_point)
     if manual_target is not None:
@@ -148,8 +158,11 @@ def parse_thermostat_points(
 
 
 def thermostat_id(sdid: str) -> bytes:
-    if (not isinstance(sdid, str) or len(sdid) != 8 or
-            any(c not in "0123456789abcdefABCDEF" for c in sdid)):
+    if (
+        not isinstance(sdid, str)
+        or len(sdid) != 8
+        or any(c not in "0123456789abcdefABCDEF" for c in sdid)
+    ):
         raise ValueError("Thermostat child ID must be exactly 8 hexadecimal characters")
     return bytes.fromhex(sdid)
 
@@ -167,31 +180,46 @@ def _thermostat_temperature_command(
     if abs(value * 10 - deci) > 1e-7:
         raise ValueError("Temperature must be a finite 0.1 °C step from 5 to 35 °C")
     # APK ThermostatActivity chains the temperature point before thermostat(therid).
-    return control_packet([(temperature_flag, deci.to_bytes(2, "big")),
-                           (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
+    return control_packet(
+        [
+            (temperature_flag, deci.to_bytes(2, "big")),
+            (THERMOSTAT_ID_FLAG, thermostat_id(sdid)),
+        ],
+        **header,
+    )
 
 
 def thermostat_temperature_command(
-    sdid: str, temperature: float, *,
-    manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG, **header
+    sdid: str,
+    temperature: float,
+    *,
+    manual_temp_flag: int = THERMOSTAT_MANUAL_TEMP_FLAG,
+    **header,
 ) -> bytes:
     return _thermostat_temperature_command(
-        sdid, temperature, manual_temp_flag, **header)
+        sdid, temperature, manual_temp_flag, **header
+    )
 
 
 def thermostat_override_temperature_command(
     sdid: str, temperature: float, **header
 ) -> bytes:
     return _thermostat_temperature_command(
-        sdid, temperature, THERMOSTAT_OVERRIDE_TEMP_FLAG, **header)
+        sdid, temperature, THERMOSTAT_OVERRIDE_TEMP_FLAG, **header
+    )
 
 
 def thermostat_override_state_command(sdid: str, active: bool, **header) -> bytes:
     if not isinstance(active, bool):
         raise ValueError("Thermostat override state must be a boolean")
     value = b"\x01" if active else b"\x00"
-    return control_packet([(THERMOSTAT_OVERRIDE_STATE_FLAG, value),
-                           (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
+    return control_packet(
+        [
+            (THERMOSTAT_OVERRIDE_STATE_FLAG, value),
+            (THERMOSTAT_ID_FLAG, thermostat_id(sdid)),
+        ],
+        **header,
+    )
 
 
 def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:
@@ -203,16 +231,28 @@ def thermostat_mode_command(sdid: str, mode: int, **header) -> bytes:
         THERMOSTAT_MODE_OFF,
     ):
         raise ValueError("Unsupported thermostat mode")
-    return control_packet([(THERMOSTAT_MODE_FLAG, bytes((mode,))),
-                           (THERMOSTAT_ID_FLAG, thermostat_id(sdid))], **header)
+    return control_packet(
+        [
+            (THERMOSTAT_MODE_FLAG, bytes((mode,))),
+            (THERMOSTAT_ID_FLAG, thermostat_id(sdid)),
+        ],
+        **header,
+    )
 
 
 def _thermostat_program_data(slots: list[int] | tuple[int, ...]) -> bytes:
-    if not isinstance(slots, (list, tuple)) or len(slots) != THERMOSTAT_PROGRAM_SLOT_COUNT:
+    if (
+        not isinstance(slots, (list, tuple))
+        or len(slots) != THERMOSTAT_PROGRAM_SLOT_COUNT
+    ):
         raise ValueError("Thermostat day schedule must contain exactly 48 slots")
     packed = bytearray(26)
     for index, value in enumerate(slots):
-        if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int)
+            or value not in (0, 1, 2)
+        ):
             raise ValueError("Thermostat schedule slots must be 0, 1, or 2")
         byte_index = 23 - index // 2
         if index % 2 == 0:
@@ -293,14 +333,14 @@ def _thermostat_program_temperature_tenths(
     try:
         value = float(temperature)
     except (TypeError, ValueError):
-        raise ValueError("Thermostat schedule temperature must be from 5 to 35 °C") from None
+        raise ValueError(
+            "Thermostat schedule temperature must be from 5 to 35 °C"
+        ) from None
     if not math.isfinite(value) or not 5 <= value <= 35:
         raise ValueError("Thermostat schedule temperature must be from 5 to 35 °C")
     scaled = value / step
     if abs(scaled - round(scaled)) > 1e-7:
-        raise ValueError(
-            f"Thermostat schedule temperature must use {step:g} °C steps"
-        )
+        raise ValueError(f"Thermostat schedule temperature must use {step:g} °C steps")
     return round(value * 10)
 
 
@@ -438,7 +478,8 @@ def thermostat_program_command(
     if not isinstance(programs, dict) or not programs:
         raise ValueError("At least one thermostat day schedule is required")
     if any(
-        isinstance(day, bool) or not isinstance(day, int)
+        isinstance(day, bool)
+        or not isinstance(day, int)
         or not 0 <= day < len(THERMOSTAT_PROGRAM_FLAGS)
         for day in programs
     ):
@@ -462,8 +503,13 @@ def tlv(flag: int, payload: bytes) -> bytes:
     return flag.to_bytes(2, "big") + len(payload).to_bytes(2, "big") + payload
 
 
-def control_packet(messages: list[tuple[int, bytes]], *, msg_id: int = 1,
-                   timestamp_ms: int | None = None, timezone_offset_hours: int = 12) -> bytes:
+def control_packet(
+    messages: list[tuple[int, bytes]],
+    *,
+    msg_id: int = 1,
+    timestamp_ms: int | None = None,
+    timezone_offset_hours: int = 12,
+) -> bytes:
     """Build exact 22-byte header plus TLVs; dynamic fields are injectable for fixtures."""
     if not 0 <= msg_id <= 255 or not 0 <= timezone_offset_hours <= 255:
         raise ValueError("header value out of range")
@@ -471,12 +517,19 @@ def control_packet(messages: list[tuple[int, bytes]], *, msg_id: int = 1,
     if not 0 <= stamp <= 0xFFFFFFFFFFFFFFFF:
         raise ValueError("timestamp out of range")
     body = b"".join(tlv(flag, data) for flag, data in messages)
-    return (PACKET_CONTROL.to_bytes(2, "big") + bytes((19, msg_id, 1)) +
-            bytes(8) + stamp.to_bytes(8, "big") + bytes((timezone_offset_hours,)) + body)
+    return (
+        PACKET_CONTROL.to_bytes(2, "big")
+        + bytes((19, msg_id, 1))
+        + bytes(8)
+        + stamp.to_bytes(8, "big")
+        + bytes((timezone_offset_hours,))
+        + body
+    )
 
 
-def query_packet(*, msg_id: int = 1, timestamp_ms: int | None = None,
-                 timezone_offset_hours: int = 12) -> bytes:
+def query_packet(
+    *, msg_id: int = 1, timestamp_ms: int | None = None, timezone_offset_hours: int = 12
+) -> bytes:
     """Build the APK's full type-1 QUERY frame, including its repeated TLV.
 
     BoilerActivity.initData() supplies these zero/default values in this order.
@@ -484,38 +537,41 @@ def query_packet(*, msg_id: int = 1, timestamp_ms: int | None = None,
     (target temperature and max setting); do not deduplicate this APK quirk.
     """
     packet = control_packet(
-        [(0x2000, b"\x00\x00"),       # warmingWaterRealTemp(0)
-         (0x200B, b"\x00\x00"),       # warmingWaterTargetTemp(0)
-         (0x2007, b"\x00"),            # warmingMaxTemp(0)
-         (0x2008, b"\x00"),            # warmingMinTemp(0)
-         (0x200B, b"\x00\x00"),       # warmingMaxSetPoint(0), same APK flag
-         (0x2002, b"\x00\x00"),       # bathWaterRealTemp(0)
-         (0x2003, b"\x00\x00"),       # bathWaterTargetTemp(0)
-         (0x2009, b"\x00"),            # bathMaxTemp(0)
-         (0x200A, b"\x00"),            # bathMinTemp(0)
-         (0x2022, b"\x01"),            # windPressureSwitch(true)
-         (0x2018, b"\x00"),            # winterSummerMode(0)
-         (0x201B, b"\x01"),            # waterSupplySwitch(true)
-         (0x201A, b"\x00"),            # flameStatus(false)
-         (0x2020, b"\x01"),            # warmingUpStatus(true)
-         (0x200E, b"\x00"),            # deviceError()
-         (0x200D, b"\x00"),            # ErrorInfo()
-         (0x201C, b"\x00"),            # fuelGasType()
-         (0x201E, b"\x00"),            # deviceFunctionType()
-         (0x201D, b"\x00"),            # deviceInstallationType()
-         (0x200F, b"\x00"),            # boilerControllType()
-         (0x2019, b"\x00"),            # waterPressure(0.0)
-         (0x2023, b"\x00"),            # pwmValue(0)
-         (0x2027, b"\x00\x00"),       # ReturnWaterTemp(0)
-         (0x2028, b"\x00\x00"),       # OutWaterTemp(0)
-         (0x200C, b"\x00\x00"),       # outTemp(0.0)
-         (0x2025, b"\x00"),            # FlueTemperature(0)
-         (0x2026, b"\x00\x00"),       # WaterRate(0.0)
-         (0x2004, b"\x00"),            # outTemperaturePayState(0)
-         (BOILER_ID_FLAG, BOILER_ID.to_bytes(4, "big")),  # boiler()
-         ],
-        msg_id=msg_id, timestamp_ms=timestamp_ms,
-        timezone_offset_hours=timezone_offset_hours)
+        [
+            (0x2000, b"\x00\x00"),  # warmingWaterRealTemp(0)
+            (0x200B, b"\x00\x00"),  # warmingWaterTargetTemp(0)
+            (0x2007, b"\x00"),  # warmingMaxTemp(0)
+            (0x2008, b"\x00"),  # warmingMinTemp(0)
+            (0x200B, b"\x00\x00"),  # warmingMaxSetPoint(0), same APK flag
+            (0x2002, b"\x00\x00"),  # bathWaterRealTemp(0)
+            (0x2003, b"\x00\x00"),  # bathWaterTargetTemp(0)
+            (0x2009, b"\x00"),  # bathMaxTemp(0)
+            (0x200A, b"\x00"),  # bathMinTemp(0)
+            (0x2022, b"\x01"),  # windPressureSwitch(true)
+            (0x2018, b"\x00"),  # winterSummerMode(0)
+            (0x201B, b"\x01"),  # waterSupplySwitch(true)
+            (0x201A, b"\x00"),  # flameStatus(false)
+            (0x2020, b"\x01"),  # warmingUpStatus(true)
+            (0x200E, b"\x00"),  # deviceError()
+            (0x200D, b"\x00"),  # ErrorInfo()
+            (0x201C, b"\x00"),  # fuelGasType()
+            (0x201E, b"\x00"),  # deviceFunctionType()
+            (0x201D, b"\x00"),  # deviceInstallationType()
+            (0x200F, b"\x00"),  # boilerControllType()
+            (0x2019, b"\x00"),  # waterPressure(0.0)
+            (0x2023, b"\x00"),  # pwmValue(0)
+            (0x2027, b"\x00\x00"),  # ReturnWaterTemp(0)
+            (0x2028, b"\x00\x00"),  # OutWaterTemp(0)
+            (0x200C, b"\x00\x00"),  # outTemp(0.0)
+            (0x2025, b"\x00"),  # FlueTemperature(0)
+            (0x2026, b"\x00\x00"),  # WaterRate(0.0)
+            (0x2004, b"\x00"),  # outTemperaturePayState(0)
+            (BOILER_ID_FLAG, BOILER_ID.to_bytes(4, "big")),  # boiler()
+        ],
+        msg_id=msg_id,
+        timestamp_ms=timestamp_ms,
+        timezone_offset_hours=timezone_offset_hours,
+    )
     return PACKET_QUERY.to_bytes(2, "big") + packet[2:]
 
 
@@ -534,14 +590,14 @@ def parse_packet(packet: bytes) -> tuple[int, dict[int, bytes]]:
     while cursor < len(packet):
         if len(packet) - cursor < 4:
             raise ValueError("truncated TLV header")
-        flag = int.from_bytes(packet[cursor:cursor + 2], "big")
-        size = int.from_bytes(packet[cursor + 2:cursor + 4], "big")
+        flag = int.from_bytes(packet[cursor : cursor + 2], "big")
+        size = int.from_bytes(packet[cursor + 2 : cursor + 4], "big")
         cursor += 4
         if size > len(packet) - cursor:
             raise ValueError("truncated TLV payload")
         if flag in values:
             raise ValueError("duplicate TLV flag")
-        values[flag] = packet[cursor:cursor + size]
+        values[flag] = packet[cursor : cursor + size]
         cursor += size
     return kind, values
 
@@ -549,8 +605,13 @@ def parse_packet(packet: bytes) -> tuple[int, dict[int, bytes]]:
 def relay_command(open_relay: bool, **header) -> bytes:
     # Source: builder.boilerRelayState(2) opens; every other integer closes.
     status = 2 if open_relay else 1
-    return control_packet([(BOILER_ID_FLAG, BOILER_ID.to_bytes(4, "big")),
-                           (RELAY_FLAG, bytes((status,)))], **header)
+    return control_packet(
+        [
+            (BOILER_ID_FLAG, BOILER_ID.to_bytes(4, "big")),
+            (RELAY_FLAG, bytes((status,))),
+        ],
+        **header,
+    )
 
 
 def relay_is_open(payload: bytes) -> bool | None:
@@ -578,7 +639,9 @@ def water_pressure(payload: bytes) -> float | None:
 
 def parse_boiler_error(device_error_raw, error_info_raw=None) -> dict | None:
     """Derive Ferroli's displayed error code from the two raw error fields."""
-    if not isinstance(device_error_raw, str) or not device_error_raw.lower().startswith("0x"):
+    if not isinstance(device_error_raw, str) or not device_error_raw.lower().startswith(
+        "0x"
+    ):
         return None
     try:
         error_code = int(device_error_raw[2:], 16)
@@ -609,8 +672,13 @@ def _boiler_target_command(flag: int, temp_c: float, **header) -> bytes:
         raise ValueError("temperature must be a finite whole number of Celsius")
     deci_c = int(value * 10)
     # TLV order and payload were live readback-verified on a real boiler 2026-11-09.
-    return control_packet([(flag, deci_c.to_bytes(2, "big")),
-                           (BOILER_ID_FLAG, BOILER_ID.to_bytes(4, "big"))], **header)
+    return control_packet(
+        [
+            (flag, deci_c.to_bytes(2, "big")),
+            (BOILER_ID_FLAG, BOILER_ID.to_bytes(4, "big")),
+        ],
+        **header,
+    )
 
 
 def target_command(temp_c: float, **header) -> bytes:
@@ -642,7 +710,9 @@ def parse_boiler_points(payload) -> dict:
         if not isinstance(raw, str):
             return None
         value = raw.strip().replace(" ", "")
-        if not value or any(character not in "0123456789abcdefABCDEF" for character in value):
+        if not value or any(
+            character not in "0123456789abcdefABCDEF" for character in value
+        ):
             return None
         try:
             return bytes.fromhex(value)
@@ -744,15 +814,18 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
             state["target_temperature"] = value
             state["heating_water_target_temperature"] = value
     if HEATING_CURRENT_FLAG in fields and len(fields[HEATING_CURRENT_FLAG]) == 2:
-        state["current_temperature"] = int.from_bytes(
-            fields[HEATING_CURRENT_FLAG], "big") / 10
+        state["current_temperature"] = (
+            int.from_bytes(fields[HEATING_CURRENT_FLAG], "big") / 10
+        )
     raw = fields.get(WATER_PRESSURE_FLAG)
     if raw is not None:
         value = water_pressure(raw)
         if value is not None:
             state["water_pressure"] = value
-    for flag, key in ((HEATING_DHW_CURRENT_FLAG, "dhw_current_temperature"),
-                      (HEATING_DHW_TARGET_FLAG, "dhw_target_temperature")):
+    for flag, key in (
+        (HEATING_DHW_CURRENT_FLAG, "dhw_current_temperature"),
+        (HEATING_DHW_TARGET_FLAG, "dhw_target_temperature"),
+    ):
         raw = fields.get(flag)
         if raw is not None:
             value = target_temperature(raw)

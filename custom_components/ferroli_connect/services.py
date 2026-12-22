@@ -1,6 +1,6 @@
 """Home Assistant services for sending thermostat schedules."""
-import voluptuous as vol
 
+import voluptuous as vol
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
@@ -79,16 +79,18 @@ def _slot_range(value):
     return normalized
 
 
-_WEEKLY_PROGRAM_SCHEMA = vol.Schema({
-    vol.Required(day): _day_program for day in DAY_NAMES
-})
+_WEEKLY_PROGRAM_SCHEMA = vol.Schema(
+    {vol.Required(day): _day_program for day in DAY_NAMES}
+)
 
 
 def _normalize_weekly_program_data(value):
     has_program = "program" in value
     has_daily_fields = any(day in value for day in DAY_NAMES)
     if has_program and has_daily_fields:
-        raise vol.Invalid("Provide either the `program` field or separate daily schedule fields")
+        raise vol.Invalid(
+            "Provide either the `program` field or separate daily schedule fields"
+        )
     if has_program:
         return {"device_id": value["device_id"], "program": value["program"]}
     if not all(day in value for day in DAY_NAMES):
@@ -110,25 +112,31 @@ _SET_SCHEDULE_SCHEMA = vol.All(
     ),
     _normalize_weekly_program_data,
 )
-_SET_SCHEDULE_SLOT_SCHEMA = vol.Schema({
-    vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
-    vol.Required("day"): vol.In(DAY_NAMES),
-    vol.Optional("slot"): _slot_index,
-    vol.Optional("start_time"): _slot_index,
-    vol.Optional("end_slot"): _slot_index,
-    vol.Optional("end_time"): _slot_index,
-    vol.Required("value"): _slot_selector_value,
-}, extra=vol.PREVENT_EXTRA, required=True)
+_SET_SCHEDULE_SLOT_SCHEMA = vol.Schema(
+    {
+        vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
+        vol.Required("day"): vol.In(DAY_NAMES),
+        vol.Optional("slot"): _slot_index,
+        vol.Optional("start_time"): _slot_index,
+        vol.Optional("end_slot"): _slot_index,
+        vol.Optional("end_time"): _slot_index,
+        vol.Required("value"): _slot_selector_value,
+    },
+    extra=vol.PREVENT_EXTRA,
+    required=True,
+)
 
 
 _SET_SCHEDULE_SLOT_SCHEMA = vol.All(_SET_SCHEDULE_SLOT_SCHEMA, _slot_range)
-_READ_SCHEDULE_SCHEMA = vol.Schema({
-    vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
-    vol.Optional("day"): vol.In(DAY_NAMES),
-    vol.Optional("timeout", default=10): vol.All(
-        vol.Coerce(int), vol.Range(min=1, max=120)
-    ),
-})
+_READ_SCHEDULE_SCHEMA = vol.Schema(
+    {
+        vol.Required("device_id"): vol.All(str, vol.Length(min=1)),
+        vol.Optional("day"): vol.In(DAY_NAMES),
+        vol.Optional("timeout", default=10): vol.All(
+            vol.Coerce(int), vol.Range(min=1, max=120)
+        ),
+    }
+)
 
 
 def _runtime_for_device(hass: HomeAssistant, device_id: str):
@@ -198,10 +206,7 @@ async def _async_read_schedule(call: ServiceCall) -> dict:
     _require_enabled(runtime)
     result = await runtime.read_thermostat_weekly_program(
         sdid,
-        day=(
-            DAY_NAMES.index(call.data["day"])
-            if "day" in call.data else None
-        ),
+        day=(DAY_NAMES.index(call.data["day"]) if "day" in call.data else None),
         timeout=call.data["timeout"],
     )
     return {
@@ -210,10 +215,7 @@ async def _async_read_schedule(call: ServiceCall) -> dict:
             DAY_NAMES[day]: _day_program_to_user_values(slots)
             for day, slots in result["program"].items()
         },
-        "errors": {
-            DAY_NAMES[day]: error
-            for day, error in result["errors"].items()
-        },
+        "errors": {DAY_NAMES[day]: error for day, error in result["errors"].items()},
     }
 
 

@@ -156,7 +156,10 @@ test("actions use the refresh icon and keep a fixed confirmation area", () => {
   assert.match(source, /send: "Conferma programmazione"/);
   assert.match(source, /class="actions"/);
   assert.match(source, /icon="mdi:refresh"/);
-  assert.match(source, /name: "day",[\s\S]*selector:\s*\{\s*select:\s*\{\s*options:/);
+  assert.match(
+    source,
+    /name: "day",[\s\S]*selector:\s*\{\s*select:\s*\{\s*options:/,
+  );
   assert.match(source, /\.notice \{[^}]*height: 3\.4em;[^}]*overflow-y: auto;/);
   assert.match(source, /\.notice\.success \{/);
   assert.match(source, /this\._noticeSuccess = true;/);
@@ -201,8 +204,14 @@ test("active schedule slot follows sensor attributes and updates at the next hal
     ),
     1500,
   );
-  assert.match(source, /\.slot\.active-slot \{[^}]*var\(--success-color, #2e7d32\)/);
-  assert.match(source, /slot\.className = isActive \? "slot active-slot" : "slot"/);
+  assert.match(
+    source,
+    /\.slot\.active-slot \{[^}]*var\(--success-color, #2e7d32\)/,
+  );
+  assert.match(
+    source,
+    /slot\.className = isActive \? "slot active-slot" : "slot"/,
+  );
   assert.match(
     source,
     /setTimeout\(\(\) => \{\s*this\._renderProgram\(\);\s*this\._scheduleActiveSlotRefresh\(\);/,
@@ -231,10 +240,12 @@ test("schedule drafts use returned days without a schedule-source attribute", ()
     editor._noticeError = false;
     editor._noticeSuccess = false;
     editor._hass = { locale: { language: "en" } };
-    editor._targets = () => [{
-      deviceId: "thermostat",
-      state: { attributes },
-    }];
+    editor._targets = () => [
+      {
+        deviceId: "thermostat",
+        state: { attributes },
+      },
+    ];
     return editor;
   };
   const programDays = Object.fromEntries(
@@ -264,7 +275,10 @@ test("schedule drafts use returned days without a schedule-source attribute", ()
   assert.equal(noReturnedDays._partialReadback.has("thermostat"), false);
   assert.equal(noReturnedDays._readbackDays.get("thermostat").size, 0);
   assert.ok(
-    noReturnedDays._drafts.get("thermostat").flat().every((slot) => slot === 2),
+    noReturnedDays._drafts
+      .get("thermostat")
+      .flat()
+      .every((slot) => slot === 2),
   );
 });
 
@@ -287,8 +301,14 @@ test("touch swipes scroll without changing bands while taps still select one", (
   assert.equal(helpers.isTapGesture(0, 0, 5, 5), true);
   assert.equal(helpers.isTapGesture(0, 0, 8, 0), false);
   assert.match(source, /\.slot \{[^}]*touch-action: pan-x pan-y;/);
-  assert.match(source, /if \(event\.pointerType === "touch"\) \{[\s\S]*this\._touchGesture = \{[\s\S]*return;/);
-  assert.match(source, /event\.type === "pointerup"[\s\S]*this\._setBandFromPointer\(gesture\.slot, gesture\.clientY\)/);
+  assert.match(
+    source,
+    /if \(event\.pointerType === "touch"\) \{[\s\S]*this\._touchGesture = \{[\s\S]*return;/,
+  );
+  assert.match(
+    source,
+    /event\.type === "pointerup"[\s\S]*this\._setBandFromPointer\(gesture\.slot, gesture\.clientY\)/,
+  );
 });
 
 test("schedule titles avoid weekly wording in every supported locale", () => {
@@ -300,7 +320,10 @@ test("schedule titles avoid weekly wording in every supported locale", () => {
   ]) {
     assert.ok(source.includes(title), `missing localized title: ${title}`);
   }
-  assert.doesNotMatch(source, /Weekly thermostat program|Programmazione settimanale/);
+  assert.doesNotMatch(
+    source,
+    /Weekly thermostat program|Programmazione settimanale/,
+  );
 });
 
 test("card picker name matches the default panel title", () => {
@@ -336,26 +359,27 @@ test("card entity preference selects the sensor and hides the internal selector"
   assert.equal(helpers.selectTargetDevice(targets, "first", ""), "first");
   assert.equal(helpers.selectTargetDevice(targets, "", ""), "first");
   assert.equal(
-    helpers.selectProgramTemperatureEntity({
-      "number.thermostat_t1": {
-        attributes: {
-          thermostat_device_id: "first",
-          program_temperature_band: 1,
+    helpers.selectProgramTemperatureEntity(
+      {
+        "number.thermostat_t1": {
+          attributes: {
+            thermostat_device_id: "first",
+            program_temperature_band: 1,
+          },
+        },
+        "number.other_t1": {
+          attributes: {
+            thermostat_device_id: "second",
+            program_temperature_band: 1,
+          },
         },
       },
-      "number.other_t1": {
-        attributes: {
-          thermostat_device_id: "second",
-          program_temperature_band: 1,
-        },
-      },
-    }, "first", 1),
+      "first",
+      1,
+    ),
     "number.thermostat_t1",
   );
-  assert.equal(
-    helpers.selectProgramTemperatureEntity({}, "first", 1),
-    "",
-  );
+  assert.equal(helpers.selectProgramTemperatureEntity({}, "first", 1), "");
   assert.match(source, /<ha-form class="sensor-form"><\/ha-form>/);
   assert.match(source, /<ha-form class="day-form"><\/ha-form>/);
   assert.equal((source.match(/class="temperature-form"/g) || []).length, 3);
@@ -368,20 +392,47 @@ test("card entity preference selects the sensor and hides the internal selector"
   assert.match(source, /label: "",/);
   assert.match(source, /\.heading \{[^}]*margin-bottom: 8px;/);
   assert.match(source, /grid-template-areas: "sensor" "schedule-controls"/);
-  assert.match(source, /\.schedule-controls \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(150px, 220px\)/);
+  assert.match(
+    source,
+    /\.schedule-controls \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(150px, 220px\)/,
+  );
   assert.match(source, /\.schedule-controls \{[^}]*align-items: stretch;/);
-  assert.match(source, /\.temperature-controls \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(
+    source,
+    /\.temperature-controls \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/,
+  );
   assert.doesNotMatch(source, /ha-form\.day-form \{ padding-bottom:/);
-  assert.match(source, /@container \(max-width: 640px\) \{[\s\S]*\.schedule-controls \{ grid-template-columns: minmax\(0, 1fr\);/);
-  assert.match(source, /<div class="heading">[\s\S]*class="secondary icon-button read"[\s\S]*<\/div>\s*<div class="controls">/);
-  assert.match(source, /<div class="footer">\s*<p class="notice" role="status"><\/p>\s*<div class="actions">\s*<ha-button class="send"/);
-  assert.match(source, /this\._editor\.preferredEntityId = this\._preferredEntityId/);
+  assert.match(
+    source,
+    /@container \(max-width: 640px\) \{[\s\S]*\.schedule-controls \{ grid-template-columns: minmax\(0, 1fr\);/,
+  );
+  assert.match(
+    source,
+    /<div class="heading">[\s\S]*class="secondary icon-button read"[\s\S]*<\/div>\s*<div class="controls">/,
+  );
+  assert.match(
+    source,
+    /<div class="footer">\s*<p class="notice" role="status"><\/p>\s*<div class="actions">\s*<ha-button class="send"/,
+  );
+  assert.match(
+    source,
+    /this\._editor\.preferredEntityId = this\._preferredEntityId/,
+  );
   assert.match(source, /name: "entity"/);
-  assert.match(source, /include_entities: targets\.map\(\(target\) => target\.entityId\)/);
-  assert.match(source, /filter: \[\{ domain: "sensor", integration: DOMAIN \}\]/);
+  assert.match(
+    source,
+    /include_entities: targets\.map\(\(target\) => target\.entityId\)/,
+  );
+  assert.match(
+    source,
+    /filter: \[\{ domain: "sensor", integration: DOMAIN \}\]/,
+  );
   const Card = customElements.get("ferroli-weekly-schedule");
   assert.equal(Object.keys(Card.getStubConfig()).length, 0);
-  assert.match(source, /getGridOptions\(\) \{\s*return \{ columns: 12, rows: "auto" \};/);
+  assert.match(
+    source,
+    /getGridOptions\(\) \{\s*return \{ columns: 12, rows: "auto" \};/,
+  );
   assert.equal(
     Card.getConfigElement().tagName,
     "ferroli-weekly-schedule-card-editor",
@@ -390,7 +441,10 @@ test("card entity preference selects the sensor and hides the internal selector"
 
 test("card editor describes every setting in its own field", () => {
   const editorStart = source.indexOf("class FerroliWeeklyScheduleCardEditor");
-  const templateStart = source.indexOf("this.shadowRoot.innerHTML = `", editorStart);
+  const templateStart = source.indexOf(
+    "this.shadowRoot.innerHTML = `",
+    editorStart,
+  );
   const templateEnd = source.indexOf("\n      `;", templateStart);
   const template = source.slice(templateStart, templateEnd);
   const fieldsStart = source.indexOf("const fields = [", templateEnd);
@@ -427,13 +481,18 @@ test("card editor describes every setting in its own field", () => {
     ["t3_color", "t3Color"],
   ]) {
     assert.ok(template.includes(`data-field="${field}"`));
-    assert.ok(fields.includes(`["${field}", text.${label}, text.colorDescription]`));
+    assert.ok(
+      fields.includes(`["${field}", text.${label}, text.colorDescription]`),
+    );
   }
   assert.ok(template.includes('data-field="active_slot_color"'));
   assert.ok(fields.includes('"active_slot_color"'));
   assert.ok(fields.includes("text.activeSlotColorDescription"));
   assert.match(fields, /selector: \{ color_rgb: \{\} \}/);
-  assert.match(source, /this\._fieldDescriptions\[name\]\.textContent = description;/);
+  assert.match(
+    source,
+    /this\._fieldDescriptions\[name\]\.textContent = description;/,
+  );
 });
 
 test("card editor accepts an optional custom title", () => {
@@ -443,7 +502,10 @@ test("card editor accepts an optional custom title", () => {
   assert.match(source, /this\._title \|\| text\.title/);
   assert.match(source, /this\._editor\.title = this\._title/);
   assert.match(source, /this\._editor\.showTitle = this\._showTitle/);
-  assert.match(source, /this\._editor\.showTemperatures = this\._showTemperatures/);
+  assert.match(
+    source,
+    /this\._editor\.showTemperatures = this\._showTemperatures/,
+  );
   assert.match(source, /this\._editor\.showActiveSlot = this\._showActiveSlot/);
   assert.match(source, /this\._editor\.scheduleColors = this\._scheduleColors/);
   assert.match(source, /show_temperatures must be a boolean/);
@@ -469,9 +531,9 @@ test("card settings control active-time highlighting and schedule colors", () =>
     JSON.stringify(colors),
   );
 
-  const editor = Object.create(customElements.get(
-    "ferroli-weekly-schedule-editor",
-  ).prototype);
+  const editor = Object.create(
+    customElements.get("ferroli-weekly-schedule-editor").prototype,
+  );
   editor.attributes = new Set();
   const styles = new Map();
   editor.style = {
@@ -530,7 +592,10 @@ test("card title is configurable and panel navigation uses the native HA toolbar
   );
   assert.match(source, /:host\(\[hide-title\]\) \.title \{ display: none; \}/);
   assert.match(source, /\.read \{ margin-left: auto; \}/);
-  assert.match(source, /:host\(\[panel-mode\]\) \.heading \{ display: none; \}/);
+  assert.match(
+    source,
+    /:host\(\[panel-mode\]\) \.heading \{ display: none; \}/,
+  );
   assert.match(source, /document\.createElement\("ha-top-app-bar-fixed"\)/);
   assert.match(source, /this\._topBar\.backButton = true/);
   assert.match(source, /this\._topBar\.centerTitle = false/);
@@ -559,12 +624,18 @@ test("incomplete or unsupported programs cannot be sent", () => {
   const incomplete = helpers.defaultProgram();
   incomplete[6].pop();
   assert.equal(helpers.isCompleteProgram(incomplete), false);
-  assert.throws(() => helpers.toServiceProgram(incomplete), /complete 7×48 schedule/);
+  assert.throws(
+    () => helpers.toServiceProgram(incomplete),
+    /complete 7×48 schedule/,
+  );
 
   const invalid = helpers.defaultProgram();
   invalid[0][0] = 4;
   assert.equal(helpers.isCompleteProgram(invalid), false);
-  assert.throws(() => helpers.toServiceProgram(invalid), /complete 7×48 schedule/);
+  assert.throws(
+    () => helpers.toServiceProgram(invalid),
+    /complete 7×48 schedule/,
+  );
 });
 
 test("readback day values require exactly 48 supported bands", () => {
@@ -599,7 +670,10 @@ test("panel wraps the editor in Home Assistant's native top app bar", () => {
   assert.equal(refresh.path, undefined);
   assert.equal(refresh.label, "Refresh sensor");
   assert.equal(docs.slot, "actionItems");
-  assert.equal(docs.href, "https://github.com/SiriosDev/ha-ferroli-connect#card-and-panel");
+  assert.equal(
+    docs.href,
+    "https://github.com/SiriosDev/ha-ferroli-connect#card-and-panel",
+  );
   assert.equal(docs.childNodes[0].tagName, "ha-icon");
   assert.equal(docs.childNodes[0].icon, "mdi:help-circle-outline");
   assert.equal(editor.tagName, "ferroli-weekly-schedule-editor");

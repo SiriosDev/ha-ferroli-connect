@@ -1,8 +1,8 @@
 """Ferroli Connect integration."""
+
 import logging
 
 import aiohttp
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
@@ -52,7 +52,11 @@ def _legacy_thermostat_child(entry: ConfigEntry) -> dict | None:
     if not isinstance(children, list) or len(children) != 1:
         return None
     child = children[0]
-    if not isinstance(child, dict) or not isinstance(child.get("sdid"), str) or not child["sdid"]:
+    if (
+        not isinstance(child, dict)
+        or not isinstance(child.get("sdid"), str)
+        or not child["sdid"]
+    ):
         return None
     return child
 
@@ -60,29 +64,44 @@ def _legacy_thermostat_child(entry: ConfigEntry) -> dict | None:
 def _async_remove_legacy_thermostat(hass: HomeAssistant, entry: ConfigEntry) -> None:
     child = _legacy_thermostat_child(entry)
     if child is None:
-        _LOGGER.debug("Skipping legacy thermostat cleanup: child metadata is not unique and valid")
+        _LOGGER.debug(
+            "Skipping legacy thermostat cleanup: child metadata is not unique and valid"
+        )
         return
     identifier = (DOMAIN, child["sdid"])
     device_registry = dr.async_get(hass)
-    candidates = [device for device in device_registry.devices
-                  if device.identifiers == {identifier}]
+    candidates = [
+        device
+        for device in device_registry.devices
+        if device.identifiers == {identifier}
+    ]
     if len(candidates) != 1:
-        _LOGGER.debug("Skipping legacy thermostat cleanup: exact identifier candidates=%d",
-                      len(candidates))
+        _LOGGER.debug(
+            "Skipping legacy thermostat cleanup: exact identifier candidates=%d",
+            len(candidates),
+        )
         return
     device = candidates[0]
     if not (device.name == "Termostato" or device.name_by_user == "Termostato"):
-        _LOGGER.debug("Skipping legacy thermostat cleanup: legacy name guard did not match")
+        _LOGGER.debug(
+            "Skipping legacy thermostat cleanup: legacy name guard did not match"
+        )
         return
     if device.config_entry_id not in (None, entry.entry_id):
-        _LOGGER.debug("Skipping legacy thermostat cleanup: device has another config-entry owner")
+        _LOGGER.debug(
+            "Skipping legacy thermostat cleanup: device has another config-entry owner"
+        )
         return
     entity_registry = er.async_get(hass)
-    if any(entity.device_id == device.id for entity in entity_registry.entities.values()):
+    if any(
+        entity.device_id == device.id for entity in entity_registry.entities.values()
+    ):
         _LOGGER.debug("Skipping legacy thermostat cleanup: device has linked entities")
         return
     device_registry.async_remove_device(device.id)
-    _LOGGER.info("Removed empty legacy Termostato registry device after successful setup")
+    _LOGGER.info(
+        "Removed empty legacy Termostato registry device after successful setup"
+    )
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -107,14 +126,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         raise
     if runtime._api.token != entry.data["token"]:
-        hass.config_entries.async_update_entry(entry, data={**entry.data, "token": runtime._api.token})
+        hass.config_entries.async_update_entry(
+            entry, data={**entry.data, "token": runtime._api.token}
+        )
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = runtime
     entry.async_on_unload(entry.add_update_listener(_async_reload_entry))
     try:
         platforms = [*PLATFORMS]
-        if (
-            get_entry_option(entry, CONFIRM_BOILER_SETPOINTS)
-            or get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE)
+        if get_entry_option(entry, CONFIRM_BOILER_SETPOINTS) or get_entry_option(
+            entry, CONFIRM_WEEKLY_SCHEDULE
         ):
             platforms.append(NUMBER_PLATFORM)
         device_registry = dr.async_get(hass)

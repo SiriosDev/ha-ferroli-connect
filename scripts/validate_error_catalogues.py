@@ -3,7 +3,6 @@ import re
 import sys
 from pathlib import Path
 
-
 ERROR_CODES_DIR = (
     Path(__file__).resolve().parent.parent
     / "custom_components"

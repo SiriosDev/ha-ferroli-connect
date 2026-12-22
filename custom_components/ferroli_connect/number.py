@@ -1,4 +1,5 @@
 """Opt-in boiler water setpoint controls with telemetry-confirmed writes."""
+
 import time
 
 from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
@@ -22,12 +23,23 @@ from .device_info import (
     secondary_devices,
 )
 
-
 NUMBERS = (
-    ("heating_water_target_temperature", "heating_water_target", "heating_water_target",
-     25, 85, False),
-    ("dhw_target_temperature", "domestic_hot_water_target", "domestic_hot_water_target",
-     30, 65, True),
+    (
+        "heating_water_target_temperature",
+        "heating_water_target",
+        "heating_water_target",
+        25,
+        85,
+        False,
+    ),
+    (
+        "dhw_target_temperature",
+        "domestic_hot_water_target",
+        "domestic_hot_water_target",
+        30,
+        65,
+        True,
+    ),
 )
 
 PROGRAM_TEMPERATURES = (
@@ -62,8 +74,17 @@ class FerroliWaterTargetNumber(NumberEntity):
     _attr_native_step = 1
     _attr_mode = NumberMode.BOX
 
-    def __init__(self, hass, entry, state_key, unique_suffix, translation_key,
-                 minimum, maximum, dhw):
+    def __init__(
+        self,
+        hass,
+        entry,
+        state_key,
+        unique_suffix,
+        translation_key,
+        minimum,
+        maximum,
+        dhw,
+    ):
         self.hass = hass
         self.entry = entry
         self.runtime = hass.data[DOMAIN][entry.entry_id]
@@ -84,33 +105,49 @@ class FerroliWaterTargetNumber(NumberEntity):
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
-        self.async_on_remove(async_dispatcher_connect(
-            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update
+            )
+        )
         self._handle_update(self.runtime.state)
 
     @callback
     def _handle_update(self, state):
         value = state.get(self.state_key)
-        self._attr_available = isinstance(value, (int, float)) and not isinstance(value, bool)
+        self._attr_available = isinstance(value, (int, float)) and not isinstance(
+            value, bool
+        )
         self._attr_native_value = value if self._attr_available else None
         self.async_write_ha_state()
 
     async def async_set_native_value(self, value):
         if not get_entry_option(self.entry, CONFIRM_BOILER_SETPOINTS):
-            raise RuntimeError("Enable boiler setpoint controls during setup or in integration options")
+            raise RuntimeError(
+                "Enable boiler setpoint controls during setup or in integration options"
+            )
         current = self.runtime.state.get(self.state_key)
         if current is None:
             raise RuntimeError("A current boiler setpoint telemetry value is required")
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not float(value).is_integer():
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not float(value).is_integer()
+        ):
             raise ValueError("Boiler setpoint must be an integer Celsius value")
         value = int(value)
         if not self._attr_native_min_value <= value <= self._attr_native_max_value:
             raise ValueError("Boiler setpoint is outside the supported range")
-        packet = (codec.dhw_target_command if self.flag == 0x2003 else codec.target_command)(
-            value, msg_id=self.runtime.next_message_id(),
-            timezone_offset_hours=max(0, min(255, 12 - int(time.timezone / 3600))))
+        packet = (
+            codec.dhw_target_command if self.flag == 0x2003 else codec.target_command
+        )(
+            value,
+            msg_id=self.runtime.next_message_id(),
+            timezone_offset_hours=max(0, min(255, 12 - int(time.timezone / 3600))),
+        )
         await self.runtime.control_boiler_setpoint(
-            packet, state_key=self.state_key, expected_value=float(value))
+            packet, state_key=self.state_key, expected_value=float(value)
+        )
 
 
 class FerroliProgramTemperatureNumber(NumberEntity):
@@ -139,7 +176,8 @@ class FerroliProgramTemperatureNumber(NumberEntity):
         )
         registered_device = next(
             (
-                device for device in dr.async_get(hass).devices
+                device
+                for device in dr.async_get(hass).devices
                 if device.identifiers == self._attr_device_info["identifiers"]
             ),
             None,
@@ -153,8 +191,11 @@ class FerroliProgramTemperatureNumber(NumberEntity):
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
-        self.async_on_remove(async_dispatcher_connect(
-            self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update))
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass, f"{DOMAIN}_{self.entry.entry_id}_update", self._handle_update
+            )
+        )
         self._handle_update(self.runtime.state)
 
     @callback
@@ -164,8 +205,7 @@ class FerroliProgramTemperatureNumber(NumberEntity):
         temperatures = schedule.get("temperatures")
         value = (
             temperatures[self.band]
-            if isinstance(temperatures, (list, tuple))
-            and len(temperatures) == 3
+            if isinstance(temperatures, (list, tuple)) and len(temperatures) == 3
             else None
         )
         self._attr_available = True

@@ -1,4 +1,5 @@
 """Frontend assets for the weekly schedule card and panel."""
+
 from pathlib import Path
 
 from homeassistant.components import frontend, panel_custom
@@ -62,7 +63,5 @@ def async_remove_frontend(hass: HomeAssistant) -> None:
     """Remove the dashboard module and panel when schedule sending is disabled."""
     frontend.remove_extra_js_url(hass, FRONTEND_MODULE_URL)
     if hass.data.get(_PANEL_REGISTERED):
-        frontend.async_remove_panel(
-            hass, PANEL_URL_PATH, warn_if_unknown=False
-        )
+        frontend.async_remove_panel(hass, PANEL_URL_PATH, warn_if_unknown=False)
         hass.data[_PANEL_REGISTERED] = False

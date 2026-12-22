@@ -1,29 +1,41 @@
 """Small async client for the API contract observed in Ferroli Connect 1.5.3."""
+
 from __future__ import annotations
 
 import asyncio
-import aiohttp
 from urllib.parse import quote
+
+import aiohttp
 
 from .const import APP_SLUG, BASE_URL
 
 
 class FerroliApi:
-    def __init__(self, session: aiohttp.ClientSession, token: str | None = None) -> None:
+    def __init__(
+        self, session: aiohttp.ClientSession, token: str | None = None
+    ) -> None:
         self.session = session
         self.token: str | None = None
         self.token = token
         self.user: dict = {}
         self._refresh_lock = asyncio.Lock()
 
-    async def request(self, method: str, path: str, *, params=None, data=None, auth=True):
+    async def request(
+        self, method: str, path: str, *, params=None, data=None, auth=True
+    ):
         for attempt in range(2):
             headers = {"APPSLUG": APP_SLUG}
             if auth and self.token:
                 headers["Authorization"] = f"JWT {self.token}"
             timeout = aiohttp.ClientTimeout(total=20)
-            async with self.session.request(method, BASE_URL + path, headers=headers, timeout=timeout,
-                                            params=params, data=data) as response:
+            async with self.session.request(
+                method,
+                BASE_URL + path,
+                headers=headers,
+                timeout=timeout,
+                params=params,
+                data=data,
+            ) as response:
                 if response.status in (401, 403) and auth and attempt == 0:
                     await self.refresh(expired_token=self.token)
                     continue
@@ -34,8 +46,12 @@ class FerroliApi:
         raise PermissionError("Ferroli authentication failed")
 
     async def login(self, username: str, password: str):
-        result = await self.request("POST", "api/token", data={"username": username,
-                                    "password": password}, auth=False)
+        result = await self.request(
+            "POST",
+            "api/token",
+            data={"username": username, "password": password},
+            auth=False,
+        )
         self.token = result.get("token") or result.get("access")
         if not self.token:
             raise ValueError("Login response did not contain an access token")
@@ -68,8 +84,10 @@ class FerroliApi:
                     raise ValueError("Device response results is not a list")
                 count = result.get("count")
                 next_value = result.get("next")
-                has_next = bool(next_value) or len(rows) == 100 or (
-                    isinstance(count, int) and len(all_rows) + len(rows) < count
+                has_next = (
+                    bool(next_value)
+                    or len(rows) == 100
+                    or (isinstance(count, int) and len(all_rows) + len(rows) < count)
                 )
             else:
                 raise ValueError("Device response is not a list or object")
@@ -95,8 +113,10 @@ class FerroliApi:
     async def gateway_info(self, user_slug: str, device_slug: str):
         if not user_slug or not device_slug:
             raise ValueError("Gateway user and device slugs are required")
-        path = (f"api/users/{quote(str(user_slug), safe='')}/devices/"
-                f"{quote(str(device_slug), safe='')}")
+        path = (
+            f"api/users/{quote(str(user_slug), safe='')}/devices/"
+            f"{quote(str(device_slug), safe='')}"
+        )
         return await self.request("GET", path)
 
     async def mqtt_config(self):
@@ -108,23 +128,29 @@ class FerroliApi:
     async def boiler_info(self, wifi_box_slug: str):
         if not wifi_box_slug:
             raise ValueError("Boiler gateway slug is required")
-        path = ("apps/topiot_ferroli_temperature_controller/boiler_info/"
-                f"{quote(str(wifi_box_slug), safe='')}")
+        path = (
+            "apps/topiot_ferroli_temperature_controller/boiler_info/"
+            f"{quote(str(wifi_box_slug), safe='')}"
+        )
         return await self.request("GET", path)
 
     async def boiler_points(self, wifi_box_slug: str):
         if not wifi_box_slug:
             raise ValueError("Boiler gateway slug is required")
-        path = ("apps/topiot_ferroli_temperature_controller/boiler_points/"
-                f"{quote(str(wifi_box_slug), safe='')}")
+        path = (
+            "apps/topiot_ferroli_temperature_controller/boiler_points/"
+            f"{quote(str(wifi_box_slug), safe='')}"
+        )
         return await self.request("GET", path)
 
     async def thermostat_points(self, wifi_box_code: str, sdid: str):
         """Read thermostat room-current and target points; never sends controls."""
         if not wifi_box_code or not sdid:
             raise ValueError("Thermostat identifiers are required")
-        path = ("apps/topiot_ferroli_temperature_controller/thermostat_points/"
-                f"{quote(str(wifi_box_code), safe='')}/{quote(str(sdid), safe='')}")
+        path = (
+            "apps/topiot_ferroli_temperature_controller/thermostat_points/"
+            f"{quote(str(wifi_box_code), safe='')}/{quote(str(sdid), safe='')}"
+        )
         return await self.request("GET", path)
 
     async def refresh(self, expired_token: str | None = None):

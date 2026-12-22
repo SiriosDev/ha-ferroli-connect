@@ -22,9 +22,7 @@ GATEWAY_BOOLEAN_METADATA = (
     ("online", "gateway_online"),
     ("is_active", "gateway_is_active"),
 )
-CHILD_BOOLEAN_METADATA = (
-    ("online", "child_device_online"),
-)
+CHILD_BOOLEAN_METADATA = (("online", "child_device_online"),)
 
 
 def get_entry_option(entry, key, default=False):

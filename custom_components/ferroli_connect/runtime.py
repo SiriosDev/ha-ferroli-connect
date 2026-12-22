@@ -1,4 +1,5 @@
 """Cloud MQTT runtime. Configuration and topic names are validated, never guessed."""
+
 from __future__ import annotations
 
 import asyncio
@@ -7,10 +8,10 @@ import time
 from collections.abc import Callable
 from datetime import datetime, timezone
 
-import aiomqtt
 import aiohttp
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+import aiomqtt
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.util.ssl import client_context
 
 from .api import FerroliApi
@@ -19,8 +20,8 @@ from .codec import (
     parse_boiler_points,
     parse_thermostat_points,
     parse_thermostat_program_points,
-    query_packet,
     parse_thermostat_program_response,
+    query_packet,
     thermostat_manual_temperature_flag,
     thermostat_program_command,
     thermostat_program_query,
@@ -33,8 +34,11 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def _render(template: str, product: str, device: str, client_id: str) -> str:
-    result = (template.replace("{product_code}", product).replace("{device_code}", device)
-              .replace("{app_client_id}", client_id))
+    result = (
+        template.replace("{product_code}", product)
+        .replace("{device_code}", device)
+        .replace("{app_client_id}", client_id)
+    )
     if not result or "{" in result or "}" in result:
         raise ValueError("MQTT topic template has unsupported placeholders")
     return result
@@ -55,14 +59,12 @@ class FerroliRuntime:
         self._thermostat_poll_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_program_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_programs: dict[str, dict[int, list[int]]] = {}
-        self._thermostat_program_slot_programs: dict[
-            str, dict[int, list[int]]
-        ] = {}
+        self._thermostat_program_slot_programs: dict[str, dict[int, list[int]]] = {}
         self._thermostat_program_readback: dict[str, dict[int, list[int]]] = {}
         self._thermostat_rest_programs: dict[str, dict[int, list[int]]] = {}
-        self._thermostat_program_read_waiter: tuple[
-            str, int, asyncio.Future
-        ] | None = None
+        self._thermostat_program_read_waiter: tuple[str, int, asyncio.Future] | None = (
+            None
+        )
         self._thermostat_program_read_lock = asyncio.Lock()
         self._thermostat_program_temperatures: dict[str, list[float | None]] = {}
         self._thermostat_program_temperature_readback: dict[
@@ -87,17 +89,26 @@ class FerroliRuntime:
         topics = config.get("topic", {})
         one = topics.get("1", {})
         two = topics.get("2", {})
-        status_tpl, message_tpl, publish_tpl = one.get("DEV_REALT"), one.get("FROM_DEV"), two.get("TO_DEV")
-        if not all(isinstance(v, str) and v for v in (status_tpl, message_tpl, publish_tpl)):
+        status_tpl, message_tpl, publish_tpl = (
+            one.get("DEV_REALT"),
+            one.get("FROM_DEV"),
+            two.get("TO_DEV"),
+        )
+        if not all(
+            isinstance(v, str) and v for v in (status_tpl, message_tpl, publish_tpl)
+        ):
             raise ValueError("MQTT config is missing required dynamic topic templates")
         product, code = device["product_code"], device["device_code"]
         mqtt_user = f"{mqtt_token['user_slug']}$of${mqtt_token['app_code']}"
         self._client_id = f"{int(time.time() * 1000)}_{mqtt_user}"
-        self._topics = {_render(status_tpl, product, code, self._client_id),
-                        _render(message_tpl, product, code, self._client_id)}
+        self._topics = {
+            _render(status_tpl, product, code, self._client_id),
+            _render(message_tpl, product, code, self._client_id),
+        }
         self._publish_topic = _render(publish_tpl, product, code, self._client_id)
         self._broker = {
-            "hostname": config["domain"], "port": int(config["ssl_port"]),
+            "hostname": config["domain"],
+            "port": int(config["ssl_port"]),
             "username": mqtt_user,
             "password": mqtt_token["token"].encode("utf-8"),
             "tls_context": client_context(),
@@ -108,10 +119,12 @@ class FerroliRuntime:
             children = []
         if device.get("device_code"):
             for child in children:
-                if (not isinstance(child, dict)
-                        or not isinstance(child.get("sdid"), str)
-                        or not child["sdid"]
-                        or child["sdid"] in self._thermostat_tasks):
+                if (
+                    not isinstance(child, dict)
+                    or not isinstance(child.get("sdid"), str)
+                    or not child["sdid"]
+                    or child["sdid"] in self._thermostat_tasks
+                ):
                     continue
                 sdid = child["sdid"]
                 self._thermostat_manual_temp_flags[sdid] = (
@@ -125,14 +138,18 @@ class FerroliRuntime:
                 self._thermostat_tasks[sdid] = task
         if device.get("slug"):
             self._boiler_task = asyncio.create_task(
-                self._poll_boiler(), name=f"ferroli-boiler-{self.entry.entry_id}")
+                self._poll_boiler(), name=f"ferroli-boiler-{self.entry.entry_id}"
+            )
             self._boiler_task.add_done_callback(self._log_unexpected_task_exit)
             if self.entry.data.get("user_slug"):
                 self._gateway_task = asyncio.create_task(
                     self._poll_gateway_metadata(),
-                    name=f"ferroli-gateway-{self.entry.entry_id}")
+                    name=f"ferroli-gateway-{self.entry.entry_id}",
+                )
                 self._gateway_task.add_done_callback(self._log_unexpected_task_exit)
-        self._task = asyncio.create_task(self._listen(), name=f"ferroli-{self.entry.entry_id}")
+        self._task = asyncio.create_task(
+            self._listen(), name=f"ferroli-{self.entry.entry_id}"
+        )
         self._task.add_done_callback(self._log_unexpected_task_exit)
 
     @staticmethod
@@ -157,25 +174,39 @@ class FerroliRuntime:
                     for topic in self._topics:
                         await client.subscribe(topic, qos=2)
                     _LOGGER.info("Ferroli MQTT status subscriptions acknowledged")
-                    await client.publish(self._publish_topic,
-                                         query_packet(msg_id=self.next_message_id()),
-                                         qos=1)
+                    await client.publish(
+                        self._publish_topic,
+                        query_packet(msg_id=self.next_message_id()),
+                        qos=1,
+                    )
                     _LOGGER.info("Ferroli status query published (packet type 1)")
                     self._mqtt_ready.set()
                     delay = 1
                     async for message in client.messages:
                         payload = bytes(message.payload)
-                        packet_type = int.from_bytes(payload[:2], "big") if len(payload) >= 2 else None
-                        _LOGGER.debug("Ferroli MQTT packet received: type=%s bytes=%d",
-                                      packet_type, len(payload))
+                        packet_type = (
+                            int.from_bytes(payload[:2], "big")
+                            if len(payload) >= 2
+                            else None
+                        )
+                        _LOGGER.debug(
+                            "Ferroli MQTT packet received: type=%s bytes=%d",
+                            packet_type,
+                            len(payload),
+                        )
                         self._record_thermostat_program_response(payload)
                         try:
                             update = await self._record_boiler_packet(payload)
                         except ValueError:
-                            _LOGGER.debug("Ignoring unrecognized Ferroli MQTT packet: type=%s bytes=%d",
-                                          packet_type, len(payload))
+                            _LOGGER.debug(
+                                "Ignoring unrecognized Ferroli MQTT packet: type=%s bytes=%d",
+                                packet_type,
+                                len(payload),
+                            )
                             continue
-                        _LOGGER.debug("Ferroli telemetry decoded: fields=%s", tuple(update))
+                        _LOGGER.debug(
+                            "Ferroli telemetry decoded: fields=%s", tuple(update)
+                        )
                         self.on_update(dict(self.state))
                     self._client = None
                     self._mqtt_ready.clear()
@@ -186,14 +217,23 @@ class FerroliRuntime:
                 self._mqtt_ready.clear()
                 if self._stopped:
                     break
-                _LOGGER.warning("Ferroli MQTT connection failed (%s); retrying",
-                                type(err).__name__)
+                _LOGGER.warning(
+                    "Ferroli MQTT connection failed (%s); retrying", type(err).__name__
+                )
                 try:
                     renewed, _ = await self._api.mqtt_config()
-                    if not all(renewed.get(key) for key in ("token", "user_slug", "app_code")):
+                    if not all(
+                        renewed.get(key) for key in ("token", "user_slug", "app_code")
+                    ):
                         raise ValueError("MQTT token response is incomplete")
                     self._broker["password"] = renewed["token"].encode("utf-8")
-                except (aiohttp.ClientError, TimeoutError, OSError, ValueError, KeyError) as renewal_err:
+                except (
+                    aiohttp.ClientError,
+                    TimeoutError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                ) as renewal_err:
                     _LOGGER.warning(
                         "Ferroli MQTT credential refresh failed (%s); keeping the last valid token",
                         type(renewal_err).__name__,
@@ -212,7 +252,9 @@ class FerroliRuntime:
             except Exception as err:
                 self._set_thermostat_state(sdid, None)
                 self._update_thermostat_schedule_state(sdid)
-                _LOGGER.warning("Ferroli thermostat poll failed (%s)", type(err).__name__)
+                _LOGGER.warning(
+                    "Ferroli thermostat poll failed (%s)", type(err).__name__
+                )
                 delay = min(max(delay * 2, 2), 60)
             await asyncio.sleep(delay)
 
@@ -237,9 +279,7 @@ class FerroliRuntime:
         if not programs:
             return
         cached = self._thermostat_rest_programs.setdefault(sdid, {})
-        cached.update({
-            day: list(slots) for day, slots in programs.items()
-        })
+        cached.update({day: list(slots) for day, slots in programs.items()})
 
     def _set_thermostat_state(self, sdid: str, points: dict | None) -> None:
         thermostats = dict(self.state.get("thermostats", {}))
@@ -301,7 +341,9 @@ class FerroliRuntime:
             except asyncio.CancelledError:
                 raise
             except Exception as err:
-                _LOGGER.warning("Ferroli boiler REST poll failed (%s)", type(err).__name__)
+                _LOGGER.warning(
+                    "Ferroli boiler REST poll failed (%s)", type(err).__name__
+                )
                 delay = min(max(delay * 2, 60), 300)
             await asyncio.sleep(delay)
 
@@ -323,7 +365,8 @@ class FerroliRuntime:
                 raise
             except Exception as err:
                 _LOGGER.warning(
-                    "Ferroli gateway metadata poll failed (%s)", type(err).__name__)
+                    "Ferroli gateway metadata poll failed (%s)", type(err).__name__
+                )
                 delay = min(max(delay * 2, 300), 1800)
             await asyncio.sleep(delay)
 
@@ -339,8 +382,7 @@ class FerroliRuntime:
             )
         children = self.entry.data["device"].get("child_devices")
         if not isinstance(children, list) or not any(
-            isinstance(child, dict) and child.get("sdid") == sdid
-            for child in children
+            isinstance(child, dict) and child.get("sdid") == sdid for child in children
         ):
             raise ValueError("A known thermostat child device is required")
 
@@ -348,9 +390,7 @@ class FerroliRuntime:
         return self._thermostat_program_locks.setdefault(sdid, asyncio.Lock())
 
     def _schedule_packet(self, sdid: str, programs: dict[int, list[int]]) -> bytes:
-        timezone_offset_hours = max(
-            0, min(255, 12 - int(time.timezone / 3600))
-        )
+        timezone_offset_hours = max(0, min(255, 12 - int(time.timezone / 3600)))
         return thermostat_program_command(
             sdid,
             programs,
@@ -367,14 +407,10 @@ class FerroliRuntime:
         if readback:
             days = dict(rest_programs or {})
             days.update(readback)
-            schedule["days"] = {
-                day: list(slots) for day, slots in days.items()
-            }
+            schedule["days"] = {day: list(slots) for day, slots in days.items()}
             schedule["source"] = "device_readback"
         elif programs is not None:
-            schedule["days"] = {
-                day: list(slots) for day, slots in programs.items()
-            }
+            schedule["days"] = {day: list(slots) for day, slots in programs.items()}
             schedule["source"] = "last_sent_local_cache"
         elif rest_programs is not None:
             schedule["days"] = {
@@ -392,24 +428,20 @@ class FerroliRuntime:
         temperature_sources = []
         for band in range(3):
             sent_value = (
-                sent_temperatures[band]
-                if band < len(sent_temperatures)
-                else None
+                sent_temperatures[band] if band < len(sent_temperatures) else None
             )
             readback_value = (
                 readback_temperatures[band]
                 if band < len(readback_temperatures)
                 else None
             )
-            if (
-                isinstance(sent_value, (int, float))
-                and not isinstance(sent_value, bool)
+            if isinstance(sent_value, (int, float)) and not isinstance(
+                sent_value, bool
             ):
                 temperatures.append(sent_value)
                 temperature_sources.append("sent_unconfirmed")
-            elif (
-                isinstance(readback_value, (int, float))
-                and not isinstance(readback_value, bool)
+            elif isinstance(readback_value, (int, float)) and not isinstance(
+                readback_value, bool
             ):
                 temperatures.append(readback_value)
                 temperature_sources.append("device_readback")
@@ -451,10 +483,14 @@ class FerroliRuntime:
         """Query one day or the full week sequentially, retaining only responses."""
         self._require_schedule_control(sdid)
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
-            raise ValueError("Thermostat schedule timeout must be from 1 to 120 seconds")
+            raise ValueError(
+                "Thermostat schedule timeout must be from 1 to 120 seconds"
+            )
         timeout = float(timeout)
         if not 1 <= timeout <= 120:
-            raise ValueError("Thermostat schedule timeout must be from 1 to 120 seconds")
+            raise ValueError(
+                "Thermostat schedule timeout must be from 1 to 120 seconds"
+            )
         if day is not None and (
             isinstance(day, bool) or not isinstance(day, int) or not 0 <= day <= 6
         ):
@@ -478,9 +514,7 @@ class FerroliRuntime:
                     waiter = (sdid, current_day, future)
                     try:
                         deadline = loop.time() + timeout
-                        await asyncio.wait_for(
-                            self._mqtt_ready.wait(), timeout=timeout
-                        )
+                        await asyncio.wait_for(self._mqtt_ready.wait(), timeout=timeout)
                         timezone_offset_hours = max(
                             0, min(255, 12 - int(time.timezone / 3600))
                         )
@@ -497,9 +531,7 @@ class FerroliRuntime:
                         remaining = deadline - loop.time()
                         if remaining <= 0:
                             raise TimeoutError
-                        await asyncio.wait_for(
-                            self.publish(packet), timeout=remaining
-                        )
+                        await asyncio.wait_for(self.publish(packet), timeout=remaining)
                         _LOGGER.debug(
                             "Ferroli thermostat schedule query published: "
                             "day=%d timestamp=%s bytes=%d",
@@ -515,9 +547,15 @@ class FerroliRuntime:
                         )
                     except asyncio.CancelledError:
                         raise
-                    except (TimeoutError, aiomqtt.MqttError, OSError, RuntimeError) as err:
+                    except (
+                        TimeoutError,
+                        aiomqtt.MqttError,
+                        OSError,
+                        RuntimeError,
+                    ) as err:
                         errors[current_day] = (
-                            "timeout" if isinstance(err, TimeoutError)
+                            "timeout"
+                            if isinstance(err, TimeoutError)
                             else type(err).__name__
                         )
                         _LOGGER.warning(
@@ -549,7 +587,11 @@ class FerroliRuntime:
         return {"status": "sent", "days_sent": 7, "slots_sent": 336}
 
     async def send_thermostat_program_slot(
-        self, sdid: str, day: int, slot: int, value: int,
+        self,
+        sdid: str,
+        day: int,
+        slot: int,
+        value: int,
         end_slot: int | None = None,
     ) -> dict[str, int | str]:
         """Publish a slot range from the last-sent schedule; no readback."""
@@ -568,7 +610,11 @@ class FerroliRuntime:
             raise ValueError(
                 "Thermostat schedule end slot must be from the start slot to 47"
             )
-        if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int)
+            or value not in (0, 1, 2)
+        ):
             raise ValueError("Thermostat schedule value must be 0, 1, or 2")
 
         def valid_day_program(slots: object) -> bool:
@@ -592,10 +638,7 @@ class FerroliRuntime:
             )
             for schedule in schedules:
                 slots = schedule.get(day) if schedule is not None else None
-                if (
-                    isinstance(slots, (list, tuple))
-                    and valid_day_program(slots)
-                ):
+                if isinstance(slots, (list, tuple)) and valid_day_program(slots):
                     return list(slots)
             return None
 
@@ -603,9 +646,8 @@ class FerroliRuntime:
         if baseline is None:
             result = await self.read_thermostat_weekly_program(sdid, day=day)
             queried_program = result["program"].get(day)
-            if (
-                isinstance(queried_program, (list, tuple))
-                and valid_day_program(queried_program)
+            if isinstance(queried_program, (list, tuple)) and valid_day_program(
+                queried_program
             ):
                 baseline = list(queried_program)
         if baseline is None:
@@ -617,7 +659,7 @@ class FerroliRuntime:
         async with self._schedule_control_lock(sdid):
             previous = self._thermostat_programs.get(sdid)
             updated_day = cached_day_program() or list(baseline)
-            updated_day[slot:end_slot + 1] = [value] * (end_slot - slot + 1)
+            updated_day[slot : end_slot + 1] = [value] * (end_slot - slot + 1)
             await self.publish(self._schedule_packet(sdid, {day: updated_day}))
             if (
                 previous is not None
@@ -625,8 +667,7 @@ class FerroliRuntime:
                 and all(valid_day_program(slots) for slots in previous.values())
             ):
                 updated = {
-                    current_day: list(slots)
-                    for current_day, slots in previous.items()
+                    current_day: list(slots) for current_day, slots in previous.items()
                 }
                 updated[day] = updated_day
                 self._thermostat_programs[sdid] = updated
@@ -636,8 +677,9 @@ class FerroliRuntime:
             else:
                 slot_programs = {
                     current_day: list(slots)
-                    for current_day, slots
-                    in self._thermostat_program_slot_programs.get(sdid, {}).items()
+                    for current_day, slots in self._thermostat_program_slot_programs.get(
+                        sdid, {}
+                    ).items()
                 }
                 slot_programs[day] = updated_day
                 self._thermostat_program_slot_programs[sdid] = slot_programs
@@ -652,12 +694,10 @@ class FerroliRuntime:
         """Publish one T1/T2/T3 value without claiming device confirmation."""
         self._require_schedule_control(sdid)
         async with self._schedule_control_lock(sdid):
-            if (
-                isinstance(band, bool)
-                or not isinstance(band, int)
-                or not 0 <= band < 3
-            ):
-                raise ValueError("Thermostat schedule temperature band must be 0, 1, or 2")
+            if isinstance(band, bool) or not isinstance(band, int) or not 0 <= band < 3:
+                raise ValueError(
+                    "Thermostat schedule temperature band must be 0, 1, or 2"
+                )
             sent_values = self._thermostat_program_temperatures.get(sdid, [])
             readback_values = self._thermostat_program_temperature_readback.get(
                 sdid, []
@@ -693,9 +733,7 @@ class FerroliRuntime:
                 temperatures,
                 changed_band=band,
                 msg_id=self.next_message_id(),
-                timezone_offset_hours=max(
-                    0, min(255, 12 - int(time.timezone / 3600))
-                ),
+                timezone_offset_hours=max(0, min(255, 12 - int(time.timezone / 3600))),
             )
             await self.publish(payload)
             sent_values = [round(float(value), 1) for value in temperatures]
@@ -718,8 +756,9 @@ class FerroliRuntime:
             waiter[2].set()
         return update
 
-    async def control_boiler_setpoint(self, payload: bytes, *, state_key: str,
-                                      expected_value: float) -> None:
+    async def control_boiler_setpoint(
+        self, payload: bytes, *, state_key: str, expected_value: float
+    ) -> None:
         """Publish a boiler target and require the matching MQTT telemetry echo."""
         async with self._boiler_control_lock:
             event = asyncio.Event()
@@ -736,17 +775,23 @@ class FerroliRuntime:
                         continue
                 self.state.pop(state_key, None)
                 self.on_update(dict(self.state))
-                raise RuntimeError("Ferroli setpoint write was not confirmed by telemetry")
+                raise RuntimeError(
+                    "Ferroli setpoint write was not confirmed by telemetry"
+                )
             finally:
                 self._boiler_control_waiter = None
 
-    async def control_thermostat(self, payload: bytes, *, expected_mode: int,
-                                 sdid: str | None = None,
-                                 expected_temperature: float | None = None,
-                                 expected_temperature_key: str =
-                                 "room_manual_target_temperature",
-                                 before_payload: bytes | None = None,
-                                 expected_override_active: bool | None = None) -> None:
+    async def control_thermostat(
+        self,
+        payload: bytes,
+        *,
+        expected_mode: int,
+        sdid: str | None = None,
+        expected_temperature: float | None = None,
+        expected_temperature_key: str = "room_manual_target_temperature",
+        before_payload: bytes | None = None,
+        expected_override_active: bool | None = None,
+    ) -> None:
         """Publish a command sequence, then require REST readback without optimistic state."""
         manual_temp_flags = getattr(self, "_thermostat_manual_temp_flags", {})
         if sdid is None:
@@ -761,13 +806,16 @@ class FerroliRuntime:
         else:
             lock = locks.setdefault(sdid, asyncio.Lock())
         manual_temp_flag = manual_temp_flags.get(
-            sdid, getattr(self, "_thermostat_manual_temp_flag", None))
+            sdid, getattr(self, "_thermostat_manual_temp_flag", None)
+        )
         if manual_temp_flag is None:
             raise RuntimeError("Thermostat firmware profile is unavailable")
         async with lock:
             if before_payload is not None:
                 if expected_override_active is not True:
-                    raise ValueError("Override activation requires an active-state readback")
+                    raise ValueError(
+                        "Override activation requires an active-state readback"
+                    )
                 await self.publish(before_payload)
                 override_confirmed = False
                 for attempt in range(3):
@@ -775,17 +823,21 @@ class FerroliRuntime:
                         await asyncio.sleep(1)
                     points = parse_thermostat_points(
                         await self._api.thermostat_points(
-                            str(self.entry.data["device"]["device_code"]),
-                            sdid),
-                        manual_temp_flag=manual_temp_flag)
-                    if (points.get("room_mode") == expected_mode and
-                            points.get("room_override_active") is True):
+                            str(self.entry.data["device"]["device_code"]), sdid
+                        ),
+                        manual_temp_flag=manual_temp_flag,
+                    )
+                    if (
+                        points.get("room_mode") == expected_mode
+                        and points.get("room_override_active") is True
+                    ):
                         override_confirmed = True
                         break
                 if not override_confirmed:
                     raise RuntimeError(
                         "Thermostat override activation was published but readback "
-                        "did not confirm it")
+                        "did not confirm it"
+                    )
             await self.publish(payload)
             last_readback = {}
             for attempt in range(3):
@@ -793,8 +845,10 @@ class FerroliRuntime:
                     await asyncio.sleep(1)
                 points = parse_thermostat_points(
                     await self._api.thermostat_points(
-                        str(self.entry.data["device"]["device_code"]), sdid),
-                    manual_temp_flag=manual_temp_flag)
+                        str(self.entry.data["device"]["device_code"]), sdid
+                    ),
+                    manual_temp_flag=manual_temp_flag,
+                )
                 last_readback = {
                     "room_mode": points.get("room_mode"),
                     expected_temperature_key: points.get(expected_temperature_key),
@@ -802,11 +856,16 @@ class FerroliRuntime:
                 }
                 confirmed = points.get("room_mode") == expected_mode
                 if expected_temperature is not None:
-                    confirmed = (confirmed and points.get(expected_temperature_key) ==
-                                 expected_temperature)
+                    confirmed = (
+                        confirmed
+                        and points.get(expected_temperature_key) == expected_temperature
+                    )
                 if expected_override_active is not None:
-                    confirmed = (confirmed and points.get("room_override_active") ==
-                                 expected_override_active)
+                    confirmed = (
+                        confirmed
+                        and points.get("room_override_active")
+                        == expected_override_active
+                    )
                 if confirmed:
                     self._set_thermostat_state(sdid, points)
                     self._update_thermostat_schedule_state(sdid)
@@ -816,7 +875,8 @@ class FerroliRuntime:
                 f"(expected mode={expected_mode}, "
                 f"{expected_temperature_key}={expected_temperature}, "
                 f"override_active={expected_override_active}; "
-                f"latest readback={last_readback})")
+                f"latest readback={last_readback})"
+            )
 
     def next_message_id(self) -> int:
         self._message_id = self._message_id % 255 + 1
@@ -830,7 +890,9 @@ class FerroliRuntime:
         for task in self._thermostat_tasks.values():
             task.cancel()
         if self._thermostat_tasks:
-            await asyncio.gather(*self._thermostat_tasks.values(), return_exceptions=True)
+            await asyncio.gather(
+                *self._thermostat_tasks.values(), return_exceptions=True
+            )
         if self._boiler_task:
             self._boiler_task.cancel()
             await asyncio.gather(self._boiler_task, return_exceptions=True)

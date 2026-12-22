@@ -1,16 +1,17 @@
 """Focused contract and safety tests; no cloud or MQTT is contacted."""
+
 import ast
 import asyncio
-import json
 import importlib
+import json
 import math
 import re
 import sys
 import types
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
 from unittest.mock import AsyncMock
+from urllib.parse import quote
 
 ROOT = Path(__file__).parents[1] / "custom_components" / "ferroli_connect"
 sys.path.insert(0, str(ROOT))
@@ -43,7 +44,8 @@ def test_manifest_and_api_contract():
     assert '"water_pressure"' in sensor
     sensor_tree = ast.parse(sensor)
     sensors = next(
-        node.value for node in sensor_tree.body
+        node.value
+        for node in sensor_tree.body
         if isinstance(node, ast.Assign)
         and any(
             isinstance(target, ast.Name) and target.id == "SENSORS"
@@ -62,7 +64,8 @@ def test_manifest_and_api_contract():
 def test_obsolete_winter_summer_sensor_is_removed_only_for_its_entry():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     cleanup = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.FunctionDef)
         and node.name == "_remove_obsolete_winter_summer_sensor"
     )
@@ -78,9 +81,7 @@ def test_obsolete_winter_summer_sensor_is_removed_only_for_its_entry():
         entity_id = "sensor.boiler_winter_summer_mode"
         registry = types.SimpleNamespace(
             async_get_entity_id=lambda *args: entity_id,
-            entities={
-                entity_id: types.SimpleNamespace(config_entry_id=owner)
-            },
+            entities={entity_id: types.SimpleNamespace(config_entry_id=owner)},
             async_remove=removed.append,
         )
         exec(
@@ -107,9 +108,11 @@ def test_obsolete_winter_summer_sensor_is_removed_only_for_its_entry():
 def test_winter_summer_sensor_is_added_only_after_valid_mode():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     functions = [
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.FunctionDef)
-        and node.name in {
+        and node.name
+        in {
             "_has_winter_summer_mode",
             "_setup_winter_summer_mode_sensor",
         }
@@ -130,14 +133,17 @@ def test_winter_summer_sensor_is_added_only_after_valid_mode():
     namespace = {
         "DOMAIN": "ferroli_connect",
         "WINTER_SUMMER_MODE_STATES": {
-            0: "summer", 1: "winter", 2: "off",
+            0: "summer",
+            1: "winter",
+            2: "off",
         },
         "FerroliWaterSensor": lambda *args: args,
         "async_dispatcher_connect": connect,
     }
     exec(
-        compile(ast.Module(body=functions, type_ignores=[]),
-                str(ROOT / "sensor.py"), "exec"),
+        compile(
+            ast.Module(body=functions, type_ignores=[]), str(ROOT / "sensor.py"), "exec"
+        ),
         namespace,
     )
 
@@ -181,37 +187,52 @@ def test_winter_summer_sensor_is_added_only_after_valid_mode():
     assert not callbacks
 
 
-
 def test_aiomqtt_v2_tls_constructor_contract():
     manifest = json.loads((ROOT / "manifest.json").read_text())
     requirement = next(r for r in manifest["requirements"] if r.startswith("aiomqtt"))
     assert ">=2.5.0" in requirement and "<3" in requirement
     runtime = (ROOT / "runtime.py").read_text()
-    assert 'from homeassistant.util.ssl import client_context' in runtime
+    assert "from homeassistant.util.ssl import client_context" in runtime
     assert '"tls_context": client_context()' in runtime
-    assert 'ssl.create_default_context' not in runtime
-    assert 'client_context_no_verify' not in runtime
+    assert "ssl.create_default_context" not in runtime
+    assert "client_context_no_verify" not in runtime
     assert '"ssl_context":' not in runtime
 
 
 def test_setup_failure_closes_runtime_and_delegates_reauth_to_home_assistant():
     # Isolate the setup handler without importing Home Assistant or contacting MQTT.
     setup = ast.parse((ROOT / "__init__.py").read_text())
-    function = next(node for node in setup.body
-                    if isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup_entry")
+    function = next(
+        node
+        for node in setup.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup_entry"
+    )
     auth_failed = type("ConfigEntryAuthFailed", (Exception,), {})
     not_ready = type("ConfigEntryNotReady", (Exception,), {})
 
     async def check(error, expected_type):
-        runtime = types.SimpleNamespace(start=AsyncMock(side_effect=error), close=AsyncMock())
+        runtime = types.SimpleNamespace(
+            start=AsyncMock(side_effect=error), close=AsyncMock()
+        )
         namespace = {
-            "HomeAssistant": object, "ConfigEntry": object,
-            "FerroliRuntime": lambda *args: runtime, "ConfigEntryAuthFailed": auth_failed,
-            "ConfigEntryNotReady": not_ready, "aiohttp": types.SimpleNamespace(ClientError=type("ClientError", (Exception,), {})),
+            "HomeAssistant": object,
+            "ConfigEntry": object,
+            "FerroliRuntime": lambda *args: runtime,
+            "ConfigEntryAuthFailed": auth_failed,
+            "ConfigEntryNotReady": not_ready,
+            "aiohttp": types.SimpleNamespace(
+                ClientError=type("ClientError", (Exception,), {})
+            ),
             "_LOGGER": types.SimpleNamespace(critical=lambda *args, **kwargs: None),
         }
-        exec(compile(ast.Module(body=[function], type_ignores=[]), str(ROOT / "__init__.py"),
-                     "exec"), namespace)
+        exec(
+            compile(
+                ast.Module(body=[function], type_ignores=[]),
+                str(ROOT / "__init__.py"),
+                "exec",
+            ),
+            namespace,
+        )
         # No config_entries manager: authentication failure must only raise for HA to handle.
         try:
             await namespace["async_setup_entry"](object(), object())
@@ -252,7 +273,9 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     assert '"programming": THERMOSTAT_MODE_PROGRAMMING' in climate
     assert '_attr_preset_modes = ["heat", "programming", "vacation"]' in climate
     icons = json.loads((ROOT / "icons.json").read_text())
-    assert icons["entity"]["climate"]["room_thermostat"]["state_attributes"]["preset_mode"] == {
+    assert icons["entity"]["climate"]["room_thermostat"]["state_attributes"][
+        "preset_mode"
+    ] == {
         "default": "mdi:thermostat",
         "state": {
             "heat": "mdi:fire",
@@ -275,12 +298,16 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
 
 def test_climate_target_attributes_follow_effective_and_override_telemetry():
     climate_tree = ast.parse((ROOT / "climate.py").read_text())
-    climate_class = next(node for node in climate_tree.body
-                         if isinstance(node, ast.ClassDef) and
-                         node.name == "FerroliHeating")
-    update = next(node for node in climate_class.body
-                  if isinstance(node, ast.FunctionDef) and
-                  node.name == "_handle_update")
+    climate_class = next(
+        node
+        for node in climate_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliHeating"
+    )
+    update = next(
+        node
+        for node in climate_class.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_handle_update"
+    )
     namespace = {
         "callback": lambda function: function,
         "THERMOSTAT_MODE_MANUAL": 1,
@@ -290,8 +317,12 @@ def test_climate_target_attributes_follow_effective_and_override_telemetry():
         "MODE_TO_PRESET": {},
         "HVACMode": types.SimpleNamespace(OFF="off", HEAT="heat"),
     }
-    exec(compile(ast.Module(body=[update], type_ignores=[]),
-                 str(ROOT / "climate.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[update], type_ignores=[]), str(ROOT / "climate.py"), "exec"
+        ),
+        namespace,
+    )
 
     class Entity:
         def async_write_ha_state(self):
@@ -299,54 +330,82 @@ def test_climate_target_attributes_follow_effective_and_override_telemetry():
 
     entity = Entity()
     update_state = namespace["_handle_update"]
-    update_state(entity, {
-        "room_mode": 0,
-        "room_temperature": 20.5,
-        "room_base_target_temperature": 19.0,
-        "room_override_target_temperature": 22.0,
-        "room_override_active": False,
-    })
+    update_state(
+        entity,
+        {
+            "room_mode": 0,
+            "room_temperature": 20.5,
+            "room_base_target_temperature": 19.0,
+            "room_override_target_temperature": 22.0,
+            "room_override_active": False,
+        },
+    )
     assert entity._attr_extra_state_attributes == {
         "effective_room_target_temperature": 19.0,
         "overridden_room_target_temperature": 22.0,
     }
-    update_state(entity, {
-        "room_mode": 0,
-        "room_temperature": 20.5,
-        "room_base_target_temperature": 19.0,
-        "room_override_target_temperature": 22.0,
-        "room_override_active": True,
-    })
-    assert entity._attr_extra_state_attributes["effective_room_target_temperature"] == 22.0
-    update_state(entity, {
-        "room_mode": 1,
-        "room_manual_target_temperature": 21.5,
-        "room_override_target_temperature": 22.0,
-    })
-    assert entity._attr_extra_state_attributes["effective_room_target_temperature"] == 21.5
+    update_state(
+        entity,
+        {
+            "room_mode": 0,
+            "room_temperature": 20.5,
+            "room_base_target_temperature": 19.0,
+            "room_override_target_temperature": 22.0,
+            "room_override_active": True,
+        },
+    )
+    assert (
+        entity._attr_extra_state_attributes["effective_room_target_temperature"] == 22.0
+    )
+    update_state(
+        entity,
+        {
+            "room_mode": 1,
+            "room_manual_target_temperature": 21.5,
+            "room_override_target_temperature": 22.0,
+        },
+    )
+    assert (
+        entity._attr_extra_state_attributes["effective_room_target_temperature"] == 21.5
+    )
 
 
 def test_programming_temperature_setter_activates_override_before_writing():
     climate_tree = ast.parse((ROOT / "climate.py").read_text())
-    climate_class = next(node for node in climate_tree.body
-                         if isinstance(node, ast.ClassDef) and
-                         node.name == "FerroliHeating")
-    setter = next(node for node in climate_class.body
-                  if isinstance(node, ast.AsyncFunctionDef) and
-                  node.name == "async_set_temperature")
+    climate_class = next(
+        node
+        for node in climate_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliHeating"
+    )
+    setter = next(
+        node
+        for node in climate_class.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name == "async_set_temperature"
+    )
     namespace = {
         "THERMOSTAT_MODE_PROGRAMMING": 0,
         "THERMOSTAT_MODE_MANUAL": 1,
         "THERMOSTAT_MODE_OFF": 4,
-        "thermostat_override_state_command":
-            lambda sdid, active, **header: ("override_state", active),
-        "thermostat_override_temperature_command":
-            lambda sdid, temperature, **header: ("override_temperature", temperature),
-        "thermostat_temperature_command":
-            lambda sdid, temperature, **header: ("manual_temperature", temperature),
+        "thermostat_override_state_command": lambda sdid, active, **header: (
+            "override_state",
+            active,
+        ),
+        "thermostat_override_temperature_command": lambda sdid, temperature, **header: (
+            "override_temperature",
+            temperature,
+        ),
+        "thermostat_temperature_command": lambda sdid, temperature, **header: (
+            "manual_temperature",
+            temperature,
+        ),
     }
-    exec(compile(ast.Module(body=[setter], type_ignores=[]),
-                 str(ROOT / "climate.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[setter], type_ignores=[]), str(ROOT / "climate.py"), "exec"
+        ),
+        namespace,
+    )
 
     class Entity:
         sdid = "1234abcd"
@@ -365,42 +424,64 @@ def test_programming_temperature_setter_activates_override_before_writing():
     entity = Entity()
     asyncio.run(namespace["async_set_temperature"](entity, temperature=21.5))
     entity.runtime.control_thermostat.assert_awaited_once_with(
-        ("override_temperature", 21.5), sdid="1234abcd",
-        expected_mode=0, expected_temperature=21.5,
+        ("override_temperature", 21.5),
+        sdid="1234abcd",
+        expected_mode=0,
+        expected_temperature=21.5,
         expected_temperature_key="room_override_target_temperature",
-        before_payload=("override_state", True), expected_override_active=True)
+        before_payload=("override_state", True),
+        expected_override_active=True,
+    )
 
     entity._state["room_override_active"] = True
     entity.runtime.control_thermostat.reset_mock()
     asyncio.run(namespace["async_set_temperature"](entity, temperature=22))
     entity.runtime.control_thermostat.assert_awaited_once_with(
-        ("override_temperature", 22), sdid="1234abcd",
-        expected_mode=0, expected_temperature=22.0,
+        ("override_temperature", 22),
+        sdid="1234abcd",
+        expected_mode=0,
+        expected_temperature=22.0,
         expected_temperature_key="room_override_target_temperature",
-        before_payload=None, expected_override_active=True)
+        before_payload=None,
+        expected_override_active=True,
+    )
 
 
 def test_thermostat_control_waits_for_override_before_setting_temperature():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
-    runtime_class = next(node for node in runtime_tree.body
-                         if isinstance(node, ast.ClassDef) and
-                         node.name == "FerroliRuntime")
-    control = next(node for node in runtime_class.body
-                   if isinstance(node, ast.AsyncFunctionDef) and
-                   node.name == "control_thermostat")
-    set_state = next(node for node in runtime_class.body
-                     if isinstance(node, ast.FunctionDef) and
-                     node.name == "_set_thermostat_state")
-    update_schedule = next(node for node in runtime_class.body
-                           if isinstance(node, ast.FunctionDef) and
-                           node.name == "_update_thermostat_schedule_state")
+    runtime_class = next(
+        node
+        for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    control = next(
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "control_thermostat"
+    )
+    set_state = next(
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_set_thermostat_state"
+    )
+    update_schedule = next(
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_update_thermostat_schedule_state"
+    )
     events = []
-    responses = iter((
-        {"room_mode": 0, "room_override_active": False},
-        {"room_mode": 0, "room_override_active": True},
-        {"room_mode": 0, "room_override_active": True,
-         "room_override_target_temperature": 21.0},
-    ))
+    responses = iter(
+        (
+            {"room_mode": 0, "room_override_active": False},
+            {"room_mode": 0, "room_override_active": True},
+            {
+                "room_mode": 0,
+                "room_override_active": True,
+                "room_override_target_temperature": 21.0,
+            },
+        )
+    )
 
     async def publish(payload):
         events.append(("publish", payload))
@@ -416,8 +497,14 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         "asyncio": types.SimpleNamespace(sleep=sleep),
         "parse_thermostat_points": lambda points, manual_temp_flag: points,
     }
-    exec(compile(ast.Module(body=[control, set_state, update_schedule], type_ignores=[]),
-                 str(ROOT / "runtime.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[control, set_state, update_schedule], type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
+        namespace,
+    )
 
     runtime = types.SimpleNamespace(
         _thermostat_control_lock=asyncio.Lock(),
@@ -440,10 +527,17 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
     runtime._update_thermostat_schedule_state = types.MethodType(
         namespace["_update_thermostat_schedule_state"], runtime
     )
-    asyncio.run(namespace["control_thermostat"](
-        runtime, b"temperature", expected_mode=0, expected_temperature=21.0,
-        expected_temperature_key="room_override_target_temperature",
-        before_payload=b"enable", expected_override_active=True))
+    asyncio.run(
+        namespace["control_thermostat"](
+            runtime,
+            b"temperature",
+            expected_mode=0,
+            expected_temperature=21.0,
+            expected_temperature_key="room_override_target_temperature",
+            before_payload=b"enable",
+            expected_override_active=True,
+        )
+    )
     assert events == [
         ("publish", b"enable"),
         ("readback",),
@@ -454,19 +548,36 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
     ]
 
     events.clear()
-    responses = iter((
-        {"room_mode": 0, "room_override_active": True,
-         "room_override_target_temperature": 20.0},
-        {"room_mode": 0, "room_override_active": True,
-         "room_override_target_temperature": 20.0},
-        {"room_mode": 0, "room_override_active": True,
-         "room_override_target_temperature": 20.0},
-    ))
+    responses = iter(
+        (
+            {
+                "room_mode": 0,
+                "room_override_active": True,
+                "room_override_target_temperature": 20.0,
+            },
+            {
+                "room_mode": 0,
+                "room_override_active": True,
+                "room_override_target_temperature": 20.0,
+            },
+            {
+                "room_mode": 0,
+                "room_override_active": True,
+                "room_override_target_temperature": 20.0,
+            },
+        )
+    )
     try:
-        asyncio.run(namespace["control_thermostat"](
-            runtime, b"temperature", expected_mode=0, expected_temperature=21.0,
-            expected_temperature_key="room_override_target_temperature",
-            expected_override_active=True))
+        asyncio.run(
+            namespace["control_thermostat"](
+                runtime,
+                b"temperature",
+                expected_mode=0,
+                expected_temperature=21.0,
+                expected_temperature_key="room_override_target_temperature",
+                expected_override_active=True,
+            )
+        )
     except RuntimeError as err:
         assert "21.0" in str(err) and "20.0" in str(err)
     else:
@@ -475,15 +586,25 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
 
 def test_thermostat_state_is_isolated_for_each_secondary_device():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
-    runtime_class = next(node for node in runtime_tree.body
-                         if isinstance(node, ast.ClassDef) and
-                         node.name == "FerroliRuntime")
-    set_state = next(node for node in runtime_class.body
-                     if isinstance(node, ast.FunctionDef) and
-                     node.name == "_set_thermostat_state")
+    runtime_class = next(
+        node
+        for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    set_state = next(
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_set_thermostat_state"
+    )
     namespace = {}
-    exec(compile(ast.Module(body=[set_state], type_ignores=[]),
-                 str(ROOT / "runtime.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[set_state], type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
+        namespace,
+    )
     runtime = types.SimpleNamespace(state={})
     runtime._set_thermostat_state = types.MethodType(
         namespace["_set_thermostat_state"], runtime
@@ -505,19 +626,21 @@ def test_thermostat_state_is_isolated_for_each_secondary_device():
 def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
-        node for node in runtime_tree.body
+        node
+        for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
     methods = [
-        node for node in runtime_class.body
+        node
+        for node in runtime_class.body
         if isinstance(node, ast.FunctionDef)
-        and node.name in {
-            "_set_thermostat_state", "_update_thermostat_schedule_state"
-        }
+        and node.name in {"_set_thermostat_state", "_update_thermostat_schedule_state"}
     ]
     namespace = {}
     exec(
-        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        compile(
+            ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"
+        ),
         namespace,
     )
     updates = []
@@ -533,16 +656,21 @@ def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
     for method in methods:
         setattr(runtime, method.name, types.MethodType(namespace[method.name], runtime))
 
-    runtime._set_thermostat_state("child", {
-        "program_temperature_t1": 5.0,
-        "program_temperature_t2": 20.0,
-        "program_temperature_t3": 22.0,
-    })
+    runtime._set_thermostat_state(
+        "child",
+        {
+            "program_temperature_t1": 5.0,
+            "program_temperature_t2": 20.0,
+            "program_temperature_t3": 22.0,
+        },
+    )
     runtime._update_thermostat_schedule_state("child")
     schedule = runtime.state["thermostat_schedules"]["child"]
     assert schedule["temperatures"] == [5.0, 20.0, 22.0]
     assert schedule["temperature_sources"] == [
-        "device_readback", "device_readback", "device_readback"
+        "device_readback",
+        "device_readback",
+        "device_readback",
     ]
     runtime._thermostat_rest_programs["child"] = {
         0: [index % 3 for index in range(48)],
@@ -557,35 +685,42 @@ def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
     schedule = runtime.state["thermostat_schedules"]["child"]
     assert schedule["temperatures"] == [5.5, 20.0, 22.5]
     assert schedule["temperature_sources"] == [
-        "sent_unconfirmed", "device_readback", "sent_unconfirmed"
+        "sent_unconfirmed",
+        "device_readback",
+        "sent_unconfirmed",
     ]
     assert updates[-1]["thermostat_schedules"]["child"] == schedule
 
     runtime._thermostat_program_temperatures["child"] = [None, None, None]
-    runtime._set_thermostat_state("child", {
-        "program_temperature_t1": 4.0,
-        "program_temperature_t2": 4.1,
-        "program_temperature_t3": 22.0,
-    })
+    runtime._set_thermostat_state(
+        "child",
+        {
+            "program_temperature_t1": 4.0,
+            "program_temperature_t2": 4.1,
+            "program_temperature_t3": 22.0,
+        },
+    )
     runtime._update_thermostat_schedule_state("child")
     schedule = runtime.state["thermostat_schedules"]["child"]
     assert schedule["temperatures"] == [4.0, 4.1, 22.0]
     assert schedule["temperature_sources"] == [
-        "device_readback", "device_readback", "device_readback"
+        "device_readback",
+        "device_readback",
+        "device_readback",
     ]
 
 
 def test_water_sensor_platform_is_distinct_and_read_only():
     assert '"sensor"' in (ROOT / "const.py").read_text()
     sensor = (ROOT / "sensor.py").read_text()
-    assert '_attr_translation_key = translation_key' in sensor
+    assert "_attr_translation_key = translation_key" in sensor
     assert '"heating_water_temperature"' in sensor
     assert '"domestic_hot_water_temperature"' in sensor
     assert "Heating water target" not in sensor  # targets moved to number.py (v0.1.6+)
     assert "Domestic hot water target" not in sensor
     assert ".publish(" not in sensor
     number = (ROOT / "number.py").read_text()
-    assert '_attr_translation_key = translation_key' in number
+    assert "_attr_translation_key = translation_key" in number
     assert '"heating_water_target"' in number
     assert '"domestic_hot_water_target"' in number
     climate = (ROOT / "climate.py").read_text()
@@ -611,23 +746,26 @@ def test_entity_categories_distinguish_controls_from_diagnostics():
 def test_rest_program_poll_cache_keeps_known_days_when_response_is_partial():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
-        node for node in runtime_tree.body
+        node
+        for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
     recorder = next(
-        node for node in runtime_class.body
+        node
+        for node in runtime_class.body
         if isinstance(node, ast.FunctionDef)
         and node.name == "_record_thermostat_rest_programs"
     )
     namespace = {}
     exec(
-        compile(ast.Module(body=[recorder], type_ignores=[]),
-                str(ROOT / "runtime.py"), "exec"),
+        compile(
+            ast.Module(body=[recorder], type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
         namespace,
     )
-    runtime = types.SimpleNamespace(
-        _thermostat_rest_programs={"child": {0: [0] * 48}}
-    )
+    runtime = types.SimpleNamespace(_thermostat_rest_programs={"child": {0: [0] * 48}})
     runtime._record_thermostat_rest_programs = types.MethodType(
         namespace["_record_thermostat_rest_programs"], runtime
     )
@@ -652,7 +790,11 @@ def test_verified_boiler_setpoint_writes_are_readback_gated():
     assert "dhw_target_command" in codec and "target_command" in codec
     assert "get_entry_option(entry, CONFIRM_BOILER_SETPOINTS)" in number
     assert number.count("FerroliWaterTargetNumber") >= 2
-    method = runtime[runtime.index("async def control_boiler_setpoint"):runtime.index("def next_message_id")]
+    method = runtime[
+        runtime.index("async def control_boiler_setpoint") : runtime.index(
+            "def next_message_id"
+        )
+    ]
     assert "update.get(waiter[0]) == waiter[1]" in runtime
     assert "event.wait()" in method
     assert "Ferroli setpoint write was not confirmed by telemetry" in method
@@ -663,7 +805,8 @@ def test_verified_boiler_setpoint_writes_are_readback_gated():
 def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
-        node for node in runtime_tree.body
+        node
+        for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
     method_names = {
@@ -675,7 +818,8 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         "send_thermostat_program_slot",
     }
     methods = [
-        node for node in runtime_class.body
+        node
+        for node in runtime_class.body
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
         and node.name in method_names
     ]
@@ -690,11 +834,14 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         "time": importlib.import_module("time"),
         "CONFIRM_WEEKLY_SCHEDULE": "confirm_weekly_schedule",
         "get_entry_option": lambda entry, key: entry.options.get(
-            key, entry.data.get(key, False)),
+            key, entry.data.get(key, False)
+        ),
         "thermostat_program_command": build_packet,
     }
     exec(
-        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        compile(
+            ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"
+        ),
         namespace,
     )
     entry = types.SimpleNamespace(
@@ -730,9 +877,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     else:
         raise AssertionError("single-slot send accepted without a day baseline")
     runtime.publish.assert_not_awaited()
-    runtime.read_thermostat_weekly_program.assert_awaited_once_with(
-        "child", day=2
-    )
+    runtime.read_thermostat_weekly_program.assert_awaited_once_with("child", day=2)
 
     runtime.read_thermostat_weekly_program.reset_mock()
     runtime.read_thermostat_weekly_program.return_value = {
@@ -786,9 +931,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     response = asyncio.run(
         runtime.send_thermostat_program_slot("child", 2, 12, 1, end_slot=14)
     )
-    assert response == {
-        "status": "sent", "day": 2, "slot": 12, "end_slot": 14
-    }
+    assert response == {"status": "sent", "day": 2, "slot": 12, "end_slot": 14}
     runtime.publish.assert_awaited_once_with(b"schedule-packet")
     assert calls[4][1][2][12:15] == [1, 1, 1]
     assert runtime._thermostat_programs["child"][2][11] == 2
@@ -821,8 +964,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
     runtime._thermostat_program_slot_programs["child"] = {2: [2] * 48}
     before_failed_slot_publish = {
         day: list(slots)
-        for day, slots
-        in runtime._thermostat_program_slot_programs["child"].items()
+        for day, slots in runtime._thermostat_program_slot_programs["child"].items()
     }
     try:
         asyncio.run(runtime.send_thermostat_program_slot("child", 2, 17, 1))
@@ -838,7 +980,8 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
 def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_days():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
-        node for node in runtime_tree.body
+        node
+        for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
     method_names = {
@@ -849,7 +992,8 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
         "read_thermostat_weekly_program",
     }
     methods = [
-        node for node in runtime_class.body
+        node
+        for node in runtime_class.body
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
         and node.name in method_names
     ]
@@ -876,7 +1020,9 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
         "parse_thermostat_program_response": parse_response,
     }
     exec(
-        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        compile(
+            ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"
+        ),
         namespace,
     )
     entry = types.SimpleNamespace(
@@ -905,9 +1051,7 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
     async def publish_and_respond(packet):
         day = packet[0]
         published_days.append(day)
-        runtime._record_thermostat_program_response(
-            bytes((day, *slots_by_day[day]))
-        )
+        runtime._record_thermostat_program_response(bytes((day, *slots_by_day[day])))
 
     runtime.publish = publish_and_respond
     runtime._mqtt_ready.set()
@@ -922,9 +1066,7 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
         assert runtime._thermostat_programs == {}
 
         runtime.publish = AsyncMock()
-        result = await runtime.read_thermostat_weekly_program(
-            "child", day=3, timeout=1
-        )
+        result = await runtime.read_thermostat_weekly_program("child", day=3, timeout=1)
         assert result == {"program": {}, "errors": {3: "timeout"}}
         assert 3 not in runtime._thermostat_program_readback["child"]
         assert 3 not in runtime.state["thermostat_schedules"]["child"]["days"]
@@ -936,7 +1078,8 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
 def test_program_temperature_number_write_cache_updates_only_after_publish():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
-        node for node in runtime_tree.body
+        node
+        for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
     method_names = {
@@ -946,7 +1089,8 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         "send_thermostat_program_temperature",
     }
     methods = [
-        node for node in runtime_class.body
+        node
+        for node in runtime_class.body
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
         and node.name in method_names
     ]
@@ -961,11 +1105,14 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         "time": importlib.import_module("time"),
         "CONFIRM_WEEKLY_SCHEDULE": "confirm_weekly_schedule",
         "get_entry_option": lambda entry, key: entry.options.get(
-            key, entry.data.get(key, False)),
+            key, entry.data.get(key, False)
+        ),
         "thermostat_program_temperatures_command": build_temperatures,
     }
     exec(
-        compile(ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"),
+        compile(
+            ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"
+        ),
         namespace,
     )
     entry = types.SimpleNamespace(
@@ -980,9 +1127,7 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         _thermostat_program_readback={},
         _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
-        _thermostat_program_temperature_readback={
-            "child": [19.0, 21.0, 23.5]
-        },
+        _thermostat_program_temperature_readback={"child": [19.0, 21.0, 23.5]},
         state={},
         on_update=updates.append,
         publish=AsyncMock(),
@@ -998,13 +1143,19 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
     runtime.publish.assert_awaited_once_with(b"temperature-packet")
     assert calls[0][0:3] == ("child", [20.5, 21.0, 23.5], 0)
     assert runtime.state["thermostat_schedules"]["child"]["temperatures"] == [
-        20.5, 21.0, 23.5
+        20.5,
+        21.0,
+        23.5,
     ]
     assert runtime.state["thermostat_schedules"]["child"]["temperature_sources"] == [
-        "sent_unconfirmed", "sent_unconfirmed", "sent_unconfirmed"
+        "sent_unconfirmed",
+        "sent_unconfirmed",
+        "sent_unconfirmed",
     ]
     assert updates[-1]["thermostat_schedules"]["child"]["temperatures"] == [
-        20.5, 21.0, 23.5
+        20.5,
+        21.0,
+        23.5,
     ]
 
     runtime.publish = AsyncMock(side_effect=RuntimeError("MQTT unavailable"))
@@ -1046,14 +1197,15 @@ def test_program_temperature_entities_are_gated_and_source_aware():
 def test_program_temperature_numbers_are_settable_before_first_send():
     number_tree = ast.parse((ROOT / "number.py").read_text())
     number_class = next(
-        node for node in number_tree.body
+        node
+        for node in number_tree.body
         if isinstance(node, ast.ClassDef)
         and node.name == "FerroliProgramTemperatureNumber"
     )
     update_method = next(
-        node for node in number_class.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_handle_update"
+        node
+        for node in number_class.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_handle_update"
     )
     namespace = {"callback": lambda function: function}
     exec(
@@ -1078,14 +1230,17 @@ def test_program_temperature_numbers_are_settable_before_first_send():
         "thermostat_device_id": "thermostat-device",
     }
 
-    namespace["_handle_update"](entity, {
-        "thermostat_schedules": {
-            "child": {
-                "temperatures": [18.5, None, None],
-                "temperature_sources": ["sent_unconfirmed", None, None],
+    namespace["_handle_update"](
+        entity,
+        {
+            "thermostat_schedules": {
+                "child": {
+                    "temperatures": [18.5, None, None],
+                    "temperature_sources": ["sent_unconfirmed", None, None],
+                }
             }
-        }
-    })
+        },
+    )
     assert entity._attr_available
     assert entity._attr_native_value == 18.5
     assert entity._attr_extra_state_attributes == {
@@ -1098,7 +1253,8 @@ def test_program_temperature_numbers_are_settable_before_first_send():
 def test_program_temperature_sensor_forecasts_from_last_sent_week():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     days_assignment = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.Assign)
         and any(
             isinstance(target, ast.Name) and target.id == "PROGRAM_DAYS"
@@ -1106,7 +1262,8 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
         )
     )
     sensor_class = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.ClassDef)
         and node.name == "FerroliProgramTemperatureSensor"
     )
@@ -1163,18 +1320,22 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     refresh_thermostat.assert_awaited_once_with("12345678")
     entity.async_write_ha_state = lambda: None
     programs = {day: [day % 3] * 48 for day in range(7)}
-    entity._handle_update({
-        "thermostat_schedules": {
-            "12345678": {
-                "days": programs,
-                "source": "last_sent_local_cache",
-                "temperatures": [17.0, 20.0, 22.0],
-                "temperature_sources": [
-                    "sent_unconfirmed", "sent_unconfirmed", "sent_unconfirmed"
-                ],
+    entity._handle_update(
+        {
+            "thermostat_schedules": {
+                "12345678": {
+                    "days": programs,
+                    "source": "last_sent_local_cache",
+                    "temperatures": [17.0, 20.0, 22.0],
+                    "temperature_sources": [
+                        "sent_unconfirmed",
+                        "sent_unconfirmed",
+                        "sent_unconfirmed",
+                    ],
+                }
             }
         }
-    })
+    )
     assert entity._attr_available
     assert entity._attr_native_value == 17.0
     assert entity._attr_extra_state_attributes["active_day"] == "sunday"
@@ -1196,32 +1357,38 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     )
     assert entity._attr_extra_state_attributes["thermostat_device_id"] == "device-id"
 
-    entity._handle_update({
-        "thermostat_schedules": {
-            "12345678": {
-                "days": {0: programs[0]},
-                "source": "device_readback",
+    entity._handle_update(
+        {
+            "thermostat_schedules": {
+                "12345678": {
+                    "days": {0: programs[0]},
+                    "source": "device_readback",
+                }
             }
         }
-    })
+    )
     assert "schedule_source" not in entity._attr_extra_state_attributes
     assert "write_status" not in entity._attr_extra_state_attributes
     assert entity._attr_extra_state_attributes["sunday"] == [1] * 48
     assert "monday" not in entity._attr_extra_state_attributes
     assert not entity._attr_available
 
-    entity._handle_update({
-        "thermostat_schedules": {
-            "12345678": {
-                "days": programs,
-                "source": "device_readback",
-                "temperatures": [17.0, 20.0, 22.0],
-                "temperature_sources": [
-                    "device_readback", "device_readback", "device_readback"
-                ],
+    entity._handle_update(
+        {
+            "thermostat_schedules": {
+                "12345678": {
+                    "days": programs,
+                    "source": "device_readback",
+                    "temperatures": [17.0, 20.0, 22.0],
+                    "temperature_sources": [
+                        "device_readback",
+                        "device_readback",
+                        "device_readback",
+                    ],
+                }
             }
         }
-    })
+    )
     assert "schedule_source" not in entity._attr_extra_state_attributes
     assert "write_status" not in entity._attr_extra_state_attributes
     assert "temperature_write_status" not in entity._attr_extra_state_attributes
@@ -1230,33 +1397,44 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
     assert entity._attr_available
     assert entity._attr_native_value == 17.0
 
-    entity._handle_update({
-        "thermostat_schedules": {
-            "12345678": {
-                "days": programs,
-                "source": "device_readback",
-                "temperatures": [4.5, 4.1, 22.0],
-                "temperature_sources": [
-                    "device_readback", "device_readback", "device_readback"
-                ],
+    entity._handle_update(
+        {
+            "thermostat_schedules": {
+                "12345678": {
+                    "days": programs,
+                    "source": "device_readback",
+                    "temperatures": [4.5, 4.1, 22.0],
+                    "temperature_sources": [
+                        "device_readback",
+                        "device_readback",
+                        "device_readback",
+                    ],
+                }
             }
         }
-    })
+    )
     assert entity._attr_available
     assert entity._attr_native_value == 4.5
     assert all(
         len(entity._attr_extra_state_attributes[day]) == 48
         for day in (
-            "sunday", "monday", "tuesday", "wednesday",
-            "thursday", "friday", "saturday",
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
         )
     )
 
-    entity._handle_update({
-        "thermostat_schedules": {
-            "12345678": {"days": programs, "temperatures": [17.0, None, None]}
+    entity._handle_update(
+        {
+            "thermostat_schedules": {
+                "12345678": {"days": programs, "temperatures": [17.0, None, None]}
+            }
         }
-    })
+    )
     assert not entity._attr_available
     assert entity._attr_native_value is None
     assert entity._attr_extra_state_attributes["active_day"] == "sunday"
@@ -1265,15 +1443,17 @@ def test_program_temperature_sensor_forecasts_from_last_sent_week():
 
     programs[0][1] = 2
     local_now = datetime(2026, 12, 20, 0, 30, tzinfo=timezone.utc)
-    entity._handle_update({
-        "thermostat_schedules": {
-            "12345678": {
-                "days": programs,
-                "source": "device_readback",
-                "temperatures": [17.0, 20.0, 22.0],
+    entity._handle_update(
+        {
+            "thermostat_schedules": {
+                "12345678": {
+                    "days": programs,
+                    "source": "device_readback",
+                    "temperatures": [17.0, 20.0, 22.0],
+                }
             }
         }
-    })
+    )
     assert entity._attr_available
     assert entity._attr_native_value == 22.0
     assert entity._attr_extra_state_attributes["active_day"] == "sunday"
@@ -1302,7 +1482,12 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
             weekly_fields,
         )
         for day in (
-            "sunday", "monday", "tuesday", "wednesday", "thursday", "friday",
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
             "saturday",
         )
     )
@@ -1323,14 +1508,16 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     assert "timeout" in service_docs
     assert 'return {"status": "sent"' in runtime
     assert "readback" not in service_source.lower()
-    assert "does not confirm that the thermostat saved" in service_strings[
-        "set_schedule"
-    ]["description"]
+    assert (
+        "does not confirm that the thermostat saved"
+        in service_strings["set_schedule"]["description"]
+    )
     assert re.search(r"^\s+(name|description):", service_docs, re.MULTILINE) is None
 
     service_tree = ast.parse(service_source)
     normalizer = next(
-        node for node in service_tree.body
+        node
+        for node in service_tree.body
         if isinstance(node, ast.FunctionDef)
         and node.name == "_normalize_weekly_program_data"
     )
@@ -1340,13 +1527,22 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
 
     namespace = {
         "DAY_NAMES": (
-            "sunday", "monday", "tuesday", "wednesday", "thursday",
-            "friday", "saturday",
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
         ),
         "vol": types.SimpleNamespace(Invalid=Invalid),
     }
     exec(
-        compile(ast.Module(body=[normalizer], type_ignores=[]), str(ROOT / "services.py"), "exec"),
+        compile(
+            ast.Module(body=[normalizer], type_ignores=[]),
+            str(ROOT / "services.py"),
+            "exec",
+        ),
         namespace,
     )
     normalize = namespace["_normalize_weekly_program_data"]
@@ -1372,11 +1568,13 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
 
     setup_tree = ast.parse((ROOT / "__init__.py").read_text())
     integration_setup = next(
-        node for node in setup_tree.body
+        node
+        for node in setup_tree.body
         if isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup"
     )
     entry_setup = next(
-        node for node in setup_tree.body
+        node
+        for node in setup_tree.body
         if isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup_entry"
     )
     assert any(
@@ -1396,9 +1594,11 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
 def test_program_slot_selector_strings_are_validated_as_integer_bands():
     services_tree = ast.parse((ROOT / "services.py").read_text())
     validator_functions = [
-        node for node in services_tree.body
+        node
+        for node in services_tree.body
         if isinstance(node, ast.FunctionDef)
-        and node.name in {
+        and node.name
+        in {
             "_slot_value",
             "_slot_selector_value",
             "_day_program",
@@ -1419,9 +1619,7 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
         namespace,
     )
     validate = namespace["_slot_selector_value"]
-    assert [validate(value) for value in ("1", "2", "3", 1, 2, 3)] == [
-        0, 1, 2, 0, 1, 2
-    ]
+    assert [validate(value) for value in ("1", "2", "3", 1, 2, 3)] == [0, 1, 2, 0, 1, 2]
     for invalid_value in (True, "0", "4", "01", "invalid", 0, 4):
         try:
             validate(invalid_value)
@@ -1433,7 +1631,8 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
     assert namespace["_day_program_to_user_values"]([0, 1, 2]) == [1, 2, 3]
 
     range_validators = [
-        node for node in services_tree.body
+        node
+        for node in services_tree.body
         if isinstance(node, ast.FunctionDef)
         and node.name in {"_slot_index", "_slot_range"}
     ]
@@ -1447,10 +1646,15 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
     )
     normalize_range = namespace["_slot_range"]
     assert normalize_range({"start_time": 12, "end_time": 14}) == {
-        "start_time": 12, "end_time": 14, "start_slot": 12, "end_slot": 14
+        "start_time": 12,
+        "end_time": 14,
+        "start_slot": 12,
+        "end_slot": 14,
     }
     assert normalize_range({"slot": 47}) == {
-        "slot": 47, "start_slot": 47, "end_slot": 47
+        "slot": 47,
+        "start_slot": 47,
+        "end_slot": 47,
     }
     for invalid_range in (
         {"start_time": 14, "end_time": 13},
@@ -1473,19 +1677,19 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
     assert "start_time:" in service_docs
     assert "end_time:" in service_docs
     expected_times = [
-        f"{hour:02d}:{minute:02d}"
-        for hour in range(24)
-        for minute in (0, 30)
+        f"{hour:02d}:{minute:02d}" for hour in range(24) for minute in (0, 30)
     ]
     expected_options = [
-        (time, str(index))
-        for time, index in zip(expected_times, range(48))
+        (time, str(index)) for time, index in zip(expected_times, range(48))
     ] * 2
-    assert re.findall(
-        r'^\s+- label: "(\d{2}:\d{2})"\n\s+value: "(\d+)"$',
-        service_docs,
-        re.MULTILINE,
-    ) == expected_options
+    assert (
+        re.findall(
+            r'^\s+- label: "(\d{2}:\d{2})"\n\s+value: "(\d+)"$',
+            service_docs,
+            re.MULTILINE,
+        )
+        == expected_options
+    )
     assert re.search(r"^\s+value: \d+$", service_docs, re.MULTILINE) is None
     assert "selector:\n        number:\n          min: 0" not in service_docs
 
@@ -1493,18 +1697,19 @@ def test_program_slot_selector_strings_are_validated_as_integer_bands():
 def test_error_code_catalogue_reads_are_offloaded_from_event_loop():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     sensor_setup = next(
-        node for node in sensor_tree.body
-        if isinstance(node, ast.AsyncFunctionDef)
-        and node.name == "async_setup_entry"
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup_entry"
     )
     repairs_tree = ast.parse((ROOT / "repairs.py").read_text())
     repair_flow = next(
-        node for node in repairs_tree.body
-        if isinstance(node, ast.ClassDef)
-        and node.name == "BoilerErrorRepairFlow"
+        node
+        for node in repairs_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "BoilerErrorRepairFlow"
     )
     repair_step = next(
-        node for node in repair_flow.body
+        node
+        for node in repair_flow.body
         if isinstance(node, ast.AsyncFunctionDef)
         and node.name == "async_step_select_model"
     )
@@ -1533,16 +1738,17 @@ def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     assert "async_step_reauth_confirm" in flow
     assert "self._get_reauth_entry()" in flow
     assert "async_update_reload_and_abort" in flow
-    assert "async_set_unique_id(str(device.get(\"slug\")))" in flow
+    assert 'async_set_unique_id(str(device.get("slug")))' in flow
     assert "_abort_if_unique_id_configured()" in flow
     assert "CONFIRM_CONTROL: user_input[CONFIRM_CONTROL]" in flow
     assert "CONFIRM_BOILER_SETPOINTS:" in flow
     assert "CONFIRM_WEEKLY_SCHEDULE:" in flow
     assert "default=get_entry_option(self.config_entry, CONFIRM_CONTROL)" in flow
-    assert "default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)" in flow
     assert (
-        "default=get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)"
-        in flow
+        "default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)" in flow
+    )
+    assert (
+        "default=get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)" in flow
     )
 
 
@@ -1569,9 +1775,7 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
         )
     }
     for locale in ("en", "es", "it", "fr", "pl", "ro", "el"):
-        translation = json.loads(
-            (ROOT / "translations" / f"{locale}.json").read_text()
-        )
+        translation = json.loads((ROOT / "translations" / f"{locale}.json").read_text())
         options = translation["selector"]["error_code_model"]["options"]
         assert options["none"].split("/")[-1].strip()[0].isupper()
         assert expected_models <= options.keys()
@@ -1581,17 +1785,24 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
 
 def test_initial_control_values_are_fallbacks_but_options_take_precedence():
     const = ast.parse((ROOT / "const.py").read_text())
-    function = next(node for node in const.body
-                    if isinstance(node, ast.FunctionDef) and node.name == "get_entry_option")
+    function = next(
+        node
+        for node in const.body
+        if isinstance(node, ast.FunctionDef) and node.name == "get_entry_option"
+    )
     namespace = {}
-    exec(compile(ast.Module(body=[function], type_ignores=[]), str(ROOT / "const.py"),
-                 "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]), str(ROOT / "const.py"), "exec"
+        ),
+        namespace,
+    )
     get_entry_option = namespace["get_entry_option"]
 
-    initial = types.SimpleNamespace(
-        data={"confirm_control": True}, options={})
+    initial = types.SimpleNamespace(data={"confirm_control": True}, options={})
     overridden = types.SimpleNamespace(
-        data={"confirm_control": True}, options={"confirm_control": False})
+        data={"confirm_control": True}, options={"confirm_control": False}
+    )
     assert get_entry_option(initial, "confirm_control") is True
     assert get_entry_option(overridden, "confirm_control") is False
 
@@ -1599,25 +1810,39 @@ def test_initial_control_values_are_fallbacks_but_options_take_precedence():
 def test_climate_target_attribute_translations_exist_for_all_locales():
     for locale in ("en", "es", "it", "fr"):
         translation = json.loads((ROOT / "translations" / f"{locale}.json").read_text())
-        attributes = translation["entity"]["climate"]["room_thermostat"]["state_attributes"]
+        attributes = translation["entity"]["climate"]["room_thermostat"][
+            "state_attributes"
+        ]
         assert attributes["effective_room_target_temperature"]["name"]
         assert attributes["overridden_room_target_temperature"]["name"]
 
 
 def test_translation_keys_match_and_only_confirmed_writes_are_described():
-    translations = [json.loads((ROOT / path).read_text()) for path in
-                    ("strings.json", "translations/en.json", "translations/es.json",
-                     "translations/fr.json")]
+    translations = [
+        json.loads((ROOT / path).read_text())
+        for path in (
+            "strings.json",
+            "translations/en.json",
+            "translations/es.json",
+            "translations/fr.json",
+        )
+    ]
+
     def keys(value):
         if isinstance(value, dict):
             return {key: keys(item) for key, item in value.items()}
         return None
+
     assert keys(translations[0]) == keys(translations[1]) == keys(translations[2])
     for translation in translations:
-        assert "relay" not in translation["options"]["step"]["init"]["description"].lower()
+        assert (
+            "relay" not in translation["options"]["step"]["init"]["description"].lower()
+        )
         description = translation["options"]["step"]["init"]["description"].lower()
-        assert ("thermostat" in description or "termostato" in description)
-        assert any(term in description for term in ("heating", "calefacción", "chauffage"))
+        assert "thermostat" in description or "termostato" in description
+        assert any(
+            term in description for term in ("heating", "calefacción", "chauffage")
+        )
         assert any(
             term in description
             for term in (
@@ -1626,26 +1851,43 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
                 "eau chaude sanitaire",
             )
         )
-        assert "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
+        assert (
+            "confirm_boiler_setpoints" in translation["options"]["step"]["init"]["data"]
+        )
         assert set(translation["device"]) == {
-            "gateway", "boiler", "thermostat", "thermostat_named", "heating",
+            "gateway",
+            "boiler",
+            "thermostat",
+            "thermostat_named",
+            "heating",
             "domestic_hot_water",
         }
-        assert translation["device"]["thermostat_named"]["name"].endswith(
-            "{name}"
-        )
+        assert translation["device"]["thermostat_named"]["name"].endswith("{name}")
         assert translation["device"]["gateway"]["name"]
         assert translation["device"]["boiler"]["name"]
-        assert set(translation["entity"]) == {"climate", "binary_sensor", "sensor", "number"}
+        assert set(translation["entity"]) == {
+            "climate",
+            "binary_sensor",
+            "sensor",
+            "number",
+        }
         assert set(translation["config"]["step"]["device"]["data"]) == {
-            "device", "confirm_control", "confirm_boiler_setpoints",
-            "confirm_weekly_schedule", "error_code_model"}
+            "device",
+            "confirm_control",
+            "confirm_boiler_setpoints",
+            "confirm_weekly_schedule",
+            "error_code_model",
+        }
         assert translation["entity"]["climate"]["room_thermostat"]["name"]
         assert translation["entity"]["binary_sensor"]["heating_active"]["name"]
         assert translation["entity"]["binary_sensor"]["burner_active"]["name"]
         assert set(translation["entity"]["binary_sensor"]) == {
-            "heating_active", "burner_active", "gateway_online",
-            "gateway_is_active", "child_device_online"}
+            "heating_active",
+            "burner_active",
+            "gateway_online",
+            "gateway_is_active",
+            "child_device_online",
+        }
         assert translation["entity"]["sensor"]["heating_modulation"]["name"]
         program_attributes = translation["entity"]["sensor"]["program_temperature"][
             "state_attributes"
@@ -1657,65 +1899,98 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
         assert program_attributes["active_time_range"]["name"]
         assert program_attributes["temperature_write_status"]["name"]
         services = translation["services"]
-        assert set(services) == {
-            "set_schedule", "set_schedule_slot", "read_schedule"
-        }
+        assert set(services) == {"set_schedule", "set_schedule_slot", "read_schedule"}
         assert services["set_schedule_slot"]["fields"]["start_time"]["name"]
         assert services["set_schedule_slot"]["fields"]["end_time"]["name"]
         assert services["set_schedule_slot"]["fields"]["end_time"]["description"]
-        for key in ("device_error_raw", "error_info_raw", "combined_error_code",
-                    "gateway_wifi_signal", "gateway_mcu_software",
-                    "gateway_wifi_software"):
+        for key in (
+            "device_error_raw",
+            "error_info_raw",
+            "combined_error_code",
+            "gateway_wifi_signal",
+            "gateway_mcu_software",
+            "gateway_wifi_software",
+        ):
             assert translation["entity"]["sensor"][key]["name"]
         assert "raw_tlv_fields" not in translation["entity"]["sensor"]
     for translation in translations[:2]:
-        assert translation["entity"]["sensor"]["heating_water_temperature"]["name"] == \
-            "Water Temperature"
-        assert translation["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
-            "Water Temperature"
-        assert translation["entity"]["number"]["heating_water_target"]["name"] == \
-            "Water Target Temperature"
-        assert translation["entity"]["number"]["domestic_hot_water_target"]["name"] == \
-            "Water Target Temperature"
+        assert (
+            translation["entity"]["sensor"]["heating_water_temperature"]["name"]
+            == "Water Temperature"
+        )
+        assert (
+            translation["entity"]["sensor"]["domestic_hot_water_temperature"]["name"]
+            == "Water Temperature"
+        )
+        assert (
+            translation["entity"]["number"]["heating_water_target"]["name"]
+            == "Water Target Temperature"
+        )
+        assert (
+            translation["entity"]["number"]["domestic_hot_water_target"]["name"]
+            == "Water Target Temperature"
+        )
     spanish = translations[2]
-    assert spanish["entity"]["sensor"]["heating_water_temperature"]["name"] == \
-        "Temperatura Del Agua"
-    assert spanish["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
-        "Temperatura Del Agua"
-    assert spanish["entity"]["number"]["heating_water_target"]["name"] == \
-        "Objetivo De Temperatura Del Agua"
-    assert spanish["entity"]["number"]["domestic_hot_water_target"]["name"] == \
-        "Objetivo De Temperatura Del Agua"
+    assert (
+        spanish["entity"]["sensor"]["heating_water_temperature"]["name"]
+        == "Temperatura Del Agua"
+    )
+    assert (
+        spanish["entity"]["sensor"]["domestic_hot_water_temperature"]["name"]
+        == "Temperatura Del Agua"
+    )
+    assert (
+        spanish["entity"]["number"]["heating_water_target"]["name"]
+        == "Objetivo De Temperatura Del Agua"
+    )
+    assert (
+        spanish["entity"]["number"]["domestic_hot_water_target"]["name"]
+        == "Objetivo De Temperatura Del Agua"
+    )
     italian = json.loads((ROOT / "translations/it.json").read_text())
     assert italian["device"]["boiler"]["name"] == "Caldaia"
-    assert italian["entity"]["sensor"]["heating_modulation"]["name"] == \
-        "Modulazione Bruciatore"
+    assert (
+        italian["entity"]["sensor"]["heating_modulation"]["name"]
+        == "Modulazione Bruciatore"
+    )
     italian_program_attributes = italian["entity"]["sensor"]["program_temperature"][
         "state_attributes"
     ]
     assert "program_temperatures" not in italian_program_attributes
     assert "program_temperature_sources" not in italian_program_attributes
-    assert italian_program_attributes["active_band"]["name"] == \
-        "Temperatura Attiva"
+    assert italian_program_attributes["active_band"]["name"] == "Temperatura Attiva"
     assert italian_program_attributes["active_day"]["name"] == "Giorno Attivo"
-    assert italian_program_attributes["active_time_range"]["name"] == \
-        "Ora Attivo"
+    assert italian_program_attributes["active_time_range"]["name"] == "Ora Attivo"
     assert italian_program_attributes["temperature_write_status"]["name"]
-    assert italian["entity"]["binary_sensor"]["burner_active"]["name"] == \
-        "Bruciatore Attivo"
-    assert italian["device"]["domestic_hot_water"]["name"] == \
-        "Acqua Calda Sanitaria"
-    assert italian["entity"]["sensor"]["heating_water_temperature"]["name"] == \
-        "Temperatura Acqua"
-    assert italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"] == \
-        "Temperatura Acqua"
-    assert italian["entity"]["number"]["heating_water_target"]["name"] == \
-        "Temperatura Target Acqua"
-    assert italian["entity"]["number"]["domestic_hot_water_target"]["name"] == \
-        "Temperatura Target Acqua"
-    for key in ("device_error_raw", "error_info_raw", "combined_error_code",
-                "gateway_wifi_signal", "gateway_mcu_software",
-                "gateway_wifi_software"):
+    assert (
+        italian["entity"]["binary_sensor"]["burner_active"]["name"]
+        == "Bruciatore Attivo"
+    )
+    assert italian["device"]["domestic_hot_water"]["name"] == "Acqua Calda Sanitaria"
+    assert (
+        italian["entity"]["sensor"]["heating_water_temperature"]["name"]
+        == "Temperatura Acqua"
+    )
+    assert (
+        italian["entity"]["sensor"]["domestic_hot_water_temperature"]["name"]
+        == "Temperatura Acqua"
+    )
+    assert (
+        italian["entity"]["number"]["heating_water_target"]["name"]
+        == "Temperatura Target Acqua"
+    )
+    assert (
+        italian["entity"]["number"]["domestic_hot_water_target"]["name"]
+        == "Temperatura Target Acqua"
+    )
+    for key in (
+        "device_error_raw",
+        "error_info_raw",
+        "combined_error_code",
+        "gateway_wifi_signal",
+        "gateway_mcu_software",
+        "gateway_wifi_software",
+    ):
         assert italian["entity"]["sensor"][key]["name"]
     assert "raw_tlv_fields" not in italian["entity"]["sensor"]
 
@@ -1737,8 +2012,10 @@ def test_error_code_name_and_new_locale_strings_are_translated():
         for locale in expected_names
     }
     for locale, translation in translations.items():
-        assert translation["entity"]["sensor"]["combined_error_code"]["name"] == \
-            expected_names[locale]
+        assert (
+            translation["entity"]["sensor"]["combined_error_code"]["name"]
+            == expected_names[locale]
+        )
 
     english = translations["en"]
 
@@ -1747,18 +2024,28 @@ def test_error_code_name_and_new_locale_strings_are_translated():
             return [
                 result
                 for key, value in source.items()
-                for result in untranslated_values(value, translated[key], f"{path}.{key}")
+                for result in untranslated_values(
+                    value, translated[key], f"{path}.{key}"
+                )
             ]
         if isinstance(source, list):
             return [
                 result
                 for index, value in enumerate(source)
-                for result in untranslated_values(value, translated[index], f"{path}[{index}]")
+                for result in untranslated_values(
+                    value, translated[index], f"{path}[{index}]"
+                )
             ]
-        if path.startswith(".selector.error_code_model.options.") \
-                and path.rsplit(".", maxsplit=1)[-1] != "none":
+        if (
+            path.startswith(".selector.error_code_model.options.")
+            and path.rsplit(".", maxsplit=1)[-1] != "none"
+        ):
             return []
-        if isinstance(source, str) and source == translated and source != "Ferroli Connect":
+        if (
+            isinstance(source, str)
+            and source == translated
+            and source != "Ferroli Connect"
+        ):
             return [path]
         return []
 
@@ -1772,32 +2059,55 @@ def test_weekly_services_and_selectors_are_translated_for_every_locale():
             (ROOT / "translations" / f"{locale}.json").read_text(encoding="utf-8")
         )
         assert set(translation["services"]) == {
-            "set_schedule", "set_schedule_slot", "read_schedule"
+            "set_schedule",
+            "set_schedule_slot",
+            "read_schedule",
         }
         assert set(translation["services"]["set_schedule_slot"]["fields"]) == {
-            "device_id", "day", "start_time", "end_time", "value"
+            "device_id",
+            "day",
+            "start_time",
+            "end_time",
+            "value",
         }
         assert set(translation["selector"]["weekly_program_day"]["options"]) == {
-            "sunday", "monday", "tuesday", "wednesday", "thursday", "friday",
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
             "saturday",
         }
         assert set(translation["selector"]["weekly_program_band"]["options"]) == {
-            "1", "2", "3"
+            "1",
+            "2",
+            "3",
         }
 
 
 def test_boiler_error_code_uses_raw_error_fields_and_info_bit():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
-    function = next(node for node in sensor_tree.body
-                    if isinstance(node, ast.FunctionDef) and
-                    node.name == "_boiler_error_code")
+    function = next(
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_boiler_error_code"
+    )
     codec_tree = ast.parse((ROOT / "codec.py").read_text())
-    error_parser = next(node for node in codec_tree.body
-                        if isinstance(node, ast.FunctionDef)
-                        and node.name == "parse_boiler_error")
+    error_parser = next(
+        node
+        for node in codec_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "parse_boiler_error"
+    )
     namespace = {}
-    exec(compile(ast.Module(body=[error_parser, function], type_ignores=[]),
-                 str(ROOT / "sensor.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[error_parser, function], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
     get_code = namespace["_boiler_error_code"]
     assert get_code({"error_info_raw": "0x02", "device_error_raw": "0x01"}) == "A01"
     assert get_code({"error_info_raw": "0x00", "device_error_raw": "0x01"}) == "F01"
@@ -1826,42 +2136,49 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
 
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     attribute_helper = next(
-        node for node in sensor_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_boiler_error_attributes"
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_boiler_error_attributes"
     )
     error_code_helper = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.FunctionDef) and node.name == "_boiler_error_code"
     )
     codec_tree = ast.parse((ROOT / "codec.py").read_text())
     error_parser = next(
-        node for node in codec_tree.body
+        node
+        for node in codec_tree.body
         if isinstance(node, ast.FunctionDef) and node.name == "parse_boiler_error"
     )
     attribution = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.Assign)
-        and any(isinstance(target, ast.Name)
-                and target.id == "ERROR_CODE_ATTRIBUTION"
-                for target in node.targets)
+        and any(
+            isinstance(target, ast.Name) and target.id == "ERROR_CODE_ATTRIBUTION"
+            for target in node.targets
+        )
     )
     attribution_helper = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.FunctionDef)
         and node.name == "_localized_error_code_attribution"
     )
     sensor_class = next(
-        node for node in sensor_tree.body
-        if isinstance(node, ast.ClassDef)
-        and node.name == "FerroliRawDiagnosticSensor"
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRawDiagnosticSensor"
     )
     initializer = next(
-        node for node in sensor_class.body
+        node
+        for node in sensor_class.body
         if isinstance(node, ast.FunctionDef) and node.name == "__init__"
     )
     update = next(
-        node for node in sensor_class.body
+        node
+        for node in sensor_class.body
         if isinstance(node, ast.FunctionDef) and node.name == "_handle_update"
     )
     namespace = {
@@ -1893,7 +2210,9 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
     )
     namespace.update({"callback": lambda function: function})
     exec(
-        compile(ast.Module(body=[update], type_ignores=[]), str(ROOT / "sensor.py"), "exec"),
+        compile(
+            ast.Module(body=[update], type_ignores=[]), str(ROOT / "sensor.py"), "exec"
+        ),
         namespace,
     )
 
@@ -1909,15 +2228,18 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         data={"ferroli_connect": {"entry": object()}},
         config=types.SimpleNamespace(language="it-IT"),
     )
-    entry = types.SimpleNamespace(
-        entry_id="entry", data={"device": {"slug": "boiler"}}
-    )
+    entry = types.SimpleNamespace(entry_id="entry", data={"device": {"slug": "boiler"}})
     namespace["__init__"](
-        entity, hass, entry, "combined_error_code", "combined_error_code",
-        "combined_error_code", catalogues,
+        entity,
+        hass,
+        entry,
+        "combined_error_code",
+        "combined_error_code",
+        "combined_error_code",
+        catalogues,
     )
     assert entity._attr_attribution == (
-        "Le informazioni di Ferroli.com sono solo suggerimenti; consulta "
+        "L'accuratezza di queste informazioni non è garantita; consulta "
         "sempre il manuale ufficiale della caldaia."
     )
     expected_attribution = {
@@ -1934,8 +2256,13 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         assert get_attribution(locale) == expected
     raw_entity = types.SimpleNamespace()
     namespace["__init__"](
-        raw_entity, hass, entry, "device_error_raw", "device_error_raw",
-        "device_error_raw", catalogues,
+        raw_entity,
+        hass,
+        entry,
+        "device_error_raw",
+        "device_error_raw",
+        "device_error_raw",
+        catalogues,
     )
     assert not hasattr(raw_entity, "_attr_attribution")
     namespace["_handle_update"](
@@ -2007,16 +2334,16 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
 def test_repair_error_description_uses_catalogue_or_localized_generic_text():
     repairs_tree = ast.parse((ROOT / "repairs.py").read_text())
     formatter = next(
-        node for node in repairs_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_format_error_details"
+        node
+        for node in repairs_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_format_error_details"
     )
     generic_details = next(
-        node for node in repairs_tree.body
+        node
+        for node in repairs_tree.body
         if isinstance(node, ast.Assign)
         and any(
-            isinstance(target, ast.Name)
-            and target.id == "GENERIC_ERROR_DETAILS"
+            isinstance(target, ast.Name) and target.id == "GENERIC_ERROR_DETAILS"
             for target in node.targets
         )
     )
@@ -2040,29 +2367,28 @@ def test_repair_error_description_uses_catalogue_or_localized_generic_text():
             "extras": ["Nota"],
         },
         "it",
-    ) == (
-        "Guasto\n\n- **Causa:** Sensore **Soluzione:** Controllare\n\n- Nota"
-    )
+    ) == ("Guasto\n\n- **Causa:** Sensore **Soluzione:** Controllare\n\n- Nota")
 
 
 def test_boiler_error_repair_tracks_active_unknown_and_cleared_codes():
     repairs_tree = ast.parse((ROOT / "repairs.py").read_text())
     formatter = next(
-        node for node in repairs_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_format_error_details"
+        node
+        for node in repairs_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_format_error_details"
     )
     update_repair = next(
-        node for node in repairs_tree.body
+        node
+        for node in repairs_tree.body
         if isinstance(node, ast.FunctionDef)
         and node.name == "update_boiler_error_repair"
     )
     generic_details = next(
-        node for node in repairs_tree.body
+        node
+        for node in repairs_tree.body
         if isinstance(node, ast.Assign)
         and any(
-            isinstance(target, ast.Name)
-            and target.id == "GENERIC_ERROR_DETAILS"
+            isinstance(target, ast.Name) and target.id == "GENERIC_ERROR_DETAILS"
             for target in node.targets
         )
     )
@@ -2107,7 +2433,11 @@ def test_boiler_error_repair_tracks_active_unknown_and_cleared_codes():
     assert kwargs["data"]["has_model_catalogue"] is False
 
     update(hass, entry, "0", None, "it", False)
-    assert calls[-1] == ("delete", (hass, "ferroli_connect", "boiler_error_entry-1"), {})
+    assert calls[-1] == (
+        "delete",
+        (hass, "ferroli_connect", "boiler_error_entry-1"),
+        {},
+    )
 
 
 def test_error_code_repair_translations_and_readme_disclaimers():
@@ -2132,9 +2462,9 @@ def test_error_code_repair_translations_and_readme_disclaimers():
     readme = (ROOT.parents[1] / "README.md").read_text(encoding="utf-8").lower()
     assert "official manual" in readme
     assert "respective owners" in readme
-    french_readme = (ROOT.parents[1] / "README.fr.md").read_text(
-        encoding="utf-8"
-    ).lower()
+    french_readme = (
+        (ROOT.parents[1] / "README.fr.md").read_text(encoding="utf-8").lower()
+    )
     assert "manuel officiel" in french_readme
     assert "propriétaires respectifs" in french_readme
 
@@ -2154,22 +2484,26 @@ def test_error_code_repair_translations_and_readme_disclaimers():
         attributes = translation["entity"]["sensor"]["combined_error_code"][
             "state_attributes"
         ]
-        assert tuple(
-            attributes[key]["name"] for key in ("anomaly", "causes", "extras")
-        ) == expected
+        assert (
+            tuple(attributes[key]["name"] for key in ("anomaly", "causes", "extras"))
+            == expected
+        )
 
 
 def test_error_code_details_follow_available_locales_codes_and_extras():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     attribute_helper = next(
-        node for node in sensor_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_boiler_error_attributes"
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_boiler_error_attributes"
     )
     namespace = {}
     exec(
-        compile(ast.Module(body=[attribute_helper], type_ignores=[]),
-                str(ROOT / "sensor.py"), "exec"),
+        compile(
+            ast.Module(body=[attribute_helper], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
         namespace,
     )
     catalogues = {
@@ -2226,11 +2560,13 @@ def test_boiler_error_values_remain_in_state_when_omitted_from_later_packets():
 def test_rest_pressure_fallback_does_not_overwrite_mqtt_pressure():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
-        node for node in runtime_tree.body
+        node
+        for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
     methods = [
-        node for node in runtime_class.body
+        node
+        for node in runtime_class.body
         if isinstance(node, ast.AsyncFunctionDef)
         and node.name in {"_record_boiler_packet", "_poll_boiler"}
     ]
@@ -2255,8 +2591,9 @@ def test_rest_pressure_fallback_does_not_overwrite_mqtt_pressure():
     }
     device_updates = []
     exec(
-        compile(ast.Module(body=methods, type_ignores=[]),
-                str(ROOT / "runtime.py"), "exec"),
+        compile(
+            ast.Module(body=methods, type_ignores=[]), str(ROOT / "runtime.py"), "exec"
+        ),
         namespace,
     )
 
@@ -2287,34 +2624,62 @@ def test_rest_pressure_fallback_does_not_overwrite_mqtt_pressure():
     assert runtime._mqtt_water_pressure_seen
     async_lib.run(namespace["_poll_boiler"](runtime))
     assert runtime.state["water_pressure"] == 1.8
-    assert device_updates == [{
-        "config_entry_id": "entry",
-        "model": "Bluehelix",
-        "serial_number": "SN-1",
-        "manufacturer": "Ferroli",
-    }]
+    assert device_updates == [
+        {
+            "config_entry_id": "entry",
+            "model": "Bluehelix",
+            "serial_number": "SN-1",
+            "manufacturer": "Ferroli",
+        }
+    ]
 
 
 def test_documented_metadata_values_are_separate_sensor_sources():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
-    declarations = [node for node in sensor_tree.body
-                    if isinstance(node, ast.Assign) and
-                    any(isinstance(target, ast.Name) and target.id in {
-                        "GATEWAY_METADATA_SENSORS", "CHILD_METADATA_SENSORS",
-                        "GATEWAY_VERSION_SENSORS", "BOILER_INFO_SENSORS"}
-                        for target in node.targets)]
-    function = next(node for node in sensor_tree.body
-                    if isinstance(node, ast.FunctionDef) and
-                    node.name == "_metadata_sensor_value")
+    declarations = [
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id
+            in {
+                "GATEWAY_METADATA_SENSORS",
+                "CHILD_METADATA_SENSORS",
+                "GATEWAY_VERSION_SENSORS",
+                "BOILER_INFO_SENSORS",
+            }
+            for target in node.targets
+        )
+    ]
+    function = next(
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_metadata_sensor_value"
+    )
     device_info_tree = ast.parse((ROOT / "device_info.py").read_text())
-    normalize_mac = next(node for node in device_info_tree.body
-                         if isinstance(node, ast.FunctionDef)
-                         and node.name == "normalize_mac_address")
+    normalize_mac = next(
+        node
+        for node in device_info_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "normalize_mac_address"
+    )
     namespace = {"math": math}
-    exec(compile(ast.Module(body=[normalize_mac], type_ignores=[]),
-                 str(ROOT / "device_info.py"), "exec"), namespace)
-    exec(compile(ast.Module(body=declarations + [function], type_ignores=[]),
-                 str(ROOT / "sensor.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[normalize_mac], type_ignores=[]),
+            str(ROOT / "device_info.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    exec(
+        compile(
+            ast.Module(body=declarations + [function], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
     gateway_fields = {field for field, _ in namespace["GATEWAY_METADATA_SENSORS"]}
     gateway_version_fields = {
         field for field, _ in namespace["GATEWAY_VERSION_SENSORS"]
@@ -2322,17 +2687,27 @@ def test_documented_metadata_values_are_separate_sensor_sources():
     child_fields = {field for field, _ in namespace["CHILD_METADATA_SENSORS"]}
     boiler_fields = {field for field, _ in namespace["BOILER_INFO_SENSORS"]}
     assert {
-        "slug", "owner_slug", "wifiSignal", "extra_info",
+        "slug",
+        "owner_slug",
+        "wifiSignal",
+        "extra_info",
     } == gateway_fields
     assert not {"name", "online", "version"} & gateway_fields
     assert gateway_version_fields == {
-        "mcu_hardware", "mcu_protocol", "mcu_software",
-        "wifi_hardware", "wifi_software",
+        "mcu_hardware",
+        "mcu_protocol",
+        "mcu_software",
+        "wifi_hardware",
+        "wifi_software",
     }
     assert child_fields == {"sdid", "slug"}
     assert "online" not in child_fields
     assert {
-        "installation_date", "wifi_box_slug", "owner_slug", "slug", "create_time",
+        "installation_date",
+        "wifi_box_slug",
+        "owner_slug",
+        "slug",
+        "create_time",
     } <= boiler_fields
     assert "wifi_box_code" not in boiler_fields
     assert not {"brand", "model", "sn"} & boiler_fields
@@ -2359,45 +2734,60 @@ def test_documented_metadata_values_are_separate_sensor_sources():
         assert "gateway_name" not in translations["entity"]["sensor"]
         assert "gateway_version" not in translations["entity"]["sensor"]
         assert not {
-            "gateway_device_code", "gateway_mac_address", "gateway_product_code",
+            "gateway_device_code",
+            "gateway_mac_address",
+            "gateway_product_code",
         } & set(translations["entity"]["sensor"])
 
     get_value = namespace["_metadata_sensor_value"]
     assert get_value({"name": "Gateway"}, "name") == "Gateway"
-    assert get_value(
-        {"mac_address": "aabbccddeeff"}, "mac_address"
-    ) == "AA:BB:CC:DD:EE:FF"
-    assert get_value(
-        {"mac_address": "aa:bb:cc:dd:ee:ff"}, "mac_address"
-    ) == "AA:BB:CC:DD:EE:FF"
+    assert (
+        get_value({"mac_address": "aabbccddeeff"}, "mac_address") == "AA:BB:CC:DD:EE:FF"
+    )
+    assert (
+        get_value({"mac_address": "aa:bb:cc:dd:ee:ff"}, "mac_address")
+        == "AA:BB:CC:DD:EE:FF"
+    )
     assert get_value({"mac_address": "not-a-mac"}, "mac_address") is None
     assert get_value({"wifiSignal": -62}, "wifiSignal") == -62
     assert get_value({"wifiSignal": "-62"}, "wifiSignal") == -62.0
     assert get_value({"wifiSignal": "unknown"}, "wifiSignal") is None
     assert get_value({"wifiSignal": True}, "wifiSignal") is None
     assert get_value({"extra_info": {"region": "eu"}}, "extra_info") == "region"
-    assert get_value({"extra_info": {"site_id": "private value"}}, "extra_info") == "site_id"
+    assert (
+        get_value({"extra_info": {"site_id": "private value"}}, "extra_info")
+        == "site_id"
+    )
     assert "private value" not in get_value(
-        {"extra_info": {"site_id": "private value"}}, "extra_info")
+        {"extra_info": {"site_id": "private value"}}, "extra_info"
+    )
     assert get_value({"sn": "boiler-serial"}, "sn") == "boiler-serial"
 
 
 def test_selected_metadata_sensors_are_disabled_by_default():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     declarations = [
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.Assign)
-        and any(isinstance(target, ast.Name)
-                and target.id in {
-                    "CHILD_METADATA_SENSORS", "GATEWAY_METADATA_SENSORS",
-                    "GATEWAY_VERSION_SENSORS", "BOILER_INFO_SENSORS",
-                    "DISABLED_BY_DEFAULT_METADATA_SENSORS",
-                }
-                for target in node.targets)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id
+            in {
+                "CHILD_METADATA_SENSORS",
+                "GATEWAY_METADATA_SENSORS",
+                "GATEWAY_VERSION_SENSORS",
+                "BOILER_INFO_SENSORS",
+                "DISABLED_BY_DEFAULT_METADATA_SENSORS",
+            }
+            for target in node.targets
+        )
     ]
-    sensor_class = next(node for node in sensor_tree.body
-                        if isinstance(node, ast.ClassDef)
-                        and node.name == "FerroliMetadataSensor")
+    sensor_class = next(
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliMetadataSensor"
+    )
     namespace = {
         "SensorEntity": object,
         "EntityCategory": types.SimpleNamespace(DIAGNOSTIC="diagnostic"),
@@ -2410,9 +2800,14 @@ def test_selected_metadata_sensors_are_disabled_by_default():
         "boiler_device_info": lambda hass, device: {},
         "secondary_device_info": lambda hass, device, child: {},
     }
-    exec(compile(ast.Module(body=declarations + [sensor_class],
-                            type_ignores=[]), str(ROOT / "sensor.py"), "exec"),
-         namespace)
+    exec(
+        compile(
+            ast.Module(body=declarations + [sensor_class], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
     hass = types.SimpleNamespace(data={"ferroli_connect": {"entry": object()}})
     entry = types.SimpleNamespace(
         entry_id="entry", data={"device": {"slug": "gateway"}}
@@ -2430,16 +2825,30 @@ def test_selected_metadata_sensors_are_disabled_by_default():
         for field, translation_key in field_group
     ]
     disabled = {
-        "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
-        "gateway_mcu_software", "gateway_wifi_hardware", "gateway_wifi_software",
-        "gateway_extra_info", "gateway_slug", "gateway_owner_slug",
-        "boiler_owner_slug", "boiler_slug", "boiler_wifi_box_slug",
-        "boiler_installation_date", "boiler_create_time",
-        "child_device_sdid", "child_device_slug",
+        "gateway_wifi_signal",
+        "gateway_mcu_hardware",
+        "gateway_mcu_protocol",
+        "gateway_mcu_software",
+        "gateway_wifi_hardware",
+        "gateway_wifi_software",
+        "gateway_extra_info",
+        "gateway_slug",
+        "gateway_owner_slug",
+        "boiler_owner_slug",
+        "boiler_slug",
+        "boiler_wifi_box_slug",
+        "boiler_installation_date",
+        "boiler_create_time",
+        "child_device_sdid",
+        "child_device_slug",
     }
     for field, translation_key, source_key in sensor_descriptions:
         entity = namespace["FerroliMetadataSensor"](
-            hass, entry, source_key, field, translation_key,
+            hass,
+            entry,
+            source_key,
+            field,
+            translation_key,
             {"sdid": "id", "slug": "slug"},
         )
         assert getattr(entity, "_attr_entity_registry_enabled_default", True) == (
@@ -2450,20 +2859,25 @@ def test_selected_metadata_sensors_are_disabled_by_default():
 def test_gateway_info_uses_the_documented_device_endpoint():
     api_tree = ast.parse((ROOT / "api.py").read_text())
     api_class = next(
-        node for node in api_tree.body
+        node
+        for node in api_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliApi"
     )
     method = next(
-        node for node in api_class.body
+        node
+        for node in api_class.body
         if isinstance(node, ast.AsyncFunctionDef) and node.name == "gateway_info"
     )
     namespace = {"quote": quote}
     exec(
-        compile(ast.Module(body=[method], type_ignores=[]),
-                str(ROOT / "api.py"), "exec"),
+        compile(
+            ast.Module(body=[method], type_ignores=[]), str(ROOT / "api.py"), "exec"
+        ),
         namespace,
     )
-    client = types.SimpleNamespace(request=AsyncMock(return_value={"wifiSignal": "-48"}))
+    client = types.SimpleNamespace(
+        request=AsyncMock(return_value={"wifiSignal": "-48"})
+    )
     result = asyncio.run(namespace["gateway_info"](client, "user/slug", "gateway 1"))
     assert result == {"wifiSignal": "-48"}
     client.request.assert_awaited_once_with(
@@ -2474,11 +2888,13 @@ def test_gateway_info_uses_the_documented_device_endpoint():
 def test_gateway_wifi_poll_updates_metadata_state():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
-        node for node in runtime_tree.body
+        node
+        for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
     method = next(
-        node for node in runtime_class.body
+        node
+        for node in runtime_class.body
         if isinstance(node, ast.AsyncFunctionDef)
         and node.name == "_poll_gateway_metadata"
     )
@@ -2488,8 +2904,9 @@ def test_gateway_wifi_poll_updates_metadata_state():
 
     namespace = {"asyncio": types.SimpleNamespace(sleep=stop_poll)}
     exec(
-        compile(ast.Module(body=[method], type_ignores=[]),
-                str(ROOT / "runtime.py"), "exec"),
+        compile(
+            ast.Module(body=[method], type_ignores=[]), str(ROOT / "runtime.py"), "exec"
+        ),
         namespace,
     )
 
@@ -2515,11 +2932,13 @@ def test_gateway_wifi_poll_updates_metadata_state():
 def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     metadata_sensor = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliMetadataSensor"
     )
     helper = next(
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.FunctionDef) and node.name == "_metadata_sensor_value"
     )
     namespace = {
@@ -2529,13 +2948,24 @@ def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
         "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
         "SIGNAL_STRENGTH_DECIBELS_MILLIWATT": "dBm",
         "DOMAIN": "ferroli_connect",
-        "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset({
-            "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
-            "gateway_mcu_software", "gateway_wifi_hardware",
-            "gateway_wifi_software", "gateway_extra_info", "gateway_slug",
-            "gateway_owner_slug", "boiler_owner_slug", "boiler_slug",
-            "boiler_wifi_box_slug", "child_device_sdid", "child_device_slug",
-        }),
+        "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset(
+            {
+                "gateway_wifi_signal",
+                "gateway_mcu_hardware",
+                "gateway_mcu_protocol",
+                "gateway_mcu_software",
+                "gateway_wifi_hardware",
+                "gateway_wifi_software",
+                "gateway_extra_info",
+                "gateway_slug",
+                "gateway_owner_slug",
+                "boiler_owner_slug",
+                "boiler_slug",
+                "boiler_wifi_box_slug",
+                "child_device_sdid",
+                "child_device_slug",
+            }
+        ),
         "callback": lambda function: function,
         "boiler_device_info": lambda hass, device: {},
         "gateway_device_info": lambda device: {},
@@ -2544,12 +2974,17 @@ def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
         "math": math,
     }
     exec(
-        compile(ast.Module(body=[helper, metadata_sensor], type_ignores=[]),
-                str(ROOT / "sensor.py"), "exec"),
+        compile(
+            ast.Module(body=[helper, metadata_sensor], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
         namespace,
     )
     hass = types.SimpleNamespace(data={"ferroli_connect": {"entry": object()}})
-    entry = types.SimpleNamespace(entry_id="entry", data={"device": {"slug": "gateway"}})
+    entry = types.SimpleNamespace(
+        entry_id="entry", data={"device": {"slug": "gateway"}}
+    )
     entity = namespace["FerroliMetadataSensor"](
         hass, entry, "gateway", "wifiSignal", "gateway_wifi_signal", {}
     )
@@ -2565,18 +3000,24 @@ def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
 def test_gateway_version_fields_are_exposed_as_individual_sensors():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     declarations = [
-        node for node in sensor_tree.body
+        node
+        for node in sensor_tree.body
         if isinstance(node, ast.Assign)
-        and any(isinstance(target, ast.Name)
-                and target.id == "GATEWAY_VERSION_SENSORS"
-                for target in node.targets)
+        and any(
+            isinstance(target, ast.Name) and target.id == "GATEWAY_VERSION_SENSORS"
+            for target in node.targets
+        )
     ]
-    helper = next(node for node in sensor_tree.body
-                  if isinstance(node, ast.FunctionDef)
-                  and node.name == "_metadata_sensor_value")
-    sensor_class = next(node for node in sensor_tree.body
-                        if isinstance(node, ast.ClassDef)
-                        and node.name == "FerroliMetadataSensor")
+    helper = next(
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_metadata_sensor_value"
+    )
+    sensor_class = next(
+        node
+        for node in sensor_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliMetadataSensor"
+    )
     namespace = {
         "SensorEntity": object,
         "EntityCategory": types.SimpleNamespace(DIAGNOSTIC="diagnostic"),
@@ -2584,13 +3025,24 @@ def test_gateway_version_fields_are_exposed_as_individual_sensors():
         "SIGNAL_STRENGTH_DECIBELS_MILLIWATT": "dBm",
         "SensorStateClass": types.SimpleNamespace(MEASUREMENT="measurement"),
         "DOMAIN": "ferroli_connect",
-        "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset({
-            "gateway_wifi_signal", "gateway_mcu_hardware", "gateway_mcu_protocol",
-            "gateway_mcu_software", "gateway_wifi_hardware",
-            "gateway_wifi_software", "gateway_extra_info", "gateway_slug",
-            "gateway_owner_slug", "boiler_owner_slug", "boiler_slug",
-            "boiler_wifi_box_slug", "child_device_sdid", "child_device_slug",
-        }),
+        "DISABLED_BY_DEFAULT_METADATA_SENSORS": frozenset(
+            {
+                "gateway_wifi_signal",
+                "gateway_mcu_hardware",
+                "gateway_mcu_protocol",
+                "gateway_mcu_software",
+                "gateway_wifi_hardware",
+                "gateway_wifi_software",
+                "gateway_extra_info",
+                "gateway_slug",
+                "gateway_owner_slug",
+                "boiler_owner_slug",
+                "boiler_slug",
+                "boiler_wifi_box_slug",
+                "child_device_sdid",
+                "child_device_slug",
+            }
+        ),
         "callback": lambda function: function,
         "gateway_device_info": lambda device: {},
         "boiler_device_info": lambda hass, device: {},
@@ -2598,9 +3050,14 @@ def test_gateway_version_fields_are_exposed_as_individual_sensors():
         "json": json,
         "math": math,
     }
-    exec(compile(ast.Module(body=declarations + [helper, sensor_class],
-                            type_ignores=[]),
-                 str(ROOT / "sensor.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=declarations + [helper, sensor_class], type_ignores=[]),
+            str(ROOT / "sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
     version = {
         "mcu_hardware": "00000003",
         "mcu_protocol": "00000001",
@@ -2632,12 +3089,16 @@ def test_gateway_version_fields_are_exposed_as_individual_sensors():
 
 def test_boolean_gateway_and_secondary_metadata_are_binary_sensors():
     binary_tree = ast.parse((ROOT / "binary_sensor.py").read_text())
-    helper = next(node for node in binary_tree.body
-                  if isinstance(node, ast.FunctionDef)
-                  and node.name == "_metadata_boolean_value")
-    binary_class = next(node for node in binary_tree.body
-                        if isinstance(node, ast.ClassDef)
-                        and node.name == "FerroliMetadataBinarySensor")
+    helper = next(
+        node
+        for node in binary_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_metadata_boolean_value"
+    )
+    binary_class = next(
+        node
+        for node in binary_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliMetadataBinarySensor"
+    )
     namespace = {
         "BinarySensorEntity": object,
         "BinarySensorDeviceClass": types.SimpleNamespace(CONNECTIVITY="connectivity"),
@@ -2645,17 +3106,30 @@ def test_boolean_gateway_and_secondary_metadata_are_binary_sensors():
         "DOMAIN": "ferroli_connect",
         "callback": lambda function: function,
     }
-    exec(compile(ast.Module(body=[helper, binary_class], type_ignores=[]),
-                 str(ROOT / "binary_sensor.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[helper, binary_class], type_ignores=[]),
+            str(ROOT / "binary_sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
     assert namespace["_metadata_boolean_value"](True) is True
     assert namespace["_metadata_boolean_value"]("false") is False
     assert namespace["_metadata_boolean_value"]("unknown") is None
 
     hass = types.SimpleNamespace(data={"ferroli_connect": {"entry": object()}})
-    entry = types.SimpleNamespace(entry_id="entry", data={"device": {"slug": "gateway"}})
+    entry = types.SimpleNamespace(
+        entry_id="entry", data={"device": {"slug": "gateway"}}
+    )
     entity = namespace["FerroliMetadataBinarySensor"](
-        hass, entry, "gateway", "online", "gateway_online",
-        {"online": "false"}, {},
+        hass,
+        entry,
+        "gateway",
+        "online",
+        "gateway_online",
+        {"online": "false"},
+        {},
     )
     entity.async_write_ha_state = lambda: None
     assert entity._attr_device_class == "connectivity"
@@ -2668,14 +3142,17 @@ def test_boolean_gateway_and_secondary_metadata_are_binary_sensors():
 
 def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     device_info_tree = ast.parse((ROOT / "device_info.py").read_text())
-    functions = [node for node in device_info_tree.body
-                 if isinstance(node, ast.FunctionDef)]
+    functions = [
+        node for node in device_info_tree.body if isinstance(node, ast.FunctionDef)
+    ]
     gateway_identifier = ("ferroli_connect", "sample_gateway")
     heating_identifier = ("ferroli_connect", "sample")
-    registry = types.SimpleNamespace(devices=[
-        types.SimpleNamespace(id="gateway-id", identifiers={gateway_identifier}),
-        types.SimpleNamespace(id="heating-id", identifiers={heating_identifier}),
-    ])
+    registry = types.SimpleNamespace(
+        devices=[
+            types.SimpleNamespace(id="gateway-id", identifiers={gateway_identifier}),
+            types.SimpleNamespace(id="heating-id", identifiers={heating_identifier}),
+        ]
+    )
     hass = object()
     namespace = {
         "DOMAIN": "ferroli_connect",
@@ -2684,8 +3161,14 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
             async_get=lambda actual_hass: registry,
         ),
     }
-    exec(compile(ast.Module(body=functions, type_ignores=[]),
-                 str(ROOT / "device_info.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=functions, type_ignores=[]),
+            str(ROOT / "device_info.py"),
+            "exec",
+        ),
+        namespace,
+    )
     device = {
         "slug": "sample",
         "name": "Ferroli Gateway",
@@ -2701,12 +3184,14 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     heating = namespace["heating_device_info"](hass, device)
     acs = namespace["domestic_hot_water_device_info"](hass, device)
     secondary = namespace["secondary_device_info"](
-        hass, device, {
+        hass,
+        device,
+        {
             "sdid": "thermostat-1",
             "name": "Living room",
             "code": "CHILD-1",
             "version": "1.2.3",
-        }
+        },
     )
     assert gateway == {
         "identifiers": {gateway_identifier},
@@ -2735,9 +3220,7 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
     assert acs["identifiers"] == {("ferroli_connect", "sample_dhw")}
     assert acs["via_device_id"] == "gateway-id"
     assert acs["translation_key"] == "domestic_hot_water"
-    assert secondary["identifiers"] == {
-        ("ferroli_connect", "sample_thermostat-1")
-    }
+    assert secondary["identifiers"] == {("ferroli_connect", "sample_thermostat-1")}
     assert secondary["via_device_id"] == "heating-id"
     assert secondary["translation_key"] == "thermostat_named"
     assert secondary["translation_placeholders"] == {"name": "Living room"}
@@ -2748,7 +3231,8 @@ def test_gateway_contains_boiler_heating_and_acs_with_secondary_children():
 def test_weekly_program_panel_title_uses_home_assistant_language():
     frontend_tree = ast.parse((ROOT / "frontend.py").read_text())
     title_mapping = next(
-        node for node in frontend_tree.body
+        node
+        for node in frontend_tree.body
         if isinstance(node, ast.Assign)
         and any(
             isinstance(target, ast.Name) and target.id == "_PANEL_TITLES"
@@ -2756,9 +3240,9 @@ def test_weekly_program_panel_title_uses_home_assistant_language():
         )
     )
     title_helper = next(
-        node for node in frontend_tree.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_localized_panel_title"
+        node
+        for node in frontend_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_localized_panel_title"
     )
     namespace = {}
     exec(
@@ -2778,7 +3262,9 @@ def test_weekly_program_panel_title_uses_home_assistant_language():
     assert localize("ro") == "Connect Prog."
     assert localize("unknown") == "Connect Schedule"
     frontend_source = (ROOT / "frontend.py").read_text()
-    assert "sidebar_title=_localized_panel_title(hass.config.language)" in frontend_source
+    assert (
+        "sidebar_title=_localized_panel_title(hass.config.language)" in frontend_source
+    )
 
 
 def test_translated_interface_uses_schedule_without_weekly_wording():
@@ -2808,7 +3294,10 @@ def test_translated_interface_uses_schedule_without_weekly_wording():
 def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     api = (ROOT / "api.py").read_text()
     assert '"GET", path' in api
-    assert "thermostat_points" in api and "thermostat_points" in (ROOT / "runtime.py").read_text()
+    assert (
+        "thermostat_points" in api
+        and "thermostat_points" in (ROOT / "runtime.py").read_text()
+    )
     sensor = (ROOT / "sensor.py").read_text()
     assert '"room_temperature"' in sensor
     assert '"room_target_temperature"' not in sensor
@@ -2820,17 +3309,24 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert "expected_override_active" in runtime
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
-    assert sensor.count("self._attr_device_info = boiler_device_info(hass, device)") == 4
+    assert (
+        sensor.count("self._attr_device_info = boiler_device_info(hass, device)") == 4
+    )
     assert 'elif state_key == "current_temperature"' in sensor
-    assert 'child_state = thermostats.get(self.child_sdid, {})' in sensor
+    assert "child_state = thermostats.get(self.child_sdid, {})" in sensor
     assert "class FerroliMetadataSensor(SensorEntity)" in sensor
     assert "GATEWAY_METADATA_SENSORS" in sensor
     assert "CHILD_METADATA_SENSORS" in sensor
     assert "BOILER_INFO_SENSORS" in sensor
     assert "self._attr_device_info = heating_device_info(hass, device)" in sensor
-    assert "self._attr_device_info = domestic_hot_water_device_info(hass, device)" in sensor
-    assert 'self._attr_device_info = gateway_device_info(device)' in sensor
-    assert 'self._attr_device_info = secondary_device_info(hass, device, source)' in sensor
+    assert (
+        "self._attr_device_info = domestic_hot_water_device_info(hass, device)"
+        in sensor
+    )
+    assert "self._attr_device_info = gateway_device_info(device)" in sensor
+    assert (
+        "self._attr_device_info = secondary_device_info(hass, device, source)" in sensor
+    )
     assert "PERCENTAGE" in (ROOT / "sensor.py").read_text()
 
 
@@ -2852,13 +3348,15 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert "heating_device_info(hass, device)" in binary
     assert '"translation_key": "domestic_hot_water"' in device_info
     assert "domestic_hot_water_device_info(hass, device)" in sensor
-    assert 'f"{device.get(\'slug\')}_dhw"' in device_info
-    assert 'f"{device.get(\'slug\')}_{unique_suffix}"' in sensor
-    assert 'if child_count == 1' in climate
-    assert 'f"{device.get(\'slug\')}_{self.sdid}_heating"' in climate
-    assert 'f"{entry.data[\'device\'].get(\'slug\')}_{unique_suffix}"' in binary
+    assert "f\"{device.get('slug')}_dhw\"" in device_info
+    assert "f\"{device.get('slug')}_{unique_suffix}\"" in sensor
+    assert "if child_count == 1" in climate
+    assert "f\"{device.get('slug')}_{self.sdid}_heating\"" in climate
+    assert "f\"{entry.data['device'].get('slug')}_{unique_suffix}\"" in binary
     icons = json.loads((ROOT / "icons.json").read_text())
-    assert icons["entity"]["binary_sensor"]["heating_active"]["default"] == "mdi:radiator"
+    assert (
+        icons["entity"]["binary_sensor"]["heating_active"]["default"] == "mdi:radiator"
+    )
     assert "domestic_hot_water_active" not in icons["entity"]["binary_sensor"]
     assert "burner_active" not in icons["entity"]["binary_sensor"]
     assert '"via_device_id"' in device_info
@@ -2866,16 +3364,26 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
 
 def test_boiler_error_binary_compares_untrimmed_code_to_zero_code():
     binary_tree = ast.parse((ROOT / "binary_sensor.py").read_text())
-    function = next(node for node in binary_tree.body
-                    if isinstance(node, ast.FunctionDef) and
-                    node.name == "_boiler_error_active")
+    function = next(
+        node
+        for node in binary_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_boiler_error_active"
+    )
     codec_tree = ast.parse((ROOT / "codec.py").read_text())
-    error_parser = next(node for node in codec_tree.body
-                        if isinstance(node, ast.FunctionDef)
-                        and node.name == "parse_boiler_error")
+    error_parser = next(
+        node
+        for node in codec_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "parse_boiler_error"
+    )
     namespace = {}
-    exec(compile(ast.Module(body=[error_parser, function], type_ignores=[]),
-                 str(ROOT / "binary_sensor.py"), "exec"), namespace)
+    exec(
+        compile(
+            ast.Module(body=[error_parser, function], type_ignores=[]),
+            str(ROOT / "binary_sensor.py"),
+            "exec",
+        ),
+        namespace,
+    )
     is_error = namespace["_boiler_error_active"]
     assert is_error({"error_info_raw": "0x00", "device_error_raw": "0x00"}) is False
     assert is_error({"error_info_raw": "0x02", "device_error_raw": "0x01"}) is True
@@ -2888,15 +3396,19 @@ def test_legacy_thermostat_cleanup_is_guarded_and_runs_after_setup():
     assert "async_get_device(" not in setup
     assert "for device in device_registry.devices" in setup
     assert "config_entry_id=entry.entry_id" in setup
-    assert setup.index("async_get_or_create(") < setup.index("async_forward_entry_setups")
+    assert setup.index("async_get_or_create(") < setup.index(
+        "async_forward_entry_setups"
+    )
     assert setup.index("async_forward_entry_setups(entry, platforms)") < setup.index(
         "_async_remove_legacy_thermostat(hass, entry)"
     )
     assert 'device_data.get("child_devices")' in setup
-    assert 'len(children) != 1' in setup
-    assert 'child.get("sdid")' in setup and 'isinstance(child.get("sdid"), str)' in setup
-    assert 'device.identifiers == {identifier}' in setup
-    assert 'if len(candidates) != 1' in setup
+    assert "len(children) != 1" in setup
+    assert (
+        'child.get("sdid")' in setup and 'isinstance(child.get("sdid"), str)' in setup
+    )
+    assert "device.identifiers == {identifier}" in setup
+    assert "if len(candidates) != 1" in setup
     assert 'device.name == "Termostato" or device.name_by_user == "Termostato"' in setup
     assert "device.config_entry_id not in (None, entry.entry_id)" in setup
     assert "entity.device_id == device.id" in setup
@@ -2906,7 +3418,7 @@ def test_saved_override_sensor_is_read_only_and_cleared_on_poll_failure():
     sensor = (ROOT / "sensor.py").read_text()
     runtime = (ROOT / "runtime.py").read_text()
     assert '"room_override_target_temperature"' not in sensor
-    assert '.publish(' not in sensor
+    assert ".publish(" not in sensor
     assert "self._set_thermostat_state(sdid, None)" in runtime
     assert '"thermostats"' in runtime
 
@@ -2931,11 +3443,15 @@ def test_legacy_thermostat_cleanup_behavior():
         entry_id = "current-entry"
         data = {"device": {"child_devices": [{"sdid": "child-sdid"}]}}
 
-    def invoke(device=None, entities=(), children=None, extra_devices=(), owner="current-entry"):
+    def invoke(
+        device=None, entities=(), children=None, extra_devices=(), owner="current-entry"
+    ):
         device = device or Device()
         device.config_entry_id = owner
         registry = Registry([device, *extra_devices])
-        entity_registry = types.SimpleNamespace(entities={str(i): entity for i, entity in enumerate(entities)})
+        entity_registry = types.SimpleNamespace(
+            entities={str(i): entity for i, entity in enumerate(entities)}
+        )
         dr_module = types.ModuleType("homeassistant.helpers.device_registry")
         dr_module.async_get = lambda hass: registry
         er_module = types.ModuleType("homeassistant.helpers.entity_registry")
@@ -2953,13 +3469,17 @@ def test_legacy_thermostat_cleanup_behavior():
         config_entries = types.ModuleType("homeassistant.config_entries")
         config_entries.ConfigEntry = type("ConfigEntry", (), {})
         exceptions = types.ModuleType("homeassistant.exceptions")
-        exceptions.ConfigEntryAuthFailed = type("ConfigEntryAuthFailed", (Exception,), {})
+        exceptions.ConfigEntryAuthFailed = type(
+            "ConfigEntryAuthFailed", (Exception,), {}
+        )
         exceptions.ConfigEntryNotReady = type("ConfigEntryNotReady", (Exception,), {})
         core = types.ModuleType("homeassistant.core")
         core.HomeAssistant = type("HomeAssistant", (), {})
         ha = types.ModuleType("homeassistant")
         modules = {
-            "aiohttp": types.SimpleNamespace(ClientError=type("ClientError", (Exception,), {})),
+            "aiohttp": types.SimpleNamespace(
+                ClientError=type("ClientError", (Exception,), {})
+            ),
             "homeassistant": ha,
             "homeassistant.helpers": hass_helpers,
             "homeassistant.helpers.typing": ha_typing,
