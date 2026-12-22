@@ -61,7 +61,8 @@ git config core.hooksPath .githooks
 ```
 
 The hook requires pushed tag names to match `v` followed by the `version` in
-`custom_components/ferroli_connect/manifest.json`.
+`custom_components/ferroli_connect/manifest.json`. If a tag does not match,
+the push is rejected and that local tag is deleted.
 
 ## Adding an error-code catalogue
 

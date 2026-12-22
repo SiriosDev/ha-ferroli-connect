@@ -12,6 +12,9 @@ while read -r _local_ref _local_sha remote_ref _remote_sha; do
       if [ "$tag" != "$expected_tag" ]; then
         printf 'Block push: tag %s does not match manifest version %s (expected tag: %s).\n' \
           "$tag" "$version" "$expected_tag" >&2
+        if ! git tag -d "$tag" >&2; then
+          printf 'Could not delete local tag %s.\n' "$tag" >&2
+        fi
         exit 1
       fi
       ;;
