@@ -34,6 +34,33 @@ def test_aiomqtt_v2_tls_constructor_contract():
     assert '"ssl_context":' not in runtime
 
 
+def test_refresh_rejected_token_enters_auth_recovery():
+    api = (ROOT / "api.py").read_text()
+    refresh = api[api.index("    async def refresh"):].splitlines()
+    refresh = "\n".join(refresh)
+    assert "except aiohttp.ClientResponseError as err" in refresh
+    assert "if err.status == 400" in refresh
+    assert 'raise PermissionError("Ferroli token refresh was rejected")' in refresh
+    assert "raise\n        refreshed = result.get" in refresh
+
+
+def test_refresh_preserves_non_auth_errors_and_validates_token():
+    api = (ROOT / "api.py").read_text()
+    refresh = api[api.index("    async def refresh"):].splitlines()
+    refresh = "\n".join(refresh)
+    assert "raise\n        refreshed = result.get" in refresh
+    assert 'raise ValueError("Token refresh response has no token")' in refresh
+
+
+def test_boiler_telemetry_watchdog_invalidates_and_reconnects():
+    runtime = (ROOT / "runtime.py").read_text()
+    assert "BOILER_TELEMETRY_TIMEOUT = 15 * 60" in runtime
+    assert "_watch_boiler_telemetry" in runtime
+    assert "self.state.pop(key, None)" in runtime
+    assert "Ferroli MQTT telemetry stale" in runtime
+    assert "await client.__aexit__(None, None, None)" in runtime
+
+
 def test_setup_failure_closes_runtime_and_delegates_reauth_to_home_assistant():
     # Isolate the setup handler without importing Home Assistant or contacting MQTT.
     setup = ast.parse((ROOT / "__init__.py").read_text())

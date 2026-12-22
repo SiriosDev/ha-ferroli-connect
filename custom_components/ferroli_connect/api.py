@@ -65,7 +65,13 @@ class FerroliApi:
         return await self.request("GET", path)
 
     async def refresh(self):
-        result = await self.request("POST", "api/token/refashion", data={"token": self.token}, auth=False)
+        try:
+            result = await self.request("POST", "api/token/refashion",
+                                        data={"token": self.token}, auth=False)
+        except aiohttp.ClientResponseError as err:
+            if err.status == 400:
+                raise PermissionError("Ferroli token refresh was rejected") from err
+            raise
         refreshed = result.get("token")
         if not refreshed:
             raise ValueError("Token refresh response has no token")
