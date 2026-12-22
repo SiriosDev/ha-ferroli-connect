@@ -1,4 +1,4 @@
-"""Cloud MQTT runtime. Configuration and topic names are validated, never guessed."""
+"""Cloud MQTT runtime."""
 
 from __future__ import annotations
 
@@ -32,6 +32,18 @@ from .device_info import boiler_device_info
 
 _LOGGER = logging.getLogger(__name__)
 
+BOILER_TELEMETRY_TIMEOUT = 15 * 60
+BOILER_STATE_KEYS = (
+    "relay_open",
+    "target_temperature",
+    "heating_water_target_temperature",
+    "current_temperature",
+    "dhw_current_temperature",
+    "dhw_target_temperature",
+    "heating_modulation",
+    "heating_active",
+)
+
 
 def _render(template: str, product: str, device: str, client_id: str) -> str:
     result = (
@@ -54,6 +66,8 @@ class FerroliRuntime:
         self._stopped = False
         self._message_id = 0
         self._client = None
+        self._last_boiler_packet = None
+        self._watchdog_task: asyncio.Task | None = None
         self._mqtt_ready = asyncio.Event()
         self._thermostat_tasks: dict[str, asyncio.Task] = {}
         self._thermostat_poll_locks: dict[str, asyncio.Lock] = {}
@@ -151,6 +165,10 @@ class FerroliRuntime:
             self._listen(), name=f"ferroli-{self.entry.entry_id}"
         )
         self._task.add_done_callback(self._log_unexpected_task_exit)
+        self._watchdog_task = asyncio.create_task(
+            self._watch_boiler_telemetry(),
+            name=f"ferroli-watchdog-{self.entry.entry_id}",
+        )
 
     @staticmethod
     def _log_unexpected_task_exit(task: asyncio.Task) -> None:
@@ -170,6 +188,7 @@ class FerroliRuntime:
             try:
                 async with aiomqtt.Client(**self._broker) as client:
                     self._client = client
+                    self._last_boiler_packet = time.monotonic()
                     _LOGGER.info("Ferroli MQTT connected")
                     for topic in self._topics:
                         await client.subscribe(topic, qos=2)
@@ -204,6 +223,7 @@ class FerroliRuntime:
                                 len(payload),
                             )
                             continue
+                        self._last_boiler_packet = time.monotonic()
                         _LOGGER.debug(
                             "Ferroli telemetry decoded: fields=%s", tuple(update)
                         )
@@ -756,6 +776,25 @@ class FerroliRuntime:
             waiter[2].set()
         return update
 
+    async def _watch_boiler_telemetry(self) -> None:
+        """Invalidate stale boiler state and force the MQTT context to reconnect."""
+        while not self._stopped:
+            await asyncio.sleep(60)
+            if self._client is None or self._last_boiler_packet is None:
+                continue
+            age = time.monotonic() - self._last_boiler_packet
+            if age <= BOILER_TELEMETRY_TIMEOUT:
+                continue
+            for key in BOILER_STATE_KEYS:
+                self.state.pop(key, None)
+            self.on_update(dict(self.state))
+            _LOGGER.warning(
+                "Ferroli MQTT telemetry stale for %.0f seconds; reconnecting", age
+            )
+            client = self._client
+            self._last_boiler_packet = None
+            await client.__aexit__(None, None, None)
+
     async def control_boiler_setpoint(
         self, payload: bytes, *, state_key: str, expected_value: float
     ) -> None:
@@ -899,4 +938,7 @@ class FerroliRuntime:
         if self._gateway_task:
             self._gateway_task.cancel()
             await asyncio.gather(self._gateway_task, return_exceptions=True)
+        if self._watchdog_task:
+            self._watchdog_task.cancel()
+            await asyncio.gather(self._watchdog_task, return_exceptions=True)
         self._client = None
