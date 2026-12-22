@@ -45,13 +45,13 @@ from .device_info import (
 from .repairs import update_boiler_error_repair
 
 ERROR_CODE_ATTRIBUTION = {
-    "en": "Information from Ferroli.com is for guidance only; always consult the official boiler manual.",
-    "es": "La información de Ferroli.com es orientativa; consulta siempre el manual oficial de la caldera.",
-    "it": "Le informazioni di Ferroli.com sono solo suggerimenti; consulta sempre il manuale ufficiale della caldaia.",
-    "fr": "Les informations de Ferroli.com sont fournies à titre indicatif ; consultez toujours le manuel officiel de la chaudière.",
-    "el": "Οι πληροφορίες από το Ferroli.com είναι μόνο ενδεικτικές· να συμβουλεύεστε πάντα το επίσημο εγχειρίδιο του λέβητα.",
-    "pl": "Informacje z Ferroli.com mają wyłącznie charakter wskazówek; zawsze korzystaj z oficjalnej instrukcji kotła.",
-    "ro": "Informațiile de pe Ferroli.com sunt doar sugestii; consultați întotdeauna manualul oficial al centralei.",
+    "en": "The accuracy of this information is not guaranteed; always consult the boiler's official manual.",
+    "es": "La precisión de esta información no está garantizada; consulta siempre el manual oficial de la caldera.",
+    "it": "L'accuratezza di queste informazioni non è garantita; consulta sempre il manuale ufficiale della caldaia.",
+    "fr": "L'exactitude de ces informations n'est pas garantie; consultez toujours le manuel officiel de la chaudière.",
+    "el": "Η ακρίβεια αυτών των πληροφοριών δεν είναι εγγυημένη· να συμβουλεύεστε πάντα το επίσημο εγχειρίδιο του λέβητα.",
+    "pl": "Dokładność tych informacji nie jest zagwarantowana; zawsze korzystaj z oficjalnej instrukcji kotła.",
+    "ro": "Exactitatea acestor informații nu este garantată; consultați întotdeauna manualul oficial al centralei.",
 }
 
 
