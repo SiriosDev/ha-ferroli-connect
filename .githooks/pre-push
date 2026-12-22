@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+manifest="custom_components/ferroli_connect/manifest.json"
+version="$(python -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["version"])' "$manifest")"
+expected_tag="v${version}"
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  case "$remote_ref" in
+    refs/tags/*)
+      tag="${remote_ref#refs/tags/}"
+      if [ "$tag" != "$expected_tag" ]; then
+        printf 'Push bloccato: il tag %s non corrisponde alla versione %s del manifest (tag atteso: %s).\n' \
+          "$tag" "$version" "$expected_tag" >&2
+        exit 1
+      fi
+      ;;
+  esac
+done

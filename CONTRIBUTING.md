@@ -51,6 +51,18 @@ Do not claim protocol behaviour that has not been verified. In particular,
 publishing a command is not proof that the device saved or applied it. Keep
 credentials and personal data out of source, tests, fixtures, and logs.
 
+## Local Git hooks
+
+To prevent pushing a release tag that does not match the integration version,
+enable the repository's pre-push hook once in each clone:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+The hook requires pushed tag names to match `v` followed by the `version` in
+`custom_components/ferroli_connect/manifest.json`.
+
 ## Adding an error-code catalogue
 
 1. Confirm the exact boiler model and locate a reliable source, preferably the
