@@ -10,7 +10,7 @@ while read -r _local_ref _local_sha remote_ref _remote_sha; do
     refs/tags/*)
       tag="${remote_ref#refs/tags/}"
       if [ "$tag" != "$expected_tag" ]; then
-        printf 'Push bloccato: il tag %s non corrisponde alla versione %s del manifest (tag atteso: %s).\n' \
+        printf 'Block push: tag %s does not match manifest version %s (expected tag: %s).\n' \
           "$tag" "$version" "$expected_tag" >&2
         exit 1
       fi
