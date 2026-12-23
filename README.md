@@ -15,6 +15,7 @@
 [![HACS Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hacs.yml?style=for-the-badge&label=HACS)][HACS_WF_URL]
 [![Hassfest Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hassfest.yml?style=for-the-badge&label=Hassfest)][HASSFEST_WF_URL]
 [![Error Catalogue Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/validate-error-catalogues.yml?style=for-the-badge&label=Catalogues)][ERROR_WF_URL]
+
 </div>
 
 [HA_URL]: https://home-assistant.io/
@@ -44,8 +45,9 @@ thermostat information in one place:
 
 > [!TIP]
 >
-> Readings are informational, always rely on real hardware and manufacturer instructions, and available features depend on the data supplied
-> by your system and the cloud service.
+> The readings are for reference only; always rely on the actual hardware and
+> the manufacturer's instructions.
+> Available features may vary depending on the data provided by the boiler.
 
 ## Installation
 
@@ -143,7 +145,7 @@ only when the device reports a valid value.
 | Room Thermostat                       | Set the room target temperature and the mode through Off (**Climate Entity** `Mode`), Manual, Vacation, and Schedule (**Climate Entity** `Preset`). |
 | Heating Water Target                  | Set the boiler Heating Water target from 25–85 °C in 1 °C steps.                                                                                    |
 | Domestic Hot Water Target             | Set the boiler DHW target from 30–65 °C in 1 °C steps.                                                                                              |
-| Weekly Schedule                       | Edit and send thermostat schedules with the panel, dashboard card, or actions below.                                                               |
+| Weekly Schedule                       | Edit and send thermostat schedules with the panel, dashboard card, or actions below.                                                                |
 | Schedule Temperatures/Heating _Zones_ | Set Frost, Economy, and Comfort temperatures from 5–35 °C in 0.5 °C steps.                                                                          |
 
 Internal Boiler Relay is unavailable for direct control through Connect™. This control is not provided.
@@ -157,7 +159,7 @@ schedule card or panel to request updated data.
 #### Weekly Schedule
 
 | Schedule detail       | Behavior                                                                                                       |
-|-----------------------|----------------------------------------------------------------------------------------------------------------|
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Week and time slots   | Seven days, Sunday first, with 48 half-hour periods per day.                                                   |
 | Schedule Temperatures | `1` = T1/Frost, `2` = T2/Economy, and `3` = T3/Comfort. The three band temperatures are configured separately. |
 | Sending               | A full-week send requires all seven days.                                                                      |
@@ -177,7 +179,7 @@ show_title: false # optional; defaults to true
 ```
 
 | YAML option                        | Required | Description                                                                                                                                              |
-|------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ---------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `type`                             | Yes      | Must be `custom:ferroli-weekly-schedule`.                                                                                                                |
 | `title`                            | No       | Changes the card heading.                                                                                                                                |
 | `show_title`                       | No       | Shows the card heading. Defaults to `true`; this option does not affect the panel title bar.                                                             |
@@ -189,7 +191,7 @@ show_title: false # optional; defaults to true
 | `active_slot_color`                | No       | Sets the active-period highlight color as an RGB list (for example, `[46, 125, 50]`). If omitted, the Home Assistant theme color is used.                |
 
 | Card/Panel Feature   | Behavior                                                                                                                                                                       |
-|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Thermostat Selector  | Choose a Thermostat (by it's Schedule Entity) through the card's interface; (Auto Hide when a single thermostat is selected in the card configuration)                         |
 | Day Selector         | Choose a Day of the week, Sunday - Saturday, by default it shows the current day.                                                                                              |
 | Temperature Controls | Set T1/Frost, T2/Economy, and T3/Comfort temperatures next to the day selector. The card can hide these controls with `show_temperatures: false`; the panel always shows them. |
@@ -206,7 +208,7 @@ Select the thermostat device in Home Assistant; schedule values use `1` for T1,
 `2` for T2, and `3` for T3.
 
 | Service                             | Fields and behavior                                                                                                            |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `ferroli_connect.set_schedule`      | Requires all seven day lists, each with exactly 48 values (`1`, `2`, or `3`). Sends the complete schedule;                     |
 | `ferroli_connect.set_schedule_slot` | Requires a day, start slot index (`0`–`47`), and value (`1`–`3`). An optional inclusive end slot index changes the full range. |
 | `ferroli_connect.read_schedule`     | Reads one selected day or the full week. The optional timeout is 1–120 seconds (default 10).                                   |
@@ -214,7 +216,7 @@ Select the thermostat device in Home Assistant; schedule values use `1` for T1,
 ##### `ferroli_connect.set_schedule`
 
 | Field               | Required | Description                                                                                                                                                                             |
-|---------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Target device       | Yes      | Select the thermostat device in Home Assistant.                                                                                                                                         |
 | `sunday`–`saturday` | Yes      | Supply all seven day lists. Each list must contain exactly 48 half-hour values: `1` for T1/Frost, `2` for T2/Economy, or `3` for T3/Comfort. The lists follow Sunday-to-Saturday order. |
 
@@ -241,7 +243,7 @@ data:
 ##### `ferroli_connect.set_schedule_slot`
 
 | Field         | Required | Description                                                                                     |
-|---------------|----------|-------------------------------------------------------------------------------------------------|
+| ------------- | -------- | ----------------------------------------------------------------------------------------------- |
 | Target device | Yes      | Select the thermostat device in Home Assistant.                                                 |
 | `day`         | Yes      | Day to change: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday`, or `saturday`. |
 | `start_time`  | Yes      | Half-hour slot index from `0` to `47`; for example, `13` is 06:30.                              |
@@ -263,8 +265,6 @@ data:
 
 The service uses a valid known schedule for that day. If no baseline is available,
 it reads the day before changing the requested slot.
-
-
 
 ### Boiler error information
 
@@ -338,7 +338,7 @@ Supported setpoint ranges:
   a DNS redirection, you can use this local alternative:
 
   [![GitHub repository of the Local Alternative](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  
+
   [![Direct link of the Local Alternative in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Your password is not stored, but the access token is. Protect Home Assistant

@@ -15,6 +15,7 @@
 [![HACS Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hacs.yml?style=for-the-badge&label=HACS)][HACS_WF_URL]
 [![Hassfest Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hassfest.yml?style=for-the-badge&label=Hassfest)][HASSFEST_WF_URL]
 [![Error Catalogue Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/validate-error-catalogues.yml?style=for-the-badge&label=Catalogues)][ERROR_WF_URL]
+
 </div>
 
 [HA_URL]: https://home-assistant.io/
@@ -46,9 +47,10 @@ endroit les informations de votre chaudière et de vos thermostats :
 
 > [!TIP]
 >
-> Les relevés sont fournis à titre informatif. Fiez-vous toujours à l’appareil
-> réel et aux instructions du fabricant. Les fonctions disponibles dépendent
-> des données fournies par votre système et le service cloud.
+> Ces valeurs sont fournies à titre indicatif uniquement ;
+> référez-vous toujours au matériel utilisé et aux instructions
+> du fabricant. Les fonctionnalités disponibles peuvent varier
+> en fonction des données fournies par la chaudière.
 
 ## Installation
 
@@ -122,20 +124,20 @@ par votre passerelle, votre chaudière et vos thermostats. Certains relevés
 dépendent du modèle ou ne sont affichés que lorsque l’appareil fournit une
 valeur valide.
 
-| Entité | Données affichées | Dépend de l’appareil |
-| --- | --- | --- |
-| Thermostat d’ambiance | Température ambiante actuelle, température de consigne et états : `Off` (via `State` de l’entité **Climate**) et `Manual`, `Vacation` ou `Schedule` (via `Preset` de l’entité **Climate**). | ❌ |
-| Température ambiante | Température actuelle transmise par chaque thermostat. | ❌ |
-| Température de l’eau de chauffage | Température actuelle de l’eau de chauffage. | ❌ |
-| Température de l’eau chaude sanitaire | Température actuelle de l’eau chaude sanitaire. | ❌ |
-| Activité du brûleur | Indique si le brûleur est allumé. | ❌ |
-| Modulation du brûleur | Taux de modulation du brûleur en pourcentage. | ✔️ |
-| Activité du chauffage | Indique si le chauffage est actif. | ✔️ |
-| Activité de l’eau chaude sanitaire | Indique si la production d’eau chaude sanitaire est active. | ✔️ |
-| Pression d’eau | Pression en bar, si elle est transmise. (Désactivée par défaut.) | ✔️ |
-| Erreur de la chaudière | Indicateur d’erreur avec code et, si disponible, une brève description de l’anomalie, de sa cause et des solutions possibles. [⚠️](#informations-sur-les-erreurs-de-la-chaudière) | ✔️ |
-| Mode hiver/été | Été, hiver ou arrêt (uniquement si l’appareil le prend en charge). | ✔️ |
-| Diagnostics de l’appareil | Identifiants de la passerelle, de la chaudière et des thermostats, versions, signal et autres métadonnées transmises. (Désactivés par défaut.) | ✔️ |
+| Entité                                | Données affichées                                                                                                                                                                           | Dépend de l’appareil |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| Thermostat d’ambiance                 | Température ambiante actuelle, température de consigne et états : `Off` (via `State` de l’entité **Climate**) et `Manual`, `Vacation` ou `Schedule` (via `Preset` de l’entité **Climate**). | ❌                   |
+| Température ambiante                  | Température actuelle transmise par chaque thermostat.                                                                                                                                       | ❌                   |
+| Température de l’eau de chauffage     | Température actuelle de l’eau de chauffage.                                                                                                                                                 | ❌                   |
+| Température de l’eau chaude sanitaire | Température actuelle de l’eau chaude sanitaire.                                                                                                                                             | ❌                   |
+| Activité du brûleur                   | Indique si le brûleur est allumé.                                                                                                                                                           | ❌                   |
+| Modulation du brûleur                 | Taux de modulation du brûleur en pourcentage.                                                                                                                                               | ✔️                   |
+| Activité du chauffage                 | Indique si le chauffage est actif.                                                                                                                                                          | ✔️                   |
+| Activité de l’eau chaude sanitaire    | Indique si la production d’eau chaude sanitaire est active.                                                                                                                                 | ✔️                   |
+| Pression d’eau                        | Pression en bar, si elle est transmise. (Désactivée par défaut.)                                                                                                                            | ✔️                   |
+| Erreur de la chaudière                | Indicateur d’erreur avec code et, si disponible, une brève description de l’anomalie, de sa cause et des solutions possibles. [⚠️](#informations-sur-les-erreurs-de-la-chaudière)           | ✔️                   |
+| Mode hiver/été                        | Été, hiver ou arrêt (uniquement si l’appareil le prend en charge).                                                                                                                          | ✔️                   |
+| Diagnostics de l’appareil             | Identifiants de la passerelle, de la chaudière et des thermostats, versions, signal et autres métadonnées transmises. (Désactivés par défaut.)                                              | ✔️                   |
 
 ### Commandes
 
@@ -146,13 +148,13 @@ valeur valide.
 > Consultez [Les commandes nécessitent une autorisation explicite](#les-commandes-nécessitent-une-autorisation-explicite)
 > pour connaître les autorisations et les plages prises en charge.
 
-| Commande | Fonction |
-| --- | --- |
-| Thermostat d’ambiance | Définit la température de consigne ambiante et le mode : arrêt (**Mode** de l’entité **Climate**), manuel, vacances et programme (**Preset** de l’entité **Climate**). |
-| Consigne de chauffage | Définit la consigne de chauffage de la chaudière entre 25 et 85 °C, par incréments de 1 °C. |
-| Consigne d’eau chaude sanitaire | Définit la consigne d’eau chaude sanitaire entre 30 et 65 °C, par incréments de 1 °C. |
-| Programme hebdomadaire | Modifie et envoie les programmes du thermostat depuis le panneau, la carte de tableau de bord ou les actions ci-dessous. |
-| Températures du programme / _zones de chauffage_ | Définit les températures Hors gel, Économique et Confort entre 5 et 35 °C, par incréments de 0,5 °C. |
+| Commande                                         | Fonction                                                                                                                                                               |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thermostat d’ambiance                            | Définit la température de consigne ambiante et le mode : arrêt (**Mode** de l’entité **Climate**), manuel, vacances et programme (**Preset** de l’entité **Climate**). |
+| Consigne de chauffage                            | Définit la consigne de chauffage de la chaudière entre 25 et 85 °C, par incréments de 1 °C.                                                                            |
+| Consigne d’eau chaude sanitaire                  | Définit la consigne d’eau chaude sanitaire entre 30 et 65 °C, par incréments de 1 °C.                                                                                  |
+| Programme hebdomadaire                           | Modifie et envoie les programmes du thermostat depuis le panneau, la carte de tableau de bord ou les actions ci-dessous.                                               |
+| Températures du programme / _zones de chauffage_ | Définit les températures Hors gel, Économique et Confort entre 5 et 35 °C, par incréments de 0,5 °C.                                                                   |
 
 Le relais interne de la chaudière ne peut pas être commandé directement via
 Connect™. Cette commande n’est pas proposée.
@@ -166,11 +168,11 @@ carte ou du panneau.
 
 #### Programme hebdomadaire
 
-| Détail du programme | Comportement |
-| --- | --- |
-| Jours et créneaux | Sept jours, à partir du dimanche, avec 48 créneaux d’une demi-heure par jour. |
+| Détail du programme       | Comportement                                                                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Jours et créneaux         | Sept jours, à partir du dimanche, avec 48 créneaux d’une demi-heure par jour.                                               |
 | Températures du programme | `1` = T1/Hors gel, `2` = T2/Économique et `3` = T3/Confort. Les températures des trois niveaux sont configurées séparément. |
-| Envoi | L’envoi d’une semaine complète nécessite les sept jours. |
+| Envoi                     | L’envoi d’une semaine complète nécessite les sept jours.                                                                    |
 
 ##### Carte et panneau
 
@@ -187,28 +189,28 @@ show_title: false # facultatif ; true par défaut
 # device_id: "0123ABCD" # solution de repli héritée pour les tableaux de bord existants ; préférez entity
 ```
 
-| Option YAML | Obligatoire | Description |
-| --- | --- | --- |
-| `type` | Oui | Doit être `custom:ferroli-weekly-schedule`. |
-| `title` | Non | Modifie le titre de la carte. |
-| `show_title` | Non | Affiche le titre de la carte. Par défaut : `true` ; cette option ne modifie pas la barre de titre du panneau. |
-| `entity` | Non | Sélectionne le capteur de température programmée d’un thermostat. Une fois défini, le sélecteur de thermostat de la carte est masqué. Vous pouvez aussi le choisir dans l’éditeur visuel. |
-| `device_id` | Non | Solution de repli héritée pour les tableaux de bord existants. Préférez `entity` pour les nouvelles cartes. |
-| `show_temperatures` | Non | Affiche les commandes de température T1/T2/T3 près du sélecteur de jour. La valeur par défaut est `true`. |
-| `show_active_slot` | Non | Met en évidence le créneau actuel de trente minutes. Activé par défaut ; vous pouvez le désactiver dans l’éditeur visuel ou définir `false`. |
-| `t1_color`, `t2_color`, `t3_color` | Non | Personnalisent les couleurs T1, T2 et T3. Définissez chaque couleur comme une liste RGB (par exemple `[52, 152, 219]`) ; les couleurs du thème Home Assistant sont utilisées si elles sont omises. |
-| `active_slot_color` | Non | Définit la couleur de mise en évidence du créneau actif sous forme de liste RGB (par exemple `[46, 125, 50]`). Si elle est omise, la couleur du thème Home Assistant est utilisée. |
+| Option YAML                        | Obligatoire | Description                                                                                                                                                                                        |
+| ---------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                             | Oui         | Doit être `custom:ferroli-weekly-schedule`.                                                                                                                                                        |
+| `title`                            | Non         | Modifie le titre de la carte.                                                                                                                                                                      |
+| `show_title`                       | Non         | Affiche le titre de la carte. Par défaut : `true` ; cette option ne modifie pas la barre de titre du panneau.                                                                                      |
+| `entity`                           | Non         | Sélectionne le capteur de température programmée d’un thermostat. Une fois défini, le sélecteur de thermostat de la carte est masqué. Vous pouvez aussi le choisir dans l’éditeur visuel.          |
+| `device_id`                        | Non         | Solution de repli héritée pour les tableaux de bord existants. Préférez `entity` pour les nouvelles cartes.                                                                                        |
+| `show_temperatures`                | Non         | Affiche les commandes de température T1/T2/T3 près du sélecteur de jour. La valeur par défaut est `true`.                                                                                          |
+| `show_active_slot`                 | Non         | Met en évidence le créneau actuel de trente minutes. Activé par défaut ; vous pouvez le désactiver dans l’éditeur visuel ou définir `false`.                                                       |
+| `t1_color`, `t2_color`, `t3_color` | Non         | Personnalisent les couleurs T1, T2 et T3. Définissez chaque couleur comme une liste RGB (par exemple `[52, 152, 219]`) ; les couleurs du thème Home Assistant sont utilisées si elles sont omises. |
+| `active_slot_color`                | Non         | Définit la couleur de mise en évidence du créneau actif sous forme de liste RGB (par exemple `[46, 125, 50]`). Si elle est omise, la couleur du thème Home Assistant est utilisée.                 |
 
-| Fonction de la carte/du panneau | Comportement |
-| --- | --- |
-| Sélecteur de thermostat | Choisissez un thermostat à partir de son entité de programme. Le sélecteur est masqué automatiquement si un seul thermostat est configuré pour la carte. |
-| Sélecteur de jour | Choisissez un jour de la semaine, du dimanche au samedi. Le jour actuel est affiché par défaut. |
-| Commandes de température | Définissez les températures T1/Hors gel, T2/Économique et T3/Confort à côté du sélecteur de jour. La carte peut masquer ces commandes avec `show_temperatures: false` ; le panneau les affiche toujours. |
-| Éditeur visuel | Permet de configurer la mise en évidence de l’heure active et les couleurs T1/T2/T3 et de mise en évidence. |
-| Barre du panneau | Affiche le titre du panneau et un bouton de retour ; l’actualisation reste à droite. |
-| Actualiser | Actualise les données du programme. |
-| Modifier le programme | Modifiez les créneaux d’une demi-heure avec **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. Faites glisser ou cliquez sur les zones pour les modifier. |
-| Modifier la température | Modifiez la température de **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. |
+| Fonction de la carte/du panneau | Comportement                                                                                                                                                                                             |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sélecteur de thermostat         | Choisissez un thermostat à partir de son entité de programme. Le sélecteur est masqué automatiquement si un seul thermostat est configuré pour la carte.                                                 |
+| Sélecteur de jour               | Choisissez un jour de la semaine, du dimanche au samedi. Le jour actuel est affiché par défaut.                                                                                                          |
+| Commandes de température        | Définissez les températures T1/Hors gel, T2/Économique et T3/Confort à côté du sélecteur de jour. La carte peut masquer ces commandes avec `show_temperatures: false` ; le panneau les affiche toujours. |
+| Éditeur visuel                  | Permet de configurer la mise en évidence de l’heure active et les couleurs T1/T2/T3 et de mise en évidence.                                                                                              |
+| Barre du panneau                | Affiche le titre du panneau et un bouton de retour ; l’actualisation reste à droite.                                                                                                                     |
+| Actualiser                      | Actualise les données du programme.                                                                                                                                                                      |
+| Modifier le programme           | Modifiez les créneaux d’une demi-heure avec **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**. Faites glisser ou cliquez sur les zones pour les modifier.                                       |
+| Modifier la température         | Modifiez la température de **T1 – Hors gel**, **T2 – Économique** ou **T3 – Confort**.                                                                                                                   |
 
 ##### Actions
 
@@ -216,18 +218,18 @@ Ces services avec réponse sont disponibles lorsque l’envoi des programmes est
 activé. Sélectionnez l’appareil thermostat dans Home Assistant ; les valeurs
 du programme sont `1` pour T1, `2` pour T2 et `3` pour T3.
 
-| Service | Champs et comportement |
-| --- | --- |
-| `ferroli_connect.set_schedule` | Nécessite les listes des sept jours, chacune contenant exactement 48 valeurs (`1`, `2` ou `3`). Envoie le programme complet. |
+| Service                             | Champs et comportement                                                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ferroli_connect.set_schedule`      | Nécessite les listes des sept jours, chacune contenant exactement 48 valeurs (`1`, `2` ou `3`). Envoie le programme complet.                      |
 | `ferroli_connect.set_schedule_slot` | Nécessite un jour, un indice de créneau de début (`0`–`47`) et une valeur (`1`–`3`). Un indice de fin inclusif facultatif modifie toute la plage. |
-| `ferroli_connect.read_schedule` | Lit un jour sélectionné ou le programme hebdomadaire complet. Le délai d’attente facultatif est de 1 à 120 secondes (10 par défaut). |
+| `ferroli_connect.read_schedule`     | Lit un jour sélectionné ou le programme hebdomadaire complet. Le délai d’attente facultatif est de 1 à 120 secondes (10 par défaut).              |
 
 ##### `ferroli_connect.set_schedule`
 
-| Champ | Obligatoire | Description |
-| --- | --- | --- |
-| Appareil cible | Oui | Sélectionnez l’appareil thermostat dans Home Assistant. |
-| `sunday`–`saturday` | Oui | Fournissez les sept listes journalières. Chacune doit contenir exactement 48 valeurs d’une demi-heure : `1` pour T1/Hors gel, `2` pour T2/Économique ou `3` pour T3/Confort. Les listes suivent l’ordre du dimanche au samedi. |
+| Champ               | Obligatoire | Description                                                                                                                                                                                                                    |
+| ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Appareil cible      | Oui         | Sélectionnez l’appareil thermostat dans Home Assistant.                                                                                                                                                                        |
+| `sunday`–`saturday` | Oui         | Fournissez les sept listes journalières. Chacune doit contenir exactement 48 valeurs d’une demi-heure : `1` pour T1/Hors gel, `2` pour T2/Économique ou `3` pour T3/Confort. Les listes suivent l’ordre du dimanche au samedi. |
 
 Exemple :
 
@@ -251,13 +253,13 @@ data:
 
 ##### `ferroli_connect.set_schedule_slot`
 
-| Champ | Obligatoire | Description |
-| --- | --- | --- |
-| Appareil cible | Oui | Sélectionnez l’appareil thermostat dans Home Assistant. |
-| `day` | Oui | Jour à modifier : `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` ou `saturday`. |
-| `start_time` | Oui | Indice du créneau d’une demi-heure, de `0` à `47` ; par exemple, `13` correspond à 06:30. |
-| `end_time` | Non | Indice facultatif du dernier créneau inclus, de `0` à `47`. |
-| `value` | Oui | Niveau de température : `1` pour T1/Hors gel, `2` pour T2/Économique ou `3` pour T3/Confort. |
+| Champ          | Obligatoire | Description                                                                                       |
+| -------------- | ----------- | ------------------------------------------------------------------------------------------------- |
+| Appareil cible | Oui         | Sélectionnez l’appareil thermostat dans Home Assistant.                                           |
+| `day`          | Oui         | Jour à modifier : `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` ou `saturday`. |
+| `start_time`   | Oui         | Indice du créneau d’une demi-heure, de `0` à `47` ; par exemple, `13` correspond à 06:30.         |
+| `end_time`     | Non         | Indice facultatif du dernier créneau inclus, de `0` à `47`.                                       |
+| `value`        | Oui         | Niveau de température : `1` pour T1/Hors gel, `2` pour T2/Économique ou `3` pour T3/Confort.      |
 
 Exemple :
 
@@ -353,7 +355,7 @@ Plages de consigne prises en charge :
   utiliser cette alternative locale :
 
   [![Dépôt GitHub de l’alternative locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  
+
   [![Lien direct vers l’alternative locale dans Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Votre mot de passe n’est pas conservé, mais le jeton d’accès l’est. Protégez

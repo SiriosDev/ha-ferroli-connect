@@ -15,6 +15,7 @@
 [![HACS Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hacs.yml?style=for-the-badge&label=HACS)][HACS_WF_URL]
 [![Hassfest Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hassfest.yml?style=for-the-badge&label=Hassfest)][HASSFEST_WF_URL]
 [![Error Catalogue Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/validate-error-catalogues.yml?style=for-the-badge&label=Catalogues)][ERROR_WF_URL]
+
 </div>
 
 [HA_URL]: https://home-assistant.io/
@@ -47,9 +48,9 @@ unico posto le informazioni della caldaia e dei termostati:
 
 > [!TIP]
 >
-> Le letture sono informative: fai sempre riferimento all'hardware reale e
-> alle istruzioni del produttore. Le funzionalità disponibili dipendono dai
-> dati forniti dal sistema e dal servizio cloud.
+> Le letture sono solo indicative, fai sempre riferimento all'hardware reale e
+> alle istruzioni del produttore. Le funzionalità disponibili possono variare in
+> base ai dati comunicati dalla caldaia.
 
 ## Installazione
 
@@ -120,20 +121,20 @@ L'integrazione crea entità di monitoraggio basate sui dati comunicati dal
 gateway, dalla caldaia e dai termostati. Alcune letture dipendono dal modello
 o sono disponibili solo quando il dispositivo comunica un valore valido.
 
-| Entità                        | Dato riportato                                                                                                                                                                        | Dipende dal dispositivo |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| Termostato ambiente           | Temperatura ambiente attuale, temperatura obiettivo e stati: `Off` (tramite `State` dell'entità **Climate**) e `Manual`, `Vacation` o `Schedule` (tramite `Preset` dell'entità **Climate**). | ❌                      |
-| Temperatura ambiente          | Temperatura attuale comunicata da ciascun termostato.                                                                                                                                  | ❌                      |
-| Temperatura acqua riscaldamento | Temperatura attuale dell'acqua di riscaldamento.                                                                                                                                      | ❌                      |
-| Temperatura acqua calda sanitaria | Temperatura attuale dell'acqua calda sanitaria.                                                                                                                                     | ❌                      |
-| Attività bruciatore           | Indica se il bruciatore è acceso.                                                                                                                                                      | ❌                      |
-| Modulazione bruciatore        | Modulazione del bruciatore in percentuale.                                                                                                                                             | ✔️                      |
-| Attività acqua riscaldamento  | Indica se l'attività dell'acqua di riscaldamento è attiva.                                                                                                                             | ✔️                      |
-| Attività acqua calda sanitaria | Indica se l'attività dell'acqua calda sanitaria è attiva.                                                                                                                            | ✔️                      |
-| Pressione acqua               | Pressione in bar, se comunicata. (Disattivata per impostazione predefinita.)                                                                                                           | ✔️                      |
-| Errore caldaia                | Indicatore di errore con codice e, se disponibile, breve descrizione dell'anomalia, della causa e della possibile soluzione. [⚠️](#informazioni-sugli-errori-della-caldaia)           | ✔️                      |
-| Modalità inverno/estate       | Estate, Inverno o Off (solo se supportata dal dispositivo).                                                                                                                            | ✔️                      |
-| Diagnostica dispositivo       | Identificativi, versioni, segnale e altri metadati di gateway, caldaia e termostato, se disponibili. (Disattivata per impostazione predefinita.)                                       | ✔️                      |
+| Entità                            | Dato riportato                                                                                                                                                                               | Dipende dal dispositivo |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Termostato ambiente               | Temperatura ambiente attuale, temperatura obiettivo e stati: `Off` (tramite `State` dell'entità **Climate**) e `Manual`, `Vacation` o `Schedule` (tramite `Preset` dell'entità **Climate**). | ❌                      |
+| Temperatura ambiente              | Temperatura attuale comunicata da ciascun termostato.                                                                                                                                        | ❌                      |
+| Temperatura acqua riscaldamento   | Temperatura attuale dell'acqua di riscaldamento.                                                                                                                                             | ❌                      |
+| Temperatura acqua calda sanitaria | Temperatura attuale dell'acqua calda sanitaria.                                                                                                                                              | ❌                      |
+| Attività bruciatore               | Indica se il bruciatore è acceso.                                                                                                                                                            | ❌                      |
+| Modulazione bruciatore            | Modulazione del bruciatore in percentuale.                                                                                                                                                   | ✔️                      |
+| Attività acqua riscaldamento      | Indica se l'attività dell'acqua di riscaldamento è attiva.                                                                                                                                   | ✔️                      |
+| Attività acqua calda sanitaria    | Indica se l'attività dell'acqua calda sanitaria è attiva.                                                                                                                                    | ✔️                      |
+| Pressione acqua                   | Pressione in bar, se comunicata. (Disattivata per impostazione predefinita.)                                                                                                                 | ✔️                      |
+| Errore caldaia                    | Indicatore di errore con codice e, se disponibile, breve descrizione dell'anomalia, della causa e della possibile soluzione. [⚠️](#informazioni-sugli-errori-della-caldaia)                  | ✔️                      |
+| Modalità inverno/estate           | Estate, Inverno o Off (solo se supportata dal dispositivo).                                                                                                                                  | ✔️                      |
+| Diagnostica dispositivo           | Identificativi, versioni, segnale e altri metadati di gateway, caldaia e termostato, se disponibili. (Disattivata per impostazione predefinita.)                                             | ✔️                      |
 
 ### Controlli
 
@@ -144,13 +145,13 @@ o sono disponibili solo quando il dispositivo comunica un valore valido.
 > [I controlli richiedono la tua autorizzazione esplicita](#i-controlli-richiedono-la-tua-autorizzazione-esplicita)
 > per permessi e intervalli supportati.
 
-| Controllo                          | Funzione                                                                                                                                                     |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Termostato ambiente               | Imposta la temperatura obiettivo e la modalità tramite Off (**Mode** dell'entità Climate), Manual, Vacation e Schedule (**Preset** dell'entità Climate).      |
-| Obiettivo acqua riscaldamento     | Imposta l'obiettivo dell'acqua di riscaldamento della caldaia da 25–85 °C, a passi di 1 °C.                                                                  |
-| Obiettivo acqua calda sanitaria   | Imposta l'obiettivo ACS della caldaia da 30–65 °C, a passi di 1 °C.                                                                                           |
-| Programma settimanale             | Modifica e invia programmi del termostato tramite pannello, scheda dashboard o azioni qui sotto.                                                             |
-| Temperature programma / zone riscaldamento | Imposta le temperature Antigelo, Economica e Comfort da 5–35 °C, a passi di 0,5 °C.                                                                 |
+| Controllo                                  | Funzione                                                                                                                                                 |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Termostato ambiente                        | Imposta la temperatura obiettivo e la modalità tramite Off (**Mode** dell'entità Climate), Manual, Vacation e Schedule (**Preset** dell'entità Climate). |
+| Obiettivo acqua riscaldamento              | Imposta l'obiettivo dell'acqua di riscaldamento della caldaia da 25–85 °C, a passi di 1 °C.                                                              |
+| Obiettivo acqua calda sanitaria            | Imposta l'obiettivo ACS della caldaia da 30–65 °C, a passi di 1 °C.                                                                                      |
+| Programma settimanale                      | Modifica e invia programmi del termostato tramite pannello, scheda dashboard o azioni qui sotto.                                                         |
+| Temperature programma / zone riscaldamento | Imposta le temperature Antigelo, Economica e Comfort da 5–35 °C, a passi di 0,5 °C.                                                                      |
 
 Il relè interno della caldaia non è controllabile tramite Connect™. Questo
 controllo non viene fornito.
@@ -164,11 +165,11 @@ pannello.
 
 #### Programma settimanale
 
-| Dettaglio programma    | Comportamento                                                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Settimana e fasce orarie | Sette giorni, a partire da domenica, con 48 intervalli di mezz'ora al giorno.                                           |
-| Temperature programma  | `1` = T1/Antigelo, `2` = T2/Economica e `3` = T3/Comfort. Le temperature delle tre fasce si configurano separatamente. |
-| Invio                  | Per inviare l'intera settimana sono necessari tutti e sette i giorni.                                                    |
+| Dettaglio programma      | Comportamento                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Settimana e fasce orarie | Sette giorni, a partire da domenica, con 48 intervalli di mezz'ora al giorno.                                          |
+| Temperature programma    | `1` = T1/Antigelo, `2` = T2/Economica e `3` = T3/Comfort. Le temperature delle tre fasce si configurano separatamente. |
+| Invio                    | Per inviare l'intera settimana sono necessari tutti e sette i giorni.                                                  |
 
 ##### Scheda e pannello
 
@@ -185,28 +186,28 @@ show_title: false # optional; defaults to true
 # device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
 ```
 
-| Opzione YAML        | Obbligatoria | Descrizione                                                                                                                                                           |
-| ------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`              | Sì           | Deve essere `custom:ferroli-weekly-schedule`.                                                                                                                        |
-| `title`             | No           | Modifica il titolo della scheda.                                                                                                                                      |
-| `show_title`        | No           | Mostra il titolo della scheda. Il valore predefinito è `true`; l'opzione non modifica la barra del titolo del pannello.                                                |
-| `entity`            | No           | Seleziona il sensore della temperatura programmata di un termostato. Se impostato, nasconde il selettore del termostato nella scheda; si può scegliere anche nell'editor visuale. |
-| `device_id`         | No           | Compatibilità con dashboard esistenti. Per le nuove schede è preferibile `entity`.                                                                                   |
-| `show_temperatures` | No           | Mostra i controlli delle temperature T1/T2/T3 accanto al selettore del giorno. Il valore predefinito è `true`.                                                        |
-| `show_active_slot`  | No           | Evidenzia l'intervallo di mezz'ora attivo. Il valore predefinito è `true`; si può disattivare nell'editor visuale o impostare su `false`.                              |
-| `t1_color`, `t2_color`, `t3_color` | No | Personalizzano i colori T1, T2 e T3. Imposta ciascun colore come lista RGB (per esempio `[52, 152, 219]`); se omessi, vengono usati i colori del tema Home Assistant. |
-| `active_slot_color` | No           | Imposta il colore di evidenziazione dell'intervallo attivo come lista RGB (per esempio `[46, 125, 50]`). Se omesso, viene usato il colore del tema Home Assistant.     |
+| Opzione YAML                       | Obbligatoria | Descrizione                                                                                                                                                                       |
+| ---------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                             | Sì           | Deve essere `custom:ferroli-weekly-schedule`.                                                                                                                                     |
+| `title`                            | No           | Modifica il titolo della scheda.                                                                                                                                                  |
+| `show_title`                       | No           | Mostra il titolo della scheda. Il valore predefinito è `true`; l'opzione non modifica la barra del titolo del pannello.                                                           |
+| `entity`                           | No           | Seleziona il sensore della temperatura programmata di un termostato. Se impostato, nasconde il selettore del termostato nella scheda; si può scegliere anche nell'editor visuale. |
+| `device_id`                        | No           | Compatibilità con dashboard esistenti. Per le nuove schede è preferibile `entity`.                                                                                                |
+| `show_temperatures`                | No           | Mostra i controlli delle temperature T1/T2/T3 accanto al selettore del giorno. Il valore predefinito è `true`.                                                                    |
+| `show_active_slot`                 | No           | Evidenzia l'intervallo di mezz'ora attivo. Il valore predefinito è `true`; si può disattivare nell'editor visuale o impostare su `false`.                                         |
+| `t1_color`, `t2_color`, `t3_color` | No           | Personalizzano i colori T1, T2 e T3. Imposta ciascun colore come lista RGB (per esempio `[52, 152, 219]`); se omessi, vengono usati i colori del tema Home Assistant.             |
+| `active_slot_color`                | No           | Imposta il colore di evidenziazione dell'intervallo attivo come lista RGB (per esempio `[46, 125, 50]`). Se omesso, viene usato il colore del tema Home Assistant.                |
 
-| Funzione scheda/pannello | Comportamento                                                                                                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Selettore termostato     | Scegli un termostato tramite la relativa entità programma; si nasconde automaticamente quando la scheda è configurata con un solo termostato.                         |
-| Selettore giorno         | Scegli un giorno della settimana, da domenica a sabato; per impostazione predefinita viene mostrato il giorno corrente.                                                |
+| Funzione scheda/pannello | Comportamento                                                                                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Selettore termostato     | Scegli un termostato tramite la relativa entità programma; si nasconde automaticamente quando la scheda è configurata con un solo termostato.                                          |
+| Selettore giorno         | Scegli un giorno della settimana, da domenica a sabato; per impostazione predefinita viene mostrato il giorno corrente.                                                                |
 | Controlli temperatura    | Imposta le temperature T1/Antigelo, T2/Economica e T3/Comfort accanto al selettore del giorno. La scheda può nasconderli con `show_temperatures: false`; il pannello li mostra sempre. |
-| Editor visuale           | Permette di configurare l'evidenziazione dell'ora attiva e i colori di T1/T2/T3 e dell'evidenziazione.                                                                     |
-| Barra del pannello       | Mostra il titolo del pannello e il pulsante indietro; il pulsante di aggiornamento resta a destra.                                                                   |
-| Aggiorna                 | Aggiorna i dati del programma.                                                                                                                                         |
-| Modifica programma       | Modifica gli intervalli di mezz'ora con **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**. Trascina e fai clic sulle zone per modificarle.                      |
-| Modifica temperatura     | Modifica la temperatura di **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**.                                                                                   |
+| Editor visuale           | Permette di configurare l'evidenziazione dell'ora attiva e i colori di T1/T2/T3 e dell'evidenziazione.                                                                                 |
+| Barra del pannello       | Mostra il titolo del pannello e il pulsante indietro; il pulsante di aggiornamento resta a destra.                                                                                     |
+| Aggiorna                 | Aggiorna i dati del programma.                                                                                                                                                         |
+| Modifica programma       | Modifica gli intervalli di mezz'ora con **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**. Trascina e fai clic sulle zone per modificarle.                                      |
+| Modifica temperatura     | Modifica la temperatura di **T1 – Antigelo**, **T2 – Economica** o **T3 – Comfort**.                                                                                                   |
 
 ##### Azioni
 
@@ -214,17 +215,17 @@ Questi servizi con risposta sono disponibili quando l'invio dei programmi è
 abilitato. Seleziona il dispositivo termostato in Home Assistant; i valori
 del programma usano `1` per T1, `2` per T2 e `3` per T3.
 
-| Servizio                            | Campi e comportamento                                                                                                                |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `ferroli_connect.set_schedule`      | Richiede gli elenchi di tutti e sette i giorni, ciascuno con esattamente 48 valori (`1`, `2` o `3`). Invia il programma completo.   |
+| Servizio                            | Campi e comportamento                                                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `ferroli_connect.set_schedule`      | Richiede gli elenchi di tutti e sette i giorni, ciascuno con esattamente 48 valori (`1`, `2` o `3`). Invia il programma completo.     |
 | `ferroli_connect.set_schedule_slot` | Richiede giorno, indice iniziale dello slot (`0`–`47`) e valore (`1`–`3`). L'indice finale inclusivo opzionale modifica l'intervallo. |
 | `ferroli_connect.read_schedule`     | Legge un giorno selezionato o l'intera settimana. Il timeout facoltativo è 1–120 secondi (predefinito 10).                            |
 
 ##### `ferroli_connect.set_schedule`
 
-| Campo               | Obbligatorio | Descrizione                                                                                                                                                  |
-| ------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Dispositivo target  | Sì           | Seleziona il dispositivo termostato in Home Assistant.                                                                                                       |
+| Campo               | Obbligatorio | Descrizione                                                                                                                                                                                              |
+| ------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dispositivo target  | Sì           | Seleziona il dispositivo termostato in Home Assistant.                                                                                                                                                   |
 | `sunday`–`saturday` | Sì           | Fornisci gli elenchi di tutti e sette i giorni. Ognuno deve contenere esattamente 48 valori di mezz'ora: `1` per T1/Antigelo, `2` per T2/Economica o `3` per T3/Comfort, in ordine da domenica a sabato. |
 
 Esempio:
@@ -249,13 +250,13 @@ data:
 
 ##### `ferroli_connect.set_schedule_slot`
 
-| Campo          | Obbligatorio | Descrizione                                                                                          |
-| -------------- | ------------ | ---------------------------------------------------------------------------------------------------- |
-| Dispositivo target | Sì        | Seleziona il dispositivo termostato in Home Assistant.                                               |
-| `day`          | Sì           | Giorno da modificare: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` o `saturday`. |
-| `start_time`   | Sì           | Indice dello slot di mezz'ora da `0` a `47`; ad esempio, `13` corrisponde alle 06:30.                |
-| `end_time`     | No           | Indice finale inclusivo facoltativo da `0` a `47`.                                                   |
-| `value`        | Sì           | Fascia di temperatura: `1` per T1/Antigelo, `2` per T2/Economica o `3` per T3/Comfort.                |
+| Campo              | Obbligatorio | Descrizione                                                                                          |
+| ------------------ | ------------ | ---------------------------------------------------------------------------------------------------- |
+| Dispositivo target | Sì           | Seleziona il dispositivo termostato in Home Assistant.                                               |
+| `day`              | Sì           | Giorno da modificare: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` o `saturday`. |
+| `start_time`       | Sì           | Indice dello slot di mezz'ora da `0` a `47`; ad esempio, `13` corrisponde alle 06:30.                |
+| `end_time`         | No           | Indice finale inclusivo facoltativo da `0` a `47`.                                                   |
+| `value`            | Sì           | Fascia di temperatura: `1` per T1/Antigelo, `2` per T2/Economica o `3` per T3/Comfort.               |
 
 Esempio:
 
@@ -346,7 +347,7 @@ Intervalli dei setpoint supportati:
   DNS, puoi usare questa alternativa locale:
 
   [![Repository GitHub dell'alternativa locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  
+
   [![Link diretto dell'alternativa locale nel Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - La password non viene memorizzata, ma il token di accesso sì. Proteggi i

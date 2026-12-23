@@ -15,6 +15,7 @@
 [![HACS Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hacs.yml?style=for-the-badge&label=HACS)][HACS_WF_URL]
 [![Hassfest Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hassfest.yml?style=for-the-badge&label=Hassfest)][HASSFEST_WF_URL]
 [![Error Catalogue Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/validate-error-catalogues.yml?style=for-the-badge&label=Catalogues)][ERROR_WF_URL]
+
 </div>
 
 [HA_URL]: https://home-assistant.io/
@@ -47,9 +48,9 @@ informațiile centralei și termostatelor într-un singur loc:
 
 > [!TIP]
 >
-> Citirile sunt informative: bazează-te întotdeauna pe echipamentul real și
-> pe instrucțiunile producătorului. Funcțiile disponibile depind de datele
-> furnizate de sistemul tău și de serviciul cloud.
+> Valorile indicate sunt doar orientative; consultați întotdeauna specificațiile
+> tehnice ale echipamentului și instrucțiunile producătorului.
+> Funcțiile disponibile pot varia în funcție de datele furnizate de cazan.
 
 ## Instalare
 
@@ -121,20 +122,20 @@ Integrarea creează entități de monitorizare pe baza datelor raportate de
 gateway, centrală și termostate. Unele citiri depind de model sau apar numai
 când dispozitivul raportează o valoare validă.
 
-| Entitate                       | Informațiile raportate                                                                                                                                                                        | Depinde de dispozitiv |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Termostat de cameră             | Temperatura actuală și cea țintă a camerei și stări: `Off` (prin `State` al entității **Climate**) și `Manual`, `Vacation` sau `Schedule` (prin `Preset` al entității **Climate**).             | ❌                    |
-| Temperatura camerei             | Temperatura actuală raportată de fiecare termostat.                                                                                                                                           | ❌                    |
-| Temperatura apei pentru încălzire | Temperatura actuală a apei pentru încălzire.                                                                                                                                                 | ❌                    |
-| Temperatura apei calde menajere | Temperatura actuală a apei calde menajere.                                                                                                                                                    | ❌                    |
-| Activitatea arzătorului         | Indică dacă arzătorul este aprins.                                                                                                                                                            | ❌                    |
-| Modularea arzătorului           | Modularea arzătorului, în procente.                                                                                                                                                           | ✔️                    |
-| Activitatea apei pentru încălzire | Indică dacă activitatea apei pentru încălzire este activă.                                                                                                                                  | ✔️                    |
-| Activitatea apei calde menajere | Indică dacă activitatea ACM este activă.                                                                                                                                                      | ✔️                    |
-| Presiunea apei                  | Presiunea în bar, atunci când este raportată. (Dezactivată implicit.)                                                                                                                         | ✔️                    |
-| Eroare centrală                 | Indicator de eroare cu un cod și, dacă este disponibilă, o scurtă descriere a anomaliei, cauzei și soluției posibile. [⚠️](#informații-despre-erorile-centralei)                            | ✔️                    |
-| Mod iarnă/vară                  | Vară, Iarnă sau Off (numai dacă dispozitivul acceptă această funcție).                                                                                                                        | ✔️                    |
-| Diagnosticare dispozitiv        | Identificatori, versiuni, semnal și alte metadate pentru gateway, centrală și termostat, când sunt furnizate. (Dezactivată implicit.)                                                         | ✔️                    |
+| Entitate                          | Informațiile raportate                                                                                                                                                              | Depinde de dispozitiv |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Termostat de cameră               | Temperatura actuală și cea țintă a camerei și stări: `Off` (prin `State` al entității **Climate**) și `Manual`, `Vacation` sau `Schedule` (prin `Preset` al entității **Climate**). | ❌                    |
+| Temperatura camerei               | Temperatura actuală raportată de fiecare termostat.                                                                                                                                 | ❌                    |
+| Temperatura apei pentru încălzire | Temperatura actuală a apei pentru încălzire.                                                                                                                                        | ❌                    |
+| Temperatura apei calde menajere   | Temperatura actuală a apei calde menajere.                                                                                                                                          | ❌                    |
+| Activitatea arzătorului           | Indică dacă arzătorul este aprins.                                                                                                                                                  | ❌                    |
+| Modularea arzătorului             | Modularea arzătorului, în procente.                                                                                                                                                 | ✔️                    |
+| Activitatea apei pentru încălzire | Indică dacă activitatea apei pentru încălzire este activă.                                                                                                                          | ✔️                    |
+| Activitatea apei calde menajere   | Indică dacă activitatea ACM este activă.                                                                                                                                            | ✔️                    |
+| Presiunea apei                    | Presiunea în bar, atunci când este raportată. (Dezactivată implicit.)                                                                                                               | ✔️                    |
+| Eroare centrală                   | Indicator de eroare cu un cod și, dacă este disponibilă, o scurtă descriere a anomaliei, cauzei și soluției posibile. [⚠️](#informații-despre-erorile-centralei)                    | ✔️                    |
+| Mod iarnă/vară                    | Vară, Iarnă sau Off (numai dacă dispozitivul acceptă această funcție).                                                                                                              | ✔️                    |
+| Diagnosticare dispozitiv          | Identificatori, versiuni, semnal și alte metadate pentru gateway, centrală și termostat, când sunt furnizate. (Dezactivată implicit.)                                               | ✔️                    |
 
 ### Comenzi
 
@@ -145,13 +146,13 @@ când dispozitivul raportează o valoare validă.
 > [Comenzile necesită autorizarea ta explicită](#comenzile-necesită-autorizarea-ta-explicită)
 > pentru permisiuni și intervalele acceptate.
 
-| Comandă                                   | Funcție                                                                                                                                                       |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Termostat de cameră                       | Setează temperatura țintă și modul prin Off (**Mode** al entității Climate), Manual, Vacation și Schedule (**Preset** al entității Climate).                   |
-| Temperatura țintă a apei pentru încălzire | Setează temperatura țintă a apei pentru încălzire a centralei între 25–85 °C, în pași de 1 °C.                                                                |
-| Temperatura țintă a apei calde menajere   | Setează temperatura țintă ACM a centralei între 30–65 °C, în pași de 1 °C.                                                                                   |
-| Program săptămânal                        | Editează și trimite programele termostatului prin panou, cardul de dashboard sau acțiunile de mai jos.                                                        |
-| Temperaturile programului/zonelor de încălzire | Setează temperaturile Frost, Economy și Comfort între 5–35 °C, în pași de 0,5 °C.                                                                        |
+| Comandă                                        | Funcție                                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Termostat de cameră                            | Setează temperatura țintă și modul prin Off (**Mode** al entității Climate), Manual, Vacation și Schedule (**Preset** al entității Climate). |
+| Temperatura țintă a apei pentru încălzire      | Setează temperatura țintă a apei pentru încălzire a centralei între 25–85 °C, în pași de 1 °C.                                               |
+| Temperatura țintă a apei calde menajere        | Setează temperatura țintă ACM a centralei între 30–65 °C, în pași de 1 °C.                                                                   |
+| Program săptămânal                             | Editează și trimite programele termostatului prin panou, cardul de dashboard sau acțiunile de mai jos.                                       |
+| Temperaturile programului/zonelor de încălzire | Setează temperaturile Frost, Economy și Comfort între 5–35 °C, în pași de 0,5 °C.                                                            |
 
 Releul intern al centralei nu este disponibil pentru control direct prin
 Connect™. Această comandă nu este oferită.
@@ -164,11 +165,11 @@ reîmprospătare din card sau panou.
 
 #### Program săptămânal
 
-| Detalii despre program | Comportament                                                                                                                     |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Săptămână și intervale | Șapte zile, începând cu duminica, cu 48 de intervale de câte o jumătate de oră pe zi.                                            |
-| Temperaturile programului | `1` = T1/Frost, `2` = T2/Economy și `3` = T3/Comfort. Temperaturile celor trei niveluri se configurează separat.                  |
-| Trimitere             | Trimiterea întregii săptămâni necesită toate cele șapte zile.                                                                     |
+| Detalii despre program    | Comportament                                                                                                     |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Săptămână și intervale    | Șapte zile, începând cu duminica, cu 48 de intervale de câte o jumătate de oră pe zi.                            |
+| Temperaturile programului | `1` = T1/Frost, `2` = T2/Economy și `3` = T3/Comfort. Temperaturile celor trei niveluri se configurează separat. |
+| Trimitere                 | Trimiterea întregii săptămâni necesită toate cele șapte zile.                                                    |
 
 ##### Card și panou
 
@@ -185,28 +186,28 @@ show_title: false # optional; defaults to true
 # device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
 ```
 
-| Opțiune YAML       | Obligatorie | Descriere                                                                                                                                                                      |
-| ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `type`             | Da          | Trebuie să fie `custom:ferroli-weekly-schedule`.                                                                                                                              |
-| `title`            | Nu          | Schimbă titlul cardului.                                                                                                                                                       |
-| `show_title`       | Nu          | Afișează titlul cardului. Valoarea implicită este `true`; această opțiune nu afectează bara de titlu a panoului.                                                                    |
-| `entity`           | Nu          | Selectează senzorul temperaturii programate a unui termostat. Dacă este setat, selectorul de termostat din card este ascuns; se poate alege și în editorul vizual.             |
-| `device_id`        | Nu          | Alternativă veche pentru dashboarduri existente. Pentru carduri noi, este preferat `entity`.                                                                                   |
-| `show_temperatures` | Nu         | Afișează comenzile temperaturilor T1/T2/T3 lângă selectorul zilei. Valoarea implicită este `true`.                                                                            |
-| `show_active_slot` | Nu          | Evidențiază intervalul activ de jumătate de oră. Este activat implicit; poate fi dezactivat în editorul vizual sau setat la `false`.                                          |
-| `t1_color`, `t2_color`, `t3_color` | Nu | Personalizează culorile T1, T2 și T3. Setează fiecare culoare ca listă RGB (de exemplu `[52, 152, 219]`); dacă sunt omise, se folosesc culorile temei Home Assistant. |
-| `active_slot_color` | Nu         | Setează culoarea de evidențiere a intervalului activ ca listă RGB (de exemplu `[46, 125, 50]`). Dacă este omisă, se folosește culoarea temei Home Assistant.                   |
+| Opțiune YAML                       | Obligatorie | Descriere                                                                                                                                                             |
+| ---------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                             | Da          | Trebuie să fie `custom:ferroli-weekly-schedule`.                                                                                                                      |
+| `title`                            | Nu          | Schimbă titlul cardului.                                                                                                                                              |
+| `show_title`                       | Nu          | Afișează titlul cardului. Valoarea implicită este `true`; această opțiune nu afectează bara de titlu a panoului.                                                      |
+| `entity`                           | Nu          | Selectează senzorul temperaturii programate a unui termostat. Dacă este setat, selectorul de termostat din card este ascuns; se poate alege și în editorul vizual.    |
+| `device_id`                        | Nu          | Alternativă veche pentru dashboarduri existente. Pentru carduri noi, este preferat `entity`.                                                                          |
+| `show_temperatures`                | Nu          | Afișează comenzile temperaturilor T1/T2/T3 lângă selectorul zilei. Valoarea implicită este `true`.                                                                    |
+| `show_active_slot`                 | Nu          | Evidențiază intervalul activ de jumătate de oră. Este activat implicit; poate fi dezactivat în editorul vizual sau setat la `false`.                                  |
+| `t1_color`, `t2_color`, `t3_color` | Nu          | Personalizează culorile T1, T2 și T3. Setează fiecare culoare ca listă RGB (de exemplu `[52, 152, 219]`); dacă sunt omise, se folosesc culorile temei Home Assistant. |
+| `active_slot_color`                | Nu          | Setează culoarea de evidențiere a intervalului activ ca listă RGB (de exemplu `[46, 125, 50]`). Dacă este omisă, se folosește culoarea temei Home Assistant.          |
 
-| Funcție card/panou     | Comportament                                                                                                                                                                    |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Selector de termostat  | Alege un termostat prin entitatea sa de program; se ascunde automat când în configurarea cardului este selectat un singur termostat.                                           |
-| Selector de zi         | Alege o zi a săptămânii, de duminică până sâmbătă; implicit este afișată ziua curentă.                                                                                           |
-| Comenzi temperatură    | Setează T1/Frost, T2/Economy și T3/Comfort lângă selectorul zilei. Cardul le poate ascunde cu `show_temperatures: false`; panoul le afișează întotdeauna.                      |
-| Editor vizual          | Permite configurarea evidențierii orei active și a culorilor T1/T2/T3 și de evidențiere.                                                                                          |
-| Bara panoului          | Afișează titlul panoului și un buton de întoarcere; butonul de reîmprospătare rămâne în dreapta.                                                                               |
-| Reîmprospătare         | Reîmprospătează datele programului.                                                                                                                                              |
-| Editare program        | Modifică intervalele de jumătate de oră folosind **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**. Trage și fă clic pe zone pentru a le modifica.                        |
-| Editare temperatură    | Modifică temperatura pentru **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**.                                                                                             |
+| Funcție card/panou    | Comportament                                                                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Selector de termostat | Alege un termostat prin entitatea sa de program; se ascunde automat când în configurarea cardului este selectat un singur termostat.                      |
+| Selector de zi        | Alege o zi a săptămânii, de duminică până sâmbătă; implicit este afișată ziua curentă.                                                                    |
+| Comenzi temperatură   | Setează T1/Frost, T2/Economy și T3/Comfort lângă selectorul zilei. Cardul le poate ascunde cu `show_temperatures: false`; panoul le afișează întotdeauna. |
+| Editor vizual         | Permite configurarea evidențierii orei active și a culorilor T1/T2/T3 și de evidențiere.                                                                  |
+| Bara panoului         | Afișează titlul panoului și un buton de întoarcere; butonul de reîmprospătare rămâne în dreapta.                                                          |
+| Reîmprospătare        | Reîmprospătează datele programului.                                                                                                                       |
+| Editare program       | Modifică intervalele de jumătate de oră folosind **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**. Trage și fă clic pe zone pentru a le modifica.    |
+| Editare temperatură   | Modifică temperatura pentru **T1 – Frost**, **T2 – Economy** sau **T3 – Comfort**.                                                                        |
 
 ##### Acțiuni
 
@@ -214,17 +215,17 @@ Aceste servicii cu răspuns sunt disponibile când este activată trimiterea
 programelor. Selectează dispozitivul termostatului în Home Assistant; valorile
 programului folosesc `1` pentru T1, `2` pentru T2 și `3` pentru T3.
 
-| Serviciu                            | Câmpuri și comportament                                                                                                                  |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `ferroli_connect.set_schedule`      | Necesită liste pentru toate cele șapte zile, fiecare cu exact 48 de valori (`1`, `2` sau `3`). Trimite programul complet.                |
+| Serviciu                            | Câmpuri și comportament                                                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ferroli_connect.set_schedule`      | Necesită liste pentru toate cele șapte zile, fiecare cu exact 48 de valori (`1`, `2` sau `3`). Trimite programul complet.                              |
 | `ferroli_connect.set_schedule_slot` | Necesită o zi, un index inițial al intervalului (`0`–`47`) și o valoare (`1`–`3`). Indexul final inclusiv este opțional și modifică întregul interval. |
-| `ferroli_connect.read_schedule`     | Citește o zi selectată sau întregul program săptămânal. Timeoutul opțional este 1–120 de secunde (implicit 10).                          |
+| `ferroli_connect.read_schedule`     | Citește o zi selectată sau întregul program săptămânal. Timeoutul opțional este 1–120 de secunde (implicit 10).                                        |
 
 ##### `ferroli_connect.set_schedule`
 
-| Câmp                | Obligatoriu | Descriere                                                                                                                                                                               |
-| ------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dispozitiv țintă    | Da          | Selectează dispozitivul termostatului în Home Assistant.                                                                                                                                |
+| Câmp                | Obligatoriu | Descriere                                                                                                                                                                                                                 |
+| ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dispozitiv țintă    | Da          | Selectează dispozitivul termostatului în Home Assistant.                                                                                                                                                                  |
 | `sunday`–`saturday` | Da          | Furnizează liste pentru toate cele șapte zile. Fiecare listă trebuie să conțină exact 48 de valori de jumătate de oră: `1` pentru T1/Frost, `2` pentru T2/Economy sau `3` pentru T3/Comfort, în ordinea duminică–sâmbătă. |
 
 Exemplu:
@@ -249,13 +250,13 @@ data:
 
 ##### `ferroli_connect.set_schedule_slot`
 
-| Câmp                | Obligatoriu | Descriere                                                                                                                    |
-| ------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Dispozitiv țintă    | Da          | Selectează dispozitivul termostatului în Home Assistant.                                                                     |
-| `day`               | Da          | Ziua de modificat: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` sau `saturday`.                         |
-| `start_time`        | Da          | Indexul intervalului de jumătate de oră între `0` și `47`; de exemplu, `13` înseamnă 06:30.                                |
-| `end_time`          | Nu          | Index final inclusiv opțional între `0` și `47`.                                                                             |
-| `value`             | Da          | Nivelul de temperatură: `1` pentru T1/Frost, `2` pentru T2/Economy sau `3` pentru T3/Comfort.                               |
+| Câmp             | Obligatoriu | Descriere                                                                                           |
+| ---------------- | ----------- | --------------------------------------------------------------------------------------------------- |
+| Dispozitiv țintă | Da          | Selectează dispozitivul termostatului în Home Assistant.                                            |
+| `day`            | Da          | Ziua de modificat: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` sau `saturday`. |
+| `start_time`     | Da          | Indexul intervalului de jumătate de oră între `0` și `47`; de exemplu, `13` înseamnă 06:30.         |
+| `end_time`       | Nu          | Index final inclusiv opțional între `0` și `47`.                                                    |
+| `value`          | Da          | Nivelul de temperatură: `1` pentru T1/Frost, `2` pentru T2/Economy sau `3` pentru T3/Comfort.       |
 
 Exemplu:
 
@@ -349,7 +350,7 @@ Intervale acceptate pentru temperaturile setate:
   realiza o redirecționare DNS, poți folosi această alternativă locală:
 
   [![Repository GitHub al alternativei locale](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  
+
   [![Link direct către alternativa locală din Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Parola nu este stocată, însă tokenul de acces este. Protejează fișierele și

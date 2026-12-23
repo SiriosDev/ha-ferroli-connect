@@ -15,6 +15,7 @@
 [![HACS Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hacs.yml?style=for-the-badge&label=HACS)][HACS_WF_URL]
 [![Hassfest Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/hassfest.yml?style=for-the-badge&label=Hassfest)][HASSFEST_WF_URL]
 [![Error Catalogue Workflow Status](https://img.shields.io/github/actions/workflow/status/SiriosDev/ha-ferroli-connect/validate-error-catalogues.yml?style=for-the-badge&label=Catalogues)][ERROR_WF_URL]
+
 </div>
 
 [HA_URL]: https://home-assistant.io/
@@ -45,9 +46,10 @@ sprawdzać informacje o kotle i termostatach:
 
 > [!TIP]
 >
-> Odczyty mają charakter informacyjny: zawsze polegaj na rzeczywistym
-> urządzeniu i instrukcjach producenta. Dostępne funkcje zależą od danych
-> udostępnianych przez system i usługę chmurową.
+> Podane wartości mają charakter wyłącznie orientacyjny; należy zawsze kierować
+> się rzeczywistymi parametrami sprzętu oraz instrukcjami producenta.
+> Dostępne funkcje mogą się różnić w zależności od danych dostarczonych
+> przez producenta kotła.
 
 ## Instalacja
 
@@ -119,20 +121,20 @@ Integracja tworzy encje monitorujące na podstawie danych zgłaszanych przez
 bramkę, kocioł i termostaty. Niektóre odczyty zależą od modelu lub są
 dostępne tylko wtedy, gdy urządzenie zgłasza prawidłową wartość.
 
-| Encja                          | Raportowane informacje                                                                                                                                                                     | Zależna od urządzenia |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Termostat pokojowy             | Bieżąca i docelowa temperatura pomieszczenia oraz stany: `Off` (przez `State` encji **Climate**) i `Manual`, `Vacation` lub `Schedule` (przez `Preset` encji **Climate**).                 | ❌                    |
-| Temperatura pomieszczenia      | Bieżąca temperatura zgłaszana przez każdy termostat.                                                                                                                                       | ❌                    |
-| Temperatura wody grzewczej     | Bieżąca temperatura wody grzewczej.                                                                                                                                                         | ❌                    |
-| Temperatura ciepłej wody użytkowej | Bieżąca temperatura ciepłej wody użytkowej.                                                                                                                                              | ❌                    |
-| Aktywność palnika              | Informacja, czy palnik jest włączony.                                                                                                                                                       | ❌                    |
-| Modulacja palnika              | Modulacja palnika w procentach.                                                                                                                                                              | ✔️                    |
-| Aktywność wody grzewczej       | Informacja, czy aktywność wody grzewczej jest włączona.                                                                                                                                     | ✔️                    |
-| Aktywność ciepłej wody użytkowej | Informacja, czy aktywność ciepłej wody użytkowej jest włączona.                                                                                                                           | ✔️                    |
-| Ciśnienie wody                 | Ciśnienie w barach, jeśli jest zgłaszane. (Domyślnie wyłączone.)                                                                                                                            | ✔️                    |
-| Błąd kotła                     | Wskaźnik błędu z kodem oraz, jeśli dostępne, krótkim opisem nieprawidłowości, przyczyny i możliwego rozwiązania. [⚠️](#informacje-o-błędach-kotła)                                        | ✔️                    |
-| Tryb zima/lato                 | Lato, Zima lub Off (tylko jeśli urządzenie obsługuje tę funkcję).                                                                                                                          | ✔️                    |
-| Diagnostyka urządzenia          | Identyfikatory, wersje, sygnał i inne dostępne metadane bramki, kotła i termostatu. (Domyślnie wyłączone.)                                                                                | ✔️                    |
+| Encja                              | Raportowane informacje                                                                                                                                                     | Zależna od urządzenia |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Termostat pokojowy                 | Bieżąca i docelowa temperatura pomieszczenia oraz stany: `Off` (przez `State` encji **Climate**) i `Manual`, `Vacation` lub `Schedule` (przez `Preset` encji **Climate**). | ❌                    |
+| Temperatura pomieszczenia          | Bieżąca temperatura zgłaszana przez każdy termostat.                                                                                                                       | ❌                    |
+| Temperatura wody grzewczej         | Bieżąca temperatura wody grzewczej.                                                                                                                                        | ❌                    |
+| Temperatura ciepłej wody użytkowej | Bieżąca temperatura ciepłej wody użytkowej.                                                                                                                                | ❌                    |
+| Aktywność palnika                  | Informacja, czy palnik jest włączony.                                                                                                                                      | ❌                    |
+| Modulacja palnika                  | Modulacja palnika w procentach.                                                                                                                                            | ✔️                    |
+| Aktywność wody grzewczej           | Informacja, czy aktywność wody grzewczej jest włączona.                                                                                                                    | ✔️                    |
+| Aktywność ciepłej wody użytkowej   | Informacja, czy aktywność ciepłej wody użytkowej jest włączona.                                                                                                            | ✔️                    |
+| Ciśnienie wody                     | Ciśnienie w barach, jeśli jest zgłaszane. (Domyślnie wyłączone.)                                                                                                           | ✔️                    |
+| Błąd kotła                         | Wskaźnik błędu z kodem oraz, jeśli dostępne, krótkim opisem nieprawidłowości, przyczyny i możliwego rozwiązania. [⚠️](#informacje-o-błędach-kotła)                         | ✔️                    |
+| Tryb zima/lato                     | Lato, Zima lub Off (tylko jeśli urządzenie obsługuje tę funkcję).                                                                                                          | ✔️                    |
+| Diagnostyka urządzenia             | Identyfikatory, wersje, sygnał i inne dostępne metadane bramki, kotła i termostatu. (Domyślnie wyłączone.)                                                                 | ✔️                    |
 
 ### Sterowanie
 
@@ -143,13 +145,13 @@ dostępne tylko wtedy, gdy urządzenie zgłasza prawidłową wartość.
 > [Sterowanie wymaga Twojej wyraźnej zgody](#sterowanie-wymaga-twojej-wyraźnej-zgody),
 > aby poznać uprawnienia i obsługiwane zakresy.
 
-| Sterowanie                              | Możliwości                                                                                                                                                    |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Termostat pokojowy                      | Ustawia temperaturę docelową i tryb: Off (**Mode** encji Climate), Manual, Vacation i Schedule (**Preset** encji Climate).                                    |
-| Temperatura zadana wody grzewczej       | Ustawia temperaturę zadaną wody grzewczej kotła w zakresie 25–85 °C, co 1 °C.                                                                                 |
-| Temperatura zadana ciepłej wody użytkowej | Ustawia temperaturę zadaną CWU kotła w zakresie 30–65 °C, co 1 °C.                                                                                            |
-| Harmonogram tygodniowy                  | Edytuje i wysyła harmonogramy termostatu za pomocą panelu, karty dashboardu lub opisanych niżej akcji.                                                        |
-| Temperatury programu/stref grzewczych   | Ustawia temperatury Frost, Economy i Comfort w zakresie 5–35 °C, co 0,5 °C.                                                                                   |
+| Sterowanie                                | Możliwości                                                                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Termostat pokojowy                        | Ustawia temperaturę docelową i tryb: Off (**Mode** encji Climate), Manual, Vacation i Schedule (**Preset** encji Climate). |
+| Temperatura zadana wody grzewczej         | Ustawia temperaturę zadaną wody grzewczej kotła w zakresie 25–85 °C, co 1 °C.                                              |
+| Temperatura zadana ciepłej wody użytkowej | Ustawia temperaturę zadaną CWU kotła w zakresie 30–65 °C, co 1 °C.                                                         |
+| Harmonogram tygodniowy                    | Edytuje i wysyła harmonogramy termostatu za pomocą panelu, karty dashboardu lub opisanych niżej akcji.                     |
+| Temperatury programu/stref grzewczych     | Ustawia temperatury Frost, Economy i Comfort w zakresie 5–35 °C, co 0,5 °C.                                                |
 
 Wewnętrzny przekaźnik kotła nie jest dostępny do bezpośredniego sterowania
 przez Connect™. Ta funkcja sterowania nie jest udostępniana.
@@ -162,11 +164,11 @@ przycisku odświeżania na karcie lub w panelu.
 
 #### Harmonogram tygodniowy
 
-| Szczegóły harmonogramu | Działanie                                                                                                                           |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Tydzień i przedziały   | Siedem dni, począwszy od niedzieli, po 48 półgodzinnych przedziałów dziennie.                                                      |
-| Temperatury programu   | `1` = T1/Frost, `2` = T2/Economy, `3` = T3/Comfort. Temperatury trzech poziomów ustawia się osobno.                                |
-| Wysyłanie              | Wysłanie całego tygodnia wymaga danych dla wszystkich siedmiu dni.                                                                 |
+| Szczegóły harmonogramu | Działanie                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------- |
+| Tydzień i przedziały   | Siedem dni, począwszy od niedzieli, po 48 półgodzinnych przedziałów dziennie.                       |
+| Temperatury programu   | `1` = T1/Frost, `2` = T2/Economy, `3` = T3/Comfort. Temperatury trzech poziomów ustawia się osobno. |
+| Wysyłanie              | Wysłanie całego tygodnia wymaga danych dla wszystkich siedmiu dni.                                  |
 
 ##### Karta i panel
 
@@ -183,28 +185,28 @@ show_title: false # optional; defaults to true
 # device_id: "0123ABCD" # legacy fallback for existing dashboards; prefer entity
 ```
 
-| Opcja YAML         | Wymagana | Opis                                                                                                                                                                                     |
-| ------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`             | Tak      | Musi mieć wartość `custom:ferroli-weekly-schedule`.                                                                                                                                       |
-| `title`            | Nie      | Zmienia nagłówek karty.                                                                                                                                                                   |
-| `show_title`       | Nie      | Wyświetla tytuł karty. Domyślnie `true`; ta opcja nie wpływa na pasek tytułu panelu.                                                                                                     |
-| `entity`           | Nie      | Wybiera encję czujnika zaprogramowanej temperatury termostatu. Po ustawieniu ukrywa selektor termostatu w karcie; można ją także wybrać w edytorze wizualnym.                           |
-| `device_id`        | Nie      | Starsza opcja dla istniejących dashboardów. W nowych kartach zalecane jest `entity`.                                                                                                      |
-| `show_temperatures` | Nie     | Wyświetla elementy sterujące temperaturą T1/T2/T3 obok wyboru dnia. Domyślna wartość to `true`.                                                                                          |
-| `show_active_slot` | Nie      | Wyróżnia aktywny przedział półgodzinny. Domyślnie `true`; można wyłączyć tę opcję w edytorze wizualnym lub ustawić na `false`.                                                           |
-| `t1_color`, `t2_color`, `t3_color` | Nie | Zmieniają kolory T1, T2 i T3. Każdy kolor należy podać jako listę RGB (np. `[52, 152, 219]`); przy braku ustawienia używane są kolory motywu Home Assistant. |
-| `active_slot_color` | Nie      | Ustawia kolor wyróżnienia aktywnego przedziału jako listę RGB (np. `[46, 125, 50]`). Jeśli nie podano wartości, używany jest kolor motywu Home Assistant.                              |
+| Opcja YAML                         | Wymagana | Opis                                                                                                                                                          |
+| ---------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                             | Tak      | Musi mieć wartość `custom:ferroli-weekly-schedule`.                                                                                                           |
+| `title`                            | Nie      | Zmienia nagłówek karty.                                                                                                                                       |
+| `show_title`                       | Nie      | Wyświetla tytuł karty. Domyślnie `true`; ta opcja nie wpływa na pasek tytułu panelu.                                                                          |
+| `entity`                           | Nie      | Wybiera encję czujnika zaprogramowanej temperatury termostatu. Po ustawieniu ukrywa selektor termostatu w karcie; można ją także wybrać w edytorze wizualnym. |
+| `device_id`                        | Nie      | Starsza opcja dla istniejących dashboardów. W nowych kartach zalecane jest `entity`.                                                                          |
+| `show_temperatures`                | Nie      | Wyświetla elementy sterujące temperaturą T1/T2/T3 obok wyboru dnia. Domyślna wartość to `true`.                                                               |
+| `show_active_slot`                 | Nie      | Wyróżnia aktywny przedział półgodzinny. Domyślnie `true`; można wyłączyć tę opcję w edytorze wizualnym lub ustawić na `false`.                                |
+| `t1_color`, `t2_color`, `t3_color` | Nie      | Zmieniają kolory T1, T2 i T3. Każdy kolor należy podać jako listę RGB (np. `[52, 152, 219]`); przy braku ustawienia używane są kolory motywu Home Assistant.  |
+| `active_slot_color`                | Nie      | Ustawia kolor wyróżnienia aktywnego przedziału jako listę RGB (np. `[46, 125, 50]`). Jeśli nie podano wartości, używany jest kolor motywu Home Assistant.     |
 
-| Funkcja karty/panelu | Działanie                                                                                                                                                                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wybór termostatu     | Wybierz termostat za pomocą jego encji harmonogramu; selektor ukrywa się automatycznie, gdy w konfiguracji karty wybrano jeden termostat.                                           |
-| Wybór dnia           | Wybierz dzień tygodnia od niedzieli do soboty; domyślnie wyświetlany jest bieżący dzień.                                                                                            |
-| Ustawienia temperatury | Ustaw T1/Frost, T2/Economy i T3/Comfort obok wyboru dnia. Karta może je ukryć przez `show_temperatures: false`; panel zawsze je pokazuje.                                            |
-| Edytor wizualny        | Pozwala skonfigurować wyróżnienie aktywnej godziny oraz kolory T1/T2/T3 i wyróżnienia.                                                                                               |
-| Pasek panelu           | Wyświetla tytuł panelu i przycisk powrotu; przycisk odświeżania pozostaje po prawej stronie.                                                                                          |
-| Odśwież              | Odświeża dane harmonogramu.                                                                                                                                                           |
-| Edycja harmonogramu  | Zmieniaj półgodzinne przedziały za pomocą **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**. Przeciągaj i klikaj strefy, aby je modyfikować.                                  |
-| Edycja temperatury   | Zmieniaj temperaturę dla **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**.                                                                                                      |
+| Funkcja karty/panelu   | Działanie                                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Wybór termostatu       | Wybierz termostat za pomocą jego encji harmonogramu; selektor ukrywa się automatycznie, gdy w konfiguracji karty wybrano jeden termostat.        |
+| Wybór dnia             | Wybierz dzień tygodnia od niedzieli do soboty; domyślnie wyświetlany jest bieżący dzień.                                                         |
+| Ustawienia temperatury | Ustaw T1/Frost, T2/Economy i T3/Comfort obok wyboru dnia. Karta może je ukryć przez `show_temperatures: false`; panel zawsze je pokazuje.        |
+| Edytor wizualny        | Pozwala skonfigurować wyróżnienie aktywnej godziny oraz kolory T1/T2/T3 i wyróżnienia.                                                           |
+| Pasek panelu           | Wyświetla tytuł panelu i przycisk powrotu; przycisk odświeżania pozostaje po prawej stronie.                                                     |
+| Odśwież                | Odświeża dane harmonogramu.                                                                                                                      |
+| Edycja harmonogramu    | Zmieniaj półgodzinne przedziały za pomocą **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**. Przeciągaj i klikaj strefy, aby je modyfikować. |
+| Edycja temperatury     | Zmieniaj temperaturę dla **T1 – Frost**, **T2 – Economy** lub **T3 – Comfort**.                                                                  |
 
 ##### Akcje
 
@@ -212,17 +214,17 @@ Usługi obsługujące odpowiedź są dostępne po włączeniu wysyłania harmono
 Wybierz urządzenie termostatu w Home Assistant; wartości harmonogramu to `1`
 dla T1, `2` dla T2 i `3` dla T3.
 
-| Usługa                              | Pola i działanie                                                                                                                          |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `ferroli_connect.set_schedule`      | Wymaga list dla wszystkich siedmiu dni, każdej zawierającej dokładnie 48 wartości (`1`, `2` lub `3`). Wysyła cały harmonogram.            |
-| `ferroli_connect.set_schedule_slot` | Wymaga dnia, początkowego indeksu przedziału (`0`–`47`) i wartości (`1`–`3`). Opcjonalny końcowy indeks włącznie zmienia cały zakres.      |
-| `ferroli_connect.read_schedule`     | Odczytuje wybrany dzień lub cały tydzień. Opcjonalny limit czasu wynosi 1–120 sekund (domyślnie 10).                                       |
+| Usługa                              | Pola i działanie                                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `ferroli_connect.set_schedule`      | Wymaga list dla wszystkich siedmiu dni, każdej zawierającej dokładnie 48 wartości (`1`, `2` lub `3`). Wysyła cały harmonogram.        |
+| `ferroli_connect.set_schedule_slot` | Wymaga dnia, początkowego indeksu przedziału (`0`–`47`) i wartości (`1`–`3`). Opcjonalny końcowy indeks włącznie zmienia cały zakres. |
+| `ferroli_connect.read_schedule`     | Odczytuje wybrany dzień lub cały tydzień. Opcjonalny limit czasu wynosi 1–120 sekund (domyślnie 10).                                  |
 
 ##### `ferroli_connect.set_schedule`
 
-| Pole                | Wymagane | Opis                                                                                                                                                                              |
-| ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Urządzenie docelowe | Tak      | Wybierz urządzenie termostatu w Home Assistant.                                                                                                                                  |
+| Pole                | Wymagane | Opis                                                                                                                                                                                               |
+| ------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Urządzenie docelowe | Tak      | Wybierz urządzenie termostatu w Home Assistant.                                                                                                                                                    |
 | `sunday`–`saturday` | Tak      | Podaj listy dla wszystkich siedmiu dni. Każda musi zawierać dokładnie 48 półgodzinnych wartości: `1` dla T1/Frost, `2` dla T2/Economy lub `3` dla T3/Comfort, w kolejności od niedzieli do soboty. |
 
 Przykład:
@@ -247,13 +249,13 @@ data:
 
 ##### `ferroli_connect.set_schedule_slot`
 
-| Pole                | Wymagane | Opis                                                                                                                   |
-| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Urządzenie docelowe | Tak      | Wybierz urządzenie termostatu w Home Assistant.                                                                        |
-| `day`               | Tak      | Zmieniany dzień: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` lub `saturday`.                    |
-| `start_time`        | Tak      | Indeks półgodzinnego przedziału od `0` do `47`; na przykład `13` oznacza 06:30.                                       |
-| `end_time`          | Nie      | Opcjonalny końcowy indeks włącznie od `0` do `47`.                                                                    |
-| `value`             | Tak      | Poziom temperatury: `1` dla T1/Frost, `2` dla T2/Economy lub `3` dla T3/Comfort.                                     |
+| Pole                | Wymagane | Opis                                                                                              |
+| ------------------- | -------- | ------------------------------------------------------------------------------------------------- |
+| Urządzenie docelowe | Tak      | Wybierz urządzenie termostatu w Home Assistant.                                                   |
+| `day`               | Tak      | Zmieniany dzień: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday` lub `saturday`. |
+| `start_time`        | Tak      | Indeks półgodzinnego przedziału od `0` do `47`; na przykład `13` oznacza 06:30.                   |
+| `end_time`          | Nie      | Opcjonalny końcowy indeks włącznie od `0` do `47`.                                                |
+| `value`             | Tak      | Poziom temperatury: `1` dla T1/Frost, `2` dla T2/Economy lub `3` dla T3/Comfort.                  |
 
 Przykład:
 
@@ -343,7 +345,7 @@ Obsługiwane zakresy temperatur zadanych:
   możesz skorzystać z tej lokalnej alternatywy:
 
   [![Repozytorium GitHub lokalnej alternatywy](https://img.shields.io/badge/github-josesblas%2Fferroli--connect-18bcf2?style=for-the-badge)](https://github.com/josesblas/ferroli-connect)
-  
+
   [![Bezpośredni link do lokalnej alternatywy w Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=josesblas&repository=ferroli-connect)
 
 - Hasło nie jest przechowywane, ale token dostępu jest. Chroń pliki i kopie
