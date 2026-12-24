@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "custom_components" / "ferrol
 from codec import (parse_packet, query_packet, relay_command,
                    relay_is_open, target_temperature,
                    decode_boiler_telemetry, parse_thermostat_points,
+                   parse_boiler_error, parse_boiler_points,
                    thermostat_manual_temperature_flag, thermostat_mode_command,
                    thermostat_temperature_command)
 
@@ -57,6 +58,24 @@ def test_query_packet_vector():
     )
     assert int.from_bytes(packet[:2], "big") == 1
     assert packet.count(bytes.fromhex("200b00020000")) == 2
+
+
+def test_boiler_points_and_error_vectors():
+    state = parse_boiler_points({
+        "points": {
+            "2000": "01F4",
+            "2019": "12",
+            "2018": "01",
+            "200E": "0001",
+            "200D": "0002",
+        }
+    })
+    assert state["current_temperature"] == 50.0
+    assert state["water_pressure"] == 1.8
+    assert state["winter_summer_mode"] == 1
+    assert state["device_error_raw"] == "0x0001"
+    assert state["boiler_error_code"] == "A01"
+    assert parse_boiler_error("0x0000")["display"] == "0"
 
 
 def test_malformed_tlvs_and_ranges():

@@ -1,8 +1,9 @@
 """Read-only boiler water temperature sensors."""
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, UnitOfTemperature
+from homeassistant.const import PERCENTAGE, UnitOfPressure, UnitOfTemperature
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import EntityCategory
 
 from .const import DOMAIN
 
@@ -15,6 +16,12 @@ SENSORS = (
     ("room_base_target_temperature", "room_base_target_temperature", "Room base target"),
     ("room_override_target_temperature", "room_override_target_temperature", "Room saved override target"),
     ("heating_modulation", "heating_modulation", "Heating modulation"),
+    ("water_pressure", "water_pressure", "Water pressure"),
+    ("boiler_error_code", "boiler_error_code", "Boiler error code"),
+    ("gateway_wifi_signal", "gateway_wifi_signal", "Gateway Wi-Fi signal"),
+    ("gateway_firmware", "gateway_firmware", "Gateway firmware"),
+    ("boiler_model", "boiler_model", "Boiler model"),
+    ("boiler_serial", "boiler_serial", "Boiler serial number"),
 )
 
 
@@ -39,6 +46,15 @@ class FerroliWaterSensor(SensorEntity):
             self._attr_native_unit_of_measurement = PERCENTAGE
             self._attr_device_class = None
             self._attr_state_class = SensorStateClass.MEASUREMENT
+        elif state_key == "water_pressure":
+            self._attr_native_unit_of_measurement = UnitOfPressure.BAR
+            self._attr_device_class = SensorDeviceClass.PRESSURE
+            self._attr_state_class = SensorStateClass.MEASUREMENT
+        elif state_key in ("boiler_error_code", "gateway_wifi_signal", "gateway_firmware",
+                           "boiler_model", "boiler_serial"):
+            self._attr_native_unit_of_measurement = None
+            self._attr_device_class = None
+            self._attr_entity_category = EntityCategory.DIAGNOSTIC
         elif state_key in ("current_temperature", "dhw_current_temperature", "room_temperature"):
             self._attr_state_class = SensorStateClass.MEASUREMENT
         device = entry.data["device"]
@@ -67,6 +83,10 @@ class FerroliWaterSensor(SensorEntity):
     @callback
     def _handle_update(self, state):
         value = state.get(self.state_key)
-        self._attr_available = isinstance(value, (int, float)) and not isinstance(value, bool)
+        valid = isinstance(value, (int, float)) and not isinstance(value, bool)
+        if self.state_key in ("boiler_error_code", "gateway_firmware",
+                              "boiler_model", "boiler_serial"):
+            valid = isinstance(value, str) and bool(value)
+        self._attr_available = valid
         self._attr_native_value = value if self._attr_available else None
         self.async_write_ha_state()

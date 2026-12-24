@@ -41,15 +41,52 @@ def test_refresh_rejected_token_enters_auth_recovery():
     assert "except aiohttp.ClientResponseError as err" in refresh
     assert "if err.status == 400" in refresh
     assert 'raise PermissionError("Ferroli token refresh was rejected")' in refresh
-    assert "raise\n        refreshed = result.get" in refresh
+    assert "            raise\n            refreshed =" in refresh
 
 
 def test_refresh_preserves_non_auth_errors_and_validates_token():
     api = (ROOT / "api.py").read_text()
     refresh = api[api.index("    async def refresh"):].splitlines()
     refresh = "\n".join(refresh)
-    assert "raise\n        refreshed = result.get" in refresh
+    assert "            raise\n            refreshed =" in refresh
     assert 'raise ValueError("Token refresh response has no token")' in refresh
+
+
+def test_climate_uses_home_assistant_native_temperature_attributes():
+    climate = (ROOT / "climate.py").read_text()
+    assert "_attr_native_temperature_unit" in climate
+    assert "_attr_native_current_temperature" in climate
+    assert "_attr_native_target_temperature" in climate
+    assert "_attr_temperature_unit" not in climate
+    assert "_attr_current_temperature" not in climate
+    assert "_attr_target_temperature" not in climate
+
+
+def test_api_refresh_is_serialized_and_device_listing_is_paginated():
+    api = (ROOT / "api.py").read_text()
+    assert "self._refresh_lock = asyncio.Lock()" in api
+    assert "async with self._refresh_lock" in api
+    assert "expired_token=self.token" in api
+    assert "page_size" in api and "page > 1000" in api
+    assert "result.get(\"access_token\")" in api
+
+
+def test_gateway_boiler_metadata_and_diagnostic_telemetry_contract():
+    api = (ROOT / "api.py").read_text()
+    runtime = (ROOT / "runtime.py").read_text()
+    codec = (ROOT / "codec.py").read_text()
+    sensor = (ROOT / "sensor.py").read_text()
+    assert "async def gateway_info" in api
+    assert "async def boiler_info" in api
+    assert "async def boiler_points" in api
+    assert "_poll_gateway_metadata" in runtime
+    assert "_poll_boiler_points" in runtime
+    assert "parse_boiler_points" in codec
+    assert "parse_boiler_error" in codec
+    assert '"water_pressure"' in sensor
+    assert '"boiler_error_code"' in sensor
+    assert '"gateway_firmware"' in sensor
+    assert '"boiler_model"' in sensor and '"boiler_serial"' in sensor
 
 
 def test_boiler_telemetry_watchdog_invalidates_and_reconnects():

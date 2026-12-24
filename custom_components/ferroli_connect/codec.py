@@ -19,6 +19,13 @@ HEATING_CURRENT_FLAG = 0x2000
 HEATING_DHW_CURRENT_FLAG = 0x2002
 HEATING_DHW_TARGET_FLAG = 0x2003  # Read-only telemetry flag
 HEATING_MODULATION_FLAG = 0x2023  # Boiler heating modulation percentage
+FLAME_STATUS_FLAG = 0x201A
+DHW_STATE_FLAG = 0x2014
+DHW_STATE_VALUES = {0x00: False, 0x0A: False, 0x0C: True}
+WATER_PRESSURE_FLAG = 0x2019
+WINTER_SUMMER_MODE_FLAG = 0x2018
+DEVICE_ERROR_FLAG = 0x200E
+ERROR_INFO_FLAG = 0x200D
 ACS_MIN_FLAG = 0x200A
 ACS_MAX_FLAG = 0x2009
 THERMOSTAT_ID_FLAG = 0x0017  # ThermostatID2.java: super((short) 23), decimal.
@@ -245,6 +252,95 @@ def target_temperature(payload: bytes) -> float | None:
     return int.from_bytes(payload, "big") / 10
 
 
+def water_pressure(payload: bytes) -> float | None:
+    if len(payload) != 1:
+        return None
+    return payload[0] / 10
+
+
+def parse_boiler_error(device_error_raw, error_info_raw=None) -> dict | None:
+    """Derive Ferroli's displayed error code from the two raw error fields."""
+    if not isinstance(device_error_raw, str) or not device_error_raw.lower().startswith("0x"):
+        return None
+    try:
+        error_code = int(device_error_raw[2:], 16)
+    except ValueError:
+        return None
+    if error_code == 0:
+        return {"code": 0, "type": None, "display": "0"}
+    error_type = None
+    if isinstance(error_info_raw, str) and error_info_raw.lower().startswith("0x"):
+        try:
+            error_type = (int(error_info_raw[2:], 16) >> 1) & 1
+        except ValueError:
+            pass
+    prefix = "A" if error_type == 1 else "F"
+    return {
+        "code": error_code,
+        "type": error_type,
+        "display": f"{prefix}{error_code:02d}" if error_type is not None else None,
+    }
+
+
+def parse_boiler_points(payload) -> dict:
+    """Parse source-mapped hexadecimal REST boiler points."""
+    if not isinstance(payload, dict):
+        return {}
+    for wrapper in ("boiler_points", "points", "results", "data", "values"):
+        candidate = payload.get(wrapper)
+        if isinstance(candidate, dict):
+            payload = candidate
+            break
+
+    def point(flag: int):
+        raw = next((payload.get(key) for key in
+                    (f"{flag:04X}", f"{flag:04x}", f"0x{flag:04X}", f"0x{flag:04x}")
+                    if payload.get(key) is not None), None)
+        if not isinstance(raw, str):
+            return None
+        try:
+            return bytes.fromhex(raw.strip().replace(" ", ""))
+        except ValueError:
+            return None
+
+    def temperature(flag: int):
+        raw = point(flag)
+        return int.from_bytes(raw, "big") / 10 if raw is not None and len(raw) == 2 else None
+
+    def byte(flag: int):
+        raw = point(flag)
+        return raw[0] if raw is not None and len(raw) == 1 else None
+
+    state = {}
+    for flag, key in ((HEATING_CURRENT_FLAG, "current_temperature"),
+                      (HEATING_DHW_CURRENT_FLAG, "dhw_current_temperature"),
+                      (HEATING_DHW_TARGET_FLAG, "dhw_target_temperature"),
+                      (HEATING_TARGET_FLAG, "target_temperature"),
+                      (HEATING_TARGET_FLAG, "heating_water_target_temperature")):
+        value = temperature(flag)
+        if value is not None:
+            state[key] = value
+    raw = point(WATER_PRESSURE_FLAG)
+    value = water_pressure(raw) if raw is not None else None
+    if value is not None:
+        state["water_pressure"] = value
+    mode = byte(WINTER_SUMMER_MODE_FLAG)
+    if mode in (0, 1, 2):
+        state["winter_summer_mode"] = mode
+    flame = byte(FLAME_STATUS_FLAG)
+    if flame in (0, 1):
+        state["burner_active"] = flame == 1
+    for flag, key in ((DEVICE_ERROR_FLAG, "device_error_raw"),
+                      (ERROR_INFO_FLAG, "error_info_raw")):
+        raw = point(flag)
+        if raw is not None:
+            state[key] = f"0x{raw.hex().upper()}"
+    error = parse_boiler_error(state.get("device_error_raw"), state.get("error_info_raw"))
+    if error and error.get("display") is not None:
+        state["boiler_error_code"] = error["display"]
+    return state
+
+
 def _boiler_target_command(flag: int, temp_c: float, **header) -> bytes:
     if isinstance(temp_c, bool) or not isinstance(temp_c, (int, float)):
         raise ValueError("temperature must be a finite whole number of Celsius")
@@ -274,6 +370,19 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
     if boiler_id is not None and boiler_id != BOILER_ID.to_bytes(4, "big"):
         raise ValueError("packet belongs to a different boiler")
     state = {}
+    raw = fields.get(WINTER_SUMMER_MODE_FLAG)
+    if raw is not None and len(raw) == 1 and raw[0] in (0, 1, 2):
+        state["winter_summer_mode"] = raw[0]
+    for flag, key in ((DEVICE_ERROR_FLAG, "device_error_raw"),
+                      (ERROR_INFO_FLAG, "error_info_raw")):
+        raw = fields.get(flag)
+        if raw is not None:
+            state[key] = f"0x{raw.hex().upper()}"
+    raw = fields.get(WATER_PRESSURE_FLAG)
+    if raw is not None:
+        value = water_pressure(raw)
+        if value is not None:
+            state["water_pressure"] = value
     if RELAY_FLAG in fields:
         value = relay_is_open(fields[RELAY_FLAG])
         if value is not None:
@@ -302,6 +411,9 @@ def decode_boiler_telemetry(packet: bytes) -> dict:
         value = fields[HEATING_ACTIVE_FLAG][0]
         if value in (0, 1):
             state["heating_active"] = value == 0
+    error = parse_boiler_error(state.get("device_error_raw"), state.get("error_info_raw"))
+    if error and error.get("display") is not None:
+        state["boiler_error_code"] = error["display"]
     for flag, key in ((0x2008, "min_temperature"), (0x2007, "max_temperature")):
         raw = fields.get(flag)
         if raw is not None and len(raw) == 1 and raw[0] > 0:

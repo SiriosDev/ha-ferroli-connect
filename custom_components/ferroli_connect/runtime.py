@@ -13,6 +13,8 @@ from homeassistant.util.ssl import client_context
 from .api import FerroliApi
 from .codec import (
     decode_boiler_telemetry,
+    parse_boiler_error,
+    parse_boiler_points,
     parse_thermostat_points,
     query_packet,
     thermostat_manual_temperature_flag,
@@ -31,6 +33,13 @@ BOILER_STATE_KEYS = (
     "dhw_target_temperature",
     "heating_modulation",
     "heating_active",
+    "water_pressure",
+    "winter_summer_mode",
+    "burner_active",
+    "dhw_active",
+    "device_error_raw",
+    "error_info_raw",
+    "boiler_error_code",
 )
 
 
@@ -54,6 +63,9 @@ class FerroliRuntime:
         self._client = None
         self._last_boiler_packet = None
         self._watchdog_task: asyncio.Task | None = None
+        self._gateway_task: asyncio.Task | None = None
+        self._boiler_points_task: asyncio.Task | None = None
+        self._boiler_info_loaded = False
         self._thermostat_task: asyncio.Task | None = None
         self._api = FerroliApi(async_get_clientsession(hass), entry.data["token"])
         self._thermostat_control_lock = asyncio.Lock()
@@ -101,6 +113,10 @@ class FerroliRuntime:
         self._task.add_done_callback(self._log_unexpected_task_exit)
         self._watchdog_task = asyncio.create_task(
             self._watch_boiler_telemetry(), name=f"ferroli-watchdog-{self.entry.entry_id}")
+        self._gateway_task = asyncio.create_task(
+            self._poll_gateway_metadata(), name=f"ferroli-gateway-{self.entry.entry_id}")
+        self._boiler_points_task = asyncio.create_task(
+            self._poll_boiler_points(), name=f"ferroli-boiler-points-{self.entry.entry_id}")
 
     @staticmethod
     def _log_unexpected_task_exit(task: asyncio.Task) -> None:
@@ -204,6 +220,66 @@ class FerroliRuntime:
             waiter[2].set()
         return update
 
+    async def _poll_gateway_metadata(self) -> None:
+        """Refresh gateway metadata such as Wi-Fi signal and firmware."""
+        user_slug = str(self.entry.data.get("user_slug", ""))
+        device_slug = str(self.entry.data["device"].get("slug", ""))
+        delay = 300
+        while not self._stopped:
+            try:
+                metadata = await self._api.gateway_info(user_slug, device_slug)
+                if not isinstance(metadata, dict):
+                    raise ValueError("Gateway info response is not an object")
+                if "wifiSignal" in metadata:
+                    self.state["gateway_wifi_signal"] = metadata["wifiSignal"]
+                version = metadata.get("version")
+                if isinstance(version, dict):
+                    self.state["gateway_firmware"] = (
+                        version.get("wifi_software") or version.get("mcu_software"))
+                self.on_update(dict(self.state))
+                delay = 300
+            except asyncio.CancelledError:
+                raise
+            except Exception as err:
+                _LOGGER.warning("Ferroli gateway metadata poll failed (%s)",
+                                type(err).__name__)
+                delay = min(max(delay * 2, 300), 1800)
+            await asyncio.sleep(delay)
+
+    async def _poll_boiler_points(self) -> None:
+        """Poll REST boiler points as a fallback and metadata source."""
+        slug = str(self.entry.data["device"].get("slug", ""))
+        delay = 60
+        while not self._stopped:
+            try:
+                if not self._boiler_info_loaded:
+                    info = await self._api.boiler_info(slug)
+                    if not isinstance(info, dict):
+                        raise ValueError("Boiler info response is not an object")
+                    self.state["boiler_info"] = info
+                    if isinstance(info.get("model"), str):
+                        self.state["boiler_model"] = info["model"]
+                    if isinstance(info.get("sn"), str):
+                        self.state["boiler_serial"] = info["sn"]
+                    self._boiler_info_loaded = True
+                update = parse_boiler_points(await self._api.boiler_points(slug))
+                if update:
+                    self.state.update(update)
+                    error = parse_boiler_error(
+                        self.state.get("device_error_raw"),
+                        self.state.get("error_info_raw"))
+                    if error and error.get("display") is not None:
+                        self.state["boiler_error_code"] = error["display"]
+                    self.on_update(dict(self.state))
+                delay = 60
+            except asyncio.CancelledError:
+                raise
+            except Exception as err:
+                _LOGGER.warning("Ferroli boiler REST poll failed (%s)",
+                                type(err).__name__)
+                delay = min(max(delay * 2, 60), 300)
+            await asyncio.sleep(delay)
+
     async def _watch_boiler_telemetry(self) -> None:
         """Invalidate stale boiler state and force the MQTT context to reconnect."""
         while not self._stopped:
@@ -284,4 +360,8 @@ class FerroliRuntime:
         if self._watchdog_task:
             self._watchdog_task.cancel()
             await asyncio.gather(self._watchdog_task, return_exceptions=True)
+        for task in (self._gateway_task, self._boiler_points_task):
+            if task:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
         self._client = None

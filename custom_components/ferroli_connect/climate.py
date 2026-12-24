@@ -21,7 +21,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class FerroliHeating(ClimateEntity):
     _attr_has_entity_name = True
     _attr_name = "Room thermostat"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_supported_features = ClimateEntityFeature(0)
     _attr_available = False
@@ -54,13 +54,13 @@ class FerroliHeating(ClimateEntity):
         self._state = dict(state)
         mode = state.get("room_mode")
         self._attr_available = "room_temperature" in state
-        self._attr_current_temperature = state.get("room_temperature")
+        self._attr_native_current_temperature = state.get("room_temperature")
         if mode in (1, 4):
-            self._attr_target_temperature = state.get("room_manual_target_temperature")
+            self._attr_native_target_temperature = state.get("room_manual_target_temperature")
         elif mode == 0:
-            self._attr_target_temperature = state.get("room_target_temperature")
+            self._attr_native_target_temperature = state.get("room_target_temperature")
         else:
-            self._attr_target_temperature = None
+            self._attr_native_target_temperature = None
         self._attr_hvac_mode = HVACMode.OFF if mode == 4 else HVACMode.HEAT if mode == 1 else None
         self.async_write_ha_state()
 
