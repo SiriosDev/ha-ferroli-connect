@@ -19,6 +19,13 @@ followed by the README. Do not copy unverified assumptions or old TODOs forward.
   (`README.md` and `README.*.md`) in the same update, translating prose while
   preserving technical names and configuration keys.
 
+## Changelogs and release notes
+
+- Organize changelogs hierarchically under the top-level categories `Added`,
+  `Changed`, `Fixed`, and `Removed`. Omit any category that has no entries.
+- Add topic-specific subheadings within a category when there is enough related
+  content to benefit from grouping.
+
 ## Readbacks and user-facing documentation
 
 - Treat readback mechanics and the distinction between publishing a schedule
