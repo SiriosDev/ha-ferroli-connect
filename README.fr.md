@@ -308,7 +308,7 @@ configuration, le sélecteur affiche les chaudières disponibles sous la forme
 - [Silent D Eco 30 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_si_unit.json)
 - [Silent D Eco 30 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_unit.json)
 - [Silent D Eco 40 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_40_si_unit.json)
-- ⚠️⚠️ **Non testé sur des chaudières réelles, ** ⚠️⚠️
+- ⚠️⚠️ **Non testé sur des chaudières réelles, peut ne pas fonctionner correctement** ⚠️⚠️
 - [Force W](custom_components/ferroli_connect/error_codes/Ferroli/force_w.json)
 - [Mach](custom_components/ferroli_connect/error_codes/Ferroli/mach.json)
 - [Opera](custom_components/ferroli_connect/error_codes/Ferroli/opera.json)
