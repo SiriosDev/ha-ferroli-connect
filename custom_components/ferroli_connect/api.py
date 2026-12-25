@@ -52,7 +52,9 @@ class FerroliApi:
             data={"username": username, "password": password},
             auth=False,
         )
-        self.token = result.get("token") or result.get("access")
+        self.token = (
+            result.get("token") or result.get("access") or result.get("access_token")
+        )
         if not self.token:
             raise ValueError("Login response did not contain an access token")
         return await self.current_user()

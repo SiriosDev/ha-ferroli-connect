@@ -411,8 +411,15 @@ class FerroliRuntime:
                 metadata = await self._api.gateway_info(user_slug, device_slug)
                 if not isinstance(metadata, dict):
                     raise ValueError("Gateway info response is not an object")
+                updated = False
                 if "wifiSignal" in metadata:
                     self.state["gateway_wifi_signal"] = metadata["wifiSignal"]
+                    updated = True
+                version = metadata.get("version")
+                if isinstance(version, dict):
+                    self.state["gateway_version"] = version
+                    updated = True
+                if updated:
                     self.on_update(dict(self.state))
                 delay = 300
             except asyncio.CancelledError:

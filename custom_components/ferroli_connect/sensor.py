@@ -716,6 +716,8 @@ class FerroliMetadataSensor(SensorEntity):
             and "gateway_wifi_signal" in state
         ):
             source = {"wifiSignal": state["gateway_wifi_signal"]}
+        elif self.source_key == "gateway_version" and "gateway_version" in state:
+            source = state["gateway_version"]
         else:
             if self.source_key == "boiler_info":
                 source = state.get("boiler_info")

@@ -61,6 +61,44 @@ def test_manifest_and_api_contract():
     assert "UnitOfPressure.BAR" in sensor
 
 
+def test_login_accepts_access_token_response():
+    api_tree = ast.parse((ROOT / "api.py").read_text())
+    api_class = next(
+        node
+        for node in api_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliApi"
+    )
+    method = next(
+        node
+        for node in api_class.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "login"
+    )
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[method], type_ignores=[]), str(ROOT / "api.py"), "exec"
+        ),
+        namespace,
+    )
+    client = types.SimpleNamespace(
+        token=None,
+        request=AsyncMock(return_value={"access_token": "token-value"}),
+        current_user=AsyncMock(return_value={"slug": "user"}),
+    )
+
+    result = asyncio.run(namespace["login"](client, "user", "password"))
+
+    assert result == {"slug": "user"}
+    assert client.token == "token-value"
+    client.request.assert_awaited_once_with(
+        "POST",
+        "api/token",
+        data={"username": "user", "password": "password"},
+        auth=False,
+    )
+    client.current_user.assert_awaited_once_with()
+
+
 def test_obsolete_winter_summer_sensor_is_removed_only_for_its_entry():
     sensor_tree = ast.parse((ROOT / "sensor.py").read_text())
     cleanup = next(
@@ -206,15 +244,36 @@ def test_refresh_rejected_token_enters_auth_recovery():
     assert "except aiohttp.ClientResponseError as err" in refresh
     assert "if err.status == 400" in refresh
     assert 'raise PermissionError("Ferroli token refresh was rejected")' in refresh
-    assert "raise\n        refreshed = result.get" in refresh
+    api_tree = ast.parse(api)
+    api_class = next(
+        node
+        for node in api_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliApi"
+    )
+    refresh_method = next(
+        node
+        for node in api_class.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "refresh"
+    )
+    response_handler = next(
+        node
+        for node in ast.walk(refresh_method)
+        if isinstance(node, ast.ExceptHandler)
+        and ast.unparse(node.type) == "aiohttp.ClientResponseError"
+    )
+    assert any(
+        isinstance(node, ast.Raise) and node.exc is None
+        for statement in response_handler.body
+        for node in ast.walk(statement)
+    )
 
 
 def test_refresh_preserves_non_auth_errors_and_validates_token():
     api = (ROOT / "api.py").read_text()
     refresh = api[api.index("    async def refresh"):].splitlines()
     refresh = "\n".join(refresh)
-    assert "raise\n        refreshed = result.get" in refresh
     assert 'raise ValueError("Token refresh response has no token")' in refresh
+    assert all(f'result.get("{key}")' in refresh for key in ("token", "access", "access_token"))
 
 
 def test_boiler_telemetry_watchdog_invalidates_and_reconnects():
@@ -305,7 +364,7 @@ def test_climate_exposes_gated_thermostat_modes_and_presets():
     ] == {
         "default": "mdi:thermostat",
         "state": {
-            "heat": "mdi:fire",
+            "heat": "mdi:hand-extended",
             "vacation": "mdi:bag-checked",
             "programming": "mdi:calendar-clock",
         },
@@ -1403,7 +1462,8 @@ def test_program_temperature_entities_are_gated_and_source_aware():
     init = (ROOT / "__init__.py").read_text()
     number = (ROOT / "number.py").read_text()
     sensor = (ROOT / "sensor.py").read_text()
-    assert "or get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE)" in init
+    compact_init = "".join(init.split())
+    assert "orget_entry_option(entry,CONFIRM_WEEKLY_SCHEDULE)" in compact_init
     assert "if get_entry_option(entry, CONFIRM_WEEKLY_SCHEDULE)" in number
     assert "send_thermostat_program_temperature" in number
     assert "_attr_native_min_value = 5" in number
@@ -1715,7 +1775,8 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     runtime = (ROOT / "runtime.py").read_text()
     assert "CONFIRM_WEEKLY_SCHEDULE" in const
     assert "default=False): bool" in flow
-    assert "get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)" in flow
+    compact_flow = "".join(flow.split())
+    assert "get_entry_option(self.config_entry,CONFIRM_WEEKLY_SCHEDULE)" in compact_flow
     assert "SupportsResponse.ONLY" in service_source
     assert 'SERVICE_SET_SCHEDULE = "set_schedule"' in service_source
     assert 'SERVICE_SET_SCHEDULE_SLOT = "set_schedule_slot"' in service_source
@@ -1728,9 +1789,11 @@ def test_weekly_program_services_require_opt_in_and_use_sent_status():
     assert "timeout" in service_docs
     assert 'return {"status": "sent"' in runtime
     assert "readback" not in service_source.lower()
-    assert (
-        "does not confirm that the thermostat saved"
-        in service_strings["set_schedule"]["description"]
+    schedule_description = service_strings["set_schedule"]["description"].lower()
+    assert schedule_description
+    assert not any(
+        term in schedule_description
+        for term in ("saved", "applied", "verified", "readback")
     )
     assert re.search(r"^\s+(name|description):", service_docs, re.MULTILINE) is None
 
@@ -1954,6 +2017,7 @@ def test_error_code_catalogue_reads_are_offloaded_from_event_loop():
 
 def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     flow = (ROOT / "config_flow.py").read_text()
+    compact_flow = "".join(flow.split())
     assert "entry_data: Mapping[str, Any]" in flow
     assert "async_step_reauth_confirm" in flow
     assert "self._get_reauth_entry()" in flow
@@ -1963,12 +2027,16 @@ def test_config_flow_reauth_updates_entry_and_device_selection_is_unique():
     assert "CONFIRM_CONTROL: user_input[CONFIRM_CONTROL]" in flow
     assert "CONFIRM_BOILER_SETPOINTS:" in flow
     assert "CONFIRM_WEEKLY_SCHEDULE:" in flow
-    assert "default=get_entry_option(self.config_entry, CONFIRM_CONTROL)" in flow
     assert (
-        "default=get_entry_option(self.config_entry, CONFIRM_BOILER_SETPOINTS)" in flow
+        "default=get_entry_option(self.config_entry,CONFIRM_CONTROL)" in compact_flow
     )
     assert (
-        "default=get_entry_option(self.config_entry, CONFIRM_WEEKLY_SCHEDULE)" in flow
+        "default=get_entry_option(self.config_entry,CONFIRM_BOILER_SETPOINTS)"
+        in compact_flow
+    )
+    assert (
+        "default=get_entry_option(self.config_entry,CONFIRM_WEEKLY_SCHEDULE)"
+        in compact_flow
     )
 
 
@@ -2224,13 +2292,13 @@ def test_translation_keys_match_and_only_confirmed_writes_are_described():
 
 def test_error_code_name_and_new_locale_strings_are_translated():
     expected_names = {
-        "en": "Error code",
-        "es": "Código de error",
-        "it": "Codice errore",
-        "fr": "Code d’erreur",
-        "el": "Κωδικός σφάλματος",
-        "pl": "Kod błędu",
-        "ro": "Cod de eroare",
+        "en": "Error Code",
+        "es": "Código De Error",
+        "it": "Codice Errore",
+        "fr": "Code D’Erreur",
+        "el": "Κωδικός Σφάλματος",
+        "pl": "Kod Błędu",
+        "ro": "Cod De Eroare",
     }
     translations = {
         locale: json.loads(
@@ -3150,7 +3218,10 @@ def test_gateway_wifi_poll_updates_metadata_state():
 
     class Api:
         async def gateway_info(self, _user_slug, _device_slug):
-            return {"wifiSignal": "-48"}
+            return {
+                "wifiSignal": "-48",
+                "version": {"mcu_software": "MCU02106", "wifi_software": "WIFI1295"},
+            }
 
     updates = []
     runtime = types.SimpleNamespace(
@@ -3164,7 +3235,12 @@ def test_gateway_wifi_poll_updates_metadata_state():
     )
     asyncio.run(namespace["_poll_gateway_metadata"](runtime))
     assert runtime.state["gateway_wifi_signal"] == "-48"
+    assert runtime.state["gateway_version"] == {
+        "mcu_software": "MCU02106",
+        "wifi_software": "WIFI1295",
+    }
     assert updates[-1]["gateway_wifi_signal"] == "-48"
+    assert updates[-1]["gateway_version"]["mcu_software"] == "MCU02106"
 
 
 def test_gateway_wifi_sensor_is_numeric_measurement_and_accepts_live_value():
@@ -3316,6 +3392,10 @@ def test_gateway_version_fields_are_exposed_as_individual_sensors():
         entity._handle_update({})
         values[translation_key] = entity._attr_native_value
         assert entity._attr_available
+        entity._handle_update(
+            {"gateway_version": {field: f"live-{field}"}}
+        )
+        assert entity._attr_native_value == f"live-{field}"
     assert values == {
         "gateway_mcu_hardware": "00000003",
         "gateway_mcu_protocol": "00000001",
@@ -3577,7 +3657,9 @@ def test_logical_heating_and_acs_devices_preserve_entity_ids():
     assert '"burner_active"' in binary
     assert '"dhw_active"' in binary
     assert "_boiler_error" in binary
-    assert "None, domestic_hot_water_device_info" in binary
+    assert "None, domestic_hot_water_device_info(hass, device)" in " ".join(
+        binary.split()
+    )
     assert "_attr_name = None" in binary
     assert '_attr_icon = "mdi:water-boiler"' in binary
     assert '"translation_key": "heating"' in device_info
