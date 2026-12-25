@@ -454,6 +454,10 @@ def test_programming_temperature_setter_activates_override_before_writing():
         ("override_temperature", 21.5),
         sdid="1234abcd",
         before_payload=("override_state", True),
+        optimistic_state={
+            "room_override_active": True,
+            "room_override_target_temperature": 21.5,
+        },
     )
 
     entity._state["room_override_active"] = True
@@ -463,6 +467,23 @@ def test_programming_temperature_setter_activates_override_before_writing():
         ("override_temperature", 22),
         sdid="1234abcd",
         before_payload=None,
+        optimistic_state={
+            "room_override_active": True,
+            "room_override_target_temperature": 22.0,
+        },
+    )
+
+    entity._state = {
+        "room_mode": 1,
+        "room_manual_target_temperature": 20.0,
+    }
+    entity.runtime.control_thermostat.reset_mock()
+    asyncio.run(namespace["async_set_temperature"](entity, temperature=19.5))
+    entity.runtime.control_thermostat.assert_awaited_once_with(
+        ("manual_temperature", 19.5),
+        sdid="1234abcd",
+        before_payload=None,
+        optimistic_state={"room_manual_target_temperature": 19.5},
     )
 
 
@@ -473,20 +494,42 @@ def test_thermostat_control_publishes_without_waiting_for_readback():
         for node in runtime_tree.body
         if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
     )
-    control = next(
+    methods = [
         node
         for node in runtime_class.body
-        if isinstance(node, ast.AsyncFunctionDef) and node.name == "control_thermostat"
-    )
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node.name
+        in {
+            "control_thermostat",
+            "_request_thermostat_refresh",
+            "_delayed_thermostat_refresh",
+        }
+    ]
     events = []
+    delay_started = asyncio.Event()
+    finish_delay = asyncio.Event()
+    delays = []
 
     async def publish(payload):
         events.append(("publish", payload))
 
-    namespace = {"asyncio": asyncio}
+    async def sleep(delay):
+        delays.append(delay)
+        delay_started.set()
+        await finish_delay.wait()
+
+    namespace = {
+        "asyncio": types.SimpleNamespace(
+            Event=asyncio.Event,
+            Lock=asyncio.Lock,
+            create_task=asyncio.create_task,
+            sleep=sleep,
+        ),
+        "THERMOSTAT_CONTROL_REFRESH_DELAY": 10,
+    }
     exec(
         compile(
-            ast.Module(body=[control], type_ignores=[]),
+            ast.Module(body=methods, type_ignores=[]),
             str(ROOT / "runtime.py"),
             "exec",
         ),
@@ -494,25 +537,216 @@ def test_thermostat_control_publishes_without_waiting_for_readback():
     )
 
     runtime = types.SimpleNamespace(
+        state={"thermostats": {"1234abcd": {"room_mode": 0}}},
+        on_update=lambda state: events.append(("update", state)),
         _thermostat_control_locks={},
+        _thermostat_control_refresh_tasks={},
+        _thermostat_control_revisions={},
+        _thermostat_poll_events={},
+        _stopped=False,
         publish=publish,
         _api=types.SimpleNamespace(thermostat_points=AsyncMock()),
     )
-    runtime.control_thermostat = types.MethodType(
-        namespace["control_thermostat"], runtime
-    )
-    asyncio.run(
-        runtime.control_thermostat(
+    for method in methods:
+        setattr(runtime, method.name, types.MethodType(namespace[method.name], runtime))
+
+    async def exercise():
+        await runtime.control_thermostat(
             b"temperature",
             sdid="1234abcd",
             before_payload=b"enable",
+            optimistic_state={
+                "room_override_active": True,
+                "room_override_target_temperature": 17.5,
+            },
         )
-    )
+        await asyncio.wait_for(delay_started.wait(), timeout=1)
+        assert delays == [10]
+        assert "1234abcd" not in runtime._thermostat_poll_events
+        finish_delay.set()
+        await asyncio.wait_for(
+            runtime._thermostat_control_refresh_tasks["1234abcd"], timeout=1
+        )
+        assert runtime._thermostat_poll_events["1234abcd"].is_set()
+
+    asyncio.run(exercise())
     assert events == [
         ("publish", b"enable"),
         ("publish", b"temperature"),
+        (
+            "update",
+            {
+                "thermostats": {
+                    "1234abcd": {
+                        "room_mode": 0,
+                        "room_override_active": True,
+                        "room_override_target_temperature": 17.5,
+                    }
+                }
+            },
+        ),
     ]
+    assert runtime._thermostat_poll_events["1234abcd"].is_set()
+    assert runtime._thermostat_control_refresh_tasks == {}
     runtime._api.thermostat_points.assert_not_awaited()
+
+
+def test_thermostat_refresh_does_not_overwrite_state_with_older_response():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node
+        for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    refresh = next(
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name == "async_refresh_thermostat"
+    )
+    namespace = {"asyncio": asyncio}
+    exec(
+        compile(
+            ast.Module(body=[refresh], type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
+        namespace,
+    )
+
+    async def verify():
+        request_started = asyncio.Event()
+        release_request = asyncio.Event()
+
+        async def thermostat_points(*args):
+            request_started.set()
+            await release_request.wait()
+            return {"room_manual_target_temperature": 21.0}
+
+        runtime = types.SimpleNamespace(
+            _thermostat_poll_locks={"1234abcd": asyncio.Lock()},
+            _thermostat_control_revisions={"1234abcd": 0},
+            _api=types.SimpleNamespace(thermostat_points=thermostat_points),
+            entry=types.SimpleNamespace(
+                data={"device": {"device_code": "gateway"}}
+            ),
+            state={
+                "thermostats": {
+                    "1234abcd": {"room_manual_target_temperature": 17.5}
+                }
+            },
+        )
+        refresh_task = asyncio.create_task(
+            namespace["async_refresh_thermostat"](runtime, "1234abcd")
+        )
+        await asyncio.wait_for(request_started.wait(), timeout=1)
+        runtime._thermostat_control_revisions["1234abcd"] += 1
+        release_request.set()
+        await asyncio.wait_for(refresh_task, timeout=1)
+        assert runtime.state["thermostats"]["1234abcd"][
+            "room_manual_target_temperature"
+        ] == 17.5
+
+    asyncio.run(verify())
+
+
+def test_thermostat_refresh_replaces_optimistic_state_with_readback():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node
+        for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    refresh = next(
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name == "async_refresh_thermostat"
+    )
+    namespace = {
+        "asyncio": asyncio,
+        "parse_thermostat_program_points": lambda points: {},
+        "parse_thermostat_points": lambda points, manual_temp_flag: points,
+    }
+    exec(
+        compile(
+            ast.Module(body=[refresh], type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
+        namespace,
+    )
+
+    async def verify():
+        async def thermostat_points(*args):
+            return {"room_manual_target_temperature": 21.0}
+
+        runtime = types.SimpleNamespace(
+            _thermostat_poll_locks={"1234abcd": asyncio.Lock()},
+            _thermostat_control_revisions={"1234abcd": 1},
+            _thermostat_manual_temp_flags={"1234abcd": 0x1010},
+            _api=types.SimpleNamespace(thermostat_points=thermostat_points),
+            entry=types.SimpleNamespace(
+                data={"device": {"device_code": "gateway"}}
+            ),
+            state={
+                "thermostats": {
+                    "1234abcd": {"room_manual_target_temperature": 17.5}
+                }
+            },
+            _record_thermostat_rest_programs=lambda sdid, programs: None,
+        )
+
+        def set_state(sdid, points):
+            runtime.state["thermostats"][sdid] = points
+
+        runtime._set_thermostat_state = set_state
+        runtime._update_thermostat_schedule_state = lambda sdid: None
+        await namespace["async_refresh_thermostat"](runtime, "1234abcd")
+        assert runtime.state["thermostats"]["1234abcd"][
+            "room_manual_target_temperature"
+        ] == 21.0
+
+    asyncio.run(verify())
+
+
+def test_thermostat_poll_wakes_for_requested_refresh():
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node
+        for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    poll = next(
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "_poll_thermostat"
+    )
+    namespace = {"asyncio": asyncio}
+    exec(
+        compile(
+            ast.Module(body=[poll], type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    refresh_event = asyncio.Event()
+    refresh_calls = []
+
+    async def refresh(sdid):
+        refresh_calls.append(sdid)
+        refresh_event.set()
+        if len(refresh_calls) == 2:
+            runtime._stopped = True
+
+    runtime = types.SimpleNamespace(
+        _stopped=False,
+        _thermostat_poll_events={"1234abcd": refresh_event},
+        async_refresh_thermostat=refresh,
+    )
+    asyncio.run(namespace["_poll_thermostat"](runtime, "1234abcd"))
+    assert refresh_calls == ["1234abcd"] * 2
 
 
 def test_thermostat_state_is_isolated_for_each_secondary_device():
@@ -578,6 +812,7 @@ def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
     runtime = types.SimpleNamespace(
         state={},
         _thermostat_programs={},
+        _thermostat_program_slot_programs={},
         _thermostat_program_readback={},
         _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
@@ -603,22 +838,23 @@ def test_thermostat_program_temperature_readback_is_separate_from_sent_values():
         "device_readback",
         "device_readback",
     ]
-    runtime._thermostat_rest_programs["child"] = {
-        0: [index % 3 for index in range(48)],
-    }
+    device_day = [index % 3 for index in range(48)]
+    sent_day = [2] * 48
+    runtime._thermostat_programs["child"] = {0: [1] * 48, 1: sent_day}
+    runtime._thermostat_rest_programs["child"] = {0: device_day}
     runtime._update_thermostat_schedule_state("child")
     schedule = runtime.state["thermostat_schedules"]["child"]
-    assert schedule["days"] == runtime._thermostat_rest_programs["child"]
+    assert schedule["days"] == {0: device_day, 1: sent_day}
     assert schedule["source"] == "device_readback"
 
     runtime._thermostat_program_temperatures["child"] = [5.5, None, 22.5]
     runtime._update_thermostat_schedule_state("child")
     schedule = runtime.state["thermostat_schedules"]["child"]
-    assert schedule["temperatures"] == [5.5, 20.0, 22.5]
+    assert schedule["temperatures"] == [5.0, 20.0, 22.0]
     assert schedule["temperature_sources"] == [
-        "sent_unconfirmed",
         "device_readback",
-        "sent_unconfirmed",
+        "device_readback",
+        "device_readback",
     ]
     assert updates[-1]["thermostat_schedules"]["child"] == schedule
 
@@ -712,25 +948,62 @@ def test_rest_program_poll_cache_keeps_known_days_when_response_is_partial():
     assert runtime._thermostat_rest_programs["child"][1] is not monday
 
 
-def test_verified_boiler_setpoint_writes_are_readback_gated():
+def test_boiler_setpoint_writes_update_optimistically_then_use_telemetry():
     const = (ROOT / "const.py").read_text()
     number = (ROOT / "number.py").read_text()
-    codec = (ROOT / "codec.py").read_text()
-    runtime = (ROOT / "runtime.py").read_text()
     assert '"number"' in const
-    assert "dhw_target_command" in codec and "target_command" in codec
     assert "get_entry_option(entry, CONFIRM_BOILER_SETPOINTS)" in number
     assert number.count("FerroliWaterTargetNumber") >= 2
-    method = runtime[
-        runtime.index("async def control_boiler_setpoint") : runtime.index(
-            "def next_message_id"
-        )
+    runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
+    runtime_class = next(
+        node
+        for node in runtime_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "FerroliRuntime"
+    )
+    methods = [
+        node
+        for node in runtime_class.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name in {"_record_boiler_packet", "control_boiler_setpoint"}
     ]
-    assert "update.get(waiter[0]) == waiter[1]" in runtime
-    assert "event.wait()" in method
-    assert "Ferroli setpoint write was not confirmed by telemetry" in method
-    assert method.index("event.wait()") < method.index("return")
-    assert "self.state[" not in method
+    namespace = {
+        "asyncio": asyncio,
+        "decode_boiler_telemetry": lambda payload: {"target_temperature": 21.0},
+    }
+    exec(
+        compile(
+            ast.Module(body=methods, type_ignores=[]),
+            str(ROOT / "runtime.py"),
+            "exec",
+        ),
+        namespace,
+    )
+    updates = []
+    published = []
+
+    async def publish(payload):
+        published.append(payload)
+
+    runtime = types.SimpleNamespace(
+        _boiler_control_lock=asyncio.Lock(),
+        publish=publish,
+        state={"target_temperature": 18.0},
+        on_update=updates.append,
+    )
+    for method in methods:
+        setattr(runtime, method.name, types.MethodType(namespace[method.name], runtime))
+    asyncio.run(
+        runtime.control_boiler_setpoint(
+            b"boiler-target",
+            state_key="target_temperature",
+            expected_value=22.0,
+        )
+    )
+    assert published == [b"boiler-target"]
+    assert runtime.state["target_temperature"] == 22.0
+    assert updates[-1]["target_temperature"] == 22.0
+    asyncio.run(runtime._record_boiler_packet(b"telemetry"))
+    assert runtime.state["target_temperature"] == 21.0
 
 
 def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
@@ -744,6 +1017,8 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         "_require_schedule_control",
         "_schedule_control_lock",
         "_schedule_packet",
+        "_request_thermostat_refresh",
+        "_delayed_thermostat_refresh",
         "_update_thermostat_schedule_state",
         "send_thermostat_weekly_program",
         "send_thermostat_program_slot",
@@ -768,6 +1043,7 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
             key, entry.data.get(key, False)
         ),
         "thermostat_program_command": build_packet,
+        "THERMOSTAT_CONTROL_REFRESH_DELAY": 10,
     }
     exec(
         compile(
@@ -789,6 +1065,10 @@ def test_weekly_program_runtime_reports_sent_and_updates_shadow_after_publish():
         _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
         _thermostat_program_temperature_readback={},
+        _thermostat_control_revisions={},
+        _thermostat_control_refresh_tasks={},
+        _thermostat_poll_events={},
+        _stopped=False,
         state={},
         on_update=lambda state: None,
         publish=AsyncMock(),
@@ -972,6 +1252,7 @@ def test_weekly_program_runtime_reads_responses_sequentially_and_keeps_partial_d
         _mqtt_ready=asyncio.Event(),
         _thermostat_program_temperatures={},
         _thermostat_programs={},
+        _thermostat_program_slot_programs={},
         on_update=lambda _state: None,
         next_message_id=lambda: 1,
     )
@@ -1017,6 +1298,8 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         "_require_schedule_control",
         "_schedule_control_lock",
         "_update_thermostat_schedule_state",
+        "_request_thermostat_refresh",
+        "_delayed_thermostat_refresh",
         "send_thermostat_program_temperature",
     }
     methods = [
@@ -1039,6 +1322,7 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
             key, entry.data.get(key, False)
         ),
         "thermostat_program_temperatures_command": build_temperatures,
+        "THERMOSTAT_CONTROL_REFRESH_DELAY": 10,
     }
     exec(
         compile(
@@ -1055,10 +1339,15 @@ def test_program_temperature_number_write_cache_updates_only_after_publish():
         entry=entry,
         _thermostat_program_locks={},
         _thermostat_programs={},
+        _thermostat_program_slot_programs={},
         _thermostat_program_readback={},
         _thermostat_rest_programs={},
         _thermostat_program_temperatures={},
         _thermostat_program_temperature_readback={"child": [19.0, 21.0, 23.5]},
+        _thermostat_control_revisions={},
+        _thermostat_control_refresh_tasks={},
+        _thermostat_poll_events={},
+        _stopped=False,
         state={},
         on_update=updates.append,
         publish=AsyncMock(),

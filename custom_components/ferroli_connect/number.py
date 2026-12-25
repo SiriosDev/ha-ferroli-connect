@@ -1,4 +1,4 @@
-"""Opt-in boiler water setpoint controls with telemetry-confirmed writes."""
+"""Opt-in boiler water setpoint controls with telemetry-reconciled state."""
 
 import time
 

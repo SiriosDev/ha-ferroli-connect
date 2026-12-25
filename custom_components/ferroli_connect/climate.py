@@ -166,6 +166,10 @@ class FerroliHeating(ClimateEntity):
             packet = thermostat_override_temperature_command(
                 self.sdid, value, **self._header()
             )
+            optimistic_state = {
+                "room_override_active": True,
+                "room_override_target_temperature": float(value),
+            }
         else:
             packet = thermostat_temperature_command(
                 self.sdid,
@@ -173,10 +177,12 @@ class FerroliHeating(ClimateEntity):
                 manual_temp_flag=self.manual_temp_flag,
                 **self._header(),
             )
+            optimistic_state = {"room_manual_target_temperature": float(value)}
         await self.runtime.control_thermostat(
             packet,
             sdid=self.sdid,
             before_payload=before_payload,
+            optimistic_state=optimistic_state,
         )
 
     async def async_set_hvac_mode(self, hvac_mode):
@@ -211,4 +217,5 @@ class FerroliHeating(ClimateEntity):
         await self.runtime.control_thermostat(
             thermostat_mode_command(self.sdid, mode, **self._header()),
             sdid=self.sdid,
+            optimistic_state={"room_mode": mode},
         )

@@ -33,6 +33,7 @@ from .device_info import boiler_device_info
 _LOGGER = logging.getLogger(__name__)
 
 BOILER_TELEMETRY_TIMEOUT = 15 * 60
+THERMOSTAT_CONTROL_REFRESH_DELAY = 10
 BOILER_STATE_KEYS = (
     "relay_open",
     "target_temperature",
@@ -70,6 +71,9 @@ class FerroliRuntime:
         self._watchdog_task: asyncio.Task | None = None
         self._mqtt_ready = asyncio.Event()
         self._thermostat_tasks: dict[str, asyncio.Task] = {}
+        self._thermostat_poll_events: dict[str, asyncio.Event] = {}
+        self._thermostat_control_refresh_tasks: dict[str, asyncio.Task] = {}
+        self._thermostat_control_revisions: dict[str, int] = {}
         self._thermostat_poll_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_program_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_programs: dict[str, dict[int, list[int]]] = {}
@@ -89,7 +93,6 @@ class FerroliRuntime:
         self._thermostat_control_locks: dict[str, asyncio.Lock] = {}
         self._thermostat_manual_temp_flags: dict[str, int] = {}
         self._boiler_control_lock = asyncio.Lock()
-        self._boiler_control_waiter: tuple[str, float, asyncio.Event] | None = None
         self._boiler_task: asyncio.Task | None = None
         self._boiler_info = None
         self._mqtt_water_pressure_seen = False
@@ -141,6 +144,7 @@ class FerroliRuntime:
                 ):
                     continue
                 sdid = child["sdid"]
+                self._thermostat_poll_events.setdefault(sdid, asyncio.Event())
                 self._thermostat_manual_temp_flags[sdid] = (
                     thermostat_manual_temperature_flag(device, child)
                 )
@@ -263,7 +267,11 @@ class FerroliRuntime:
 
     async def _poll_thermostat(self, sdid: str) -> None:
         delay = 1
+        refresh_event = self._thermostat_poll_events.setdefault(
+            sdid, asyncio.Event()
+        )
         while not self._stopped:
+            refresh_event.clear()
             try:
                 await self.async_refresh_thermostat(sdid)
                 delay = 60
@@ -276,15 +284,21 @@ class FerroliRuntime:
                     "Ferroli thermostat poll failed (%s)", type(err).__name__
                 )
                 delay = min(max(delay * 2, 2), 60)
-            await asyncio.sleep(delay)
+            try:
+                await asyncio.wait_for(refresh_event.wait(), timeout=delay)
+            except TimeoutError:
+                pass
 
     async def async_refresh_thermostat(self, sdid: str) -> None:
         """Refresh thermostat points and schedule through the normal REST poll."""
         lock = self._thermostat_poll_locks.setdefault(sdid, asyncio.Lock())
         async with lock:
+            control_revision = self._thermostat_control_revisions.get(sdid, 0)
             result = await self._api.thermostat_points(
                 str(self.entry.data["device"]["device_code"]), sdid
             )
+            if control_revision != self._thermostat_control_revisions.get(sdid, 0):
+                return
             programs = parse_thermostat_program_points(result)
             self._record_thermostat_rest_programs(sdid, programs)
             update = parse_thermostat_points(
@@ -300,6 +314,23 @@ class FerroliRuntime:
             return
         cached = self._thermostat_rest_programs.setdefault(sdid, {})
         cached.update({day: list(slots) for day, slots in programs.items()})
+
+    def _request_thermostat_refresh(self, sdid: str) -> None:
+        self._thermostat_control_revisions[sdid] = (
+            self._thermostat_control_revisions.get(sdid, 0) + 1
+        )
+        previous_task = self._thermostat_control_refresh_tasks.get(sdid)
+        if previous_task is not None:
+            previous_task.cancel()
+        self._thermostat_control_refresh_tasks[sdid] = asyncio.create_task(
+            self._delayed_thermostat_refresh(sdid)
+        )
+
+    async def _delayed_thermostat_refresh(self, sdid: str) -> None:
+        await asyncio.sleep(THERMOSTAT_CONTROL_REFRESH_DELAY)
+        self._thermostat_control_refresh_tasks.pop(sdid, None)
+        if not self._stopped:
+            self._thermostat_poll_events.setdefault(sdid, asyncio.Event()).set()
 
     def _set_thermostat_state(self, sdid: str, points: dict | None) -> None:
         thermostats = dict(self.state.get("thermostats", {}))
@@ -330,6 +361,9 @@ class FerroliRuntime:
                         and (band == 0 or value > 4)
                     ):
                         readback[band] = float(value)
+                        sent = self._thermostat_program_temperatures.get(sdid)
+                        if sent is not None and band < len(sent):
+                            sent[band] = None
 
     async def _poll_boiler(self) -> None:
         """Periodically read boiler_points as a REST telemetry fallback."""
@@ -422,22 +456,25 @@ class FerroliRuntime:
         schedules = dict(self.state.get("thermostat_schedules", {}))
         schedule = {}
         programs = self._thermostat_programs.get(sdid)
+        slot_programs = self._thermostat_program_slot_programs.get(sdid)
         readback = self._thermostat_program_readback.get(sdid)
         rest_programs = self._thermostat_rest_programs.get(sdid)
+        sent_days = dict(programs or {})
+        sent_days.update(slot_programs or {})
+        days = sent_days
+        has_device_readback = False
+        if rest_programs:
+            days.update(rest_programs)
+            has_device_readback = True
         if readback:
-            days = dict(rest_programs or {})
             days.update(readback)
+            has_device_readback = True
+        if days:
             schedule["days"] = {day: list(slots) for day, slots in days.items()}
-            schedule["source"] = "device_readback"
-        elif programs is not None:
-            schedule["days"] = {day: list(slots) for day, slots in programs.items()}
-            schedule["source"] = "last_sent_local_cache"
-        elif rest_programs is not None:
-            schedule["days"] = {
-                day: list(slots) for day, slots in rest_programs.items()
-            }
-            schedule["source"] = "device_readback"
-        elif readback is not None:
+            schedule["source"] = (
+                "device_readback" if has_device_readback else "last_sent_local_cache"
+            )
+        elif readback is not None or rest_programs is not None:
             schedule["days"] = {}
             schedule["source"] = "device_readback"
         sent_temperatures = self._thermostat_program_temperatures.get(sdid, [])
@@ -455,16 +492,16 @@ class FerroliRuntime:
                 if band < len(readback_temperatures)
                 else None
             )
-            if isinstance(sent_value, (int, float)) and not isinstance(
-                sent_value, bool
-            ):
-                temperatures.append(sent_value)
-                temperature_sources.append("sent_unconfirmed")
-            elif isinstance(readback_value, (int, float)) and not isinstance(
+            if isinstance(readback_value, (int, float)) and not isinstance(
                 readback_value, bool
             ):
                 temperatures.append(readback_value)
                 temperature_sources.append("device_readback")
+            elif isinstance(sent_value, (int, float)) and not isinstance(
+                sent_value, bool
+            ):
+                temperatures.append(sent_value)
+                temperature_sources.append("sent_unconfirmed")
             else:
                 temperatures.append(None)
                 temperature_sources.append(None)
@@ -600,9 +637,11 @@ class FerroliRuntime:
         normalized = {day: list(slots) for day, slots in programs.items()}
         async with self._schedule_control_lock(sdid):
             await self.publish(self._schedule_packet(sdid, normalized))
+            self._request_thermostat_refresh(sdid)
             self._thermostat_programs[sdid] = normalized
             self._thermostat_program_slot_programs.pop(sdid, None)
             self._thermostat_program_readback.pop(sdid, None)
+            self._thermostat_rest_programs.pop(sdid, None)
             self._update_thermostat_schedule_state(sdid)
         return {"status": "sent", "days_sent": 7, "slots_sent": 336}
 
@@ -651,10 +690,10 @@ class FerroliRuntime:
 
         def cached_day_program() -> list[int] | None:
             schedules = (
-                self._thermostat_programs.get(sdid),
-                self._thermostat_program_slot_programs.get(sdid),
-                self._thermostat_program_readback.get(sdid),
                 self._thermostat_rest_programs.get(sdid),
+                self._thermostat_program_readback.get(sdid),
+                self._thermostat_program_slot_programs.get(sdid),
+                self._thermostat_programs.get(sdid),
             )
             for schedule in schedules:
                 slots = schedule.get(day) if schedule is not None else None
@@ -681,6 +720,13 @@ class FerroliRuntime:
             updated_day = cached_day_program() or list(baseline)
             updated_day[slot : end_slot + 1] = [value] * (end_slot - slot + 1)
             await self.publish(self._schedule_packet(sdid, {day: updated_day}))
+            self._request_thermostat_refresh(sdid)
+            readback = self._thermostat_program_readback.get(sdid)
+            if readback is not None:
+                readback.pop(day, None)
+            rest_programs = self._thermostat_rest_programs.get(sdid)
+            if rest_programs is not None:
+                rest_programs.pop(day, None)
             if (
                 previous is not None
                 and set(previous) == set(range(7))
@@ -692,8 +738,6 @@ class FerroliRuntime:
                 updated[day] = updated_day
                 self._thermostat_programs[sdid] = updated
                 self._thermostat_program_slot_programs.pop(sdid, None)
-                self._thermostat_program_readback.pop(sdid, None)
-                self._update_thermostat_schedule_state(sdid)
             else:
                 slot_programs = {
                     current_day: list(slots)
@@ -703,6 +747,7 @@ class FerroliRuntime:
                 }
                 slot_programs[day] = updated_day
                 self._thermostat_program_slot_programs[sdid] = slot_programs
+            self._update_thermostat_schedule_state(sdid)
         result = {"status": "sent", "day": day, "slot": slot}
         if end_slot != slot:
             result["end_slot"] = end_slot
@@ -738,10 +783,10 @@ class FerroliRuntime:
                         else None
                     )
                     value = (
-                        sent_value
-                        if isinstance(sent_value, (int, float))
-                        and not isinstance(sent_value, bool)
-                        else readback_value
+                        readback_value
+                        if isinstance(readback_value, (int, float))
+                        and not isinstance(readback_value, bool)
+                        else sent_value
                     )
                     if not isinstance(value, (int, float)) or isinstance(value, bool):
                         raise RuntimeError(
@@ -756,8 +801,10 @@ class FerroliRuntime:
                 timezone_offset_hours=max(0, min(255, 12 - int(time.timezone / 3600))),
             )
             await self.publish(payload)
+            self._request_thermostat_refresh(sdid)
             sent_values = [round(float(value), 1) for value in temperatures]
             self._thermostat_program_temperatures[sdid] = sent_values
+            self._thermostat_program_temperature_readback[sdid] = [None, None, None]
             self._update_thermostat_schedule_state(sdid)
         return {
             "status": "sent",
@@ -771,9 +818,6 @@ class FerroliRuntime:
         if "water_pressure" in update:
             self._mqtt_water_pressure_seen = True
         self.state.update(update)
-        waiter = self._boiler_control_waiter
-        if waiter and update.get(waiter[0]) == waiter[1]:
-            waiter[2].set()
         return update
 
     async def _watch_boiler_telemetry(self) -> None:
@@ -798,27 +842,11 @@ class FerroliRuntime:
     async def control_boiler_setpoint(
         self, payload: bytes, *, state_key: str, expected_value: float
     ) -> None:
-        """Publish a boiler target and require the matching MQTT telemetry echo."""
+        """Publish a boiler target and show it until telemetry updates the state."""
         async with self._boiler_control_lock:
-            event = asyncio.Event()
-            self._boiler_control_waiter = (state_key, expected_value, event)
-            try:
-                for attempt in range(3):
-                    if attempt:
-                        await asyncio.sleep(1)
-                    await self.publish(payload)
-                    try:
-                        await asyncio.wait_for(event.wait(), timeout=1)
-                        return
-                    except TimeoutError:
-                        continue
-                self.state.pop(state_key, None)
-                self.on_update(dict(self.state))
-                raise RuntimeError(
-                    "Ferroli setpoint write was not confirmed by telemetry"
-                )
-            finally:
-                self._boiler_control_waiter = None
+            await self.publish(payload)
+            self.state[state_key] = expected_value
+            self.on_update(dict(self.state))
 
     async def control_thermostat(
         self,
@@ -826,6 +854,7 @@ class FerroliRuntime:
         *,
         sdid: str | None = None,
         before_payload: bytes | None = None,
+        optimistic_state: dict[str, object] | None = None,
     ) -> None:
         """Publish a thermostat command sequence without waiting for readback."""
         manual_temp_flags = getattr(self, "_thermostat_manual_temp_flags", {})
@@ -844,6 +873,22 @@ class FerroliRuntime:
             if before_payload is not None:
                 await self.publish(before_payload)
             await self.publish(payload)
+            if optimistic_state:
+                thermostats = self.state.get("thermostats")
+                if not isinstance(thermostats, dict):
+                    thermostats = {}
+                else:
+                    thermostats = dict(thermostats)
+                thermostat_state = thermostats.get(sdid)
+                if not isinstance(thermostat_state, dict):
+                    thermostat_state = {}
+                else:
+                    thermostat_state = dict(thermostat_state)
+                thermostat_state.update(optimistic_state)
+                thermostats[sdid] = thermostat_state
+                self.state["thermostats"] = thermostats
+                self.on_update(dict(self.state))
+            self._request_thermostat_refresh(sdid)
 
     def next_message_id(self) -> int:
         self._message_id = self._message_id % 255 + 1
@@ -860,6 +905,14 @@ class FerroliRuntime:
             await asyncio.gather(
                 *self._thermostat_tasks.values(), return_exceptions=True
             )
+        for task in self._thermostat_control_refresh_tasks.values():
+            task.cancel()
+        if self._thermostat_control_refresh_tasks:
+            await asyncio.gather(
+                *self._thermostat_control_refresh_tasks.values(),
+                return_exceptions=True,
+            )
+            self._thermostat_control_refresh_tasks.clear()
         if self._boiler_task:
             self._boiler_task.cancel()
             await asyncio.gather(self._boiler_task, return_exceptions=True)

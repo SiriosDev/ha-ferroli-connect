@@ -21,15 +21,19 @@ MAC address, or Wi-Fi box identifiers for them.
 
 - The climate entity reports each thermostat's room temperature, effective
   target, and supported mode/preset. Thermostat target and mode writes are
-  opt-in and reported after publication; regular polling updates the displayed
-  state afterward.
+  opt-in and update the displayed mode or target after publication. A command
+  triggers one additional refresh for that thermostat after 10 seconds; later
+  device values replace the local update, and the service does not wait for
+  the refresh response.
 - Boiler heating-water and DHW target number entities are separately
   opt-in. Supported ranges are 25–85 °C and 30–65 °C respectively, in
-  integer-degree steps; writes require matching MQTT telemetry readback.
+  integer-degree steps. Published targets are shown immediately; later MQTT
+  telemetry or REST polling replaces them with the reported device value.
 - Schedule temperature entities (T1/T2/T3) are opt-in and support 5.0–35.0 °C
   in 0.5 °C steps. Their device values are read through REST point polling.
-  After a successful publish, the session-local value takes precedence in the
-  entity and is marked sent/unconfirmed; the shadow is lost on reload.
+  After a successful publish, the session-local value is shown as
+  sent/unconfirmed until a valid device readback replaces it; unread bands
+  retain their sent value. The shadow is lost on reload.
 - Daily thermostat schedules are decoded from valid REST point responses.
   Returned days are merged into an in-memory cache; missing or malformed days
   are not synthesized. The calculated scheduled-temperature sensor is
@@ -60,11 +64,12 @@ present.
 Daily schedules and T1/T2/T3 temperatures are also read through regular REST
 point polling. A successful MQTT publication only confirms that the packet was
 sent, not that the thermostat saved or applied the change. Full-week sends and
-T1/T2/T3 writes update session-local shadows; the T1/T2/T3 entity prefers its
-sent shadow over device readback and labels it unconfirmed. These shadows are
-lost on reload. To check a schedule change, compare a fresh device readback
-from polling or an explicit day query against all 48 submitted slots; QoS 1
-delivery is not application-level confirmation.
+T1/T2/T3 writes update session-local shadows for immediate display. Valid
+device readback replaces the shadow for returned days or temperature bands;
+missing values retain their sent state. These shadows are lost on reload. To
+check a schedule change, compare a fresh device readback from polling or an
+explicit day query against all 48 submitted slots; QoS 1 delivery is not
+application-level confirmation.
 
 When schedule sending is enabled, these services are registered:
 
