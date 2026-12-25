@@ -282,6 +282,8 @@ el selector muestra las calderas disponibles como
 <details>
 <summary>Ferroli</summary>
 
+- [Bluehelix Hitech Rrt C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json)
+- ⚠️⚠️ **No probado en calderas reales, pero debería funcionar** ⚠️⚠️
 - [Atlas D](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d.json)
 - [Atlas D Eco 30 42 K 100 130 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_30_42_k_100_130_unit.json)
 - [Atlas D Eco 56 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_56_unit.json)
@@ -289,15 +291,11 @@ el selector muestra las calderas disponibles como
 - [Atlas D Eco Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_unit.json)
 - [Bluehelix Alpha C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_alpha_c.json)
 - [Bluehelix Hitech B 34 K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_b_34_k_50.json)
-- [Bluehelix Hitech Rrt C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json)
 - [Bluehelix Hitech Rrt H 2022](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2022.json)
 - [Bluehelix Hitech Rrt H 2025](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2025.json)
 - [Bluehelix Hitech Rrt K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_k_50.json)
 - [Bluehelix Theta 24 C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_theta_24_c.json)
 - [Divatech D Ln C](custom_components/ferroli_connect/error_codes/Ferroli/divatech_d_ln_c.json)
-- [Force W](custom_components/ferroli_connect/error_codes/Ferroli/force_w.json)
-- [Mach](custom_components/ferroli_connect/error_codes/Ferroli/mach.json)
-- [Opera](custom_components/ferroli_connect/error_codes/Ferroli/opera.json)
 - [Silent D Eco 30 Cond K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_k_100_unit.json)
 - [Silent D Eco 30 Cond Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_si_unit.json)
 - [Silent D Eco 30 Cond Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_unit.json)
@@ -305,6 +303,10 @@ el selector muestra las calderas disponibles como
 - [Silent D Eco 30 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_si_unit.json)
 - [Silent D Eco 30 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_unit.json)
 - [Silent D Eco 40 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_40_si_unit.json)
+- ⚠️⚠️ **No probado en calderas reales, puede que no funcione correctamente** ⚠️⚠️
+- [Force W](custom_components/ferroli_connect/error_codes/Ferroli/force_w.json)
+- [Mach](custom_components/ferroli_connect/error_codes/Ferroli/mach.json)
+- [Opera](custom_components/ferroli_connect/error_codes/Ferroli/opera.json)
 
 </details>
 
