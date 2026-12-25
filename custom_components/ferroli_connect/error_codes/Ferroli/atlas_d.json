@@ -1,0 +1,1988 @@
+{
+  "name": "Atlas D",
+  "en": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Fault",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Burner block (RESET OCCURS ONLY ON THE BURNER)",
+        "causes": [
+          {
+            "cause": "Refer to the burner manual",
+            "solutions": []
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Overtemperature protection activation",
+        "causes": [
+          {
+            "cause": "Heating sensor damaged",
+            "solutions": [
+              "Check the correct positioning and operation of the heating sensor"
+            ]
+          },
+          {
+            "cause": "No water circulation in the system",
+            "solutions": [
+              "Check the circulating pump"
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Wiring fault",
+        "causes": [
+          {
+            "cause": "Connector X5 not connected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Delivery sensor 1 fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "DHW sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Wiring fault",
+        "causes": [
+          {
+            "cause": "Connector X12 not connected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Delivery sensor 2 fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Supply voltage under 170V.",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Faulty mains frequency",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Incorrect system water pressure",
+        "causes": [
+          {
+            "cause": "Pressure too low",
+            "solutions": [
+              "Fill the system"
+            ]
+          },
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the sensor"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "External probe fault",
+        "causes": [
+          {
+            "cause": "Probe damaged or wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Probe disconnected after activating the sliding temperature",
+            "solutions": [
+              "Reconnect the external probe or disable the sliding temperature"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Incorrect system water pressure",
+        "causes": [
+          {
+            "cause": "Pressure too high",
+            "solutions": [
+              "Check the system",
+              "Check the safety valve",
+              "Check the expansion vessel"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Sensor positioning",
+        "causes": [
+          {
+            "cause": "Delivery sensor not inserted in boiler shell",
+            "solutions": [
+              "Check the correct positioning and operation of the heating sensor"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Heating sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "System water pressure sensor fault",
+        "causes": [
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "es": {
+    "definitions": {
+      "code": "Código",
+      "anomaly": "Anomalía",
+      "cause": "Causa",
+      "solution": "Solución",
+      "extra": "Extra",
+      "description": "Descripción"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Bloqueo del quemador (EL REARME SE EFECTÚA SOLO EN EL QUEMADOR)",
+        "causes": [
+          {
+            "cause": "Ver el manual del quemador",
+            "solutions": []
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Actuación de la protección contra sobretemperaturas",
+        "causes": [
+          {
+            "cause": "Sensor de calefacción averiado",
+            "solutions": [
+              "Controlar la posición y el funcionamiento del sensor de calefacción"
+            ]
+          },
+          {
+            "cause": "No circula agua en la instalación",
+            "solutions": [
+              "Controlar el circulador"
+            ]
+          },
+          {
+            "cause": "Aire en la instalación",
+            "solutions": [
+              "Purgar de aire la instalación"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalía del cableado",
+        "causes": [
+          {
+            "cause": "Conector X5 desconectado",
+            "solutions": [
+              "Controlar el cableado"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalía del sensor de ida 1",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalía del sensor de AS",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Anomalía del cableado",
+        "causes": [
+          {
+            "cause": "Conector X12 desconectado",
+            "solutions": [
+              "Controlar el cableado"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalía del sensor de ida 2",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tensión de alimentación inferior a 170 V",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Frecuencia de red anómala",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Presión incorrecta del agua de la instalación",
+        "causes": [
+          {
+            "cause": "Presión demasiado baja",
+            "solutions": [
+              "Cargar la instalación"
+            ]
+          },
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el sensor"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalía de la sonda exterior",
+        "causes": [
+          {
+            "cause": "Sonda averiada o cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Sonda desconectada tras activar la temperatura adaptable",
+            "solutions": [
+              "Conectar la sonda exterior o desactivar la temperatura adaptable"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Presión incorrecta del agua de la instalación",
+        "causes": [
+          {
+            "cause": "Presión demasiado alta",
+            "solutions": [
+              "Controlar la instalación",
+              "Controlar la válvula de seguridad",
+              "Controlar el vaso de expansión"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Posición de los sensores",
+        "causes": [
+          {
+            "cause": "Sensor de ida no introducido en el cuerpo de la caldera",
+            "solutions": [
+              "Controlar la posición y el funcionamiento del sensor de calefacción"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalía del sensor de calefacción",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Anomalía del sensor de presión de agua de la instalación",
+        "causes": [
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "it": {
+    "definitions": {
+      "code": "Codice",
+      "anomaly": "Anomalia",
+      "cause": "Causa",
+      "solution": "Soluzione",
+      "extra": "Extra",
+      "description": "Descrizione"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Blocco del bruciatore (IL RESET AVVIENE SOLO SUL BRUCIATORE)",
+        "causes": [
+          {
+            "cause": "Vedere il manuale del bruciatore",
+            "solutions": []
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Intervento protezione sovra-temperatura",
+        "causes": [
+          {
+            "cause": "Sensore riscaldamento danneggiato",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di riscaldamento"
+            ]
+          },
+          {
+            "cause": "Mancanza di circolazione d'acqua nell'impianto",
+            "solutions": [
+              "Verificare il circolatore"
+            ]
+          },
+          {
+            "cause": "Presenza aria nell'impianto",
+            "solutions": [
+              "Sfiatare l'impianto"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalia cablaggio",
+        "causes": [
+          {
+            "cause": "Connettore X5 non collegato",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalia sensore di mandata 1",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalia sensore sanitario",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Anomalia cablaggio",
+        "causes": [
+          {
+            "cause": "Connettore X12 non collegato",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalia sensore di mandata 2",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tensione di alimentazione inferiore a 170V.",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Frequenza di rete anomala",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pressione acqua impianto non corretta",
+        "causes": [
+          {
+            "cause": "Pressione troppo bassa",
+            "solutions": [
+              "Caricare impianto"
+            ]
+          },
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il sensore"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalia sonda esterna",
+        "causes": [
+          {
+            "cause": "Sonda danneggiata o corto circuito cablaggio",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Sonda scollegata dopo aver attivato la temperatura scorrevole",
+            "solutions": [
+              "Ricollegare la sonda esterna o disabilitare la temperatura scorrevole"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Pressione acqua impianto non corretta",
+        "causes": [
+          {
+            "cause": "Pressione troppo alta",
+            "solutions": [
+              "Verificare l'impianto",
+              "Verificare la valvola di sicurezza",
+              "Verificare il vaso di espansione"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Posizionamento sensori",
+        "causes": [
+          {
+            "cause": "Sensore mandata non inserito nel corpo caldaia",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di riscaldamento"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalia sensore riscaldamento",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Anomalia sensore di pressione acqua impianto",
+        "causes": [
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fr": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Anomalie",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Blocage du brûleur (LA RAZ A LIEU UNIQUEMENT SUR LE BRÛLEUR)",
+        "causes": [
+          {
+            "cause": "Voir notice du brûleur",
+            "solutions": []
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et éventuellement modifier le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Déclenchement de la protection de surtempérature",
+        "causes": [
+          {
+            "cause": "Capteur chauffage endommagé",
+            "solutions": [
+              "Contrôler le positionnement et le fonctionnement corrects du capteur de température chauffage"
+            ]
+          },
+          {
+            "cause": "Absence de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur"
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l'installation"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et éventuellement modifier le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalie câblage",
+        "causes": [
+          {
+            "cause": "Connecteur X5 débranché",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et éventuellement modifier le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalie capteur départ 1",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalie capteur d'eau chaude sanitaire",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et éventuellement modifier le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Anomalie câblage",
+        "causes": [
+          {
+            "cause": "Connecteur X12 débranché",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalie capteur départ 2",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et éventuellement modifier le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tension d'alimentation inférieure à 170 V.",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Fréquence de réseau anormale",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pression eau installation incorrecte",
+        "causes": [
+          {
+            "cause": "Pression trop basse",
+            "solutions": [
+              "Remplir l'installation"
+            ]
+          },
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Vérifier le capteur"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalie sonde extérieure",
+        "causes": [
+          {
+            "cause": "Sonde endommagée ou court-circuit câblage",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Sonde débranchée après l'activation de la fonction \"température évolutive\"",
+            "solutions": [
+              "Rebrancher la sonde extérieure ou désactiver la fonction \"température évolutive\""
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Pression eau installation incorrecte",
+        "causes": [
+          {
+            "cause": "Pression trop haute",
+            "solutions": [
+              "Vérifier l'installation",
+              "Contrôler la soupape de sécurité",
+              "Vérifier le vase d'expansion"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Positionnement des capteurs",
+        "causes": [
+          {
+            "cause": "Capteur de départ non monté sur le corps de la chaudière",
+            "solutions": [
+              "Contrôler le positionnement et le fonctionnement corrects du capteur de température chauffage"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalie capteur de température chauffage",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Anomalie capteur de pression eau installation",
+        "causes": [
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "nl": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Storing",
+      "cause": "Oorzaak",
+      "solution": "Oplossing",
+      "extra": "Extra",
+      "description": "Beschrijving"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Blokkering van de brander (DE RESET VINDT ALLEEN PLAATS OP DE BRANDER)",
+        "causes": [
+          {
+            "cause": "Zie gebruikershandleiding van de brander",
+            "solutions": []
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Ingrijpen temperatuurbeveiliging",
+        "causes": [
+          {
+            "cause": "Verwarmingssensor beschadigd",
+            "solutions": [
+              "Controleer positie en werking van de verwarmingssensor"
+            ]
+          },
+          {
+            "cause": "Onvoldoende watercirculatie in de installatie",
+            "solutions": [
+              "Controleer de circulatiepomp"
+            ]
+          },
+          {
+            "cause": "Lucht in de installatie",
+            "solutions": [
+              "Ontlucht de installatie"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Storing in bedrading",
+        "causes": [
+          {
+            "cause": "Connector X5 niet aangesloten",
+            "solutions": [
+              "Controleer de bedrading"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Storing sensor drukzijde 1",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Storing sensor sanitair water",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Storing in bedrading",
+        "causes": [
+          {
+            "cause": "Connector X12 niet aangesloten",
+            "solutions": [
+              "Controleer de bedrading"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Storing sensor drukzijde 2",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Voedingsspanning lager dan 170V.",
+        "causes": [
+          {
+            "cause": "Problemen met het elektriciteitsnet",
+            "solutions": [
+              "Controleer het elektriciteitsnet"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Abnormale netfrequentie",
+        "causes": [
+          {
+            "cause": "Problemen met het elektriciteitsnet",
+            "solutions": [
+              "Controleer het elektriciteitsnet"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Druk van waterinstallatie verkeerd",
+        "causes": [
+          {
+            "cause": "Druk te laag",
+            "solutions": [
+              "Vul de installatie"
+            ]
+          },
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de sensor"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Storing sonde buitentemperatuur",
+        "causes": [
+          {
+            "cause": "Sonde beschadigd of kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Sonde niet aangesloten na inschakeling van de weersafhankelijke temperatuur",
+            "solutions": [
+              "Sluit de buitensonde weer aan of schakel de weersafhankelijke temperatuur uit"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Druk van waterinstallatie verkeerd",
+        "causes": [
+          {
+            "cause": "Druk te hoog",
+            "solutions": [
+              "Controleer de installatie",
+              "Controleer de veiligheidsklep",
+              "Controleer het expansievat"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Plaats sensoren",
+        "causes": [
+          {
+            "cause": "Sensor drukzijde niet aangebracht in ketelbehuizing",
+            "solutions": [
+              "Controleer positie en werking van de verwarmingssensor"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Storing verwarmingssensor",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Storing sensor waterdruk installatie",
+        "causes": [
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "el": {
+    "definitions": {
+      "code": "Κωδικός δυσλειτουργίας",
+      "anomaly": "Βλάβη",
+      "cause": "Αιτία",
+      "solution": "Λύση",
+      "extra": "Επιπλέον",
+      "description": "Περιγραφή"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Εμπλοκή καυστήρα (ΕΠΑΝΑΦΟΡΑ ΕΚΤΕΛΕΙΤΑΙ ΜΟΝΟ ΣΤΟΝ ΚΑΥΣΤΗΡΑ)",
+        "causes": [
+          {
+            "cause": "Ανατρέξτε στο εγχειρίδιο του καυστήρα",
+            "solutions": []
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Ενεργοποίηση προστασίας από υπερθέρμανση",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα θέρμανσης",
+            "solutions": [
+              "Ελέγξτε εάν ο αισθητήρας θέρμανσης έχει τοποθετηθεί και λειτουργεί σωστά"
+            ]
+          },
+          {
+            "cause": "Μη κυκλοφορία νερού στην εγκατάσταση",
+            "solutions": [
+              "Ελέγξτε τον κυκλοφορητή"
+            ]
+          },
+          {
+            "cause": "Αέρας στην εγκατάσταση",
+            "solutions": [
+              "Εξαερώστε την εγκατάσταση"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Δυσλειτουργία καλωδίωσης",
+        "causes": [
+          {
+            "cause": "Αποσυνδεδεμένος συνδετήρας X5",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Δυσλειτουργία αισθητήρα παροχής 1",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Δυσλειτουργία αισθητήρα νερού οικιακής χρήσης",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Δυσλειτουργία καλωδίωσης",
+        "causes": [
+          {
+            "cause": "Αποσυνδεδεμένος συνδετήρας X12",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Δυσλειτουργία αισθητήρα παροχής 2",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Τάση τροφοδοσίας κάτω από 170V.",
+        "causes": [
+          {
+            "cause": "Προβλήματα στο ηλεκτρικό δίκτυο",
+            "solutions": [
+              "Ελέγξτε την ηλεκτρική εγκατάσταση"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Ακατάλληλη συχνότητα δικτύου",
+        "causes": [
+          {
+            "cause": "Προβλήματα στο ηλεκτρικό δίκτυο",
+            "solutions": [
+              "Ελέγξτε την ηλεκτρική εγκατάσταση"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Εσφαλμένη πίεση νερού εγκατάστασης",
+        "causes": [
+          {
+            "cause": "Πολύ χαμηλή πίεση",
+            "solutions": [
+              "Γεμίστε την εγκατάσταση"
+            ]
+          },
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Δυσλειτουργία εξωτερικού ανιχνευτή",
+        "causes": [
+          {
+            "cause": "Βλάβη ανιχνευτή ή βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Αποσυνδεδεμένος ανιχνευτής μετά την ενεργοποίηση της λειτουργίας μεταβλητής θερμοκρασίας",
+            "solutions": [
+              "Συνδέστε ξανά τον εξωτερικό ανιχνευτή ή απενεργοποιήστε τη λειτουργία μεταβλητής θερμοκρασίας"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Εσφαλμένη πίεση νερού εγκατάστασης",
+        "causes": [
+          {
+            "cause": "Πολύ υψηλή πίεση",
+            "solutions": [
+              "Ελέγξτε την εγκατάσταση",
+              "Ελέγξτε τη βαλβίδα ασφαλείας",
+              "Ελέγξτε το δοχείο διαστολής"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Τοποθέτηση αισθητήρων",
+        "causes": [
+          {
+            "cause": "Αποσυνδεδεμένος αισθητήρας παροχής στο σώμα του λέβητα",
+            "solutions": [
+              "Ελέγξτε εάν ο αισθητήρας θέρμανσης έχει τοποθετηθεί και λειτουργεί σωστά"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Δυσλειτουργία αισθητήρα θέρμανσης",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Δυσλειτουργία αισθητήρα πίεσης νερού εγκατάστασης",
+        "causes": [
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "pl": {
+    "definitions": {
+      "code": "Kod",
+      "anomaly": "Usterka",
+      "cause": "Przyczyna",
+      "solution": "Rozwiązanie",
+      "extra": "Dodatki",
+      "description": "Opis"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Blokada palnika (RESET DOTYCZY JEDYNIE PALNIKA)",
+        "causes": [
+          {
+            "cause": "Patrz instrukcja palnika",
+            "solutions": []
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Zadziałanie zabezpieczenia Przed nadmierną temperaturą",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik ogrzewania",
+            "solutions": [
+              "Sprawdzić prawidłowość ustawienia i działanie czujnika ogrzewania"
+            ]
+          },
+          {
+            "cause": "Brak obiegu wody w instalacji",
+            "solutions": [
+              "Sprawdzić pompę obiegową"
+            ]
+          },
+          {
+            "cause": "Obecność powietrza w instalacji",
+            "solutions": [
+              "Odpowietrzyć instalację"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Usterka okablowania",
+        "causes": [
+          {
+            "cause": "Niepodłączony łącznik X5",
+            "solutions": [
+              "Sprawdzić okablowanie"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Usterka czujnika na zasilaniu 1",
+        "causes": [
+          {
+            "cause": "Czujnik uszkodzony",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Okablowanie zwarte",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Okablowanie przerwane",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Usterka czujnika c.w.u.",
+        "causes": [
+          {
+            "cause": "Czujnik uszkodzony",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Okablowanie zwarte",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Okablowanie przerwane",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "F13": {
+        "anomaly": "Usterka okablowania",
+        "causes": [
+          {
+            "cause": "Niepodłączony łącznik X12",
+            "solutions": [
+              "Sprawdzić okablowanie"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Usterka czujnika na zasilaniu 2",
+        "causes": [
+          {
+            "cause": "Czujnik uszkodzony",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Okablowanie zwarte",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Okablowanie przerwane",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Napięcie zasilania niższe niż 170V.",
+        "causes": [
+          {
+            "cause": "Problemy z siecią elektryczną",
+            "solutions": [
+              "Sprawdzić instalację elektryczną"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Ciśnienie wody instalacji niewłaściwe",
+        "causes": [
+          {
+            "cause": "Ciśnienie za niskie",
+            "solutions": [
+              "Napełnić instalację"
+            ]
+          },
+          {
+            "cause": "Czujnik uszkodzony",
+            "solutions": [
+              "Sprawdzić czujnik"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Usterka czujnika zewnętrznego",
+        "causes": [
+          {
+            "cause": "Sonda uszkodzona lub zwarcie okablowania",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Sonda odłączona po załączeniu temperatury płynnej",
+            "solutions": [
+              "Ponownie podłączyć czujnik zewnętrzny lub wyłączyć temperaturę płynną"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Ciśnienie wody instalacji niewłaściwe",
+        "causes": [
+          {
+            "cause": "Ciśnienie za wysokie",
+            "solutions": [
+              "Sprawdzić instalację",
+              "Sprawdzić zawór bezpieczeństwa",
+              "Sprawdzić zbiornik wyrównawczy"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Położenie czujników",
+        "causes": [
+          {
+            "cause": "Czujnik na doprowadzeniu nie jest włożony do korpusu kotła",
+            "solutions": [
+              "Sprawdzić prawidłowość ustawienia i działanie czujnika ogrzewania"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Usterka czujnika ogrzewania",
+        "causes": [
+          {
+            "cause": "Czujnik uszkodzony",
+            "solutions": [
+              "Wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Usterka czujnika ciśnienia wody instalacji",
+        "causes": [
+          {
+            "cause": "Okablowanie przerwane",
+            "solutions": [
+              "Sprawdzić okablowanie"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

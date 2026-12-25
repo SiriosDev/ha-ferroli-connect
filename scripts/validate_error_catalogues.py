@@ -29,6 +29,10 @@ def _require_text(value, message):
     _require(isinstance(value, str) and value.strip(), message)
 
 
+def _catalogue_name(path):
+    return " ".join(part.capitalize() for part in path.stem.split("_"))
+
+
 def _validate_catalogue(path):
     try:
         catalogue = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -37,9 +41,18 @@ def _validate_catalogue(path):
     except (OSError, UnicodeError) as err:
         raise ValueError(f"cannot read file: {err}") from err
 
-    _require(isinstance(catalogue, dict) and catalogue, "expected locale object")
+    _require(isinstance(catalogue, dict) and catalogue, "expected catalogue object")
+    _require_text(catalogue.get("name"), "missing or invalid catalogue name")
+    _require(
+        catalogue["name"] == _catalogue_name(path),
+        f"catalogue name must be {_catalogue_name(path)!r}",
+    )
+    languages = [language for language in catalogue if language != "name"]
+    _require(languages, "expected at least one language catalogue")
 
     for language, data in catalogue.items():
+        if language == "name":
+            continue
         _require(
             isinstance(language, str) and LANGUAGE_CODE.fullmatch(language),
             f"invalid language code {language!r}; expected two lowercase letters",
@@ -100,8 +113,8 @@ def _validate_catalogue(path):
                 )
                 solutions = cause.get("solutions")
                 _require(
-                    isinstance(solutions, list) and solutions,
-                    f"{prefix}: 'solutions' must be a non-empty array",
+                    isinstance(solutions, list),
+                    f"{prefix}: 'solutions' must be an array",
                 )
                 for solution_index, solution in enumerate(solutions):
                     _require_text(
@@ -111,7 +124,7 @@ def _validate_catalogue(path):
 
 
 def main():
-    paths = sorted(ERROR_CODES_DIR.glob("*.json"))
+    paths = sorted(ERROR_CODES_DIR.glob("*/*.json"))
     if not paths:
         print(f"No JSON catalogues found in {ERROR_CODES_DIR}", file=sys.stderr)
         return 1

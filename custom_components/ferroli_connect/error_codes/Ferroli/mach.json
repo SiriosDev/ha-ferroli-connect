@@ -1,0 +1,2163 @@
+{
+  "name": "Mach",
+  "it": {
+    "definitions": {
+      "code": "Codice",
+      "anomaly": "Anomalia",
+      "cause": "Causa",
+      "solution": "Soluzione",
+      "extra": "Extra",
+      "description": "Descrizione"
+    },
+    "extras": [],
+    "codes": {
+      "01": {
+        "anomaly": "Mancata accensione del bruciatore",
+        "causes": [
+          {
+            "cause": "Mancanza di gas",
+            "solutions": [
+              "Controllare che l'afflusso di gas alla caldaia sia regolare e che sia stata eliminata l'aria dalle tubazioni"
+            ]
+          },
+          {
+            "cause": "Anomalia elettrodo di rivelazione/accensione",
+            "solutions": [
+              "Controllare il cablaggio dell'elettrodo e che lo stesso sia posizionato correttamente e privo di incrostazioni"
+            ]
+          },
+          {
+            "cause": "Valvola gas difettosa",
+            "solutions": [
+              "Verificare e sostituire la valvola a gas"
+            ]
+          },
+          {
+            "cause": "Pressione gas di rete insufficiente",
+            "solutions": [
+              "Verificare la pressione del gas di rete"
+            ]
+          },
+          {
+            "cause": "Sifone ostruito",
+            "solutions": [
+              "Verificare ed eventualmente pulire il sifone"
+            ]
+          },
+          {
+            "cause": "Anomalia scheda",
+            "solutions": [
+              "Verificare la scheda"
+            ]
+          }
+        ]
+      },
+      "02": {
+        "anomaly": "Segnale fiamma presente con bruciatore spento",
+        "causes": [
+          {
+            "cause": "Anomalia elettrodo",
+            "solutions": [
+              "Verificare il cablaggio dell'elettrodo di ionizzazione"
+            ]
+          },
+          {
+            "cause": "Anomalia scheda",
+            "solutions": [
+              "Verificare la scheda"
+            ]
+          }
+        ]
+      },
+      "03": {
+        "anomaly": "Intervento protezione sovratemperatura",
+        "causes": [
+          {
+            "cause": "Sensore riscaldamento danneggiato",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di riscaldamento"
+            ]
+          },
+          {
+            "cause": "Mancanza di circolazione d'acqua nell'impianto",
+            "solutions": [
+              "Verificare il circolatore"
+            ]
+          },
+          {
+            "cause": "Presenza aria nell'impianto",
+            "solutions": [
+              "Sfiatare l'impianto"
+            ]
+          }
+        ]
+      },
+      "05": {
+        "anomaly": "Intervento protezione ventilatore",
+        "causes": [
+          {
+            "cause": "Anomalia F15 generata per 1 ora consecutiva",
+            "solutions": [
+              "Vedi anomalia F15"
+            ]
+          }
+        ]
+      },
+      "06": {
+        "anomaly": "Mancanza fiamma dopo fase di accensione (6 volte in 4 min.)",
+        "causes": [
+          {
+            "cause": "Anomalia elettrodo di ionizzazione",
+            "solutions": [
+              "Controllare la posizione dell'elettrodo di ionizzazione ed eventualmente sostituirlo"
+            ]
+          },
+          {
+            "cause": "Fiamma instabile",
+            "solutions": [
+              "Controllare il bruciatore"
+            ]
+          },
+          {
+            "cause": "Anomalia Offset valvola gas",
+            "solutions": [
+              "Verificare taratura Offset alla minima potenza"
+            ]
+          },
+          {
+            "cause": "condotti aria/fumi ostruiti",
+            "solutions": [
+              "Liberare l'ostruzione da camino, condotti di evacuazione fumi e ingresso aria e terminali"
+            ]
+          },
+          {
+            "cause": "Sifone ostruito",
+            "solutions": [
+              "Verificare ed eventualmente pulire il sifone"
+            ]
+          }
+        ]
+      },
+      "07": {
+        "anomaly": "Temperatura fumi elevata",
+        "causes": [
+          {
+            "cause": "Scambiatore sporco",
+            "solutions": [
+              "Pulire scambiatore"
+            ]
+          },
+          {
+            "cause": "Scambiatore deteriorato",
+            "solutions": [
+              "Verificare integrità dello scambiatore"
+            ]
+          },
+          {
+            "cause": "Sensore non indica la temperatura corretta",
+            "solutions": [
+              "Verificare o sostituire il sensore fumi"
+            ]
+          }
+        ]
+      },
+      "08": {
+        "anomaly": "Indicazione sovratemperatura sensore riscaldamento 1 (mandata) (Visualizzabile solo nel Menù History)",
+        "causes": [
+          {
+            "cause": "circolazione dell'acqua impianto insufficiente",
+            "solutions": [
+              "verificare circolazione acqua"
+            ]
+          }
+        ]
+      },
+      "09": {
+        "anomaly": "Indicazione sovra temperatura sensore ritorno (Visualizzabile solo nel Menù History)",
+        "causes": [
+          {
+            "cause": "circolazione dell'acqua impianto insufficiente",
+            "solutions": [
+              "verificare circolazione acqua"
+            ]
+          }
+        ]
+      },
+      "10": {
+        "anomaly": "Anomalia sensore di mandata 1",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "11": {
+        "anomaly": "Anomalia sensore ritorno",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "12": {
+        "anomaly": "Anomalia sensore sanitario",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "13": {
+        "anomaly": "Anomalia parametri scheda / Anomalia sensore fumi",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro b12 scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro b12"
+            ]
+          },
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "14": {
+        "anomaly": "Anomalia sensore di mandata 2",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "15": {
+        "anomaly": "Anomalia ventilatore",
+        "causes": [
+          {
+            "cause": "Mancanza di tensione alimentazione 230V",
+            "solutions": [
+              "Verificare il cablaggio del connettore 3 poli"
+            ]
+          },
+          {
+            "cause": "Segnale tachimetrico interrotto",
+            "solutions": [
+              "Verificare il cablaggio del connettore 5 poli"
+            ]
+          },
+          {
+            "cause": "Ventilatore danneggiato",
+            "solutions": [
+              "Verificare il ventilatore"
+            ]
+          }
+        ]
+      },
+      "26": {
+        "anomaly": "Anomalia Tasto RESET sulla centralina montata sulla valvola a gas.",
+        "causes": [
+          {
+            "cause": "Tasto RESET, sulla centralina montata sulla valvola a gas, bloccato o difettoso.",
+            "solutions": [
+              "Controllare il tasto RESET ed eventualmente sostituire la centralina montata sulla valvola a gas."
+            ]
+          }
+        ]
+      },
+      "34": {
+        "anomaly": "Tensione di alimentazione inferiore a 170V",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "35": {
+        "anomaly": "Frequenza di rete anomala",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "37": {
+        "anomaly": "Contatto pressostato aperto",
+        "causes": [
+          {
+            "cause": "Insufficiente pressione impianto",
+            "solutions": [
+              "Verificare la pressione acqua impianto"
+            ]
+          }
+        ]
+      },
+      "39": {
+        "anomaly": "Anomalia sonda esterna",
+        "causes": [
+          {
+            "cause": "Sonda danneggiata o corto circuito cablaggio",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Sonda scollegata dopo aver attivato la temperatura scorrevole",
+            "solutions": [
+              "Ricollegare la sonda esterna o disabilitare la temperatura scorrevole"
+            ]
+          }
+        ]
+      },
+      "41": {
+        "anomaly": "Posizionamento sensori",
+        "causes": [
+          {
+            "cause": "Sensore mandata staccato dal tubo",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di riscaldamento"
+            ]
+          }
+        ]
+      },
+      "42": {
+        "anomaly": "Anomalia sensore riscaldamento",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "50": {
+        "anomaly": "Anomalia Sensore di temperatura cascata",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "52": {
+        "anomaly": "Anomalia sensore riscaldamento",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "56": {
+        "anomaly": "Anomalia parametro b12",
+        "causes": [
+          {
+            "cause": "Errata configurazione parametro b12",
+            "solutions": [
+              "Verificare che il parametro b12 sia impostato come indicato nella Tabella 4, \"- Parametri - Configurazione,\" a pag. 51"
+            ]
+          }
+        ]
+      },
+      "61": {
+        "anomaly": "Anomalia centralina",
+        "causes": [
+          {
+            "cause": "Errore interno della centralina",
+            "solutions": [
+              "Controllare la connessione di terra ed eventualmente sostituire la centralina."
+            ]
+          }
+        ]
+      },
+      "62": {
+        "anomaly": "Mancanza di comunicazione tra centralina e valvola gas",
+        "causes": [
+          {
+            "cause": "Centralina non connessa",
+            "solutions": [
+              "Connettere la centralina alla valvola gas"
+            ]
+          },
+          {
+            "cause": "Valvola danneggiata",
+            "solutions": [
+              "Sostituire valvola"
+            ]
+          }
+        ]
+      },
+      "63": {
+        "anomaly": "Anomalia centralina",
+        "causes": [
+          {
+            "cause": "Errore interno della centralina",
+            "solutions": [
+              "Controllare la connessione di terra ed eventualmente sostituire la centralina."
+            ]
+          }
+        ]
+      },
+      "64": {
+        "anomaly": "Anomalia centralina",
+        "causes": [
+          {
+            "cause": "Errore interno della centralina",
+            "solutions": [
+              "Controllare la connessione di terra ed eventualmente sostituire la centralina."
+            ]
+          }
+        ]
+      },
+      "65": {
+        "anomaly": "Anomalia centralina",
+        "causes": [
+          {
+            "cause": "Errore interno della centralina",
+            "solutions": [
+              "Controllare la connessione di terra ed eventualmente sostituire la centralina."
+            ]
+          }
+        ]
+      },
+      "66": {
+        "anomaly": "Anomalia centralina",
+        "causes": [
+          {
+            "cause": "Errore interno della centralina",
+            "solutions": [
+              "Controllare la connessione di terra ed eventualmente sostituire la centralina."
+            ]
+          }
+        ]
+      },
+      "99": {
+        "anomaly": "Mancanza di comunicazione tra centralina e display",
+        "causes": [
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio dei 6 cavi tra centralina e display"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "es": {
+    "definitions": {
+      "code": "Código",
+      "anomaly": "Anomalía",
+      "cause": "Causa",
+      "solution": "Solución",
+      "extra": "Extra",
+      "description": "Descripción"
+    },
+    "extras": [],
+    "codes": {
+      "01": {
+        "anomaly": "El quemador no se enciende",
+        "causes": [
+          {
+            "cause": "No hay gas",
+            "solutions": [
+              "Controlar que el gas llegue correctamente a la caldera y que no haya aire en los tubos"
+            ]
+          },
+          {
+            "cause": "Anomalía del electrodo de detección/encendido",
+            "solutions": [
+              "Controlar que el electrodo esté bien colocado y conectado, y que no tenga incrustaciones"
+            ]
+          },
+          {
+            "cause": "Válvula del gas averiada",
+            "solutions": [
+              "Controlar la válvula de gas y cambiarla si corresponde"
+            ]
+          },
+          {
+            "cause": "Presión insuficiente de la red de gas",
+            "solutions": [
+              "Controlar la presión del gas en la red"
+            ]
+          },
+          {
+            "cause": "Sifón obstruido",
+            "solutions": [
+              "Controlar el sifón y limpiarlo si es necesario"
+            ]
+          },
+          {
+            "cause": "Anomalía de la tarjeta",
+            "solutions": [
+              "Controlar la tarjeta"
+            ]
+          }
+        ]
+      },
+      "02": {
+        "anomaly": "Señal de llama presente con quemador apagado",
+        "causes": [
+          {
+            "cause": "Anomalía del electrodo",
+            "solutions": [
+              "Controlar el cableado del electrodo de ionización"
+            ]
+          },
+          {
+            "cause": "Anomalía de la tarjeta",
+            "solutions": [
+              "Controlar la tarjeta"
+            ]
+          }
+        ]
+      },
+      "03": {
+        "anomaly": "Actuación de la protección contra sobretemperaturas",
+        "causes": [
+          {
+            "cause": "Sensor de calefacción averiado",
+            "solutions": [
+              "Controlar la posición y el funcionamiento del sensor de calefacción"
+            ]
+          },
+          {
+            "cause": "No circula agua en la instalación",
+            "solutions": [
+              "Controlar la bomba de circulación"
+            ]
+          },
+          {
+            "cause": "Aire en la instalación",
+            "solutions": [
+              "Purgar la instalación"
+            ]
+          }
+        ]
+      },
+      "05": {
+        "anomaly": "Actuación de la protección del ventilador",
+        "causes": [
+          {
+            "cause": "Anomalía F15 durante 1 hora consecutiva",
+            "solutions": [
+              "Véase anomalía F15"
+            ]
+          }
+        ]
+      },
+      "06": {
+        "anomaly": "No hay llama tras la fase de encendido (6 veces en 4 min)",
+        "causes": [
+          {
+            "cause": "Anomalía del electrodo de ionización",
+            "solutions": [
+              "Controlar la posición del electrodo de ionización y cambiarlo si es necesario"
+            ]
+          },
+          {
+            "cause": "Llama inestable",
+            "solutions": [
+              "Controlar el quemador"
+            ]
+          },
+          {
+            "cause": "Anomalía offset válvula del gas",
+            "solutions": [
+              "Controlar calibración offset a potencia mínima"
+            ]
+          },
+          {
+            "cause": "Conductos de aire o humo obstruidos",
+            "solutions": [
+              "Desatascar la chimenea, los conductos de salida de humos y entrada de aire y los terminales"
+            ]
+          },
+          {
+            "cause": "Sifón obstruido",
+            "solutions": [
+              "Controlar el sifón y limpiarlo si es necesario"
+            ]
+          }
+        ]
+      },
+      "07": {
+        "anomaly": "Alta temperatura de los humos",
+        "causes": [
+          {
+            "cause": "Intercambiador sucio",
+            "solutions": [
+              "Limpiar el intercambiador"
+            ]
+          },
+          {
+            "cause": "Intercambiador deteriorado",
+            "solutions": [
+              "Comprobar el estado del intercambiador"
+            ]
+          },
+          {
+            "cause": "El sensor no indica la temperatura correcta",
+            "solutions": [
+              "Controlar o sustituir el sensor de humos"
+            ]
+          }
+        ]
+      },
+      "08": {
+        "anomaly": "Indicación de sobretemperatura del sensor de calefacción 1 (ida) (Solo se visualiza en el menú History)",
+        "causes": [
+          {
+            "cause": "circulación del agua de la instalación insuficiente",
+            "solutions": [
+              "controlar la circulación del agua"
+            ]
+          }
+        ]
+      },
+      "09": {
+        "anomaly": "Indicación de sobretemperatura del sensor de retorno (Solo se visualiza en el menú History)",
+        "causes": [
+          {
+            "cause": "circulación del agua de la instalación insuficiente",
+            "solutions": [
+              "controlar la circulación del agua"
+            ]
+          }
+        ]
+      },
+      "10": {
+        "anomaly": "Anomalía del sensor de ida 1",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "11": {
+        "anomaly": "Anomalía del sensor de retorno",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "12": {
+        "anomaly": "Anomalía del sensor de ACS",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "13": {
+        "anomaly": "Anomalia parametri scheda / Anomalia sensore fumi",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro b12 scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro b12"
+            ]
+          },
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "14": {
+        "anomaly": "Anomalía del sensor de ida 2",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "15": {
+        "anomaly": "Anomalía del ventilador",
+        "causes": [
+          {
+            "cause": "Falta la tensión de alimentación de 230 V",
+            "solutions": [
+              "Controlar el cableado del conector de 3 polos"
+            ]
+          },
+          {
+            "cause": "Señal taquimétrica interrumpida",
+            "solutions": [
+              "Controlar el cableado del conector de 5 polos"
+            ]
+          },
+          {
+            "cause": "Ventilador averiado",
+            "solutions": [
+              "Controlar el ventilador"
+            ]
+          }
+        ]
+      },
+      "26": {
+        "anomaly": "Anomalía tecla RESET de la centralita montada en la válvula del gas",
+        "causes": [
+          {
+            "cause": "Tecla RESET, de la centralita montada en la válvula del gas, bloqueada o averiada",
+            "solutions": [
+              "Controlar la tecla RESET y cambiar si es necesario la centralita montada en la válvula del gas"
+            ]
+          }
+        ]
+      },
+      "34": {
+        "anomaly": "Tensión de alimentación inferior a 170 V",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica"
+            ]
+          }
+        ]
+      },
+      "35": {
+        "anomaly": "Frecuencia de red anómala",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica"
+            ]
+          }
+        ]
+      },
+      "37": {
+        "anomaly": "Contacto del presostato abierto",
+        "causes": [
+          {
+            "cause": "Presión insuficiente en la instalación",
+            "solutions": [
+              "Controlar la presión del agua en la instalación"
+            ]
+          }
+        ]
+      },
+      "39": {
+        "anomaly": "Anomalía de la sonda exterior",
+        "causes": [
+          {
+            "cause": "Sonda averiada o cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Sonda desconectada tras activar la temperatura adaptable",
+            "solutions": [
+              "Conectar la sonda exterior o desactivar la temperatura adaptable"
+            ]
+          }
+        ]
+      },
+      "41": {
+        "anomaly": "Posición de los sensores",
+        "causes": [
+          {
+            "cause": "Sensor de ida desprendido del tubo",
+            "solutions": [
+              "Controlar la posición y el funcionamiento del sensor de calefacción"
+            ]
+          }
+        ]
+      },
+      "42": {
+        "anomaly": "Anomalía del sensor de calefacción",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "50": {
+        "anomaly": "Anomalía del sensor de temperatura para conexión en cascada",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "52": {
+        "anomaly": "Anomalía del sensor de calefacción",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "56": {
+        "anomaly": "Anomalía parámetro b12",
+        "causes": [
+          {
+            "cause": "Configuración incorrecta parámetro b12",
+            "solutions": [
+              "Compruebe que el parámetro b12 esté configurado como se indica en la Table 4, \"- Parámetros - Configuración,\" on page 133"
+            ]
+          }
+        ]
+      },
+      "61": {
+        "anomaly": "Anomalía de la centralita",
+        "causes": [
+          {
+            "cause": "Error interno de la centralita",
+            "solutions": [
+              "Controlar la conexión de tierra y cambiar la centralita si es necesario"
+            ]
+          }
+        ]
+      },
+      "62": {
+        "anomaly": "No hay comunicación entre la centralita y la válvula del gas",
+        "causes": [
+          {
+            "cause": "Centralita desconectada",
+            "solutions": [
+              "Conectar la centralita a la válvula del gas"
+            ]
+          },
+          {
+            "cause": "Válvula averiada",
+            "solutions": [
+              "Cambiar la válvula"
+            ]
+          }
+        ]
+      },
+      "63": {
+        "anomaly": "Anomalía de la centralita",
+        "causes": [
+          {
+            "cause": "Error interno de la centralita",
+            "solutions": [
+              "Controlar la conexión de tierra y cambiar la centralita si es necesario"
+            ]
+          }
+        ]
+      },
+      "64": {
+        "anomaly": "Anomalía de la centralita",
+        "causes": [
+          {
+            "cause": "Error interno de la centralita",
+            "solutions": [
+              "Controlar la conexión de tierra y cambiar la centralita si es necesario"
+            ]
+          }
+        ]
+      },
+      "65": {
+        "anomaly": "Anomalía de la centralita",
+        "causes": [
+          {
+            "cause": "Error interno de la centralita",
+            "solutions": [
+              "Controlar la conexión de tierra y cambiar la centralita si es necesario"
+            ]
+          }
+        ]
+      },
+      "66": {
+        "anomaly": "Anomalía de la centralita",
+        "causes": [
+          {
+            "cause": "Error interno de la centralita",
+            "solutions": [
+              "Controlar la conexión de tierra y cambiar la centralita si es necesario"
+            ]
+          }
+        ]
+      },
+      "99": {
+        "anomaly": "No hay comunicación entre la centralita y la pantalla",
+        "causes": [
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el conexionado de los seis cables entre centralita y pantalla"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "ro": {
+    "definitions": {
+      "code": "Cod",
+      "anomaly": "Anomalie",
+      "cause": "Cauză",
+      "solution": "Soluție",
+      "extra": "Extra",
+      "description": "Descriere"
+    },
+    "extras": [],
+    "codes": {
+      "01": {
+        "anomaly": "Arzătorul nu se aprinde",
+        "causes": [
+          {
+            "cause": "Lipsa gazului",
+            "solutions": [
+              "Controlați ca debitul de gaz la centrală să fie regulat, iar aerul din țevi să fi fost evacuat"
+            ]
+          },
+          {
+            "cause": "Anomalie electrod de detectare / aprindere",
+            "solutions": [
+              "Controlați cablajul electrodului și verificați dacă acesta este poziționat corect și nu are depuneri"
+            ]
+          },
+          {
+            "cause": "Valvă de gaz defectă",
+            "solutions": [
+              "Verificați și înlocuiți valva de gaz"
+            ]
+          },
+          {
+            "cause": "Presiunea gazului din rețea este insuficientă",
+            "solutions": [
+              "Verificați presiunea gazului din rețea"
+            ]
+          },
+          {
+            "cause": "Sifon înfundat",
+            "solutions": [
+              "Verificați și eventual curățați sifonul"
+            ]
+          },
+          {
+            "cause": "Anomalie cartelă",
+            "solutions": [
+              "Verificați cartela"
+            ]
+          }
+        ]
+      },
+      "02": {
+        "anomaly": "Semnal prezență flacără cu arzătorul stins",
+        "causes": [
+          {
+            "cause": "Anomalie electrod",
+            "solutions": [
+              "Verificați cablajul electrodului de ionizare"
+            ]
+          },
+          {
+            "cause": "Anomalie cartelă",
+            "solutions": [
+              "Verificați cartela"
+            ]
+          }
+        ]
+      },
+      "03": {
+        "anomaly": "Intervenție protecție supratemperatură",
+        "causes": [
+          {
+            "cause": "Senzor circuit de încălzire defect",
+            "solutions": [
+              "Controlați poziționarea și funcționarea corectă a senzorului din circuitul de încălzire"
+            ]
+          },
+          {
+            "cause": "Lipsa circulației apei în instalație",
+            "solutions": [
+              "Verificați pompa de circulație"
+            ]
+          },
+          {
+            "cause": "Prezența aerului în instalație",
+            "solutions": [
+              "Evacuați aerul din instalație"
+            ]
+          }
+        ]
+      },
+      "05": {
+        "anomaly": "Intervenție protecție ventilator",
+        "causes": [
+          {
+            "cause": "Anomalia F15 generată timp de 1 oră consecutiv",
+            "solutions": [
+              "Vezi anomalia F15"
+            ]
+          }
+        ]
+      },
+      "06": {
+        "anomaly": "Lipsa flăcării după faza de aprindere (de 6 ori în 4 min.)",
+        "causes": [
+          {
+            "cause": "Anomalie electrod de ionizare",
+            "solutions": [
+              "Controlați poziția electrodului de ionizare și eventual înlocuiți-l"
+            ]
+          },
+          {
+            "cause": "Flacără instabilă",
+            "solutions": [
+              "Controlați arzătorul"
+            ]
+          },
+          {
+            "cause": "Anomalie Offset valvă de gaz",
+            "solutions": [
+              "Verificați calibrarea Offset la puterea minimă"
+            ]
+          },
+          {
+            "cause": "Conducte aer/gaze arse înfundate",
+            "solutions": [
+              "Îndepărtați blocajul din horn, din conductele de evacuare gaze arse și admisie aer și din terminale"
+            ]
+          },
+          {
+            "cause": "Sifon înfundat",
+            "solutions": [
+              "Verificați și eventual curățați sifonul"
+            ]
+          }
+        ]
+      },
+      "07": {
+        "anomaly": "Temperatură gaze arse ridicată",
+        "causes": [
+          {
+            "cause": "Schimbător de căldură murdar",
+            "solutions": [
+              "Curățați schimbătorul de căldură"
+            ]
+          },
+          {
+            "cause": "Schimbător de căldură deteriorat",
+            "solutions": [
+              "Verificați integritatea schimbătorului de căldură"
+            ]
+          },
+          {
+            "cause": "Senzorul nu indică temperatura corectă",
+            "solutions": [
+              "Verificați sau înlocuiți senzorul de gaze arse"
+            ]
+          }
+        ]
+      },
+      "08": {
+        "anomaly": "Indicație supratemperatură senzor de încălzire 1 (tur) (Poate fi văzută numai în Meniul History)",
+        "causes": [
+          {
+            "cause": "circulație insuficientă a apei în instalație",
+            "solutions": [
+              "verificați circulația apei"
+            ]
+          }
+        ]
+      },
+      "09": {
+        "anomaly": "Indicație supratemperatură senzor de retur (Poate fi văzută numai în Meniul History)",
+        "causes": [
+          {
+            "cause": "circulație insuficientă a apei în instalație",
+            "solutions": [
+              "verificați circulația apei"
+            ]
+          }
+        ]
+      },
+      "10": {
+        "anomaly": "Anomalie senzor de tur 1",
+        "causes": [
+          {
+            "cause": "Senzor defect",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj în scurtcircuit",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj întrerupt",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          }
+        ]
+      },
+      "11": {
+        "anomaly": "Anomalie senzor retur",
+        "causes": [
+          {
+            "cause": "Senzor defect",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj în scurtcircuit",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj întrerupt",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          }
+        ]
+      },
+      "12": {
+        "anomaly": "Anomalie senzor apă caldă menajeră",
+        "causes": [
+          {
+            "cause": "Senzor defect",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj în scurtcircuit",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj întrerupt",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          }
+        ]
+      },
+      "13": {
+        "anomaly": "Anomalia parametri scheda / Anomalia sensore fumi",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro b12 scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro b12"
+            ]
+          },
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "14": {
+        "anomaly": "Anomalie senzor de tur 2",
+        "causes": [
+          {
+            "cause": "Senzor defect",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj în scurtcircuit",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj întrerupt",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          }
+        ]
+      },
+      "15": {
+        "anomaly": "Anomalie ventilator",
+        "causes": [
+          {
+            "cause": "Lipsa tensiunii de alimentare 230V",
+            "solutions": [
+              "Verificați cablajul conectorului cu 3 poli"
+            ]
+          },
+          {
+            "cause": "Semnal tahimetric întrerupt",
+            "solutions": [
+              "Verificați cablajul conectorului cu 5 poli"
+            ]
+          },
+          {
+            "cause": "Ventilator deteriorat",
+            "solutions": [
+              "Verificați ventilatorul"
+            ]
+          }
+        ]
+      },
+      "26": {
+        "anomaly": "Anomalie a Tastei RESET de pe unitatea de comandă montată pe valva de gaz.",
+        "causes": [
+          {
+            "cause": "Tasta RESET, de pe unitatea de comandă montată pe valva de gaz, este blocată sau defectă.",
+            "solutions": [
+              "Controlați tasta RESET și eventual înlocuiți unitatea de comandă montată pe valva de gaz."
+            ]
+          }
+        ]
+      },
+      "34": {
+        "anomaly": "Tensiune de alimentare mai mică de 170 V",
+        "causes": [
+          {
+            "cause": "Probleme la rețeaua electrică",
+            "solutions": [
+              "Verificați instalația electrică"
+            ]
+          }
+        ]
+      },
+      "35": {
+        "anomaly": "Frecvența din rețea este anormală",
+        "causes": [
+          {
+            "cause": "Probleme la rețeaua electrică",
+            "solutions": [
+              "Verificați instalația electrică"
+            ]
+          }
+        ]
+      },
+      "37": {
+        "anomaly": "Contact presostat deschis",
+        "causes": [
+          {
+            "cause": "Presiune insuficientă instalație",
+            "solutions": [
+              "Verificați presiunea apei din instalație"
+            ]
+          }
+        ]
+      },
+      "39": {
+        "anomaly": "Anomalie sondă externă",
+        "causes": [
+          {
+            "cause": "Sondă defectă sau scurtcircuit cablaj",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Sondă deconectată după ce ați activat temperatura variabilă",
+            "solutions": [
+              "Conectați din nou sonda externă sau dezactivați temperatura variabilă"
+            ]
+          }
+        ]
+      },
+      "41": {
+        "anomaly": "Poziționarea senzorilor",
+        "causes": [
+          {
+            "cause": "Senzor tur deconectat de la tub",
+            "solutions": [
+              "Controlați poziționarea și funcționarea corectă a senzorului din circuitul de încălzire"
+            ]
+          }
+        ]
+      },
+      "42": {
+        "anomaly": "Anomalie senzor încălzire",
+        "causes": [
+          {
+            "cause": "Senzor defect",
+            "solutions": [
+              "Înlocuiți senzorul"
+            ]
+          }
+        ]
+      },
+      "50": {
+        "anomaly": "Anomalie Senzor de temperatură cascadă",
+        "causes": [
+          {
+            "cause": "Senzor defect",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj în scurtcircuit",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          },
+          {
+            "cause": "Cablaj întrerupt",
+            "solutions": [
+              "Verificați cablajul sau înlocuiți senzorul"
+            ]
+          }
+        ]
+      },
+      "52": {
+        "anomaly": "Anomalie senzor încălzire",
+        "causes": [
+          {
+            "cause": "Senzor defect",
+            "solutions": [
+              "Înlocuiți senzorul"
+            ]
+          }
+        ]
+      },
+      "56": {
+        "anomaly": "Anomalia parametrului b12",
+        "causes": [
+          {
+            "cause": "Configurare incorectă a parametrului b12",
+            "solutions": [
+              "Verificați ca parametrul b12 să fie setat așa cum se indică în Table 4, \"- Parametri - Configurare,\" on page 214"
+            ]
+          }
+        ]
+      },
+      "61": {
+        "anomaly": "Anomalie unitate de comandă",
+        "causes": [
+          {
+            "cause": "Eroare internă a unității de comandă",
+            "solutions": [
+              "Controlați conexiunea la împământare și eventual înlocuiți unitatea de comandă."
+            ]
+          }
+        ]
+      },
+      "62": {
+        "anomaly": "Lipsă de comunicare între unitatea de comandă și valva de gaz",
+        "causes": [
+          {
+            "cause": "Unitatea de comandă nu este conectată",
+            "solutions": [
+              "Conectați unitatea de comandă la valva de gaz"
+            ]
+          },
+          {
+            "cause": "Valvă deteriorată",
+            "solutions": [
+              "Înlocuiți valva"
+            ]
+          }
+        ]
+      },
+      "63": {
+        "anomaly": "Anomalie unitate de comandă",
+        "causes": [
+          {
+            "cause": "Eroare internă a unității de comandă",
+            "solutions": [
+              "Controlați conexiunea la împământare și eventual înlocuiți unitatea de comandă."
+            ]
+          }
+        ]
+      },
+      "64": {
+        "anomaly": "Anomalie unitate de comandă",
+        "causes": [
+          {
+            "cause": "Eroare internă a unității de comandă",
+            "solutions": [
+              "Controlați conexiunea la împământare și eventual înlocuiți unitatea de comandă."
+            ]
+          }
+        ]
+      },
+      "65": {
+        "anomaly": "Anomalie unitate de comandă",
+        "causes": [
+          {
+            "cause": "Eroare internă a unității de comandă",
+            "solutions": [
+              "Controlați conexiunea la împământare și eventual înlocuiți unitatea de comandă."
+            ]
+          }
+        ]
+      },
+      "66": {
+        "anomaly": "Anomalie unitate de comandă",
+        "causes": [
+          {
+            "cause": "Eroare internă a unității de comandă",
+            "solutions": [
+              "Controlați conexiunea la împământare și eventual înlocuiți unitatea de comandă."
+            ]
+          }
+        ]
+      },
+      "99": {
+        "anomaly": "Lipsa comunicării între unitatea de comandă și afișaj",
+        "causes": [
+          {
+            "cause": "Cablaj întrerupt",
+            "solutions": [
+              "Verificați cablajul celor 6 cabluri dintre unitatea de comandă și afișaj"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "pl": {
+    "definitions": {
+      "code": "Kod",
+      "anomaly": "Usterka",
+      "cause": "Przyczyna",
+      "solution": "Rozwiązanie",
+      "extra": "Dodatki",
+      "description": "Opis"
+    },
+    "extras": [],
+    "codes": {
+      "01": {
+        "anomaly": "Brak zapłonu palnika",
+        "causes": [
+          {
+            "cause": "Brak gazu",
+            "solutions": [
+              "Sprawdzić, czy dopływ gazu do kotła jest regularny i czy w rurach nie ma powietrza"
+            ]
+          },
+          {
+            "cause": "Usterka elektrody wykrywania/zapłonu",
+            "solutions": [
+              "Sprawdzić przewody elektrony, prawidłowość pozycjonowania elektrody oraz skontrolować ją pod kątem osadu kamiennego"
+            ]
+          },
+          {
+            "cause": "Uszkodzony zawór gazu",
+            "solutions": [
+              "Sprawdzić lub wymienić zawór gazu"
+            ]
+          },
+          {
+            "cause": "Niewystarczające ciśnienie gazu w sieci",
+            "solutions": [
+              "Sprawdzić ciśnienie gazu w sieci"
+            ]
+          },
+          {
+            "cause": "Syfon zatkany",
+            "solutions": [
+              "Sprawdzić syfon i wyczyścić go, jeśli to konieczne"
+            ]
+          },
+          {
+            "cause": "Usterka płytki obwodów drukowanych",
+            "solutions": [
+              "Sprawdzić płytkę"
+            ]
+          }
+        ]
+      },
+      "02": {
+        "anomaly": "Sygnał obecności płomienia przy wyłączonym palniku",
+        "causes": [
+          {
+            "cause": "Usterka elektrody",
+            "solutions": [
+              "Sprawdzić okablowanie elektrody jonizacyjnej"
+            ]
+          },
+          {
+            "cause": "Usterka płytki obwodów drukowanych",
+            "solutions": [
+              "Sprawdzić płytkę"
+            ]
+          }
+        ]
+      },
+      "03": {
+        "anomaly": "Zadziałanie zabezpieczenia przed przegrzaniem",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik grzania",
+            "solutions": [
+              "Sprawdzić prawidłowość położenia oraz działanie czujnika ogrzewania"
+            ]
+          },
+          {
+            "cause": "Brak obiegu wody w instalacji",
+            "solutions": [
+              "Sprawdzić pompę obiegową"
+            ]
+          },
+          {
+            "cause": "Powietrze w systemie",
+            "solutions": [
+              "Odpowietrzyć system"
+            ]
+          }
+        ]
+      },
+      "05": {
+        "anomaly": "Zadziałanie zabezpieczenia wentylatora",
+        "causes": [
+          {
+            "cause": "Usterka F15 wygenerowana przez 1 kolejną godzinę",
+            "solutions": [
+              "Patrz usterka F15"
+            ]
+          }
+        ]
+      },
+      "06": {
+        "anomaly": "Brak płomienia po fazie zapłonu (6 razy w ciągu 4 min.)",
+        "causes": [
+          {
+            "cause": "Usterka elektrody jonizacyjnej",
+            "solutions": [
+              "Sprawdzić położenie elektrody jonizacyjnej, w razie potrzeby wymienić ją"
+            ]
+          },
+          {
+            "cause": "Płomień jest niestabilny",
+            "solutions": [
+              "Sprawdzić palnik"
+            ]
+          },
+          {
+            "cause": "Usterka Offset zaworu gazowego",
+            "solutions": [
+              "Sprawdzić kalibrację Offset przy minimalnej mocy"
+            ]
+          },
+          {
+            "cause": "Kanały powietrzne/ spalinowe są zatkane",
+            "solutions": [
+              "Usunąć przeszkodę z kanału spalinowego, przewodów wyprowadzania spalin oraz wlotu powietrza i przejść"
+            ]
+          },
+          {
+            "cause": "Syfon zatkany",
+            "solutions": [
+              "Sprawdzić syfon i wyczyścić go, jeśli to konieczne"
+            ]
+          }
+        ]
+      },
+      "07": {
+        "anomaly": "Wysoka temperatura spalin",
+        "causes": [
+          {
+            "cause": "Brudny wymiennik",
+            "solutions": [
+              "Oczyścić wymiennik"
+            ]
+          },
+          {
+            "cause": "Uszkodzony wymiennik",
+            "solutions": [
+              "Sprawdzić sprawność wymiennika"
+            ]
+          },
+          {
+            "cause": "Czujnik nie wskazuje prawidłowej temperatury",
+            "solutions": [
+              "Sprawdzić lub wymienić czujnik spalin"
+            ]
+          }
+        ]
+      },
+      "08": {
+        "anomaly": "Wskazanie nadmiernej temperatury ze strony czujnika ogrzewania 1 (zasilanie) (Wyświetla się tylko w menu Historia)",
+        "causes": [
+          {
+            "cause": "Niewystarczający obieg wody w układzie",
+            "solutions": [
+              "Sprawdzić obieg wody"
+            ]
+          }
+        ]
+      },
+      "09": {
+        "anomaly": "Wskazanie nadmiernej temperatury ze strony czujnika powrotu (Wyświetla się tylko w menu Historia)",
+        "causes": [
+          {
+            "cause": "Niewystarczający obieg wody w układzie",
+            "solutions": [
+              "Sprawdzić obieg wody"
+            ]
+          }
+        ]
+      },
+      "10": {
+        "anomaly": "Usterka czujnika na odprowadzeniu 1",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "11": {
+        "anomaly": "Awaria czujnika powrotu",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "12": {
+        "anomaly": "Awaria czujnika c.w.u.",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "13": {
+        "anomaly": "Anomalia parametri scheda / Anomalia sensore fumi",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro b12 scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro b12"
+            ]
+          },
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "14": {
+        "anomaly": "Usterka czujnika na odprowadzeniu 2",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "15": {
+        "anomaly": "Usterka wentylatora",
+        "causes": [
+          {
+            "cause": "Brak zasilania 230V",
+            "solutions": [
+              "Sprawdzić przewody łącznika 3-stykowego"
+            ]
+          },
+          {
+            "cause": "Przerwany sygnał tachometryczny",
+            "solutions": [
+              "Sprawdzić przewody łącznika 5-stykowego"
+            ]
+          },
+          {
+            "cause": "Uszkodzony wentylator",
+            "solutions": [
+              "Sprawdzić wentylator"
+            ]
+          }
+        ]
+      },
+      "26": {
+        "anomaly": "Usterka przycisku RESET na centralce zamontowanej na zaworze gazu.",
+        "causes": [
+          {
+            "cause": "Zablokowany lub uszkodzony przycisk RESET na centralce zamontowanej na zaworze gazu.",
+            "solutions": [
+              "Sprawdzić przycisk RESET i ewentualnie wymienić centralkę zamontowaną na zaworze gazu."
+            ]
+          }
+        ]
+      },
+      "34": {
+        "anomaly": "Napięcie zasilania poniżej 170V",
+        "causes": [
+          {
+            "cause": "Problemy z siecią elektryczną",
+            "solutions": [
+              "Sprawdzić instalację elektryczną"
+            ]
+          }
+        ]
+      },
+      "35": {
+        "anomaly": "Nieprawidłowa częstotliwość w sieci",
+        "causes": [
+          {
+            "cause": "Problemy z siecią elektryczną",
+            "solutions": [
+              "Sprawdzić instalację elektryczną"
+            ]
+          }
+        ]
+      },
+      "37": {
+        "anomaly": "Otwarty styk presostatu",
+        "causes": [
+          {
+            "cause": "Niewystarczające ciśnienie instalacji",
+            "solutions": [
+              "Sprawdzić ciśnienie wody w instalacji"
+            ]
+          }
+        ]
+      },
+      "39": {
+        "anomaly": "Awaria sondy zewnętrznej",
+        "causes": [
+          {
+            "cause": "Uszkodzona sonda lub zwarte przewody",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Sonda odłączona po aktywacji przesunięcia temperaturowego",
+            "solutions": [
+              "Podłączyć sondę zewnętrzną lub wyłączyć przesunięcie temperaturowe"
+            ]
+          }
+        ]
+      },
+      "41": {
+        "anomaly": "Umiejscowienie czujników",
+        "causes": [
+          {
+            "cause": "Czujnik na odprowadzeniu odłączony od rury",
+            "solutions": [
+              "Sprawdzić prawidłowość położenia oraz działanie czujnika ogrzewania"
+            ]
+          }
+        ]
+      },
+      "42": {
+        "anomaly": "Usterka czujnika układu c.o",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "50": {
+        "anomaly": "Usterka czujnika temperatury w kaskadzie",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Zwarcie przewodów",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          },
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić okablowanie lub wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "52": {
+        "anomaly": "Usterka czujnika układu c.o",
+        "causes": [
+          {
+            "cause": "Uszkodzony czujnik",
+            "solutions": [
+              "Wymienić czujnik"
+            ]
+          }
+        ]
+      },
+      "56": {
+        "anomaly": "Usterka parametry b12",
+        "causes": [
+          {
+            "cause": "Błędna konfiguracja parametru b12",
+            "solutions": [
+              "Sprawdzić, czy parametr b12 jest ustawiony zgodnie z Table 4, \"- Parametry - Konfiguracja,\" on page 294"
+            ]
+          }
+        ]
+      },
+      "61": {
+        "anomaly": "Usterka sterownika",
+        "causes": [
+          {
+            "cause": "Błąd wewnętrzny sterownika",
+            "solutions": [
+              "Sprawdzić podłączenie do uziemienia i ewentualnie wymienić centralkę."
+            ]
+          }
+        ]
+      },
+      "62": {
+        "anomaly": "Brak komunikacji między sterownikiem a zaworem gazowym",
+        "causes": [
+          {
+            "cause": "Sterownik niepodłączony",
+            "solutions": [
+              "Podłączyć centralkę do zaworu gazu"
+            ]
+          },
+          {
+            "cause": "Uszkodzony zawór",
+            "solutions": [
+              "Wymienić zawór"
+            ]
+          }
+        ]
+      },
+      "63": {
+        "anomaly": "Usterka sterownika",
+        "causes": [
+          {
+            "cause": "Błąd wewnętrzny sterownika",
+            "solutions": [
+              "Sprawdzić podłączenie do uziemienia i ewentualnie wymienić centralkę."
+            ]
+          }
+        ]
+      },
+      "64": {
+        "anomaly": "Usterka sterownika",
+        "causes": [
+          {
+            "cause": "Błąd wewnętrzny sterownika",
+            "solutions": [
+              "Sprawdzić podłączenie do uziemienia i ewentualnie wymienić centralkę."
+            ]
+          }
+        ]
+      },
+      "65": {
+        "anomaly": "Usterka sterownika",
+        "causes": [
+          {
+            "cause": "Błąd wewnętrzny sterownika",
+            "solutions": [
+              "Sprawdzić podłączenie do uziemienia i ewentualnie wymienić centralkę."
+            ]
+          }
+        ]
+      },
+      "66": {
+        "anomaly": "Usterka sterownika",
+        "causes": [
+          {
+            "cause": "Błąd wewnętrzny sterownika",
+            "solutions": [
+              "Sprawdzić podłączenie do uziemienia i ewentualnie wymienić centralkę."
+            ]
+          }
+        ]
+      },
+      "99": {
+        "anomaly": "Brak komunikacji między centralką a wyświetlaczem",
+        "causes": [
+          {
+            "cause": "Instalacja elektryczna odłączona",
+            "solutions": [
+              "Sprawdzić okablowanie 6 przewodów między centralką a wyświetlaczem"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

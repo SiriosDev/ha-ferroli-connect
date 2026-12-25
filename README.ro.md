@@ -277,13 +277,38 @@ solicitat.
 
 ### Informații despre erorile centralei
 
-Sunt disponibile cataloage opționale de coduri de eroare pentru modelele:
+Cataloagele de coduri de eroare sunt opționale. În fluxul de configurare,
+selectorul afișează centralele disponibile ca
+`<producător> - <numele centralei>`.
 
-- [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
-- [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
-- [BLUEHELIX HITECH B 34 K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_b_34_k_50.pdf)
-- [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
-- [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
+<details>
+<summary>Ferroli</summary>
+
+- [Atlas D](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d.json)
+- [Atlas D Eco 30 42 K 100 130 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_30_42_k_100_130_unit.json)
+- [Atlas D Eco 56 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_56_unit.json)
+- [Atlas D Eco Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_si_unit.json)
+- [Atlas D Eco Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_unit.json)
+- [Bluehelix Alpha C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_alpha_c.json)
+- [Bluehelix Hitech B 34 K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_b_34_k_50.json)
+- [Bluehelix Hitech Rrt C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json)
+- [Bluehelix Hitech Rrt H 2022](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2022.json)
+- [Bluehelix Hitech Rrt H 2025](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2025.json)
+- [Bluehelix Hitech Rrt K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_k_50.json)
+- [Bluehelix Theta 24 C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_theta_24_c.json)
+- [Divatech D Ln C](custom_components/ferroli_connect/error_codes/Ferroli/divatech_d_ln_c.json)
+- [Force W](custom_components/ferroli_connect/error_codes/Ferroli/force_w.json)
+- [Mach](custom_components/ferroli_connect/error_codes/Ferroli/mach.json)
+- [Opera](custom_components/ferroli_connect/error_codes/Ferroli/opera.json)
+- [Silent D Eco 30 Cond K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_k_100_unit.json)
+- [Silent D Eco 30 Cond Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_si_unit.json)
+- [Silent D Eco 30 Cond Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_unit.json)
+- [Silent D Eco 30 K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_k_100_unit.json)
+- [Silent D Eco 30 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_si_unit.json)
+- [Silent D Eco 30 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_unit.json)
+- [Silent D Eco 40 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_40_si_unit.json)
+
+</details>
 
 > [!WARNING]
 >
@@ -298,11 +323,12 @@ Sunt disponibile cataloage opționale de coduri de eroare pentru modelele:
 
 Ai un model de centrală care nu apare în listă? Ajută la extinderea
 cataloagelor contribuind cu un fișier JSON conform structurii unui
-[catalog existent](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
-inclusiv secțiunile localizate `definitions`, `extras` și `codes`. Deschide
-un pull request cu catalogul și înregistrează modelul în
-[`const.py`](custom_components/ferroli_connect/const.py); dacă ai nevoie de
-ajutor, deschide un [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
+[catalog existent](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json),
+inclusiv câmpul rădăcină `name` și secțiunile localizate `definitions`,
+`extras` și `codes`. Adaugă-l într-un folder cu numele producătorului;
+selectorul descoperă automat cataloagele. Deschide un pull request cu
+catalogul; dacă ai nevoie de ajutor, deschide un
+[issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 Consultă [ghidul pentru contribuții](CONTRIBUTING.md) pentru cerințele privind
 structura, sursele și verificarea.
 

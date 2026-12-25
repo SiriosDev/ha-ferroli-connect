@@ -2,7 +2,6 @@
 
 import json
 import math
-from pathlib import Path
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -34,7 +33,6 @@ from .const import (
     DEFAULT_ERROR_CODE_MODEL,
     DOMAIN,
     ERROR_CODE_MODEL_NONE,
-    ERROR_CODE_MODELS,
     get_entry_option,
 )
 from .device_info import (
@@ -47,6 +45,7 @@ from .device_info import (
     secondary_device_info,
     secondary_devices,
 )
+from .error_catalogue import load_error_code_catalogue
 from .repairs import update_boiler_error_repair
 
 ERROR_CODE_ATTRIBUTION = {
@@ -250,11 +249,7 @@ def _localized_error_code_attribution(language):
 
 
 def _load_error_code_catalogue(model):
-    if model not in ERROR_CODE_MODELS:
-        raise ValueError(f"Unsupported error-code model: {model}")
-    path = Path(__file__).parent / "error_codes" / f"{model}.json"
-    with path.open(encoding="utf-8") as file:
-        return json.load(file)
+    return load_error_code_catalogue(model)
 
 
 def _boiler_error_attributes(error_code, language, error_codes):
@@ -263,7 +258,9 @@ def _boiler_error_attributes(error_code, language, error_codes):
     locale = (language or "en").split("-", maxsplit=1)[0].lower()
     locale = {"ell": "el", "pol": "pl"}.get(locale, locale)
     locales = [locale, "en"]
-    locales.extend(key for key in error_codes if key not in locales)
+    locales.extend(
+        key for key in error_codes if key != "name" and key not in locales
+    )
     error_code = error_code.upper()
     localized_catalogue = next(
         (

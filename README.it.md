@@ -276,13 +276,37 @@ disponibile una base, legge il giorno prima di modificare lo slot richiesto.
 
 ### Informazioni sugli errori della caldaia
 
-Sono disponibili cataloghi opzionali dei codici di errore per questi modelli:
+I cataloghi dei codici di errore sono opzionali.
+Nel config flow, il selettore mostra i modelli disponibili come `<produttore> - <nome caldaia>`.
 
-- [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
-- [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
-- [BLUEHELIX HITECH B 34 K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_b_34_k_50.pdf)
-- [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
-- [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
+<details>
+<summary>Ferroli</summary>
+
+- [Atlas D](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d.json)
+- [Atlas D Eco 30 42 K 100 130 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_30_42_k_100_130_unit.json)
+- [Atlas D Eco 56 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_56_unit.json)
+- [Atlas D Eco Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_si_unit.json)
+- [Atlas D Eco Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_unit.json)
+- [Bluehelix Alpha C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_alpha_c.json)
+- [Bluehelix Hitech B 34 K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_b_34_k_50.json)
+- [Bluehelix Hitech Rrt C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json)
+- [Bluehelix Hitech Rrt H 2022](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2022.json)
+- [Bluehelix Hitech Rrt H 2025](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2025.json)
+- [Bluehelix Hitech Rrt K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_k_50.json)
+- [Bluehelix Theta 24 C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_theta_24_c.json)
+- [Divatech D Ln C](custom_components/ferroli_connect/error_codes/Ferroli/divatech_d_ln_c.json)
+- [Force W](custom_components/ferroli_connect/error_codes/Ferroli/force_w.json)
+- [Mach](custom_components/ferroli_connect/error_codes/Ferroli/mach.json)
+- [Opera](custom_components/ferroli_connect/error_codes/Ferroli/opera.json)
+- [Silent D Eco 30 Cond K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_k_100_unit.json)
+- [Silent D Eco 30 Cond Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_si_unit.json)
+- [Silent D Eco 30 Cond Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_unit.json)
+- [Silent D Eco 30 K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_k_100_unit.json)
+- [Silent D Eco 30 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_si_unit.json)
+- [Silent D Eco 30 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_unit.json)
+- [Silent D Eco 40 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_40_si_unit.json)
+
+</details>
 
 > [!WARNING]
 >
@@ -299,11 +323,12 @@ fonti e verifiche richieste.
 
 Hai un modello di caldaia non presente nell'elenco? Aiuta ad ampliare i
 cataloghi contribuendo con un file JSON conforme alla struttura di un
-[catalogo esistente](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
-comprese le sezioni localizzate `definitions`, `extras` e `codes`. Apri una
-pull request con il catalogo e registra il modello in
-[`const.py`](custom_components/ferroli_connect/const.py); se ti serve aiuto,
-apri una [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
+[catalogo esistente](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json),
+compresi il campo radice `name` e le sezioni localizzate `definitions`,
+`extras` e `codes`. Inseriscilo nella sottocartella del produttore: il
+selettore rileva automaticamente i cataloghi. Apri una pull request con il
+catalogo; se ti serve aiuto, apri una
+[issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 
 </details>
 
@@ -373,8 +398,7 @@ consulta la [documentazione tecnica](docs/TECHNICAL.md) (in inglese).
   Assistant e che il dispositivo sia raggiungibile tramite Ferroli Connect.
   La disponibilità può variare in base ai dati comunicati dal dispositivo.
 - **Comando rifiutato:** verifica che la relativa opzione di controllo sia
-  abilitata. Il termostato potrebbe dover comunicare uno stato noto e un
-  obiettivo manuale salvato.
+  abilitata.
 
 Per segnalare un problema, apri una
 [issue GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues)

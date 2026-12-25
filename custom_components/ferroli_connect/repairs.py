@@ -7,12 +7,8 @@ from homeassistant.components.repairs import RepairsFlow, RepairsFlowResult
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers import selector
 
-from .const import (
-    CONF_ERROR_CODE_MODEL,
-    DOMAIN,
-    ERROR_CODE_MODEL_NONE,
-    ERROR_CODE_MODELS,
-)
+from .const import CONF_ERROR_CODE_MODEL, DOMAIN
+from .error_catalogue import error_code_model_options
 
 GENERIC_ERROR_DETAILS = {
     "en": "No description is available for this error code and selected boiler model.",
@@ -131,13 +127,10 @@ class BoilerErrorRepairFlow(RepairsFlow):
                 {
                     vol.Required(CONF_ERROR_CODE_MODEL): selector.SelectSelector(
                         selector.SelectSelectorConfig(
-                            options=[
-                                model
-                                for model in ERROR_CODE_MODELS
-                                if model != ERROR_CODE_MODEL_NONE
-                            ],
+                            options=await self.hass.async_add_executor_job(
+                                error_code_model_options, False
+                            ),
                             mode=selector.SelectSelectorMode.DROPDOWN,
-                            translation_key=CONF_ERROR_CODE_MODEL,
                         )
                     )
                 }

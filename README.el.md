@@ -287,13 +287,38 @@ data:
 
 ### Πληροφορίες σφαλμάτων λέβητα
 
-Υπάρχουν προαιρετικοί κατάλογοι κωδικών σφαλμάτων για τα εξής μοντέλα:
+Οι κατάλογοι κωδικών σφαλμάτων είναι προαιρετικοί. Στη ροή διαμόρφωσης, ο
+επιλογέας εμφανίζει τους διαθέσιμους λέβητες ως
+`<κατασκευαστής> - <όνομα λέβητα>`.
 
-- [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
-- [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
-- [BLUEHELIX HITECH B 34 K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_b_34_k_50.pdf)
-- [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
-- [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
+<details>
+<summary>Ferroli</summary>
+
+- [Atlas D](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d.json)
+- [Atlas D Eco 30 42 K 100 130 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_30_42_k_100_130_unit.json)
+- [Atlas D Eco 56 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_56_unit.json)
+- [Atlas D Eco Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_si_unit.json)
+- [Atlas D Eco Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_unit.json)
+- [Bluehelix Alpha C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_alpha_c.json)
+- [Bluehelix Hitech B 34 K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_b_34_k_50.json)
+- [Bluehelix Hitech Rrt C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json)
+- [Bluehelix Hitech Rrt H 2022](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2022.json)
+- [Bluehelix Hitech Rrt H 2025](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2025.json)
+- [Bluehelix Hitech Rrt K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_k_50.json)
+- [Bluehelix Theta 24 C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_theta_24_c.json)
+- [Divatech D Ln C](custom_components/ferroli_connect/error_codes/Ferroli/divatech_d_ln_c.json)
+- [Force W](custom_components/ferroli_connect/error_codes/Ferroli/force_w.json)
+- [Mach](custom_components/ferroli_connect/error_codes/Ferroli/mach.json)
+- [Opera](custom_components/ferroli_connect/error_codes/Ferroli/opera.json)
+- [Silent D Eco 30 Cond K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_k_100_unit.json)
+- [Silent D Eco 30 Cond Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_si_unit.json)
+- [Silent D Eco 30 Cond Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_unit.json)
+- [Silent D Eco 30 K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_k_100_unit.json)
+- [Silent D Eco 30 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_si_unit.json)
+- [Silent D Eco 30 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_unit.json)
+- [Silent D Eco 40 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_40_si_unit.json)
+
+</details>
 
 > [!WARNING]
 >
@@ -307,13 +332,14 @@ data:
 
 Έχετε μοντέλο λέβητα που δεν αναφέρεται; Βοηθήστε να εμπλουτιστούν οι
 κατάλογοι συνεισφέροντας αρχείο JSON που ακολουθεί τη δομή ενός
-[υπάρχοντος καταλόγου](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
-μαζί με τις τοπικοποιημένες ενότητες `definitions`, `extras` και `codes`.
-Για τις απαιτήσεις δομής, πηγών και ελέγχου, ανατρέξτε στον
-[οδηγό συνεισφοράς](CONTRIBUTING.md).
-Ανοίξτε pull request με τον κατάλογο και καταχωρίστε το μοντέλο στο
-[`const.py`](custom_components/ferroli_connect/const.py)· αν χρειάζεστε
-βοήθεια, ανοίξτε [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
+[υπάρχοντος καταλόγου](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json),
+μαζί με το πεδίο ρίζας `name` και τις τοπικοποιημένες ενότητες `definitions`,
+`extras` και `codes`. Τοποθετήστε το αρχείο σε φάκελο κατασκευαστή· ο
+επιλογέας εντοπίζει αυτόματα τους καταλόγους. Για τις απαιτήσεις δομής,
+πηγών και ελέγχου, ανατρέξτε στον
+[οδηγό συνεισφοράς](CONTRIBUTING.md). Ανοίξτε pull request με τον κατάλογο·
+αν χρειάζεστε βοήθεια, ανοίξτε
+[issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 
 </details>
 
@@ -384,8 +410,7 @@ data:
   και ότι η συσκευή είναι προσβάσιμη μέσω Ferroli Connect. Η διαθεσιμότητα
   μπορεί να εξαρτάται από τα δεδομένα που αναφέρει η συσκευή.
 - **Απορρίπτεται εντολή:** ελέγξτε αν είναι ενεργή η σχετική επιλογή
-  χειρισμού. Ο θερμοστάτης ίσως χρειάζεται να αναφέρει γνωστή κατάσταση και
-  αποθηκευμένη χειροκίνητη θερμοκρασία-στόχο.
+  χειρισμού.
 
 Για αναφορά προβλήματος, ανοίξτε
 [GitHub issue](https://github.com/SiriosDev/ha-ferroli-connect/issues) και

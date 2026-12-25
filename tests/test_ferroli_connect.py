@@ -1688,30 +1688,37 @@ def test_error_code_model_selector_defaults_to_none_and_uses_dropdown():
     const = (ROOT / "const.py").read_text()
     assert "default=ERROR_CODE_MODEL_NONE" in flow
     assert flow.count("SelectSelectorMode.DROPDOWN") == 2
-    assert "translation_key=CONF_ERROR_CODE_MODEL" in flow
-    assert const.index('ERROR_CODE_MODEL_NONE: "None/Third party"') < const.index(
-        'DEFAULT_ERROR_CODE_MODEL: "BLUEHELIX HITECH RRT C"'
-    )
-    expected_models = {
-        "bluehelix_alpha_c",
-        "bluehelix_hitech_b_34_k_50",
-        "bluehelix_hitech_rrt_k_50",
-        "bluehelix_theta_24_c",
-    }
-    model_names = {
-        model: model.upper().replace("_", " ")
-        for model in (
-            "bluehelix_hitech_rrt_c",
-            *expected_models,
+    assert "options=model_options" in flow
+    assert "error_code_model_options" in flow
+    assert 'DEFAULT_ERROR_CODE_MODEL = "bluehelix_hitech_rrt_c"' in const
+    catalogues = ROOT / "error_codes"
+    files = sorted(catalogues.rglob("*.json"))
+    assert files
+    package_name = "_ferroli_catalogue_test"
+    package = types.ModuleType(package_name)
+    package.__path__ = [str(ROOT)]
+    sys.modules[package_name] = package
+    for module_name in ("const", "error_catalogue"):
+        qualified_name = f"{package_name}.{module_name}"
+        spec = importlib.util.spec_from_file_location(
+            qualified_name, ROOT / f"{module_name}.py"
         )
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[qualified_name] = module
+        spec.loader.exec_module(module)
+    model_options = {
+        option["value"]: option["label"]
+        for option in sys.modules[
+            f"{package_name}.error_catalogue"
+        ].error_code_model_options()
     }
-    for locale in ("en", "es", "it", "fr", "pl", "ro", "el"):
-        translation = json.loads((ROOT / "translations" / f"{locale}.json").read_text())
-        options = translation["selector"]["error_code_model"]["options"]
-        assert options["none"].split("/")[-1].strip()[0].isupper()
-        assert expected_models <= options.keys()
-        for model, name in model_names.items():
-            assert options[model] == name
+    assert model_options["none"] == "None / Third Party"
+    assert len(model_options) == len(files) + 1
+    for path in files:
+        catalogue = json.loads(path.read_text(encoding="utf-8"))
+        expected_name = " ".join(part.capitalize() for part in path.stem.split("_"))
+        assert catalogue["name"] == expected_name
+        assert model_options[path.stem] == f"{path.parent.name} - {expected_name}"
 
 
 def test_initial_control_values_are_fallbacks_but_options_take_precedence():
@@ -2048,12 +2055,17 @@ def test_boiler_error_code_uses_raw_error_fields_and_info_bit():
 
 
 def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
-    catalogue_path = ROOT / "error_codes" / "bluehelix_hitech_rrt_c.json"
+    catalogue_path = (
+        ROOT / "error_codes" / "Ferroli" / "bluehelix_hitech_rrt_c.json"
+    )
     catalogues = json.loads(catalogue_path.read_text(encoding="utf-8"))
-    assert set(catalogues) == {"en", "es", "it", "el", "pl", "ro"}
+    assert catalogues["name"] == "Bluehelix Hitech Rrt C"
+    assert set(catalogues) == {"name", "en", "es", "it", "el", "pl", "ro"}
     expected_codes = set(catalogues["en"]["codes"])
     assert len(expected_codes) == 51
     for locale, catalogue in catalogues.items():
+        if locale == "name":
+            continue
         assert catalogue["codes"]
         assert "A01" in catalogue["codes"]
         assert len(catalogue["extras"]) == 3
@@ -2241,14 +2253,20 @@ def test_combined_error_sensor_exposes_localized_error_details_and_all_extras():
         ]
         assert details["extras"] == catalogue["extras"]
     new_catalogues = json.loads(
-        (ROOT / "error_codes" / "bluehelix_hitech_b_34_k_50.json").read_text(
+        (
+            ROOT
+            / "error_codes"
+            / "Ferroli"
+            / "bluehelix_hitech_b_34_k_50.json"
+        ).read_text(
             encoding="utf-8"
         )
     )
-    assert set(new_catalogues) == {"en", "es", "it", "pl", "fr"}
+    assert set(new_catalogues) == {"name", "en", "es", "it", "pl", "fr"}
     assert all(
         set(catalogue["codes"]) == set(new_catalogues["en"]["codes"])
-        for catalogue in new_catalogues.values()
+        for language, catalogue in new_catalogues.items()
+        if language != "name"
     )
     french = get_attributes("A01", "fr-FR", new_catalogues)
     french_code = new_catalogues["fr"]["codes"]["A01"]

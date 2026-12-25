@@ -1,0 +1,2391 @@
+{
+  "name": "Atlas D Eco 30 42 K 100 130 Unit",
+  "en": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Fault",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Burner block",
+        "causes": [
+          {
+            "cause": "Pump blocked",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Faulty electric motor",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Faulty oil valve",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "No fuel in tank, or water on bottom",
+            "solutions": [
+              "Refill with fuel or suck the water"
+            ]
+          },
+          {
+            "cause": "Oil line feed valves closed",
+            "solutions": [
+              "Open"
+            ]
+          },
+          {
+            "cause": "Dirty filters (line-pump-nozzle)",
+            "solutions": [
+              "Clean"
+            ]
+          },
+          {
+            "cause": "Pump unprimed",
+            "solutions": [
+              "Prime and find the cause of unpriming"
+            ]
+          },
+          {
+            "cause": "Ignition electrodes not properly adjusted, or dirty",
+            "solutions": [
+              "Adjust or clean them"
+            ]
+          },
+          {
+            "cause": "Nozzle clogged, dirty or deformed",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Unsuitable head and shutter adjustments",
+            "solutions": [
+              "Adjust"
+            ]
+          },
+          {
+            "cause": "Faulty electrodes or earthed",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Faulty ignition transformer",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Faulty electrode wires or earthed",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Electrode wires deformed by high temperature",
+            "solutions": [
+              "Replace and protect"
+            ]
+          },
+          {
+            "cause": "Faulty valve or transformer electrical connections",
+            "solutions": [
+              "Check"
+            ]
+          },
+          {
+            "cause": "Broken pump-motor joint",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Pump inlet connected to return pipe",
+            "solutions": [
+              "Correct the connection"
+            ]
+          },
+          {
+            "cause": "Faulty photoresistance",
+            "solutions": [
+              "Replace"
+            ]
+          },
+          {
+            "cause": "Dirty photoresistance",
+            "solutions": [
+              "Clean the photoresistance"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Flame present signal with burner off",
+        "causes": [
+          {
+            "cause": "Photoresistance short circuit",
+            "solutions": [
+              "Replace the photoresistance"
+            ]
+          },
+          {
+            "cause": "Extraneous light strikes the photoresistance",
+            "solutions": [
+              "Eliminate the light source"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Overtemperature protection activation",
+        "causes": [
+          {
+            "cause": "Heating sensor damaged",
+            "solutions": [
+              "Check the correct positioning and operation of the heating sensor"
+            ]
+          },
+          {
+            "cause": "No water circulation in the system",
+            "solutions": [
+              "Check the circulating pump (See table 4)"
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Preheater fault (the contact does not close in 120 seconds)",
+        "causes": [
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Delivery sensor 1 fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "DHW sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Delivery sensor 2 fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Supply voltage under 170V.",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Faulty mains frequency",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Incorrect system water pressure",
+        "causes": [
+          {
+            "cause": "Pressure too low",
+            "solutions": [
+              "Fill the system"
+            ]
+          },
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the sensor"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "External probe fault",
+        "causes": [
+          {
+            "cause": "Probe damaged or wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Probe disconnected after activating the sliding temperature",
+            "solutions": [
+              "Reconnect the external sensor or disable the sliding temperature"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Incorrect system water pressure",
+        "causes": [
+          {
+            "cause": "Pressure too high",
+            "solutions": [
+              "Check the system",
+              "Check the safety valve",
+              "Check the expansion vessel"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Sensor positioning",
+        "causes": [
+          {
+            "cause": "Delivery sensor not inserted in boiler shell",
+            "solutions": [
+              "Check the correct positioning and operation of the heating sensor"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Heating sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "System water pressure sensor fault",
+        "causes": [
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "es": {
+    "definitions": {
+      "code": "Código",
+      "anomaly": "Anomalía",
+      "cause": "Causa",
+      "solution": "Solución",
+      "extra": "Extra",
+      "description": "Descripción"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Bloqueo del quemador",
+        "causes": [
+          {
+            "cause": "Bomba bloqueada",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Motor eléctrico averiado",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Válvula de gasóleo averiada",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "No hay combustible en la cisterna o hay agua en el fondo",
+            "solutions": [
+              "Cargar combustible o aspirar el agua"
+            ]
+          },
+          {
+            "cause": "Válvulas de alimentación línea gasóleo cerradas",
+            "solutions": [
+              "Abrir"
+            ]
+          },
+          {
+            "cause": "Filtros sucios (línea-bomba-inyector)",
+            "solutions": [
+              "Limpiar"
+            ]
+          },
+          {
+            "cause": "Bomba descebada",
+            "solutions": [
+              "Cebar y buscar la causa del descebado"
+            ]
+          },
+          {
+            "cause": "Electrodos de encendido mal regulados o sucios",
+            "solutions": [
+              "Regular o limpiar"
+            ]
+          },
+          {
+            "cause": "Inyector obstruido, sucio o deformado",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Regulación incorrecta de cabeza y compuerta",
+            "solutions": [
+              "Ajustar"
+            ]
+          },
+          {
+            "cause": "Electrodos averiados o a masa",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Transformador de encendido averiado",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Cables de los electrodos averiados o a masa",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Cables de los electrodos deformados por alta temperatura",
+            "solutions": [
+              "Cambiar y proteger"
+            ]
+          },
+          {
+            "cause": "Conexiones eléctricas incorrectas de válvula o transformador",
+            "solutions": [
+              "Controlar"
+            ]
+          },
+          {
+            "cause": "Acoplamiento motor-bomba roto",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Aspiración de la bomba conectada al tubo de retorno",
+            "solutions": [
+              "Corregir la conexión"
+            ]
+          },
+          {
+            "cause": "Fotorresistencia averiada",
+            "solutions": [
+              "Cambiar"
+            ]
+          },
+          {
+            "cause": "Fotorresistencia sucia",
+            "solutions": [
+              "Limpiar fotorresistencia"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Señal de llama presente con quemador apagado",
+        "causes": [
+          {
+            "cause": "Fotorresistencia en cortocircuito",
+            "solutions": [
+              "Cambiar fotorresistencia"
+            ]
+          },
+          {
+            "cause": "Luz ajena que afecta a la fotorresistencia",
+            "solutions": [
+              "Eliminar la fuente de luz"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Actuación de la protección contra sobretemperaturas",
+        "causes": [
+          {
+            "cause": "Sensor de calefacción averiado",
+            "solutions": [
+              "Controlar la posición y el funcionamiento del sensor de calefacción"
+            ]
+          },
+          {
+            "cause": "No circula agua en la instalación",
+            "solutions": [
+              "Controlar el circulador (ver tabla 4)"
+            ]
+          },
+          {
+            "cause": "Aire en la instalación",
+            "solutions": [
+              "Purgar de aire la instalación"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalía del precalentador (no cierra el contacto en 120 s)",
+        "causes": [
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalía del sensor de ida 1",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalía del sensor de AS",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalía del sensor de ida 2",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Anomalía de los parámetros de la tarjeta",
+        "causes": [
+          {
+            "cause": "Parámetro de la tarjeta mal configurado",
+            "solutions": [
+              "Controlar el parámetro de la tarjeta y modificarlo si corresponde"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tensión de alimentación inferior a 170 V",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Frecuencia de red anómala",
+        "causes": [
+          {
+            "cause": "Problemas en la red eléctrica",
+            "solutions": [
+              "Controlar la instalación eléctrica"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Presión incorrecta del agua de la instalación",
+        "causes": [
+          {
+            "cause": "Presión demasiado baja",
+            "solutions": [
+              "Cargar la instalación"
+            ]
+          },
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Controlar el sensor"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalía de la sonda exterior",
+        "causes": [
+          {
+            "cause": "Sonda averiada o cableado en cortocircuito",
+            "solutions": [
+              "Controlar el cableado o cambiar el sensor"
+            ]
+          },
+          {
+            "cause": "Sonda desconectada tras activar la temperatura adaptable",
+            "solutions": [
+              "Conectar la sonda exterior o desactivar la temperatura adaptable"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Presión incorrecta del agua de la instalación",
+        "causes": [
+          {
+            "cause": "Presión demasiado alta",
+            "solutions": [
+              "Controlar la instalación",
+              "Controlar la válvula de seguridad",
+              "Controlar el vaso de expansión"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Posición de los sensores",
+        "causes": [
+          {
+            "cause": "Sensor de ida no introducido en el cuerpo de la caldera",
+            "solutions": [
+              "Controlar la posición y el funcionamiento del sensor de calefacción"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalía del sensor de calefacción",
+        "causes": [
+          {
+            "cause": "Sensor averiado",
+            "solutions": [
+              "Cambiar el sensor"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Anomalía del sensor de presión de agua de la instalación",
+        "causes": [
+          {
+            "cause": "Cableado interrumpido",
+            "solutions": [
+              "Controlar el cableado"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "it": {
+    "definitions": {
+      "code": "Codice",
+      "anomaly": "Anomalia",
+      "cause": "Causa",
+      "solution": "Soluzione",
+      "extra": "Extra",
+      "description": "Descrizione"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Blocco del bruciatore",
+        "causes": [
+          {
+            "cause": "Pompa bloccata",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Motore elettrico difettoso",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Valvola gasolio difettosa",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Manca il combustibile in cisterna, o vi è acqua sul fondo",
+            "solutions": [
+              "Rifornire combustibile o aspirare l'acqua"
+            ]
+          },
+          {
+            "cause": "Valvole alimentazione linea gasolio chiuse",
+            "solutions": [
+              "Aprire"
+            ]
+          },
+          {
+            "cause": "Filtri sporchi (linea-pompa-ugello)",
+            "solutions": [
+              "Pulire"
+            ]
+          },
+          {
+            "cause": "Pompa disinnescata",
+            "solutions": [
+              "Innescare e cercare causa disinnesco"
+            ]
+          },
+          {
+            "cause": "Elettrodi d'accensione mal regolati, o sporchi",
+            "solutions": [
+              "Regolarli o pulirli"
+            ]
+          },
+          {
+            "cause": "Ugello otturato, sporco o deformato",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Regolazioni testa e serranda non adatte",
+            "solutions": [
+              "Regolare"
+            ]
+          },
+          {
+            "cause": "Elettrodi difettosi o a massa",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Trasformatore d'accensione difettoso",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Cavi elettrodi difettosi o a massa",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Cavi elettrodi deformati da alta temperatura",
+            "solutions": [
+              "Sostituire e proteggere"
+            ]
+          },
+          {
+            "cause": "Collegamenti elettrici valvola o trasformatore errati",
+            "solutions": [
+              "Controllare"
+            ]
+          },
+          {
+            "cause": "Giunto motore-pompa rotto",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Aspirazione pompa collegata al tubo di ritorno",
+            "solutions": [
+              "Correggere collegamento"
+            ]
+          },
+          {
+            "cause": "Fotoresistenza difettosa",
+            "solutions": [
+              "Sostituire"
+            ]
+          },
+          {
+            "cause": "Fotoresistenza sporca",
+            "solutions": [
+              "Pulire foto resistenza"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Segnale fiamma presente con bruciatore spento",
+        "causes": [
+          {
+            "cause": "Fotoresistenza in cortocircuito",
+            "solutions": [
+              "Sostituire fotoresistenza"
+            ]
+          },
+          {
+            "cause": "Luce estranea investe la fotoresistenza",
+            "solutions": [
+              "Eliminare fonte di luce"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Intervento protezione sovra-temperatura",
+        "causes": [
+          {
+            "cause": "Sensore riscaldamento danneggiato",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di riscaldamento"
+            ]
+          },
+          {
+            "cause": "Mancanza di circolazione d'acqua nell'impianto",
+            "solutions": [
+              "Verificare il circolatore (Vedi tabella 4)"
+            ]
+          },
+          {
+            "cause": "Presenza aria nell'impianto",
+            "solutions": [
+              "Sfiatare l'impianto"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalia preriscaldatore (non chiude il contatto in 120 secondi)",
+        "causes": [
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalia sensore di mandata 1",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalia sensore sanitario",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalia sensore di mandata 2",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tensione di alimentazione inferiore a 170V.",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Frequenza di rete anomala",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pressione acqua impianto non corretta",
+        "causes": [
+          {
+            "cause": "Pressione troppo bassa",
+            "solutions": [
+              "Caricare impianto"
+            ]
+          },
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il sensore"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalia sonda esterna",
+        "causes": [
+          {
+            "cause": "Sonda danneggiata o corto circuito cablaggio",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Sonda scollegata dopo aver attivato la temperatura scorrevole",
+            "solutions": [
+              "Ricollegare la sonda esterna o disabilitare la temperatura scorrevole"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Pressione acqua impianto non corretta",
+        "causes": [
+          {
+            "cause": "Pressione troppo alta",
+            "solutions": [
+              "Verificare l'impianto",
+              "Verificare la valvola di sicurezza",
+              "Verificare il vaso di espansione"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Posizionamento sensori",
+        "causes": [
+          {
+            "cause": "Sensore mandata non inserito nel corpo caldaia",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di riscaldamento"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalia sensore riscaldamento",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Anomalia sensore di pressione acqua impianto",
+        "causes": [
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fr": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Anomalie",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Blocage du brûleur",
+        "causes": [
+          {
+            "cause": "Pompe bloquée",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Moteur électrique défectueux",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Vanne fioul défectueuse",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Manque de combustible dans le réservoir, ou présence d'eau au fond",
+            "solutions": [
+              "Remplir avec du combustible ou aspirer l'eau"
+            ]
+          },
+          {
+            "cause": "Vannes d'alimentation ligne fioul fermées",
+            "solutions": [
+              "Ouvrir"
+            ]
+          },
+          {
+            "cause": "Filtres sales (ligne-pompe-gicleur)",
+            "solutions": [
+              "Nettoyer"
+            ]
+          },
+          {
+            "cause": "Pompe désamorcée",
+            "solutions": [
+              "Amorcer et rechercher la cause du désamorçage"
+            ]
+          },
+          {
+            "cause": "Électrodes d'allumage mal réglées ou sales",
+            "solutions": [
+              "Régler ou nettoyer les électrodes"
+            ]
+          },
+          {
+            "cause": "Gicleur bouché, sale ou déformé",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Mauvais réglages de la tête et du registre d'air",
+            "solutions": [
+              "Régler"
+            ]
+          },
+          {
+            "cause": "Électrodes défectueuses ou à la masse",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Transformateur d'allumage défectueux",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Câbles électrodes défectueux ou à la masse",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Câbles électrodes déformés par la haute température",
+            "solutions": [
+              "Remplacer et protéger"
+            ]
+          },
+          {
+            "cause": "Faux raccordements électriques vanne ou transformateur",
+            "solutions": [
+              "Vérifier"
+            ]
+          },
+          {
+            "cause": "Joint moteur-pompe cassé",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Aspiration pompe reliée à la tuyauterie de retour",
+            "solutions": [
+              "Corriger le branchement"
+            ]
+          },
+          {
+            "cause": "Cellule photorésistante défectueuse",
+            "solutions": [
+              "Remplacer"
+            ]
+          },
+          {
+            "cause": "Cellule photorésistante sale",
+            "solutions": [
+              "Nettoyer la cellule photorésistante"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Présence de la flamme brûleur éteint",
+        "causes": [
+          {
+            "cause": "Cellule photorésistante en court-circuit",
+            "solutions": [
+              "Remplacer la cellule photorésistante"
+            ]
+          },
+          {
+            "cause": "Une lumière étrangère éclaire la cellule photorésistante",
+            "solutions": [
+              "Éliminer les sources de lumière"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Déclenchement de la protection de surtempérature",
+        "causes": [
+          {
+            "cause": "Capteur chauffage endommagé",
+            "solutions": [
+              "Contrôler le positionnement et le fonctionnement corrects du capteur de température chauffage"
+            ]
+          },
+          {
+            "cause": "Absence de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur (Voir tableau 4)"
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l'installation"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalie préchauffeur (ne ferme pas le contact en 120 secondes)",
+        "causes": [
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalie capteur départ 1",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalie capteur d'eau chaude sanitaire",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalie capteur départ 2",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tension d'alimentation inférieure à 170 V",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Fréquence de réseau anormale",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pression eau installation incorrecte",
+        "causes": [
+          {
+            "cause": "Pression trop basse",
+            "solutions": [
+              "Remplir l'installation"
+            ]
+          },
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Vérifier le capteur"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalie sonde extérieure",
+        "causes": [
+          {
+            "cause": "Sonde endommagée ou court-circuit câblage",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Sonde débranchée après l'activation de la fonction « température évolutive »",
+            "solutions": [
+              "Rebrancher la sonde extérieure ou désactiver la fonction « température évolutive »"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Pression eau installation incorrecte",
+        "causes": [
+          {
+            "cause": "Pression trop haute",
+            "solutions": [
+              "Vérifier l'installation",
+              "Contrôler la soupape de sécurité",
+              "Vérifier le vase d'expansion"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Positionnement des capteurs",
+        "causes": [
+          {
+            "cause": "Capteur de départ non monté sur le corps de la chaudière",
+            "solutions": [
+              "Contrôler le positionnement et le fonctionnement corrects du capteur de température chauffage"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalie capteur de température chauffage",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Anomalie capteur de pression eau installation",
+        "causes": [
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "nl": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Storing",
+      "cause": "Oorzaak",
+      "solution": "Oplossing",
+      "extra": "Extra",
+      "description": "Beschrijving"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Blokkering van de brander",
+        "causes": [
+          {
+            "cause": "Pomp geblokkeerd",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Elektromotor defect",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Olieklep defect",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Er zit geen brandstof in de tank of er zit water op de bodem",
+            "solutions": [
+              "Brandstof bijvullen of water afzuigen"
+            ]
+          },
+          {
+            "cause": "Toevoerkleppen olieleiding gesloten",
+            "solutions": [
+              "Openmaken"
+            ]
+          },
+          {
+            "cause": "Filters vuil (leiding- pomp-sproeier)",
+            "solutions": [
+              "Schoonmaken"
+            ]
+          },
+          {
+            "cause": "Pomp zuigt niet aan",
+            "solutions": [
+              "Inschakelen en oorzaak van uitschakelen opsporen"
+            ]
+          },
+          {
+            "cause": "Ontstekingselektroden slecht geregeld of vuil",
+            "solutions": [
+              "Afstellen of schoonmaken"
+            ]
+          },
+          {
+            "cause": "Sproeier verstopt, vuil of vervormd",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Regelingen kop en schuif niet geschikt",
+            "solutions": [
+              "Afstellen"
+            ]
+          },
+          {
+            "cause": "Elektroden defect of naar massa",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Ontstekingstransformator defect",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Elektrodekabels defect of naar massa",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Elektrodekabels vervormd door hoge temperatuur",
+            "solutions": [
+              "Vervangen en afschermen"
+            ]
+          },
+          {
+            "cause": "Elektrische aansluitingen klep of transformator verkeerd",
+            "solutions": [
+              "Controleren"
+            ]
+          },
+          {
+            "cause": "Motor-pompkoppeling kapot",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Aanzuiging pomp verbonden met retourleiding",
+            "solutions": [
+              "Aansluiting corrigeren"
+            ]
+          },
+          {
+            "cause": "Fotoweerstand defect",
+            "solutions": [
+              "Vervangen"
+            ]
+          },
+          {
+            "cause": "Fotoweerstand vuil",
+            "solutions": [
+              "Fotoweerstand reinigen"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Vlamsignaal aanwezig bij uitgeschakelde brander",
+        "causes": [
+          {
+            "cause": "Kortsluiting in fotoweerstand",
+            "solutions": [
+              "Fotoweerstand vervangen"
+            ]
+          },
+          {
+            "cause": "Vreemde lichtbron raakt de fotoweerstand",
+            "solutions": [
+              "Lichtbron verwijderen"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Inwerkingtreding beveiliging tegen te hoge temperatuur",
+        "causes": [
+          {
+            "cause": "Verwarmingssensor beschadigd",
+            "solutions": [
+              "Controleer positie en werking van de verwarmingssensor"
+            ]
+          },
+          {
+            "cause": "Onvoldoende watercirculatie in de installatie",
+            "solutions": [
+              "Controleer de circulatiepomp (Zie tabel 4)"
+            ]
+          },
+          {
+            "cause": "Lucht in de installatie",
+            "solutions": [
+              "Ontlucht de installatie"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Storing voorverwarmer (het contact wordt niet binnen 120 seconden gesloten)",
+        "causes": [
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Storing sensor drukzijde 1",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Storing van sensor sanitair water",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Storing sensor drukzijde 2",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Storing parameters kaart",
+        "causes": [
+          {
+            "cause": "Onjuiste instelling parameter kaart",
+            "solutions": [
+              "Controleer en wijzig eventueel de parameter kaart"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Voedingsspanning lager dan 170V",
+        "causes": [
+          {
+            "cause": "Problemen met het elektriciteitsnet",
+            "solutions": [
+              "Controleer het elektriciteitsnet"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Abnormale netfrequentie",
+        "causes": [
+          {
+            "cause": "Problemen met het elektriciteitsnet",
+            "solutions": [
+              "Controleer het elektriciteitsnet"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Druk van waterinstallatie verkeerd",
+        "causes": [
+          {
+            "cause": "Druk te laag",
+            "solutions": [
+              "Vul de installatie"
+            ]
+          },
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Controleer de sensor"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Storing sonde buitentemperatuur",
+        "causes": [
+          {
+            "cause": "Sonde beschadigd of kortsluiting in bedrading",
+            "solutions": [
+              "Controleer de bedrading of vervang de sensor"
+            ]
+          },
+          {
+            "cause": "Sonde niet aangesloten na activeren van de weersafhankelijke temperatuur",
+            "solutions": [
+              "Sluit de buitensonde weer aan of deactiveer de weersafhankelijke temperatuur"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Druk van waterinstallatie verkeerd",
+        "causes": [
+          {
+            "cause": "Druk te hoog",
+            "solutions": [
+              "Controleer de installatie",
+              "Controleer de veiligheidsklep",
+              "Controleer het expansievat"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Plaats sensoren",
+        "causes": [
+          {
+            "cause": "Sensor drukzijde niet aangebracht in ketelbehuizing",
+            "solutions": [
+              "Controleer positie en werking van de verwarmingssensor"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Storing verwarmingssensor",
+        "causes": [
+          {
+            "cause": "Sensor beschadigd",
+            "solutions": [
+              "Vervang de sensor"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Storing sensor waterdruk installatie",
+        "causes": [
+          {
+            "cause": "Breuk in bedrading",
+            "solutions": [
+              "Controleer de bedrading"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "el": {
+    "definitions": {
+      "code": "Κωδικός δυσλειτουργίας",
+      "anomaly": "Βλάβη",
+      "cause": "Αιτία",
+      "solution": "Λύση",
+      "extra": "Επιπλέον",
+      "description": "Περιγραφή"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Εμπλοκή καυστήρα",
+        "causes": [
+          {
+            "cause": "Εμπλοκή αντλίας",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Βλάβη ηλεκτρικού κινητήρα",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Βλάβη βαλβίδας πετρελαίου",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Δεν υπάρχει καύσιμο στο δοχείο ή υπάρχει νερό στον πυθμένα",
+            "solutions": [
+              "Γεμίστε το δοχείο με καύσιμο ή αναρροφήστε το νερό"
+            ]
+          },
+          {
+            "cause": "Κλειστές βαλβίδες τροφοδοσίας γραμμής πετρελαίου",
+            "solutions": [
+              "Ανοίξτε τις βαλβίδες"
+            ]
+          },
+          {
+            "cause": "Βρόμικα φίλτρα (γραμμής - αντλίας - μπεκ)",
+            "solutions": [
+              "Καθαρίστε τα φίλτρα"
+            ]
+          },
+          {
+            "cause": "Άδεια αντλία",
+            "solutions": [
+              "Γεμίστε την αντλία και εντοπίστε την αιτία της εκκένωσης"
+            ]
+          },
+          {
+            "cause": "Εσφαλμένη ρύθμιση ή βρόμικα ηλεκτρόδια έναυσης",
+            "solutions": [
+              "Ρυθμίστε ή καθαρίστε τα ηλεκτρόδια"
+            ]
+          },
+          {
+            "cause": "Φραγμένο, βρόμικο ή παραμορφωμένο μπεκ",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Ακατάλληλες ρυθμίσεις κεφαλής και τάμπερ",
+            "solutions": [
+              "Ρυθμίστε τα εξαρτήματα"
+            ]
+          },
+          {
+            "cause": "Βλάβη ή γείωση ηλεκτροδίων",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Βλάβη μετασχηματιστή έναυσης",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Βλάβη ή γείωση καλωδίων ηλεκτροδίων",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Παραμόρφωση καλωδίων ηλεκτροδίων λόγω υψηλής θερμοκρασίας",
+            "solutions": [
+              "Αντικαταστήστε και προστατέψτε τα εξαρτήματα"
+            ]
+          },
+          {
+            "cause": "Εσφαλμένες ηλεκτρικές συνδέσεις βαλβίδας ή μετασχηματιστή",
+            "solutions": [
+              "Ελέγξτε τις συνδέσεις"
+            ]
+          },
+          {
+            "cause": "Θραύση συνδέσμου κινητήρα-αντλίας",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Αναρρόφηση αντλίας συνδεδεμένη στο σωλήνα επιστροφής",
+            "solutions": [
+              "Διορθώστε τη σύνδεση"
+            ]
+          },
+          {
+            "cause": "Βλάβη φωτοαντίστασης",
+            "solutions": [
+              "Αντικαταστήστε το εξάρτημα"
+            ]
+          },
+          {
+            "cause": "Βρόμικη φωτοαντίσταση",
+            "solutions": [
+              "Καθαρίστε τη φωτοαντίσταση"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Σήμα ύπαρξης φλόγας με απενεργοποιημένο καυστήρα",
+        "causes": [
+          {
+            "cause": "Βραχυκύκλωμα φωτοαντίστασης",
+            "solutions": [
+              "Αντικαταστήστε τη φωτοαντίσταση"
+            ]
+          },
+          {
+            "cause": "Εξωτερικό φως στη φωτοαντίσταση",
+            "solutions": [
+              "Απομακρύνετε την πηγή φωτός"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Ενεργοποίηση προστασίας από υπερθέρμανση",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα θέρμανσης",
+            "solutions": [
+              "Ελέγξτε τη σωστή τοποθέτηση και λειτουργία του αισθητήρα θέρμανσης"
+            ]
+          },
+          {
+            "cause": "Μη κυκλοφορία νερού στην εγκατάσταση",
+            "solutions": [
+              "Ελέγξτε τον κυκλοφορητή (Βλ. πίνακα 4)"
+            ]
+          },
+          {
+            "cause": "Αέρας στην εγκατάσταση",
+            "solutions": [
+              "Εξαερώστε την εγκατάσταση"
+            ]
+          }
+        ]
+      },
+      "A04": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Δυσλειτουργία προθερμαντήρα (η επαφή δεν κλείνει σε 120 δευτερόλεπτα)",
+        "causes": [
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση"
+            ]
+          }
+        ]
+      },
+      "F09": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Δυσλειτουργία αισθητήρα παροχής 1",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Δυσλειτουργία αισθητήρα νερού οικιακής χρήσης",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F12": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Δυσλειτουργία αισθητήρα παροχής 2",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F16": {
+        "anomaly": "Ακατάλληλες παράμετροι πλακέτας",
+        "causes": [
+          {
+            "cause": "Εσφαλμένη ρύθμιση παραμέτρου πλακέτας",
+            "solutions": [
+              "Ελέγξτε και τροποποιήστε, εάν απαιτείται, την παράμετρο της πλακέτας"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Τάση τροφοδοσίας κάτω από 170V.",
+        "causes": [
+          {
+            "cause": "Προβλήματα στο ηλεκτρικό δίκτυο",
+            "solutions": [
+              "Ελέγξτε την ηλεκτρική εγκατάσταση"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Ακατάλληλη συχνότητα δικτύου",
+        "causes": [
+          {
+            "cause": "Προβλήματα στο ηλεκτρικό δίκτυο",
+            "solutions": [
+              "Ελέγξτε την ηλεκτρική εγκατάσταση"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Εσφαλμένη πίεση νερού εγκατάστασης",
+        "causes": [
+          {
+            "cause": "Πολύ χαμηλή πίεση",
+            "solutions": [
+              "Γεμίστε την εγκατάσταση"
+            ]
+          },
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Ελέγξτε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Δυσλειτουργία εξωτερικού ανιχνευτή",
+        "causes": [
+          {
+            "cause": "Βλάβη ανιχνευτή ή βραχυκύκλωμα καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση ή αντικαταστήστε τον αισθητήρα"
+            ]
+          },
+          {
+            "cause": "Αποσυνδεδεμένος ανιχνευτής μετά την ενεργοποίηση της λειτουργίας μεταβλητής θερμοκρασίας",
+            "solutions": [
+              "Συνδέστε ξανά τον εξωτερικό ανιχνευτή ή απενεργοποιήστε τη λειτουργία μεταβλητής θερμοκρασίας"
+            ]
+          }
+        ]
+      },
+      "F40": {
+        "anomaly": "Εσφαλμένη πίεση νερού εγκατάστασης",
+        "causes": [
+          {
+            "cause": "Πολύ υψηλή πίεση",
+            "solutions": [
+              "Ελέγξτε την εγκατάσταση",
+              "Ελέγξτε τη βαλβίδα ασφαλείας",
+              "Ελέγξτε το δοχείο διαστολής"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Τοποθέτηση αισθητήρων",
+        "causes": [
+          {
+            "cause": "Αισθητήρας παροχής μη τοποθετημένος στο σώμα του λέβητα",
+            "solutions": [
+              "Ελέγξτε τη σωστή τοποθέτηση και λειτουργία του αισθητήρα θέρμανσης"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Δυσλειτουργία αισθητήρα θέρμανσης",
+        "causes": [
+          {
+            "cause": "Βλάβη αισθητήρα",
+            "solutions": [
+              "Αντικαταστήστε τον αισθητήρα"
+            ]
+          }
+        ]
+      },
+      "F47": {
+        "anomaly": "Δυσλειτουργία αισθητήρα πίεσης νερού εγκατάστασης",
+        "causes": [
+          {
+            "cause": "Διακοπή καλωδίωσης",
+            "solutions": [
+              "Ελέγξτε την καλωδίωση"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

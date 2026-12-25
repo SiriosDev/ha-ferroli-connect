@@ -70,17 +70,18 @@ the push is rejected and that local tag is deleted.
    official manual for that model. Record the source title and relevant
    edition/page in the pull request; include or link source material when
    permitted.
-2. Add a JSON file under
+2. Add a JSON file to a manufacturer subfolder under
    `custom_components/ferroli_connect/error_codes/`, using a lowercase
    underscore-separated filename matching the model key.
-3. Use an existing JSON catalogue as the schema reference. Preserve its
-   top-level locale structure and the `definitions`, `extras`, and `codes`
-   sections. Each code entry should follow the same `anomaly` and `causes`
-   structure as the example. Keep the same set of code keys across locales,
-   and provide accurate localized text for each locale included.
-4. Register the model key and display name in `ERROR_CODE_MODELS` in
-   `custom_components/ferroli_connect/const.py`. Keep it consistent with the
-   JSON filename and the existing model naming conventions.
+3. Use an existing JSON catalogue as the schema reference. Add a root-level
+   `name` field outside the language entries, using the filename in Title
+   Case. Preserve the localized `definitions`, `extras`, and `codes` sections.
+   Each code entry should follow the same `anomaly` and `causes` structure as
+   the example. Keep the same set of code keys across locales, and provide
+   accurate localized text for each locale included.
+4. The selector derives the manufacturer from the subfolder and the boiler
+   name from the root-level `name` field; no separate model registration is
+   needed.
 5. Check the source against every code and description. Do not infer causes,
    repairs, or undocumented device behaviour, and do not present descriptions
    as a diagnosis. Error information is guidance only; users should consult

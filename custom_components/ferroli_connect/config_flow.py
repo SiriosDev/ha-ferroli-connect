@@ -23,9 +23,9 @@ from .const import (
     DEFAULT_ERROR_CODE_MODEL,
     DOMAIN,
     ERROR_CODE_MODEL_NONE,
-    ERROR_CODE_MODELS,
     get_entry_option,
 )
+from .error_catalogue import error_code_model_options
 
 
 class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -121,6 +121,9 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     CONFIRM_WEEKLY_SCHEDULE: user_input[CONFIRM_WEEKLY_SCHEDULE],
                 },
             )
+        model_options = await self.hass.async_add_executor_job(
+            error_code_model_options
+        )
         return self.async_show_form(
             step_id="device",
             data_schema=vol.Schema(
@@ -130,9 +133,8 @@ class FerroliConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_ERROR_CODE_MODEL, default=ERROR_CODE_MODEL_NONE
                     ): selector.SelectSelector(
                         selector.SelectSelectorConfig(
-                            options=list(ERROR_CODE_MODELS),
+                            options=model_options,
                             mode=selector.SelectSelectorMode.DROPDOWN,
-                            translation_key=CONF_ERROR_CODE_MODEL,
                         )
                     ),
                     vol.Required(CONFIRM_CONTROL, default=False): bool,
@@ -152,6 +154,9 @@ class FerroliOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
+        model_options = await self.hass.async_add_executor_job(
+            error_code_model_options
+        )
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
@@ -181,9 +186,8 @@ class FerroliOptionsFlow(config_entries.OptionsFlow):
                         ),
                     ): selector.SelectSelector(
                         selector.SelectSelectorConfig(
-                            options=list(ERROR_CODE_MODELS),
+                            options=model_options,
                             mode=selector.SelectSelectorMode.DROPDOWN,
-                            translation_key=CONF_ERROR_CODE_MODEL,
                         )
                     ),
                 }

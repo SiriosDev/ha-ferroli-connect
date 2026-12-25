@@ -39,9 +39,10 @@
 Connectez votre compte Ferroli Connect à Home Assistant pour consulter au même
 endroit les informations de votre chaudière et de vos thermostats :
 
-- Surveillez et modifiez les températures ambiantes et de l’eau, ainsi que l’état
-  du thermostat, notamment l’activité et la modulation du brûleur ou les codes
-  d’erreur accompagnés de descriptions.
+- Surveillez et modifiez les températures ambiantes et de l’eau, ainsi que
+  l’état du thermostat.
+  - Consultez notamment l’activité et la modulation du brûleur, ainsi que les
+    codes d’erreur accompagnés de descriptions.
 - Consultez et modifiez les programmes hebdomadaires depuis un panneau dédié ou
   une carte de tableau de bord.
 
@@ -279,14 +280,38 @@ n’est disponible, il lit d’abord le jour avant de modifier le créneau deman
 
 ### Informations sur les erreurs de la chaudière
 
-Des catalogues facultatifs de codes d’erreur sont disponibles pour les modèles
-suivants :
+Les catalogues de codes d’erreur sont facultatifs. Dans le flux de
+configuration, le sélecteur affiche les chaudières disponibles sous la forme
+`<fabricant> - <nom de chaudière>`.
 
-- [BLUEHELIX HITECH RRT C](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.pdf)
-- [BLUEHELIX ALPHA C](custom_components/ferroli_connect/error_codes/bluehelix_alpha_c.pdf)
-- [BLUEHELIX HITECH B 34 K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_b_34_k_50.pdf)
-- [BLUEHELIX HITECH RRT K 50](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_k_50.pdf)
-- [BLUEHELIX THETA 24 C](custom_components/ferroli_connect/error_codes/bluehelix_theta_24_c.pdf)
+<details>
+<summary>Ferroli</summary>
+
+- [Atlas D](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d.json)
+- [Atlas D Eco 30 42 K 100 130 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_30_42_k_100_130_unit.json)
+- [Atlas D Eco 56 Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_56_unit.json)
+- [Atlas D Eco Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_si_unit.json)
+- [Atlas D Eco Unit](custom_components/ferroli_connect/error_codes/Ferroli/atlas_d_eco_unit.json)
+- [Bluehelix Alpha C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_alpha_c.json)
+- [Bluehelix Hitech B 34 K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_b_34_k_50.json)
+- [Bluehelix Hitech Rrt C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json)
+- [Bluehelix Hitech Rrt H 2022](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2022.json)
+- [Bluehelix Hitech Rrt H 2025](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_h_2025.json)
+- [Bluehelix Hitech Rrt K 50](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_k_50.json)
+- [Bluehelix Theta 24 C](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_theta_24_c.json)
+- [Divatech D Ln C](custom_components/ferroli_connect/error_codes/Ferroli/divatech_d_ln_c.json)
+- [Force W](custom_components/ferroli_connect/error_codes/Ferroli/force_w.json)
+- [Mach](custom_components/ferroli_connect/error_codes/Ferroli/mach.json)
+- [Opera](custom_components/ferroli_connect/error_codes/Ferroli/opera.json)
+- [Silent D Eco 30 Cond K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_k_100_unit.json)
+- [Silent D Eco 30 Cond Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_si_unit.json)
+- [Silent D Eco 30 Cond Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_cond_unit.json)
+- [Silent D Eco 30 K 100 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_k_100_unit.json)
+- [Silent D Eco 30 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_si_unit.json)
+- [Silent D Eco 30 Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_30_unit.json)
+- [Silent D Eco 40 Si Unit](custom_components/ferroli_connect/error_codes/Ferroli/silent_d_eco_40_si_unit.json)
+
+</details>
 
 > [!WARNING]
 >
@@ -301,11 +326,12 @@ suivants :
 
 Votre modèle de chaudière ne figure pas dans la liste ? Aidez à enrichir les
 catalogues en contribuant à un fichier JSON respectant la structure d’un
-[catalogue existant](custom_components/ferroli_connect/error_codes/bluehelix_hitech_rrt_c.json),
-avec ses sections localisées `definitions`, `extras` et `codes`. Ouvrez une
-pull request avec le catalogue et enregistrez son modèle dans
-[`const.py`](custom_components/ferroli_connect/const.py). Si vous avez besoin
-d’aide, ouvrez une [issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
+[catalogue existant](custom_components/ferroli_connect/error_codes/Ferroli/bluehelix_hitech_rrt_c.json),
+avec son champ racine `name` et ses sections localisées `definitions`,
+`extras` et `codes`. Placez-le dans le dossier du fabricant ; le sélecteur
+découvre automatiquement les catalogues. Ouvrez une pull request avec le
+catalogue. Si vous avez besoin d’aide, ouvrez une
+[issue](https://github.com/SiriosDev/ha-ferroli-connect/issues).
 Consultez le [guide de contribution](CONTRIBUTING.md) pour connaître les
 exigences de structure, de sources et de validation.
 
@@ -382,9 +408,6 @@ consultez la [référence technique](docs/TECHNICAL.md) (en anglais).
   entités dépend des données transmises par l’appareil.
 - **Une commande est refusée :** vérifiez que l’option de commande
   correspondante est activée.
-- **Programme incomplet :** vérifiez que les sept jours sont disponibles dans
-  l’éditeur avant d’envoyer la semaine complète.
-
 Pour signaler un problème, ouvrez une
 [issue GitHub](https://github.com/SiriosDev/ha-ferroli-connect/issues) et
 indiquez le modèle de chaudière ainsi que les versions de Home Assistant et de

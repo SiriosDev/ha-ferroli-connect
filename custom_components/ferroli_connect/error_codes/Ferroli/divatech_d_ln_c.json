@@ -1,0 +1,1263 @@
+{
+  "name": "Divatech D Ln C",
+  "it": {
+    "definitions": {
+      "code": "Codice",
+      "anomaly": "Anomalia",
+      "cause": "Causa",
+      "solution": "Soluzione",
+      "extra": "Extra",
+      "description": "Descrizione"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Mancata accensione del bruciatore",
+        "causes": [
+          {
+            "cause": "Mancanza di gas",
+            "solutions": [
+              "Controllare che l'afflusso di gas alla caldaia sia regolare e che sia stata eliminata l'aria dalle tubazioni"
+            ]
+          },
+          {
+            "cause": "Anomalia elettrodo di rivelazione/accensione",
+            "solutions": [
+              "Controllare il cablaggio dell'elettrodo e che lo stesso sia posizionato correttamente e privo di incrostazioni"
+            ]
+          },
+          {
+            "cause": "Valvola gas difettosa",
+            "solutions": [
+              "Verificare e sostituire la valvola a gas"
+            ]
+          },
+          {
+            "cause": "Cablaggio valvola gas interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          },
+          {
+            "cause": "Potenza di accensione troppo bassa",
+            "solutions": [
+              "Regolare la potenza di accensione"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Segnale fiamma presente con bruciatore spento",
+        "causes": [
+          {
+            "cause": "Anomalia elettrodo",
+            "solutions": [
+              "Verificare il cablaggio dell'elettrodo di ionizzazione"
+            ]
+          },
+          {
+            "cause": "Anomalia scheda",
+            "solutions": [
+              "Verificare la scheda"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Intervento protezione sovra-temperatura",
+        "causes": [
+          {
+            "cause": "Sensore riscaldamento danneggiato",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento del sensore di riscaldamento"
+            ]
+          },
+          {
+            "cause": "Mancanza di circolazione d'acqua nell'impianto",
+            "solutions": [
+              "Verificare il circolatore"
+            ]
+          },
+          {
+            "cause": "Presenza aria nell'impianto",
+            "solutions": [
+              "Sfiatare l'impianto"
+            ]
+          }
+        ]
+      },
+      "F04": {
+        "anomaly": "Intervento del termostato fumi (dopo l'intervento del termostato fumi, il funzionamento della caldaia viene impedito per 20 minuti)",
+        "causes": [
+          {
+            "cause": "Contatto termostato fumi aperto",
+            "solutions": [
+              "Verificare il termostato"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          },
+          {
+            "cause": "Camino non correttamente dimensionato oppure ostruito",
+            "solutions": [
+              "Verificare la canna fumaria"
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "Mancanza fiamma dopo fase di accensione",
+        "causes": [
+          {
+            "cause": "Bassa pressione nell'impianto gas",
+            "solutions": [
+              "Verificare la pressione dal gas"
+            ]
+          },
+          {
+            "cause": "Taratura pressione minima bruciatore",
+            "solutions": [
+              "Verificare le pressioni"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Anomalia valvola gas",
+        "causes": [
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          },
+          {
+            "cause": "Valvola gas difettosa",
+            "solutions": [
+              "Verificare ed eventualmente sostituire la valvola gas"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalia sensore di mandata 1",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalia sensore sanitario",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalia sensore di mandata 2",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio in corto circuito",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "A16": {
+        "anomaly": "Anomalia valvola gas",
+        "causes": [
+          {
+            "cause": "Cablaggio interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          },
+          {
+            "cause": "Valvola gas difettosa",
+            "solutions": [
+              "Verificare ed eventualmente sostituire la valvola gas"
+            ]
+          }
+        ]
+      },
+      "F20": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "A21": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tensione di alimentazione inferiore a 180V.",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Frequenza di rete anomala",
+        "causes": [
+          {
+            "cause": "Problemi alla rete elettrica",
+            "solutions": [
+              "Verificare l'impianto elettrico"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pressione acqua impianto non corretta",
+        "causes": [
+          {
+            "cause": "Pressione troppo bassa",
+            "solutions": [
+              "Caricare impianto"
+            ]
+          },
+          {
+            "cause": "Pressostato acqua non collegato o danneggiato",
+            "solutions": [
+              "Verificare il sensore"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalia sonda esterna",
+        "causes": [
+          {
+            "cause": "Sonda danneggiata o corto circuito cablaggio",
+            "solutions": [
+              "Verificare il cablaggio o sostituire il sensore"
+            ]
+          },
+          {
+            "cause": "Sonda scollegata dopo aver attivato la temperatura scorrevole",
+            "solutions": [
+              "Ricollegare la sonda esterna o disabilitare la temperatura scorrevole"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Posizionamento sensori",
+        "causes": [
+          {
+            "cause": "Sensore mandata o sensore sanitario staccato dal tubo",
+            "solutions": [
+              "Controllare il corretto posizionamento e funzionamento dei sensori"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalia sensore riscaldamento",
+        "causes": [
+          {
+            "cause": "Sensore danneggiato",
+            "solutions": [
+              "Sostituire il sensore"
+            ]
+          }
+        ]
+      },
+      "F43": {
+        "anomaly": "Intervento protezione scambiatore.",
+        "causes": [
+          {
+            "cause": "Mancanza di circolazione H₂O impianto",
+            "solutions": [
+              "Verificare il circolatore"
+            ]
+          },
+          {
+            "cause": "Aria nell'impianto",
+            "solutions": [
+              "Sfiatare l'impianto"
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Anomalia Valvola Gas",
+        "causes": [
+          {
+            "cause": "Cablaggio Operatore modulante interrotto",
+            "solutions": [
+              "Verificare il cablaggio"
+            ]
+          },
+          {
+            "cause": "Valvola Gas difettosa",
+            "solutions": [
+              "Verificare ed eventualmente sostituire la valvola gas"
+            ]
+          }
+        ]
+      },
+      "A51": {
+        "anomaly": "Anomalia parametri scheda",
+        "causes": [
+          {
+            "cause": "Errata impostazione parametro scheda",
+            "solutions": [
+              "Verificare ed eventualmente modificare il parametro scheda"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "en": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Fault",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "No burner ignition",
+        "causes": [
+          {
+            "cause": "No gas",
+            "solutions": [
+              "Check the regular gas flow to the boiler and that the air has been eliminated from the pipes"
+            ]
+          },
+          {
+            "cause": "Ignition/detection electrode fault",
+            "solutions": [
+              "Check the wiring of the electrode and that it is correctly positioned and free of any deposits"
+            ]
+          },
+          {
+            "cause": "Faulty gas valve",
+            "solutions": [
+              "Check the gas valve and replace it if necessary"
+            ]
+          },
+          {
+            "cause": "Gas valve wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          },
+          {
+            "cause": "Ignition power too low",
+            "solutions": [
+              "Adjust the ignition power"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Flame present signal with burner off",
+        "causes": [
+          {
+            "cause": "Electrode fault",
+            "solutions": [
+              "Check the ionisation electrode wiring"
+            ]
+          },
+          {
+            "cause": "Card fault",
+            "solutions": [
+              "Check the card"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Overtemperature protection activation",
+        "causes": [
+          {
+            "cause": "Heating sensor damaged",
+            "solutions": [
+              "Check the correct positioning and operation of the heating sensor"
+            ]
+          },
+          {
+            "cause": "No water circulation in the system",
+            "solutions": [
+              "Check the circulating pump"
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system"
+            ]
+          }
+        ]
+      },
+      "F04": {
+        "anomaly": "Fume thermostat activated (after the activation of the fume thermostat, boiler operation is prevented for 20 minutes)",
+        "causes": [
+          {
+            "cause": "Fume thermostat contact open",
+            "solutions": [
+              "Check the thermostat"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          },
+          {
+            "cause": "Flue obstructed or not correctly sized",
+            "solutions": [
+              "Check the flue"
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "No flame after the ignition phase",
+        "causes": [
+          {
+            "cause": "Low pressure in the gas system",
+            "solutions": [
+              "Check the gas pressure"
+            ]
+          },
+          {
+            "cause": "Burner minimum pressure setting",
+            "solutions": [
+              "Check the pressures"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Gas valve fault",
+        "causes": [
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          },
+          {
+            "cause": "Faulty gas valve",
+            "solutions": [
+              "Check the gas valve and replace it if necessary"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Delivery sensor 1 fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "DHW sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Delivery sensor 2 fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          }
+        ]
+      },
+      "A16": {
+        "anomaly": "Gas valve fault",
+        "causes": [
+          {
+            "cause": "Wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          },
+          {
+            "cause": "Faulty gas valve",
+            "solutions": [
+              "Check the gas valve and replace it if necessary"
+            ]
+          }
+        ]
+      },
+      "F20": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "A21": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Supply voltage under 170V.",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Faulty mains frequency",
+        "causes": [
+          {
+            "cause": "Electric mains trouble",
+            "solutions": [
+              "Check the electrical system"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Incorrect system water pressure",
+        "causes": [
+          {
+            "cause": "Pressure too low",
+            "solutions": [
+              "Fill the system"
+            ]
+          },
+          {
+            "cause": "Water pressure switch damaged or not connected",
+            "solutions": [
+              "Check the sensor"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "External probe fault",
+        "causes": [
+          {
+            "cause": "Probe damaged or wiring shorted",
+            "solutions": [
+              "Check the wiring or replace the sensor"
+            ]
+          },
+          {
+            "cause": "Probe disconnected after activating the sliding temperature",
+            "solutions": [
+              "Reconnect the external sensor or disable the sliding temperature"
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Sensor positioning",
+        "causes": [
+          {
+            "cause": "Delivery sensor detached from the pipe",
+            "solutions": [
+              "Check the correct positioning and operation of the sensor"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Heating sensor fault",
+        "causes": [
+          {
+            "cause": "Sensor damaged",
+            "solutions": [
+              "Replace the sensor"
+            ]
+          }
+        ]
+      },
+      "F43": {
+        "anomaly": "Exchanger protection trips",
+        "causes": [
+          {
+            "cause": "No system H₂O circulation",
+            "solutions": [
+              "Check the circulating pump"
+            ]
+          },
+          {
+            "cause": "Air in the system",
+            "solutions": [
+              "Vent the system"
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Gas valve fault",
+        "causes": [
+          {
+            "cause": "Modulating Operator wiring disconnected",
+            "solutions": [
+              "Check the wiring"
+            ]
+          },
+          {
+            "cause": "Faulty gas valve",
+            "solutions": [
+              "Check the gas valve and replace it if necessary"
+            ]
+          }
+        ]
+      },
+      "A51": {
+        "anomaly": "Card parameter fault",
+        "causes": [
+          {
+            "cause": "Wrong card parameter setting",
+            "solutions": [
+              "Check the card parameter and modify it if necessary"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fr": {
+    "definitions": {
+      "code": "Code",
+      "anomaly": "Anomalie",
+      "cause": "Cause",
+      "solution": "Solution",
+      "extra": "Extra",
+      "description": "Description"
+    },
+    "extras": [],
+    "codes": {
+      "A01": {
+        "anomaly": "Le brûleur ne s'allume pas",
+        "causes": [
+          {
+            "cause": "Manque d'alimentation de gaz",
+            "solutions": [
+              "Contrôler l'arrivée régulière du gaz à la chaudière et que l'air est éliminé des tuyaux"
+            ]
+          },
+          {
+            "cause": "Anomalie électrode d'allumage/de détection",
+            "solutions": [
+              "Contrôler que les électrodes soient correctement câblées, positionnées et non incrustées"
+            ]
+          },
+          {
+            "cause": "Vanne à gaz défectueuse",
+            "solutions": [
+              "Contrôler et remplacer si nécessaire la vanne à gaz"
+            ]
+          },
+          {
+            "cause": "Câblage de la soupape de gaz interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          },
+          {
+            "cause": "Puissance d'allumage trop basse",
+            "solutions": [
+              "Régler la puissance d'allumage"
+            ]
+          }
+        ]
+      },
+      "A02": {
+        "anomaly": "Présence de la flamme brûleur éteint",
+        "causes": [
+          {
+            "cause": "Anomalie électrode",
+            "solutions": [
+              "Vérifier le câblage de l'électrode d'ionisation"
+            ]
+          },
+          {
+            "cause": "Anomalie carte",
+            "solutions": [
+              "Vérifier la carte"
+            ]
+          }
+        ]
+      },
+      "A03": {
+        "anomaly": "Déclenchement de la protection de surtempérature",
+        "causes": [
+          {
+            "cause": "Capteur chauffage endommagé",
+            "solutions": [
+              "Contrôler le positionnement et le fonctionnement corrects du capteur de température chauffage"
+            ]
+          },
+          {
+            "cause": "Absence de circulation d'eau dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur"
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l'installation"
+            ]
+          }
+        ]
+      },
+      "F04": {
+        "anomaly": "Déclenchement du thermostat sécurité fumées (après son déclenchement, le fonctionnement de la chaudière est désactivé pendant 20 minutes)",
+        "causes": [
+          {
+            "cause": "Contact de thermostat sécurité fumées ouvert",
+            "solutions": [
+              "Vérifier le thermostat"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          },
+          {
+            "cause": "Conduit de cheminée non correctement dimensionné ou obstrué",
+            "solutions": [
+              "Vérifier le conduit de fumée"
+            ]
+          }
+        ]
+      },
+      "F05": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "A06": {
+        "anomaly": "Absence de flamme après la phase d'allumage",
+        "causes": [
+          {
+            "cause": "Basse pression dans l'installation d'alimentation du gaz",
+            "solutions": [
+              "Vérifier la pression du gaz"
+            ]
+          },
+          {
+            "cause": "Réglage de la pression minimale brûleur",
+            "solutions": [
+              "Vérifier les pressions"
+            ]
+          }
+        ]
+      },
+      "F07": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "A09": {
+        "anomaly": "Anomalie vanne à gaz",
+        "causes": [
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          },
+          {
+            "cause": "Vanne à gaz défectueuse",
+            "solutions": [
+              "Vérifier et remplacer éventuellement la vanne à gaz"
+            ]
+          }
+        ]
+      },
+      "F10": {
+        "anomaly": "Anomalie capteur départ 1",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F11": {
+        "anomaly": "Anomalie capteur d'eau chaude sanitaire",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F14": {
+        "anomaly": "Anomalie capteur départ 2",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage en court-circuit",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "A16": {
+        "anomaly": "Anomalie vanne à gaz",
+        "causes": [
+          {
+            "cause": "Câblage interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          },
+          {
+            "cause": "Vanne à gaz défectueuse",
+            "solutions": [
+              "Vérifier et remplacer éventuellement la vanne à gaz"
+            ]
+          }
+        ]
+      },
+      "F20": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "A21": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "A23": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "A24": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      },
+      "F34": {
+        "anomaly": "Tension d'alimentation inférieure à 170 V.",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique"
+            ]
+          }
+        ]
+      },
+      "F35": {
+        "anomaly": "Fréquence de réseau anormale",
+        "causes": [
+          {
+            "cause": "Problèmes au réseau électrique",
+            "solutions": [
+              "Vérifier l'installation électrique"
+            ]
+          }
+        ]
+      },
+      "F37": {
+        "anomaly": "Pression eau installation incorrecte",
+        "causes": [
+          {
+            "cause": "Pression trop basse",
+            "solutions": [
+              "Remplir l'installation"
+            ]
+          },
+          {
+            "cause": "Pressostat non relié ou endommagé",
+            "solutions": [
+              "Vérifier le capteur"
+            ]
+          }
+        ]
+      },
+      "F39": {
+        "anomaly": "Anomalie sonde extérieure",
+        "causes": [
+          {
+            "cause": "Capteur endommagé ou court-circuit câblage",
+            "solutions": [
+              "Contrôler le câblage ou remplacer le capteur"
+            ]
+          },
+          {
+            "cause": "Sonde débranchée après l'activation de la fonction \"température évolutive\"",
+            "solutions": [
+              "Rebrancher la sonde extérieure ou désactiver la fonction \"température évolutive\""
+            ]
+          }
+        ]
+      },
+      "A41": {
+        "anomaly": "Positionnement du capteur",
+        "causes": [
+          {
+            "cause": "Capteur départ débranché de la tuyauterie",
+            "solutions": [
+              "Contrôler le positionnement et le fonctionnement corrects du capteur"
+            ]
+          }
+        ]
+      },
+      "F42": {
+        "anomaly": "Anomalie capteur de température chauffage",
+        "causes": [
+          {
+            "cause": "Capteur endommagé",
+            "solutions": [
+              "Remplacer le capteur"
+            ]
+          }
+        ]
+      },
+      "F43": {
+        "anomaly": "Déclenchement de la protection échangeur.",
+        "causes": [
+          {
+            "cause": "Absence de circulation H₂O dans l'installation",
+            "solutions": [
+              "Vérifier le circulateur"
+            ]
+          },
+          {
+            "cause": "Présence d'air dans l'installation",
+            "solutions": [
+              "Purger l'installation"
+            ]
+          }
+        ]
+      },
+      "F50": {
+        "anomaly": "Anomalie vanne à gaz",
+        "causes": [
+          {
+            "cause": "Câblage opérateur modulant interrompu",
+            "solutions": [
+              "Vérifier le câblage"
+            ]
+          },
+          {
+            "cause": "Vanne à gaz défectueuse",
+            "solutions": [
+              "Vérifier et remplacer éventuellement la vanne à gaz"
+            ]
+          }
+        ]
+      },
+      "A51": {
+        "anomaly": "Anomalie paramètres carte",
+        "causes": [
+          {
+            "cause": "Mauvais paramétrage de la carte",
+            "solutions": [
+              "Vérifier et modifier éventuellement le paramètre carte"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

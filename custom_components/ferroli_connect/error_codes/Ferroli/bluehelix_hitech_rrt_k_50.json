@@ -1,4 +1,5 @@
 {
+  "name": "Bluehelix Hitech Rrt K 50",
   "en": {
     "definitions": {
       "code": "Code",
@@ -50,7 +51,7 @@
           {
             "cause": "Incorrect calibration",
             "solutions": [
-              "Carry out the Complete manual calibration procedure."
+              "Perform Calibration procedure [AUTO SETUP]."
             ]
           },
           {
@@ -98,7 +99,7 @@
           {
             "cause": "Ignition/detection electrode fault",
             "solutions": [
-              "Check the ionization electrode position, remove any encrustations and carry out the Complete manual calibration procedure. Replace the electrode if necessary."
+              "Check position of ionization electrode, remove any encrustation and perform Calibration procedure [AUTO SETUP]. Replace the electrode if necessary."
             ]
           },
           {
@@ -122,7 +123,7 @@
           {
             "cause": "Incorrect calibration",
             "solutions": [
-              "Check combustion parameters (CO, CO2) and carry out the Complete manual calibration procedure."
+              "Check combustion parameters (CO, CO2) and run the Calibration procedure [AUTO SETUP]."
             ]
           }
         ]
@@ -327,7 +328,7 @@
           {
             "cause": "Calibration activation incorrect sequence Calibration activation with burner lit",
             "solutions": [
-              "Reset the fault and carry out Complete manual calibration (**). Do not activate calibration when heating demand is active."
+              "Reset fault and carry out complete calibration (**). Do not activate calibration when heating demand is active."
             ]
           }
         ]
@@ -344,7 +345,7 @@
           {
             "cause": "Problem caused by incorrectly performed calibration",
             "solutions": [
-              "Check trap (condensate drain) blockage (*) Carry out the Complete manual calibration procedure."
+              "Check trap (condensate drain) blockage (*) Perform Calibration procedure [AUTO SETUP]."
             ]
           },
           {
@@ -367,13 +368,13 @@
           {
             "cause": "PCB replacement",
             "solutions": [
-              "Reset the fault and perform the Complete manual calibration procedure."
+              "Reset the fault and do the Calibration procedure [AUTO SETUP]."
             ]
           },
           {
             "cause": "Fume ducts obstructed. Low gas pressure. Condensate trap blocked. Fumes recirculation or combustion problem.",
             "solutions": [
-              "Initially solve the problem, reset the fault and check correct ignition. Carry out the Complete manual calibration procedure. Replace PCB if necessary."
+              "Initially solve the problem, reset the fault and check correct ignition. Perform Calibration procedure [AUTO SETUP]. Replace PCB if necessary."
             ]
           }
         ]
@@ -384,7 +385,7 @@
           {
             "cause": "PCB hardware or software error",
             "solutions": [
-              "Reset the fault and check for correct ignition. Carry out the Complete manual calibration procedure. If problem persists, replace PCB."
+              "Reset the fault and check for correct ignition. Perform Calibration procedure [AUTO SETUP]. If problem persists, replace PCB."
             ]
           }
         ]
@@ -516,7 +517,7 @@
           {
             "cause": "Combustion adjustment problem",
             "solutions": [
-              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out Complete manual calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
+              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out complete calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
             ]
           }
         ]
@@ -672,7 +673,7 @@
         "anomaly": "Low pressure",
         "causes": [
           {
-            "cause": "Pressure switch input open ( b06 = 3)",
+            "cause": "Pressure switch input open (b06 = 3)",
             "solutions": [
               "Restore system pressure"
             ]
@@ -714,7 +715,7 @@
           {
             "cause": "New PCB or boiler not yet calibrated",
             "solutions": [
-              "Carry out the Complete manual calibration procedure."
+              "Perform Calibration procedure [AUTO SETUP]."
             ]
           }
         ]
@@ -725,7 +726,7 @@
           {
             "cause": "1. Problems with gas pressure on system 2. Air/fume ducts obstructed 3. Exchanger fouled 4. Trap blocked 5. Flue fumes recirculating to air intake/combustion problems 6. Ignition/detection electrode fault",
             "solutions": [
-              "1. Check static and dynamic gas inlet pressure; if value is incorrect, restore gas inlet pressure to nominal value 2. Check fume ducts obstruction (*) 3. Check exchanger fouling (*) 4. Check trap (condensate drain) blockage (*) 5. Check recirculation 6. Check correct position and condition of electrode and cable Carry out the Complete manual calibration procedure. If problem persists, replace PCB. If problem persists, replace the gas valve (***)"
+              "1. Check static and dynamic gas inlet pressure; if value is incorrect, restore gas inlet pressure to nominal value 2. Check fume ducts obstruction (*) 3. Check exchanger fouling (*) 4. Check trap (condensate drain) blockage (*) 5. Check recirculation 6. Check correct position and condition of electrode and cable Perform Calibration procedure [AUTO SETUP]. If problem persists, replace PCB. If problem persists, replace the gas valve (***)"
             ]
           }
         ]
@@ -736,7 +737,7 @@
           {
             "cause": "1. Problems with gas pressure on system 2. Air/fume ducts obstructed 3. Exchanger fouled 4. Trap blocked 5. Flue fumes recirculating to air intake/combustion problems 6. Ignition/detection electrode fault",
             "solutions": [
-              "1. Check static and dynamic gas inlet pressure; if value is incorrect, restore gas inlet pressure to nominal value 2. Check fume ducts obstruction (*) 3. Check exchanger fouling (*) 4. Check trap (condensate drain) blockage (*) 5. Check recirculation 6. Check correct position and condition of electrode and cable Carry out the Complete manual calibration procedure. If problem persists, replace PCB. If problem persists, replace the gas valve (***)"
+              "1. Check static and dynamic gas inlet pressure; if value is incorrect, restore gas inlet pressure to nominal value 2. Check fume ducts obstruction (*) 3. Check exchanger fouling (*) 4. Check trap (condensate drain) blockage (*) 5. Check recirculation 6. Check correct position and condition of electrode and cable Perform Calibration procedure [AUTO SETUP]. If problem persists, replace PCB. If problem persists, replace the gas valve (***)"
             ]
           }
         ]
@@ -747,7 +748,7 @@
           {
             "cause": "1. Problems with gas pressure on system 2. Air/fume ducts obstructed 3. Exchanger fouled 4. Trap blocked 5. Flue fumes recirculating to air intake/combustion problems 6. Ignition/detection electrode fault",
             "solutions": [
-              "1. Check static and dynamic gas inlet pressure; if value is incorrect, restore gas inlet pressure to nominal value 2. Check fume ducts obstruction (*) 3. Check exchanger fouling (*) 4. Check trap (condensate drain) blockage (*) 5. Check recirculation 6. Check correct position and condition of electrode and cable Carry out the Complete manual calibration procedure. If problem persists, replace PCB. If problem persists, replace the gas valve (***)"
+              "1. Check static and dynamic gas inlet pressure; if value is incorrect, restore gas inlet pressure to nominal value 2. Check fume ducts obstruction (*) 3. Check exchanger fouling (*) 4. Check trap (condensate drain) blockage (*) 5. Check recirculation 6. Check correct position and condition of electrode and cable Perform Calibration procedure [AUTO SETUP]. If problem persists, replace PCB. If problem persists, replace the gas valve (***)"
             ]
           }
         ]
@@ -769,7 +770,7 @@
           {
             "cause": "Combustion adjustment problem",
             "solutions": [
-              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out Complete manual calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
+              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out complete calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
             ]
           }
         ]
@@ -780,7 +781,7 @@
           {
             "cause": "Combustion adjustment problem",
             "solutions": [
-              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out Complete manual calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
+              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out complete calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
             ]
           }
         ]
@@ -791,7 +792,7 @@
           {
             "cause": "Combustion adjustment problem",
             "solutions": [
-              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out Complete manual calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
+              "• Check recirculation • Check flue outlet type (anti-wind cowl) • Check correct position and condition of electrode and cable. • Check fume ducts obstruction (*) • Check exchanger fouling (*) • Check trap (condensate drain) blockage (*) • Check combustion parameters • Carry out complete calibration (**) • Check static and dynamic gas inlet pressure; check system if pressure is too low If problem persists, replace PCB. If problem persists, replace gas valve (***)"
             ]
           }
         ]
@@ -813,7 +814,7 @@
           {
             "cause": "Electrical contact/continuity problems Electrode problem Combustion problems",
             "solutions": [
-              "Check the ionization electrode wiring. Check the condition of the electrode. If the problem persists, carry out Complete manual calibration (**)."
+              "Check the ionization electrode wiring. Check the condition of the electrode. If problem persists carry out Calibration (**)."
             ]
           }
         ]
@@ -824,7 +825,7 @@
           {
             "cause": "1. Air/fume ducts obstructed 2. Exchanger fouled 3. Trap blockage (condensate drain)",
             "solutions": [
-              "1. Check duct obstruction (*) 2. Check exchanger fouling (*) 3. Check trap (condensate drain) blockage (*) If the problem persists, carry out Complete manual calibration (**)."
+              "1. Check duct obstruction (*) 2. Check exchanger fouling (*) 3. Check trap (condensate drain) blockage (*) If problem persists carry out Calibration [AUTO SETUP] (**)."
             ]
           }
         ]
@@ -864,9 +865,9 @@
       "description": "Descripción"
     },
     "extras": [
-      "Es posible detectar las descargas obstruidas, el intercambiador atascado o la presencia de resistencia al pasar los humos de escape mediante el control de la presión del mezclador a una velocidad de ventilador predefinida (por ejemplo, nominal).",
+      "Es posible detectar las descargas obstruidas, el intercambiador atascado o la presencia de resistencia al pasar los humos de escape mediante el control de la presión del mezclador a una velocidad de ventilador predefinida (por ejemplo, nominal)",
       "Proceder a la calibración si es necesario, solo después de comprobar que las descargas estén libres de obstrucciones, que el sifón no esté bloqueado y que el intercambiador no esté atascado (*).",
-      "Antes de sustituir la válvula del gas comprobar el funcionamiento configurando P66 = 0 (parámetro reducción ruido)."
+      "Antes de sustituir la válvula del gas comprobar el funcionamiento configurando P66 = 0 (parámetro reducción ruido)"
     ],
     "codes": {
       "A01": {
@@ -905,7 +906,7 @@
           {
             "cause": "Calibración incorrecta",
             "solutions": [
-              "Realizar el procedimiento de Calibración manual completa."
+              "Realizar el procedimiento de calibración [AUTO SETUP]."
             ]
           },
           {
@@ -953,7 +954,7 @@
           {
             "cause": "Anomalía del electrodo de detección/encendido",
             "solutions": [
-              "Controlar la posición del electrodo de ionización, limpiar las posibles incrustaciones y realizar el procedimiento de Calibración manual completa. Sustituir el electrodo si es necesario."
+              "Controlar la posición del electrodo de ionización, limpiar las posibles incrustaciones y realizar el procedimiento de calibración [AUTO SETUP]. Sustituir el electrodo si es necesario."
             ]
           },
           {
@@ -977,7 +978,7 @@
           {
             "cause": "Calibración incorrecta",
             "solutions": [
-              "Comprobar los parámetros de combustión (CO, CO2) y realizar el procedimiento de Calibración manual completa."
+              "Comprobar los parámetros de combustión (CO, CO2) y realizar el procedimiento de calibración [AUTO SETUP]."
             ]
           }
         ]
@@ -1019,7 +1020,7 @@
         ]
       },
       "A09": {
-        "anomaly": "Aumento rápido de la temperatura de ida",
+        "anomaly": "Aumento rápido de la temperatura de envío",
         "causes": [
           {
             "cause": "No circula agua en la instalación",
@@ -1065,7 +1066,7 @@
         ]
       },
       "A14": {
-        "anomaly": "Actuación del dispositivo de seguridad del conducto de salida de humos",
+        "anomaly": "Actuación del dispositivo de seguridad de la salida de humos",
         "causes": [
           {
             "cause": "Anomalía A07 generada 3 veces en las últimas 24 horas",
@@ -1129,7 +1130,7 @@
         "anomaly": "Superado el número máximo de restablecimientos consecutivos",
         "causes": [
           {
-            "cause": "Se han realizado 5 restablecimientos en la última hora",
+            "cause": "Se han realizado 5 Reset en la última hora",
             "solutions": [
               "Desconectar la alimentación durante 60 s y, luego, desbloquear la caldera"
             ]
@@ -1182,7 +1183,7 @@
           {
             "cause": "Secuencia de activación de la calibración incorrecta Activación de la calibración con quemador encendido",
             "solutions": [
-              "Restablecer la anomalía y realizar la Calibración manual completa (**). Atención: no activarla en caso de demanda de calor."
+              "Resetear la anomalía y efectuar la calibración manual completa (**). Atención: no activarla en caso de demanda de calor."
             ]
           }
         ]
@@ -1199,7 +1200,7 @@
           {
             "cause": "Problema debido a una calibración realizada de manera incorrecta",
             "solutions": [
-              "Controlar la saturación (*) del sifón (descarga de condensados) Realizar el procedimiento de Calibración manual completa."
+              "Controlar la saturación (*) del sifón (descarga de condensados) Realizar el procedimiento de calibración [AUTO SETUP]."
             ]
           },
           {
@@ -1222,13 +1223,13 @@
           {
             "cause": "Sustitución de la tarjeta",
             "solutions": [
-              "Restablecer la anomalía y realizar el procedimiento de Calibración manual completa."
+              "Restablecer la anomalía y realizar el procedimiento de calibración [AUTO SETUP]."
             ]
           },
           {
             "cause": "Conductos de humos obstruidos. Baja presión del gas. Sifón de condensados obstruido. Problema de combustión o recirculación de humos.",
             "solutions": [
-              "Resolver el problema, restablecer la anomalía y comprobar el encendido correcto. Realizar el procedimiento de Calibración manual completa. Sustituir la tarjeta si es necesario."
+              "Resolver el problema, restablecer la anomalía y comprobar el encendido correcto. Realizar el procedimiento de calibración [AUTO SETUP]. Sustituir la tarjeta si es necesario."
             ]
           }
         ]
@@ -1239,7 +1240,7 @@
           {
             "cause": "Error hardware o software de la tarjeta electrónica",
             "solutions": [
-              "Resolver la anomalía. y comprobar el encendido correcto. Realizar el procedimiento de Calibración manual completa. Si el problema persiste, sustituir las tarjetas."
+              "Resolver la anomalía. y comprobar el encendido correcto. Realizar el procedimiento de calibración [AUTO SETUP]. Si el problema persiste, sustituir la tarjeta."
             ]
           }
         ]
@@ -1371,7 +1372,7 @@
           {
             "cause": "Problema de regulación de la combustión",
             "solutions": [
-              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la Calibración manual completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
+              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la calibración completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
             ]
           }
         ]
@@ -1527,7 +1528,7 @@
         "anomaly": "Baja presión",
         "causes": [
           {
-            "cause": "Entrada presostato abierta ( b06 = 3)",
+            "cause": "Entrada presostato abierta (b06 = 3)",
             "solutions": [
               "Restablecer la presión de la instalación"
             ]
@@ -1569,7 +1570,7 @@
           {
             "cause": "Tarjeta nueva o caldera aún no calibrada",
             "solutions": [
-              "Realizar el procedimiento de Calibración manual completa."
+              "Realizar el procedimiento de calibración [AUTO SETUP]."
             ]
           }
         ]
@@ -1580,7 +1581,7 @@
           {
             "cause": "1. Problemas de presión del gas en la instalación 2. Conductos de aire o humo obstruidos 3. Intercambiador atascado 4. Sifón atascado 5. Recirculación de humos/problemas de combustión 6. Anomalía del electrodo de detección/encendido",
             "solutions": [
-              "1. Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es incorrecta, reparar la instalación 2. Controlar si los conductos de humos están obstruidos (*) 3. Controlar la saturación (*) del intercambiador 4. Controlar la saturación (*) del sifón (descarga de condensados) 5. Controlar recirculaciones 6. Controlar la posición y el estado correctos del electrodo y del cable Realizar el procedimiento de Calibración manual completa. Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
+              "1. Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es incorrecta, reparar la instalación 2. Controlar si los conductos de humos están obstruidos (*) 3. Controlar la saturación (*) del intercambiador 4. Controlar la saturación (*) del sifón (descarga de condensados) 5. Controlar recirculaciones 6. Controlar la posición y el estado correctos del electrodo y del cable Realizar el procedimiento de calibración [AUTO SETUP]. Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
             ]
           }
         ]
@@ -1591,7 +1592,7 @@
           {
             "cause": "1. Problemas de presión del gas en la instalación 2. Conductos de aire o humo obstruidos 3. Intercambiador atascado 4. Sifón atascado 5. Recirculación de humos/problemas de combustión 6. Anomalía del electrodo de detección/encendido",
             "solutions": [
-              "1. Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es incorrecta, reparar la instalación 2. Controlar si los conductos de humos están obstruidos (*) 3. Controlar la saturación (*) del intercambiador 4. Controlar la saturación (*) del sifón (descarga de condensados) 5. Controlar recirculaciones 6. Controlar la posición y el estado correctos del electrodo y del cable Realizar el procedimiento de Calibración manual completa. Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
+              "1. Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es incorrecta, reparar la instalación 2. Controlar si los conductos de humos están obstruidos (*) 3. Controlar la saturación (*) del intercambiador 4. Controlar la saturación (*) del sifón (descarga de condensados) 5. Controlar recirculaciones 6. Controlar la posición y el estado correctos del electrodo y del cable Realizar el procedimiento de calibración [AUTO SETUP]. Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
             ]
           }
         ]
@@ -1602,7 +1603,7 @@
           {
             "cause": "1. Problemas de presión del gas en la instalación 2. Conductos de aire o humo obstruidos 3. Intercambiador atascado 4. Sifón atascado 5. Recirculación de humos/problemas de combustión 6. Anomalía del electrodo de detección/encendido",
             "solutions": [
-              "1. Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es incorrecta, reparar la instalación 2. Controlar si los conductos de humos están obstruidos (*) 3. Controlar la saturación (*) del intercambiador 4. Controlar la saturación (*) del sifón (descarga de condensados) 5. Controlar recirculaciones 6. Controlar la posición y el estado correctos del electrodo y del cable Realizar el procedimiento de Calibración manual completa. Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
+              "1. Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es incorrecta, reparar la instalación 2. Controlar si los conductos de humos están obstruidos (*) 3. Controlar la saturación (*) del intercambiador 4. Controlar la saturación (*) del sifón (descarga de condensados) 5. Controlar recirculaciones 6. Controlar la posición y el estado correctos del electrodo y del cable Realizar el procedimiento de calibración [AUTO SETUP]. Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
             ]
           }
         ]
@@ -1624,7 +1625,7 @@
           {
             "cause": "Problema de regulación de la combustión",
             "solutions": [
-              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la Calibración manual completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
+              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la calibración completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
             ]
           }
         ]
@@ -1635,7 +1636,7 @@
           {
             "cause": "Problema de regulación de la combustión",
             "solutions": [
-              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la Calibración manual completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
+              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la calibración completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
             ]
           }
         ]
@@ -1646,7 +1647,7 @@
           {
             "cause": "Problema de regulación de la combustión",
             "solutions": [
-              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la Calibración manual completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
+              "• Controlar recirculaciones • Controlar el tipo correcto de descarga (descarga antiviento específica) • Controlar la posición y el estado correctos del electrodo y del cable. • Controlar si los conductos de humos están obstruidos (*) • Controlar la saturación (*) del intercambiador • Controlar la saturación (*) del sifón (descarga de condensados) • Controlar los parámetros de combustión • Realizar la calibración completa (**) • Comprobar la presión de los gases en la entrada tanto estática como dinámica; si es demasiado baja, controlar la instalación Si el problema persiste, sustituir la tarjeta electrónica. Si el problema persiste, sustituir la válvula del gas (***)"
             ]
           }
         ]
@@ -1668,7 +1669,7 @@
           {
             "cause": "Problemas de contacto/ continuidad eléctrica Problemas del electrodo Problemas de combustión",
             "solutions": [
-              "Controlar el cableado del electrodo de ionización. Controlar el estado del electrodo. Si el problema persiste, realizar una Calibración manual completa (**)."
+              "Controlar el cableado del electrodo de ionización. Controlar el estado del electrodo. Si el problema persiste, realizar una calibración (**)."
             ]
           }
         ]
@@ -1679,7 +1680,7 @@
           {
             "cause": "1. Conductos de aire o humo obstruidos 2. Intercambiador atascado 3. Sifón atascado (descarga de condensados)",
             "solutions": [
-              "1. Controlar si los conductos están obstruidos (*) 2. Controlar la saturación (*) del intercambiador 3. Controlar la saturación (*) del sifón (descarga de condensados) Si el problema persiste, realizar una Calibración manual completa (**)."
+              "1. Controlar si los conductos están obstruidos (*) 2. Controlar la saturación (*) del intercambiador 3. Controlar la saturación (*) del sifón (descarga de condensados) Si el problema persiste, realizar una calibración [AUTO SETUP] (**)."
             ]
           }
         ]
@@ -1719,7 +1720,7 @@
       "description": "Descrizione"
     },
     "extras": [
-      "È possibile identificare scarichi ostruiti e scambiatore intasato, o comunque una presenza di resistenza al passaggio dei fumi di scarico, mediante la verifica della pressione mixer ad una velocità ventilatore predefinita (e.g. al nominale).",
+      "È possibile identificare scarichi ostruiti e scambiatore intasato, o comunque una presenza di resistenza al passaggio dei fumi di scarico, mediante la verifica della pressione mixer ad una velocità ventilatore predefinita (e.g. al nominale)",
       "Eseguire calibrazione, ove necessario, solo dopo aver verificato che gli scarichi siano liberi da ostruzioni, che il sifone non sia bloccato e che lo scambiatore non sia intasato (*).",
       "Prima di sostituire la valvola gas verificarne il funzionamento impostando P66 = 0 (parametro riduzione rumore)."
     ],
@@ -1760,7 +1761,7 @@
           {
             "cause": "Errata taratura",
             "solutions": [
-              "Effettuare la procedura di Calibrazione manuale completa."
+              "Effettuare la procedura di Calibrazione [AUTO SETUP]."
             ]
           },
           {
@@ -1808,7 +1809,7 @@
           {
             "cause": "Anomalia elettrodo di rilevazione/accensione",
             "solutions": [
-              "Controllare la posizione dell’elettrodo di ionizzazione, liberarlo da eventuali incrostazioni ed effettuare la procedura di Calibrazione manuale completa. Eventualmente sostituire l'elettrodo."
+              "Controllare la posizione dell’elettrodo di ionizzazione, liberarlo da eventuali incrostazioni ed effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente sostituire l'elettrodo."
             ]
           },
           {
@@ -1832,7 +1833,7 @@
           {
             "cause": "Errata taratura",
             "solutions": [
-              "Verificare i parametri della combustione (CO, CO2) ed effettuare la procedura di Calibrazione manuale completa."
+              "Verificare i parametri della combustione (CO, CO2) ed effettuare la procedura di Calibrazione [AUTO SETUP]."
             ]
           }
         ]
@@ -2009,7 +2010,7 @@
           {
             "cause": "Problema alla valvola gas.",
             "solutions": [
-              "Verificare la valvola gas ed eventualmete sostituirla (***)."
+              "Verificare la valvola gas ed eventualmente sostituirla (***)."
             ]
           }
         ]
@@ -2037,7 +2038,7 @@
           {
             "cause": "Errata sequenza attivazione calibrazione Attivazione calibrazione con bruciatore acceso",
             "solutions": [
-              "Resettare l'anomalia ed effettuare la Calibrazione manuale completa (**). Attenzione a non attivarla in presenza di richieste di calore."
+              "Resettare l'anomalia ed effettuare la calibrazione completa (**). Attenzione a non attivarla in presenza di richieste di calore."
             ]
           }
         ]
@@ -2054,7 +2055,7 @@
           {
             "cause": "Problema derivante da calibrazione non eseguita correttamente",
             "solutions": [
-              "Verificare intasamento (*) sifone (scarico condensa) Effettuare la procedura di Calibrazione manuale completa."
+              "Verificare intasamento (*) sifone (scarico condensa) Effettuare la procedura di Calibrazione [AUTO SETUP]."
             ]
           },
           {
@@ -2077,13 +2078,13 @@
           {
             "cause": "Sostituzione Scheda",
             "solutions": [
-              "Resettare l'anomalia e procedere con la procedura di Calibrazione manuale completa."
+              "Resettare l'anomalia e procedere con la procedura di Calibrazione [AUTO SETUP]."
             ]
           },
           {
             "cause": "Condotti fumi ostruiti. Bassa pressione gas. Sifone condensa ostruito. Problema di combustione o ricircolo fumi.",
             "solutions": [
-              "Inizialmente risolvere il problema, resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione manuale completa. Eventualmente sostituire la scheda."
+              "Inizialmente risolvere il problema, resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente sostituire la scheda."
             ]
           }
         ]
@@ -2094,7 +2095,7 @@
           {
             "cause": "Errore hardware o software della scheda elettronica",
             "solutions": [
-              "Resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione manuale completa. Eventualmente, se il problema persiste, sostituire la scheda."
+              "Resettare l'anomalia e verificare la corretta accensione. Effettuare la procedura di Calibrazione [AUTO SETUP]. Eventualmente, se il problema persiste, sostituire la scheda."
             ]
           }
         ]
@@ -2226,7 +2227,7 @@
           {
             "cause": "Problema regolazione combustione",
             "solutions": [
-              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire Calibrazione manuale completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
+              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire calibrazione completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
             ]
           }
         ]
@@ -2382,7 +2383,7 @@
         "anomaly": "Bassa pressione",
         "causes": [
           {
-            "cause": "Ingresso pressostato aperto ( b06 = 3)",
+            "cause": "Ingresso pressostato aperto (b06 = 3)",
             "solutions": [
               "Ripristinare pressione impianto"
             ]
@@ -2424,7 +2425,7 @@
           {
             "cause": "Scheda nuova oppure caldaia non ancora calibrata",
             "solutions": [
-              "Effettuare la procedura di Calibrazione manuale completa."
+              "Effettuare la procedura di Calibrazione [AUTO SETUP]."
             ]
           }
         ]
@@ -2435,7 +2436,7 @@
           {
             "cause": "1. Problemi di pressione gas sull'impianto 2. Condotti aria/fumi ostruiti 3. Intasamento scambiatore 4. Intasamento sifone 5. Ricircoli fumi/problemi di combustione 6. Anomalia elettrodo di rilevazione/accensione",
             "solutions": [
-              "1. Verificare pressione gas in ingresso sia statica che dinamica; se errata sistemare l'impianto 2. Verificare ostruzione (*) condotte fumi 3. Verificare intasamento (*) scambiatore 4. Verificare intasamento (*) sifone (scarico condensa) 5. Verificare ricircoli 6. Verificare la corretta posizione e lo stato dell’elettrodo e del cavo Effettuare la procedura di Calibrazione manuale completa. Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas(***)"
+              "1. Verificare pressione gas in ingresso sia statica che dinamica; se errata sistemare l'impianto 2. Verificare ostruzione (*) condotte fumi 3. Verificare intasamento (*) scambiatore 4. Verificare intasamento (*) sifone (scarico condensa) 5. Verificare ricircoli 6. Verificare la corretta posizione e lo stato dell’elettrodo e del cavo Effettuare la procedura di Calibrazione [AUTO SETUP]. Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas(***)"
             ]
           }
         ]
@@ -2446,7 +2447,7 @@
           {
             "cause": "1. Problemi di pressione gas sull'impianto 2. Condotti aria/fumi ostruiti 3. Intasamento scambiatore 4. Intasamento sifone 5. Ricircoli fumi/problemi di combustione 6. Anomalia elettrodo di rilevazione/accensione",
             "solutions": [
-              "1. Verificare pressione gas in ingresso sia statica che dinamica; se errata sistemare l'impianto 2. Verificare ostruzione (*) condotte fumi 3. Verificare intasamento (*) scambiatore 4. Verificare intasamento (*) sifone (scarico condensa) 5. Verificare ricircoli 6. Verificare la corretta posizione e lo stato dell’elettrodo e del cavo Effettuare la procedura di Calibrazione manuale completa. Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas(***)"
+              "1. Verificare pressione gas in ingresso sia statica che dinamica; se errata sistemare l'impianto 2. Verificare ostruzione (*) condotte fumi 3. Verificare intasamento (*) scambiatore 4. Verificare intasamento (*) sifone (scarico condensa) 5. Verificare ricircoli 6. Verificare la corretta posizione e lo stato dell’elettrodo e del cavo Effettuare la procedura di Calibrazione [AUTO SETUP]. Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas(***)"
             ]
           }
         ]
@@ -2457,7 +2458,7 @@
           {
             "cause": "1. Problemi di pressione gas sull'impianto 2. Condotti aria/fumi ostruiti 3. Intasamento scambiatore 4. Intasamento sifone 5. Ricircoli fumi/problemi di combustione 6. Anomalia elettrodo di rilevazione/accensione",
             "solutions": [
-              "1. Verificare pressione gas in ingresso sia statica che dinamica; se errata sistemare l'impianto 2. Verificare ostruzione (*) condotte fumi 3. Verificare intasamento (*) scambiatore 4. Verificare intasamento (*) sifone (scarico condensa) 5. Verificare ricircoli 6. Verificare la corretta posizione e lo stato dell’elettrodo e del cavo Effettuare la procedura di Calibrazione manuale completa. Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas(***)"
+              "1. Verificare pressione gas in ingresso sia statica che dinamica; se errata sistemare l'impianto 2. Verificare ostruzione (*) condotte fumi 3. Verificare intasamento (*) scambiatore 4. Verificare intasamento (*) sifone (scarico condensa) 5. Verificare ricircoli 6. Verificare la corretta posizione e lo stato dell’elettrodo e del cavo Effettuare la procedura di Calibrazione [AUTO SETUP]. Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas(***)"
             ]
           }
         ]
@@ -2479,7 +2480,7 @@
           {
             "cause": "Problema regolazione combustione",
             "solutions": [
-              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire Calibrazione manuale completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
+              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire calibrazione completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
             ]
           }
         ]
@@ -2490,7 +2491,7 @@
           {
             "cause": "Problema regolazione combustione",
             "solutions": [
-              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire Calibrazione manuale completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
+              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire calibrazione completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
             ]
           }
         ]
@@ -2501,7 +2502,7 @@
           {
             "cause": "Problema regolazione combustione",
             "solutions": [
-              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire Calibrazione manuale completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
+              "• Verificare ricircoli • Controllare tipologia scarico (scarico specifico antivento) • Verificare la corretta posizione e lo stato dell’elettrodo e del cavo. • Verificare ostruzione (*) condotti fumi • Verificare intasamento (*) scambiatore • Verificare intasamento (*) sifone (scarico condensa) • Verificare parametri combustione • Eseguire calibrazione completa (**) • Verificare pressione gas in ingresso sia statica che dinamica; se troppo bassa controllare l'impianto Se il problema persiste sostituire la scheda elettronica. Se il problema persiste sostituire la valvola gas (***)"
             ]
           }
         ]
@@ -2523,7 +2524,7 @@
           {
             "cause": "Problemi di contatto/continuità elettrica Problemi all'elettrodo Problemi di combustione",
             "solutions": [
-              "Verificare il cablaggio dell’elettrodo di ionizzazione. Controllare l’integrità dell’elettrodo. Se il problema persiste eseguire una Calibrazione manuale completa (**)."
+              "Verificare il cablaggio dell’elettrodo di ionizzazione. Controllare l’integrità dell’elettrodo. Se il problema persiste eseguire una Calibrazione (**)."
             ]
           }
         ]
@@ -2534,7 +2535,7 @@
           {
             "cause": "1. Condotte aria/fumi ostruiti 2. Intasamento scambiatore 3. Intasamento sifone (scarico condensa)",
             "solutions": [
-              "1. Verificare ostruzione (*) condotte 2. Verificare intasamento (*) scambiatore 3. Verificare intasamento (*) sifone (scarico condensa) Se il problema persiste eseguire una Calibrazione manuale completa (**)."
+              "1. Verificare ostruzione (*) condotte 2. Verificare intasamento (*) scambiatore 3. Verificare intasamento (*) sifone (scarico condensa) Se il problema persiste eseguire una Calibrazione [AUTO SETUP] (**)."
             ]
           }
         ]
@@ -2574,9 +2575,9 @@
       "description": "Περιγραφή"
     },
     "extras": [
-      "Mποpείτε να εντοπίσετε φpαΥµένες εξόδοuς και φpαΥµένος εναλλάκτης ή αντίσταση στη διέλεuση των καuσαεpίων εξαΥωΥής µέσω ελέΥχοu της πίεσης αναµείκτη σε πpοκαθοpισµένη ταχúτητα ανεµιστήpα (π.χ. ονοµαστική τιµή).",
-      "Eκτελέστε βαθµονόµηση, όποu απαιτείται, µόνο όταν βεβαιωθείτε ότι οι έξοδοι δεν έχοuν εµφpάξεις, ότι το σιφόνι δεν είναι φpαΥµένο και ότι ο εναλλάκτης δεν είναι φpαΥµένος (*).",
-      "Пpιν από την αντικατάσταση της βαλβίδας αεpίοu, ελέΥξτε τη λειτοupΥία puθµίȗοντας τηνπαpάµετpο P66 = 0 (παpάµετpος µείωσης θοpúβοu)."
+      "Μπορείτε να εντοπίσετε φραγμένες εξόδους και φραγμένος εναλλάκτης ή αντίσταση στη διέλευση των καυσαερίων εξαγωγής μέσω ελέγχου της πίεσης αναμείκτη σε προκαθορισμένη ταχύτητα ανεμιστήρα (π.χ. ονομαστική τιμή)",
+      "Εκτελέστε βαθμονόμηση, όπου απαιτείται, μόνο όταν βεβαιωθείτε ότι οι έξοδοι δεν έχουν εμφράξεις, ότι το σιφόνι δεν είναι φραγμένο και ότι ο εναλλάκτης δεν είναι φραγμένος (*).",
+      "Πριν από την αντικατάσταση της βαλβίδας αερίου, ελέγξτε τη λειτουργία ρυθμίζοντας την παράμετρο P66 = 0 (παράμετρος μείωσης θορύβου)"
     ],
     "codes": {
       "A01": {
@@ -2615,7 +2616,7 @@
           {
             "cause": "Εσφαλμένη βαθμονόμηση",
             "solutions": [
-              "Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης."
+              "Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]."
             ]
           },
           {
@@ -2661,9 +2662,9 @@
         "anomaly": "Απουσία φλόγας μετά τη φάση ανάφλεξης",
         "causes": [
           {
-            "cause": "Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ ανάφλεξης",
+            "cause": "Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ανάφλεξης",
             "solutions": [
-              "Ελέγξτε τη θέση του ηλεκτροδίου ιονισμού, απομακρύνετε τυχόν άλατα και εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης. Αντικαταστήστε το ηλεκτρόδιο, εάν απαιτείται."
+              "Ελέγξτε τη θέση του ηλεκτροδίου ιονισμού, απομακρύνετε τυχόν άλατα και εκτελέστε τη διαδικασία βαθμονόμησης [AUTO SETUP]. Αντικαταστήστε το ηλεκτρόδιο, εάν απαιτείται."
             ]
           },
           {
@@ -2679,7 +2680,7 @@
             ]
           },
           {
-            "cause": "Φραγμένοι αγωγοί αέρα/ καυσαερίων",
+            "cause": "Φραγμένοι αγωγοί αέρα/καυσαερίων",
             "solutions": [
               "Ελέγξτε την έμφραξη (*) του εναλλάκτη. Αποκαταστήστε την έμφραξη (*) στην καπνοδόχο, στους αγωγούς απαγωγής καυσαερίων, στην είσοδο αέρα και στις απολήξεις"
             ]
@@ -2687,7 +2688,7 @@
           {
             "cause": "Εσφαλμένη βαθμονόμηση",
             "solutions": [
-              "Ελέγξτε τις παραμέτρους καύσης (CO, CO2) και πραγματοποιήστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης."
+              "Ελέγξτε τις παραμέτρους καύσης (CO, CO2) και πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]."
             ]
           }
         ]
@@ -2778,9 +2779,9 @@
         "anomaly": "Ενεργοποίηση συστήματος ασφαλείας αγωγού απαγωγής καυσαερίων",
         "causes": [
           {
-            "cause": "Ο κωδικός δυσλειτουργίας A07 εμφανίστηκε 3 φορές στις τελευταίες 24 ώρες",
+            "cause": "Ο κωδικός δυσλειτουργίας Α07 εμφανίστηκε 3 φορές στις τελευταίες 24 ώρες",
             "solutions": [
-              "Βλ. κωδικό δυσλειτουργίας A07"
+              "Βλ. κωδικό δυσλειτουργίας Α07"
             ]
           }
         ]
@@ -2813,7 +2814,7 @@
           {
             "cause": "Πολύ υψηλή πίεση νερού εγκατάστασης",
             "solutions": [
-              "Εκτονώστε εν μέρει την εγκατάσταση μέχρι την τιμή πίεσης 1÷1,5 bar που εμφανίζεται στην οθόνη"
+              "Εκτονώστε εν μέρει την εγκατάσταση μέχρι την τιμή πίεσης 1x1,5 bar που εμφανίζεται στην οθόνη"
             ]
           },
           {
@@ -2892,7 +2893,7 @@
           {
             "cause": "Εσφαλμένη ακολουθία ενεργοποίησης βαθμονόμησης Ενεργοποίηση βαθμονόμησης με ενεργοποιημένο καυστήρα",
             "solutions": [
-              "Αποκαταστήστε τη δυσλειτουργία και εκτελέστε πλήρη χειροκίνητη βαθμονόμηση (**). Προσέξτε να μην την ενεργοποιήσετε όταν υπάρχει εντολή παραγωγής θερμότητας."
+              "Αποκαταστήστε τη δυσλειτουργία και εκτελέστε πλήρη βαθμονόμηση (**). Προσέξτε να μην την ενεργοποιήσετε όταν υπάρχει εντολή παραγωγής θερμότητας."
             ]
           }
         ]
@@ -2909,11 +2910,11 @@
           {
             "cause": "Πρόβλημα που προκύπτει από εσφαλμένη εκτέλεση της βαθμονόμησης",
             "solutions": [
-              "Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης."
+              "Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]."
             ]
           },
           {
-            "cause": "Φραγμένοι αγωγοί αέρα/ καυσαερίων",
+            "cause": "Φραγμένοι αγωγοί αέρα/καυσαερίων",
             "solutions": [
               "Ελέγξτε την έμφραξη (*) των αγωγών"
             ]
@@ -2932,13 +2933,13 @@
           {
             "cause": "Αντικατάσταση πλακέτας",
             "solutions": [
-              "Αποκαταστήστε τη δυσλειτουργία και εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης."
+              "Αποκαταστήστε τη δυσλειτουργία και εκτελέστε τη διαδικασία βαθμονόμησης [AUTO SETUP]."
             ]
           },
           {
             "cause": "Φραγμένοι αγωγοί καυσαερίων. Χαμηλή πίεση αερίου. Φραγμένο σιφόνι συμπυκνώματος. Πρόβλημα καύσης ή ανακυκλοφορίας καυσαερίων.",
             "solutions": [
-              "Αποκαταστήστε αρχικά το πρόβλημα, επιδιορθώστε τη δυσλειτουργία και ελέγξτε εάν η ανάφλεξη πραγματοποιήθηκε σωστά. Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης. Αντικαταστήστε την πλακέτα, εάν απαιτείται."
+              "Αποκαταστήστε αρχικά το πρόβλημα, επιδιορθώστε τη δυσλειτουργία και ελέγξτε εάν η ανάφλεξη πραγματοποιήθηκε σωστά. Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]. Αντικαταστήστε την πλακέτα, εάν απαιτείται."
             ]
           }
         ]
@@ -2949,7 +2950,7 @@
           {
             "cause": "Σφάλμα υλικού εξοπλισμού ή λογισμικού ηλεκτρονικής πλακέτας",
             "solutions": [
-              "Αποκαταστήστε τη δυσλειτουργία και ελέγξτε εάν η ανάφλεξη πραγματοποιήθηκε σωστά. Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης. Εάν το πρόβλημα παραμένει, αντικαταστήστε ενδεχομένως την πλακέτα."
+              "Αποκαταστήστε τη δυσλειτουργία και ελέγξτε εάν η ανάφλεξη πραγματοποιήθηκε σωστά. Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]. Εάν το πρόβλημα παραμένει, αντικαταστήστε ενδεχομένως την πλακέτα."
             ]
           }
         ]
@@ -3081,7 +3082,7 @@
           {
             "cause": "Πρόβλημα ρύθμισης καύσης",
             "solutions": [
-              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη χειροκίνητη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
+              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
             ]
           }
         ]
@@ -3103,7 +3104,7 @@
           {
             "cause": "Ελαφρώς χαμηλή πίεση εγκατάστασης",
             "solutions": [
-              "Γεμίστε ελαφρώς την εγκατάσταση μέχρι να εμφανιστεί πίεση 1÷1,5 bar στην οθόνη"
+              "Γεμίστε ελαφρώς την εγκατάσταση μέχρι να εμφανιστεί πίεση 1x1,5 bar στην οθόνη"
             ]
           }
         ]
@@ -3112,9 +3113,9 @@
         "anomaly": "Δυσλειτουργία πίεσης (Μόνο με b04 = 1)",
         "causes": [
           {
-            "cause": "Ελαφρώς υψηλή πίεση εγκατάστασης (ορατή μόνο στο μενού συναγερμών [Alarm](Συναγερμός))",
+            "cause": "Ελαφρώς υψηλή πίεση εγκατάστασης (ορατή μόνο στο μενού συναγερμών [Alarm] (Συναγερμός))",
             "solutions": [
-              "Εκτονώστε εν μέρει την εγκατάσταση μέχρι την τιμή πίεσης 1÷1,5 bar που εμφανίζεται στην οθόνη.",
+              "Εκτονώστε εν μέρει την εγκατάσταση μέχρι την τιμή πίεσης 1x1,5 bar που εμφανίζεται στην οθόνη.",
               "Ελέγξτε το δοχείο διαστολής"
             ]
           }
@@ -3182,7 +3183,7 @@
           {
             "cause": "Πολύ υψηλή πίεση νερού εγκατάστασης και ρύθμιση παραμέτρου P58 σε μη προεπιλεγμένη τιμή",
             "solutions": [
-              "Εκτονώστε εν μέρει την εγκατάσταση μέχρι την τιμή πίεσης 1÷1,5 bar που εμφανίζεται στην οθόνη"
+              "Εκτονώστε εν μέρει την εγκατάσταση μέχρι την τιμή πίεσης 1χ1,5 bar που εμφανίζεται στην οθόνη"
             ]
           },
           {
@@ -3214,7 +3215,7 @@
         "anomaly": "Δυσλειτουργία θερμοστάτη ορίου με την παράμετρο b06 = 1 ή 4",
         "causes": [
           {
-            "cause": "Μη κυκλοφορία/ Ανεπαρκής κυκλοφορία νερού στην εγκατάσταση",
+            "cause": "Μη κυκλοφορία/Ανεπαρκής κυκλοφορία νερού στην εγκατάσταση",
             "solutions": [
               "Ελέγξτε τον κυκλοφορητή και την εγκατάσταση θέρμανσης"
             ]
@@ -3243,7 +3244,7 @@
             ]
           },
           {
-            "cause": "Εσφαλμένη διαμόρφωση παραμέτρου b06\"",
+            "cause": "Εσφαλμένη διαμόρφωση παραμέτρου b06",
             "solutions": [
               "Αποκαταστήστε την παράμετρο b06"
             ]
@@ -3254,7 +3255,7 @@
         "anomaly": "Δυσλειτουργία θερμοστάτη ορίου με την παράμετρο b06 = 1 ή 4",
         "causes": [
           {
-            "cause": "Μη κυκλοφορία/ Ανεπαρκής κυκλοφορία νερού στην εγκατάσταση",
+            "cause": "Μη κυκλοφορία/Ανεπαρκής κυκλοφορία νερού στην εγκατάσταση",
             "solutions": [
               "Ελέγξτε τον κυκλοφορητή και την εγκατάσταση θέρμανσης"
             ]
@@ -3279,7 +3280,7 @@
           {
             "cause": "Καινούρια πλακέτα ή ο λέβητας δεν έχει βαθμονομηθεί ακόμη",
             "solutions": [
-              "Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης."
+              "Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]."
             ]
           }
         ]
@@ -3288,9 +3289,9 @@
         "anomaly": "Έγινε υπέρβαση των προβλεπόμενων ορίων για τη ρύθμιση της καύσης",
         "causes": [
           {
-            "cause": "1. Προβλήματα πίεσης αερίου στην εγκατάσταση 2. Φραγμένοι αγωγοί αέρα/καυσαερίων 3. Έμφραξη εναλλάκτη 4. Έμφραξη σιφονιού 5. Ανακυκλοφορία καυασερίων/ προβλήματα καύσης 6. Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ανάφλεξης",
+            "cause": "1. Προβλήματα πίεσης αερίου στην εγκατάσταση 2. Φραγμένοι αγωγοί αέρα/καυσαερίων 3. Έμφραξη εναλλάκτη 4. Έμφραξη σιφονιού 5. Ανακυκλοφορία καυσαερίων/ προβλήματα καύσης 6. Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ανάφλεξης",
             "solutions": [
-              "1. Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι εσφαλμένη αποκαταστήστε την εγκατάσταση 2. Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων 3. Ελέγξτε την έμφραξη (*) του εναλλάκτη 4. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) 5. Ελέγξτε την ανακυκλοφορία 6. Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης. Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
+              "1. Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι εσφαλμένη αποκαταστήστε την εγκατάσταση 2. Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων 3. Ελέγξτε την έμφραξη (*) του εναλλάκτη 4. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) 5. Ελέγξτε την ανακυκλοφορία 6. Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]. Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
             ]
           }
         ]
@@ -3299,9 +3300,9 @@
         "anomaly": "Έγινε υπέρβαση των προβλεπόμενων ορίων για τη ρύθμιση της καύσης",
         "causes": [
           {
-            "cause": "1. Προβλήματα πίεσης αερίου στην εγκατάσταση 2. Φραγμένοι αγωγοί αέρα/καυσαερίων 3. Έμφραξη εναλλάκτη 4. Έμφραξη σιφονιού 5. Ανακυκλοφορία καυασερίων/ προβλήματα καύσης 6. Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ανάφλεξης",
+            "cause": "1. Προβλήματα πίεσης αερίου στην εγκατάσταση 2. Φραγμένοι αγωγοί αέρα/καυσαερίων 3. Έμφραξη εναλλάκτη 4. Έμφραξη σιφονιού 5. Ανακυκλοφορία καυσαερίων/ προβλήματα καύσης 6. Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ανάφλεξης",
             "solutions": [
-              "1. Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι εσφαλμένη αποκαταστήστε την εγκατάσταση 2. Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων 3. Ελέγξτε την έμφραξη (*) του εναλλάκτη 4. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) 5. Ελέγξτε την ανακυκλοφορία 6. Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης. Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
+              "1. Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι εσφαλμένη αποκαταστήστε την εγκατάσταση 2. Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων 3. Ελέγξτε την έμφραξη (*) του εναλλάκτη 4. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) 5. Ελέγξτε την ανακυκλοφορία 6. Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]. Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
             ]
           }
         ]
@@ -3310,9 +3311,9 @@
         "anomaly": "Έγινε υπέρβαση των προβλεπόμενων ορίων για τη ρύθμιση της καύσης",
         "causes": [
           {
-            "cause": "1. Προβλήματα πίεσης αερίου στην εγκατάσταση 2. Φραγμένοι αγωγοί αέρα/καυσαερίων 3. Έμφραξη εναλλάκτη 4. Έμφραξη σιφονιού 5. Ανακυκλοφορία καυασερίων/ προβλήματα καύσης 6. Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ανάφλεξης",
+            "cause": "1. Προβλήματα πίεσης αερίου στην εγκατάσταση 2. Φραγμένοι αγωγοί αέρα/καυσαερίων 3. Έμφραξη εναλλάκτη 4. Έμφραξη σιφονιού 5. Ανακυκλοφορία καυσαερίων/ προβλήματα καύσης 6. Δυσλειτουργία ηλεκτροδίου ανίχνευσης/ανάφλεξης",
             "solutions": [
-              "1. Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι εσφαλμένη αποκαταστήστε την εγκατάσταση 2. Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων 3. Ελέγξτε την έμφραξη (*) του εναλλάκτη 4. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) 5. Ελέγξτε την ανακυκλοφορία 6. Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου Εκτελέστε τη διαδικασία πλήρους χειροκίνητης βαθμονόμησης. Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
+              "1. Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι εσφαλμένη αποκαταστήστε την εγκατάσταση 2. Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων 3. Ελέγξτε την έμφραξη (*) του εναλλάκτη 4. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) 5. Ελέγξτε την ανακυκλοφορία 6. Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου Πραγματοποιήστε τη διαδικασία βαθμονόμησης [AUTO SETUP]. Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
             ]
           }
         ]
@@ -3334,7 +3335,7 @@
           {
             "cause": "Πρόβλημα ρύθμισης καύσης",
             "solutions": [
-              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη χειροκίνητη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
+              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
             ]
           }
         ]
@@ -3345,7 +3346,7 @@
           {
             "cause": "Πρόβλημα ρύθμισης καύσης",
             "solutions": [
-              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη χειροκίνητη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
+              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
             ]
           }
         ]
@@ -3356,7 +3357,7 @@
           {
             "cause": "Πρόβλημα ρύθμισης καύσης",
             "solutions": [
-              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη χειροκίνητη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
+              "• Ελέγξτε την ανακυκλοφορία • Ελέγξτε τον τύπο εξαγωγής (ειδική εξαγωγή με προστασία από τον άνεμο) • Ελέγξτε τη σωστή θέση και την κατάσταση του ηλεκτροδίου και του καλωδίου. • Ελέγξτε την έμφραξη (*) των αγωγών καυσαερίων • Ελέγξτε την έμφραξη (*) του εναλλάκτη • Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) • Ελέγξτε τις παραμέτρους καύσης • Εκτελέστε πλήρη βαθμονόμηση (**) • Βεβαιωθείτε ότι η πίεση αερίου στην είσοδο είναι δυναμική ή στατική, εάν είναι πολύ χαμηλή ελέγξτε την εγκατάσταση Εάν το πρόβλημα παραμένει, αντικαταστήστε την ηλεκτρονική πλακέτα. Εάν το πρόβλημα παραμένει, αντικαταστήστε τη βαλβίδα αερίου (***)"
             ]
           }
         ]
@@ -3376,9 +3377,9 @@
         "anomaly": "Δυσλειτουργία σήματος φλόγας",
         "causes": [
           {
-            "cause": "Προβλήματα επαφή/ ηλεκτρικής συνέχειας Προβλήματα στο ηλεκτρόδιο Προβλήματα καύσης",
+            "cause": "Προβλήματα επαφή/ηλεκτρικής συνέχειας Προβλήματα στο ηλεκτρόδιο Προβλήματα καύσης",
             "solutions": [
-              "Ελέγξτε την καλωδίωση του ηλεκτροδίου ιονισμού. Ελέγξτε την ακεραιότητα του ηλεκτροδίου. Εάν το πρόβλημα παραμένει, εκτελέστε πλήρης χειροκίνητη βαθμονόμηση (**)."
+              "Ελέγξτε την καλωδίωση του ηλεκτροδίου ιονισμού. Ελέγξτε την ακεραιότητα του ηλεκτροδίου. Εάν το πρόβλημα παραμένει, εκτελέστε βαθμονόμηση (**)."
             ]
           }
         ]
@@ -3389,7 +3390,7 @@
           {
             "cause": "1. Φραγμένοι αγωγοί αέρα/καυσαερίων 2. Έμφραξη εναλλάκτη 3. Έμφραξη σιφονιού (εξαγωγή συμπυκνώματος)",
             "solutions": [
-              "1. Ελέγξτε την έμφραξη (*) των αγωγών 2. Ελέγξτε την έμφραξη (*) του εναλλάκτη 3. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) Εάν το πρόβλημα παραμένει, εκτελέστε πλήρης χειροκίνητη βαθμονόμηση (**)."
+              "1. Ελέγξτε την έμφραξη (*) των αγωγών 2. Ελέγξτε την έμφραξη (*) του εναλλάκτη 3. Ελέγξτε την έμφραξη (*) του σιφονιού (εξαγωγή συμπυκνώματος) Εάν το πρόβλημα παραμένει, εκτελέστε βαθμονόμηση [AUTO SETUP] (**)."
             ]
           }
         ]
@@ -3431,7 +3432,7 @@
     "extras": [
       "Dzięki sprawdzeniu ciśnienia w mikserze przy wcześniej zdefiniowanej prędkości pracy wentylatora (np. znamionowej) można zidentyfikować zablokowane wyloty oraz zatkany wymiennik, ewentualnie fakt, że spaliny z trudnością przechodzą przez przewody.",
       "W razie konieczności wykonać kalibrację, lecz dopiero po uprzednim sprawdzeniu, czy wyloty, syfon oraz wymiennik nie są zatkane (*).",
-      "Przed wymianą zaworu gazu sprawdzić jego działanie. W tym celu ustawić P66 = 0 (parametrredukcji hałasu)."
+      "Przed wymianą zaworu gazu sprawdzić jego działanie. W tym celu ustawić P66 = 0 (parametr redukcji hałasu)"
     ],
     "codes": {
       "A01": {
@@ -3470,7 +3471,7 @@
           {
             "cause": "Nieprawidłowa kalibracja",
             "solutions": [
-              "Przeprowadzić procedurę pełnej kalibracji ręcznej."
+              "Przeprowadzić procedurę kalibracji [AUTO SETUP]."
             ]
           },
           {
@@ -3518,7 +3519,7 @@
           {
             "cause": "Błąd elektrody detekcji / zapłonu",
             "solutions": [
-              "Sprawdzić położenie elektrody jonizacyjnej, oczyścić ją z wszelkich zanieczyszczeń i wykonać procedurę pełnej kalibracji ręcznej. W razie potrzeby wymienić elektrodę."
+              "Sprawdzić położenie elektrody jonizacyjnej, oczyścić ją z wszelkich zanieczyszczeń i wykonać procedurę kalibracji [AUTO SETUP]. W razie potrzeby wymienić elektrodę."
             ]
           },
           {
@@ -3542,7 +3543,7 @@
           {
             "cause": "Nieprawidłowa kalibracja",
             "solutions": [
-              "Sprawdzić parametry spalania (CO, CO2) i przeprowadzić procedurę pełnej kalibracji ręcznej."
+              "Sprawdzić parametry spalania (CO, CO2) i przeprowadzić procedurę kalibracji [AUTO SETUP]."
             ]
           }
         ]
@@ -3747,7 +3748,7 @@
           {
             "cause": "Błędna kolejność czynności kalibracji Aktywacja kalibracji przy zapalonym palniku",
             "solutions": [
-              "Zresetować usterkę i przeprowadzić pełną kalibrację ręczną (**). Uwaga! Nie przeprowadzać jej w razie obecności żądania ciepła."
+              "Zresetować usterkę i przeprowadzić pełną kalibrację (**). Uwaga! Nie przeprowadzać jej w razie obecności żądania ciepła."
             ]
           }
         ]
@@ -3764,7 +3765,7 @@
           {
             "cause": "Problem wynikający z nieprawidłowo przeprowadzonej kalibracji",
             "solutions": [
-              "Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) Przeprowadzić procedurę pełnej kalibracji ręcznej."
+              "Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) Przeprowadzić procedurę kalibracji [AUTO SETUP]."
             ]
           },
           {
@@ -3787,13 +3788,13 @@
           {
             "cause": "Wymiana płytki",
             "solutions": [
-              "Zresetować usterkę i przeprowadzić procedurę pełnej kalibracji ręcznej."
+              "Zresetować awarię i przeprowadzić procedurę kalibracji [AUTO SETUP]."
             ]
           },
           {
             "cause": "Niedrożne przewody spalin. Niskie ciśnienie gazu. Syfon kondensatu zatkany. Problem ze spalaniem lub recyrkulacją spalin.",
             "solutions": [
-              "Najpierw rozwiązać problem, a potem zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę pełnej kalibracji ręcznej. Ewentualnie wymienić płytę."
+              "Najpierw rozwiązać problem, a potem zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę kalibracji [AUTO SETUP]. Ewentualnie wymienić płytę."
             ]
           }
         ]
@@ -3804,7 +3805,7 @@
           {
             "cause": "Błąd sprzętowy lub programowy płytki elektronicznej",
             "solutions": [
-              "Zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę pełnej kalibracji ręcznej. Jeśli problem nadal występuje, wymienić płytkę."
+              "Zresetować błąd i sprawdzić, czy zapłon przebiega prawidłowo. Przeprowadzić procedurę kalibracji [AUTO SETUP]. Jeśli problem nadal występuje, wymienić płytkę."
             ]
           }
         ]
@@ -3936,7 +3937,7 @@
           {
             "cause": "Problem regulacji spalania",
             "solutions": [
-              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić pełną kalibrację ręczną (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
+              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić kompletną kalibrację (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
             ]
           }
         ]
@@ -4134,7 +4135,7 @@
           {
             "cause": "Nowa płyta lub kocioł nie są jeszcze skalibrowane",
             "solutions": [
-              "Przeprowadzić procedurę pełnej kalibracji ręcznej."
+              "Przeprowadzić procedurę kalibracji [AUTO SETUP]."
             ]
           }
         ]
@@ -4145,7 +4146,7 @@
           {
             "cause": "1. Problemy z ciśnieniem gazu w instalacji 2. Kanały powietrzne/ spalinowe są zatkane 3. Zatkanie wymiennika 4. Zatkanie syfonu 5. Recyrkulacja spalin / problemy ze spalaniem 6. Błąd elektrody detekcji / zapłonu",
             "solutions": [
-              "1. Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest błędne, wyregulować instalację 2. Sprawdzić, czy przewody spalin nie są zatkane (*) 3. Sprawdzić, czy wymiennik nie jest zatkany (*) 4. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) 5. Sprawdzić recyrkulację 6. Sprawdzić prawidłowe położenie i stan elektrody i przewodu Przeprowadzić procedurę pełnej kalibracji ręcznej. Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
+              "1. Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest błędne, wyregulować instalację 2. Sprawdzić, czy przewody spalin nie są zatkane (*) 3. Sprawdzić, czy wymiennik nie jest zatkany (*) 4. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) 5. Sprawdzić recyrkulację 6. Sprawdzić prawidłowe położenie i stan elektrody i przewodu Przeprowadzić procedurę kalibracji [AUTO SETUP]. Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
             ]
           }
         ]
@@ -4156,7 +4157,7 @@
           {
             "cause": "1. Problemy z ciśnieniem gazu w instalacji 2. Kanały powietrzne/ spalinowe są zatkane 3. Zatkanie wymiennika 4. Zatkanie syfonu 5. Recyrkulacja spalin / problemy ze spalaniem 6. Błąd elektrody detekcji / zapłonu",
             "solutions": [
-              "1. Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest błędne, wyregulować instalację 2. Sprawdzić, czy przewody spalin nie są zatkane (*) 3. Sprawdzić, czy wymiennik nie jest zatkany (*) 4. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) 5. Sprawdzić recyrkulację 6. Sprawdzić prawidłowe położenie i stan elektrody i przewodu Przeprowadzić procedurę pełnej kalibracji ręcznej. Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
+              "1. Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest błędne, wyregulować instalację 2. Sprawdzić, czy przewody spalin nie są zatkane (*) 3. Sprawdzić, czy wymiennik nie jest zatkany (*) 4. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) 5. Sprawdzić recyrkulację 6. Sprawdzić prawidłowe położenie i stan elektrody i przewodu Przeprowadzić procedurę kalibracji [AUTO SETUP]. Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
             ]
           }
         ]
@@ -4167,7 +4168,7 @@
           {
             "cause": "1. Problemy z ciśnieniem gazu w instalacji 2. Kanały powietrzne/ spalinowe są zatkane 3. Zatkanie wymiennika 4. Zatkanie syfonu 5. Recyrkulacja spalin / problemy ze spalaniem 6. Błąd elektrody detekcji / zapłonu",
             "solutions": [
-              "1. Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest błędne, wyregulować instalację 2. Sprawdzić, czy przewody spalin nie są zatkane (*) 3. Sprawdzić, czy wymiennik nie jest zatkany (*) 4. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) 5. Sprawdzić recyrkulację 6. Sprawdzić prawidłowe położenie i stan elektrody i przewodu Przeprowadzić procedurę pełnej kalibracji ręcznej. Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
+              "1. Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest błędne, wyregulować instalację 2. Sprawdzić, czy przewody spalin nie są zatkane (*) 3. Sprawdzić, czy wymiennik nie jest zatkany (*) 4. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) 5. Sprawdzić recyrkulację 6. Sprawdzić prawidłowe położenie i stan elektrody i przewodu Przeprowadzić procedurę kalibracji [AUTO SETUP]. Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
             ]
           }
         ]
@@ -4189,7 +4190,7 @@
           {
             "cause": "Problem regulacji spalania",
             "solutions": [
-              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić pełną kalibrację ręczną (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
+              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić kompletną kalibrację (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
             ]
           }
         ]
@@ -4200,7 +4201,7 @@
           {
             "cause": "Problem regulacji spalania",
             "solutions": [
-              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić pełną kalibrację ręczną (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
+              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić kompletną kalibrację (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
             ]
           }
         ]
@@ -4211,7 +4212,7 @@
           {
             "cause": "Problem regulacji spalania",
             "solutions": [
-              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić pełną kalibrację ręczną (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
+              "• Sprawdzić recyrkulację • Sprawdzić rodzaj odprowadzania (konkretne odprowadzanie przeciwwietrzne) • Sprawdzić prawidłowe położenie i stan elektrody i przewodu. • Sprawdzić, czy przewody spalin nie są zatkane (*) • Sprawdzić, czy wymiennik nie jest zatkany (*) • Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) • Sprawdzić parametry spalania • Przeprowadzić kompletną kalibrację (**) • Sprawdzić, czy ciśnienie gazu na wejściu jest statyczne czy dynamiczne; jeśli jest zbyt niskie, sprawdzić instalację Jeśli problem nadal występuje, wymienić płytkę obwodów drukowanych. Jeśli problem nie znika, wymienić zawór gazu (***)"
             ]
           }
         ]
@@ -4233,7 +4234,7 @@
           {
             "cause": "Problemy ze stykiem / ciągłością przewodzenia elektrycznego Problemy z elektrodą Problemy ze spalaniem",
             "solutions": [
-              "Sprawdzić okablowanie elektrody jonizacyjnej. Sprawdzić stan elektrody. Jeżeli problem nadal występuje, wykonać pełną kalibrację ręczną (**)."
+              "Sprawdzić okablowanie elektrody jonizacyjnej. Sprawdzić stan elektrody. Jeżeli problem nadal występuje, wykonać kalibrację (**)."
             ]
           }
         ]
@@ -4244,7 +4245,7 @@
           {
             "cause": "1. Zatkane przewody powietrzne/ spalinowe 2. Zatkanie wymiennika 3. Zatkanie syfonu (spust kondensatu)",
             "solutions": [
-              "1. Sprawdzić, czy przewody nie są zatkane (*) 2. Sprawdzić, czy wymiennik nie jest zatkany (*) 3. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) Jeżeli problem nadal występuje, wykonać pełną kalibrację ręczną (**)."
+              "1. Sprawdzić, czy przewody nie są zatkane (*) 2. Sprawdzić, czy wymiennik nie jest zatkany (*) 3. Sprawdzić, czy syfon nie jest zatkany (*) (spust kondensatu) Jeżeli problem nadal występuje, wykonać kalibrację [AUTO SETUP] (**)."
             ]
           }
         ]
@@ -4284,7 +4285,7 @@
       "description": "Descriere"
     },
     "extras": [
-      "Este posibil să se identifice evacuările înfundate și schimbătorul de căldură înfundat, sau în orice caz prezența rezistenței la trecerea gazelor arse evacuare, prin verificarea presiunii mixerului la o viteză predefinită a ventilatorului (de exemplu, la viteza nominală).",
+      "Este posibil să se identifice evacuările înfundate și schimbătorul de căldură înfundat, sau în orice caz prezența rezistenței la trecerea gazelor arse evacuare, prin verificarea presiunii mixerului la o viteză predefinită a ventilatorului (de exemplu, la viteza nominală)",
       "Efectuați calibrarea, dacă este necesar, numai după ce ați verificat dacă evacuările sunt libere de obstacole, dacă sifonul nu este blocat și dacă schimbătorul de căldură nu este înfundat (*).",
       "Înainte de a înlocui valva de gaz, verificați-i funcționarea, setând P66 = 0 (parametrul pentru reducerea zgomotului)"
     ],
@@ -4325,7 +4326,7 @@
           {
             "cause": "Calibrare greșită",
             "solutions": [
-              "Efectuați procedura de Calibrare manuală completă."
+              "Efectuați procedura de calibrare [AUTO SETUP]."
             ]
           },
           {
@@ -4373,7 +4374,7 @@
           {
             "cause": "Anomalie electrod de detectare/aprindere",
             "solutions": [
-              "Controlați poziția electrodului de ionizare, curățându-l de eventualele depuneri, și efectuați procedura de Calibrare manuală completă. Eventual, înlocuiți electrodul."
+              "Controlați poziția electrodului de ionizare, curățându-l de eventualele depuneri, și efectuați procedura de calibrare [AUTO SETUP]. Eventual, înlocuiți electrodul."
             ]
           },
           {
@@ -4397,7 +4398,7 @@
           {
             "cause": "Calibrare greșită",
             "solutions": [
-              "Verificați parametrii combustiei (CO, CO2) și efectuați procedura de Calibrare manuală completă."
+              "Verificați parametrii combustiei (CO, CO2) și efectuați procedura de calibrare [AUTO SETUP]."
             ]
           }
         ]
@@ -4602,7 +4603,7 @@
           {
             "cause": "Secvență greșită de activare a calibrării Activarea calibrării cu arzătorul aprins",
             "solutions": [
-              "Resetați anomalia și efectuați Calibrarea manuală completă (**). Aveți grijă să nu o activați atunci când există cereri de căldură."
+              "Resetați anomalia și efectuați calibrarea completă (**). Aveți grijă să nu o activați atunci când există cereri de căldură."
             ]
           }
         ]
@@ -4619,7 +4620,7 @@
           {
             "cause": "Problemă care derivă din calibrarea care nu a fost efectuată corect",
             "solutions": [
-              "Verificați dacă sifonul (evacuarea condensului) este înfundat (*) Efectuați procedura de Calibrare manuală completă."
+              "Verificați dacă sifonul (evacuarea condensului) este înfundat (*) Efectuați procedura de calibrare [AUTO SETUP]."
             ]
           },
           {
@@ -4642,13 +4643,13 @@
           {
             "cause": "Înlocuirea cartelei",
             "solutions": [
-              "Resetați anomalia și continuați cu procedura de Calibrare manuală completă."
+              "Resetați anomalia și continuați cu procedura de calibrare [AUTO SETUP]."
             ]
           },
           {
             "cause": "Țevi de gaze arse înfundate. Presiune redusă gaze. Sifon de condens înfundat. Problemă de ardere sau de recirculație a gazelor arse.",
             "solutions": [
-              "Mai întâi rezolvați problema, resetați anomalia și verificați aprinderea corectă. Efectuați procedura de Calibrare manuală completă. Eventual înlocuiți cartela."
+              "Mai întâi rezolvați problema, resetați anomalia și verificați aprinderea corectă. Efectuați procedura de calibrare [AUTO SETUP]. Eventual înlocuiți cartela."
             ]
           }
         ]
@@ -4659,7 +4660,7 @@
           {
             "cause": "Eroare hardware sau software a cartelei electronice",
             "solutions": [
-              "Resetați anomalia și verificați aprinderea corectă. Efectuați procedura de Calibrare manuală completă. Eventual, dacă problema persistă, înlocuiți cartela."
+              "Resetați anomalia și verificați aprinderea corectă. Efectuați procedura de calibrare [AUTO SETUP]. Eventual, dacă problema persistă, înlocuiți cartela."
             ]
           }
         ]
@@ -4791,7 +4792,7 @@
           {
             "cause": "Problemă la reglarea combustiei",
             "solutions": [
-              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați Calibrarea manuală completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică. Dacă problema persistă, înlocuiți valva de gaz (***)"
+              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați calibrarea completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
             ]
           }
         ]
@@ -4947,7 +4948,7 @@
         "anomaly": "Presiune scăzută",
         "causes": [
           {
-            "cause": "Intrare presostat deschisă ( b06 = 3)",
+            "cause": "Intrare presostat deschisă (b06 = 3)",
             "solutions": [
               "Restabiliți presiunea în instalație"
             ]
@@ -4989,7 +4990,7 @@
           {
             "cause": "Cartelă este nouă sau centrala nu a fost calibrată încă",
             "solutions": [
-              "Efectuați procedura de Calibrare manuală completă."
+              "Efectuați procedura de calibrare [AUTO SETUP]."
             ]
           }
         ]
@@ -5000,7 +5001,7 @@
           {
             "cause": "1. Probleme cu presiunea gazului în instalație 2. Țevi aer/gaze arse înfundate 3. Înfundarea schimbătorului de căldură 4. Înfundarea sifonului 5. Recirculația gazelor arse/probleme de combustie 6. Anomalie electrod de detectare/aprindere",
             "solutions": [
-              "1. Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este greșită, reparați instalația 2. Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) 3. Verificați dacă schimbătorul de căldură este înfundat (*) 4. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) 5. Verificați circuitele de recirculare 6. Verificați poziția corectă și starea electrodului și a cablului Efectuați procedura de Calibrare manuală completă. Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
+              "1. Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este greșită, reparați instalația 2. Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) 3. Verificați dacă schimbătorul de căldură este înfundat (*) 4. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) 5. Verificați circuitele de recirculare 6. Verificați poziția corectă și starea electrodului și a cablului Efectuați procedura de calibrare [AUTO SETUP]. Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
             ]
           }
         ]
@@ -5011,7 +5012,7 @@
           {
             "cause": "1. Probleme cu presiunea gazului în instalație 2. Țevi aer/gaze arse înfundate 3. Înfundarea schimbătorului de căldură 4. Înfundarea sifonului 5. Recirculația gazelor arse/probleme de combustie 6. Anomalie electrod de detectare/aprindere",
             "solutions": [
-              "1. Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este greșită, reparați instalația 2. Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) 3. Verificați dacă schimbătorul de căldură este înfundat (*) 4. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) 5. Verificați circuitele de recirculare 6. Verificați poziția corectă și starea electrodului și a cablului Efectuați procedura de Calibrare manuală completă. Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
+              "1. Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este greșită, reparați instalația 2. Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) 3. Verificați dacă schimbătorul de căldură este înfundat (*) 4. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) 5. Verificați circuitele de recirculare 6. Verificați poziția corectă și starea electrodului și a cablului Efectuați procedura de calibrare [AUTO SETUP]. Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
             ]
           }
         ]
@@ -5022,7 +5023,7 @@
           {
             "cause": "1. Probleme cu presiunea gazului în instalație 2. Țevi aer/gaze arse înfundate 3. Înfundarea schimbătorului de căldură 4. Înfundarea sifonului 5. Recirculația gazelor arse/probleme de combustie 6. Anomalie electrod de detectare/aprindere",
             "solutions": [
-              "1. Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este greșită, reparați instalația 2. Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) 3. Verificați dacă schimbătorul de căldură este înfundat (*) 4. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) 5. Verificați circuitele de recirculare 6. Verificați poziția corectă și starea electrodului și a cablului Efectuați procedura de Calibrare manuală completă. Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
+              "1. Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este greșită, reparați instalația 2. Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) 3. Verificați dacă schimbătorul de căldură este înfundat (*) 4. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) 5. Verificați circuitele de recirculare 6. Verificați poziția corectă și starea electrodului și a cablului Efectuați procedura de calibrare [AUTO SETUP]. Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
             ]
           }
         ]
@@ -5044,7 +5045,7 @@
           {
             "cause": "Problemă la reglarea combustiei",
             "solutions": [
-              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați Calibrarea manuală completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică. Dacă problema persistă, înlocuiți valva de gaz (***)"
+              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați calibrarea completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
             ]
           }
         ]
@@ -5055,7 +5056,7 @@
           {
             "cause": "Problemă la reglarea combustiei",
             "solutions": [
-              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați Calibrarea manuală completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică. Dacă problema persistă, înlocuiți valva de gaz (***)"
+              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați calibrarea completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
             ]
           }
         ]
@@ -5066,7 +5067,7 @@
           {
             "cause": "Problemă la reglarea combustiei",
             "solutions": [
-              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați Calibrarea manuală completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică. Dacă problema persistă, înlocuiți valva de gaz (***)"
+              "• Verificați circuitele de recirculare • Controlați tipul de evacuare (evacuare specifică antivânt) • Verificați poziția corectă și starea electrodului și a cablului. • Verificați dacă țevile de evacuare a gazelor arse sunt înfundate (*) • Verificați dacă schimbătorul de căldură este înfundat (*) • Verificați dacă sifonul (evacuarea condensului) este înfundat (*) • Verificați parametrii de combustie • Efectuați calibrarea completă (**) • Verificați presiunea gazului la intrare, atât statică, cât și dinamică; dacă este prea scăzută, controlați instalația Dacă problema persistă, înlocuiți cartela electronică Dacă problema persistă, înlocuiți valva de gaz (***)"
             ]
           }
         ]
@@ -5088,7 +5089,7 @@
           {
             "cause": "Probleme de contact/continuitate electrică Probleme la electrod Probleme de combustie",
             "solutions": [
-              "Verificați cablajul electrodului de ionizare. Controlați integritatea electrodului. Dacă problema persistă, efectuați o Calibrare manuală completă (**)."
+              "Verificați cablajul electrodului de ionizare. Controlați integritatea electrodului. Dacă problema persistă, efectuați o calibrare (**)."
             ]
           }
         ]
@@ -5099,7 +5100,7 @@
           {
             "cause": "1. Țevi de aer/gaze arse înfundate 2. Înfundarea schimbătorului de căldură 3. Înfundarea sifonului (evacuarea condensului)",
             "solutions": [
-              "1. Verificați dacă țevile sunt înfundate (*) 2. Verificați dacă schimbătorul de căldură este înfundat (*) 3. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) Dacă problema persistă, efectuați o Calibrare manuală completă (**)."
+              "1. Verificați dacă țevile sunt înfundate (*) 2. Verificați dacă schimbătorul de căldură este înfundat (*) 3. Verificați dacă sifonul (evacuarea condensului) este înfundat (*) Dacă problema persistă, efectuați o calibrare [AUTO SETUP] (**)."
             ]
           }
         ]
