@@ -453,11 +453,7 @@ def test_programming_temperature_setter_activates_override_before_writing():
     entity.runtime.control_thermostat.assert_awaited_once_with(
         ("override_temperature", 21.5),
         sdid="1234abcd",
-        expected_mode=0,
-        expected_temperature=21.5,
-        expected_temperature_key="room_override_target_temperature",
         before_payload=("override_state", True),
-        expected_override_active=True,
     )
 
     entity._state["room_override_active"] = True
@@ -466,15 +462,11 @@ def test_programming_temperature_setter_activates_override_before_writing():
     entity.runtime.control_thermostat.assert_awaited_once_with(
         ("override_temperature", 22),
         sdid="1234abcd",
-        expected_mode=0,
-        expected_temperature=22.0,
-        expected_temperature_key="room_override_target_temperature",
         before_payload=None,
-        expected_override_active=True,
     )
 
 
-def test_thermostat_control_waits_for_override_before_setting_temperature():
+def test_thermostat_control_publishes_without_waiting_for_readback():
     runtime_tree = ast.parse((ROOT / "runtime.py").read_text())
     runtime_class = next(
         node
@@ -486,47 +478,15 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
         for node in runtime_class.body
         if isinstance(node, ast.AsyncFunctionDef) and node.name == "control_thermostat"
     )
-    set_state = next(
-        node
-        for node in runtime_class.body
-        if isinstance(node, ast.FunctionDef) and node.name == "_set_thermostat_state"
-    )
-    update_schedule = next(
-        node
-        for node in runtime_class.body
-        if isinstance(node, ast.FunctionDef)
-        and node.name == "_update_thermostat_schedule_state"
-    )
     events = []
-    responses = iter(
-        (
-            {"room_mode": 0, "room_override_active": False},
-            {"room_mode": 0, "room_override_active": True},
-            {
-                "room_mode": 0,
-                "room_override_active": True,
-                "room_override_target_temperature": 21.0,
-            },
-        )
-    )
 
     async def publish(payload):
         events.append(("publish", payload))
 
-    async def get_points(*args):
-        events.append(("readback",))
-        return next(responses)
-
-    async def sleep(delay):
-        events.append(("sleep", delay))
-
-    namespace = {
-        "asyncio": types.SimpleNamespace(sleep=sleep),
-        "parse_thermostat_points": lambda points, manual_temp_flag: points,
-    }
+    namespace = {"asyncio": asyncio}
     exec(
         compile(
-            ast.Module(body=[control, set_state, update_schedule], type_ignores=[]),
+            ast.Module(body=[control], type_ignores=[]),
             str(ROOT / "runtime.py"),
             "exec",
         ),
@@ -534,81 +494,25 @@ def test_thermostat_control_waits_for_override_before_setting_temperature():
     )
 
     runtime = types.SimpleNamespace(
-        _thermostat_control_lock=asyncio.Lock(),
+        _thermostat_control_locks={},
         publish=publish,
-        _api=types.SimpleNamespace(thermostat_points=get_points),
-        entry=types.SimpleNamespace(data={"device": {"device_code": "boiler"}}),
-        _thermostat_sdid="1234abcd",
-        _thermostat_manual_temp_flag=0x1010,
-        _thermostat_programs={},
-        _thermostat_program_readback={},
-        _thermostat_rest_programs={},
-        _thermostat_program_temperatures={},
-        _thermostat_program_temperature_readback={},
-        state={},
-        on_update=lambda state: None,
+        _api=types.SimpleNamespace(thermostat_points=AsyncMock()),
     )
-    runtime._set_thermostat_state = types.MethodType(
-        namespace["_set_thermostat_state"], runtime
-    )
-    runtime._update_thermostat_schedule_state = types.MethodType(
-        namespace["_update_thermostat_schedule_state"], runtime
+    runtime.control_thermostat = types.MethodType(
+        namespace["control_thermostat"], runtime
     )
     asyncio.run(
-        namespace["control_thermostat"](
-            runtime,
+        runtime.control_thermostat(
             b"temperature",
-            expected_mode=0,
-            expected_temperature=21.0,
-            expected_temperature_key="room_override_target_temperature",
+            sdid="1234abcd",
             before_payload=b"enable",
-            expected_override_active=True,
         )
     )
     assert events == [
         ("publish", b"enable"),
-        ("readback",),
-        ("sleep", 1),
-        ("readback",),
         ("publish", b"temperature"),
-        ("readback",),
     ]
-
-    events.clear()
-    responses = iter(
-        (
-            {
-                "room_mode": 0,
-                "room_override_active": True,
-                "room_override_target_temperature": 20.0,
-            },
-            {
-                "room_mode": 0,
-                "room_override_active": True,
-                "room_override_target_temperature": 20.0,
-            },
-            {
-                "room_mode": 0,
-                "room_override_active": True,
-                "room_override_target_temperature": 20.0,
-            },
-        )
-    )
-    try:
-        asyncio.run(
-            namespace["control_thermostat"](
-                runtime,
-                b"temperature",
-                expected_mode=0,
-                expected_temperature=21.0,
-                expected_temperature_key="room_override_target_temperature",
-                expected_override_active=True,
-            )
-        )
-    except RuntimeError as err:
-        assert "21.0" in str(err) and "20.0" in str(err)
-    else:
-        raise AssertionError("unconfirmed thermostat target was accepted")
+    runtime._api.thermostat_points.assert_not_awaited()
 
 
 def test_thermostat_state_is_isolated_for_each_secondary_device():
@@ -3331,9 +3235,8 @@ def test_room_thermostat_api_is_read_only_and_sensors_are_separate():
     assert '"room_base_target_temperature"' not in sensor
     assert '"room_override_target_temperature"' not in sensor
     runtime = (ROOT / "runtime.py").read_text()
-    assert "control_thermostat" in runtime and "readback did not confirm" in runtime
-    assert "expected_temperature_key" in runtime
-    assert "expected_override_active" in runtime
+    assert "control_thermostat" in runtime
+    assert "readback did not confirm" not in runtime
     assert '"heating_modulation"' in sensor
     assert 'elif state_key == "heating_modulation"' in sensor
     assert (

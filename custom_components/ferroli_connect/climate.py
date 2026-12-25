@@ -147,10 +147,7 @@ class FerroliHeating(ClimateEntity):
         await self._control_allowed()
         mode = self._state.get("room_mode")
         before_payload = None
-        expected_override_active = None
         if mode == THERMOSTAT_MODE_PROGRAMMING:
-            expected_temperature_key = "room_override_target_temperature"
-            expected_override_active = True
             if self._state.get("room_override_active") is not True:
                 before_payload = thermostat_override_state_command(
                     self.sdid, True, **self._header()
@@ -160,7 +157,6 @@ class FerroliHeating(ClimateEntity):
                 raise RuntimeError(
                     "A valid saved manual target is required before changing temperature"
                 )
-            expected_temperature_key = "room_manual_target_temperature"
         else:
             raise RuntimeError(
                 "Temperature changes require known OFF, manual, or schedule mode"
@@ -180,11 +176,7 @@ class FerroliHeating(ClimateEntity):
         await self.runtime.control_thermostat(
             packet,
             sdid=self.sdid,
-            expected_mode=mode,
-            expected_temperature=float(value),
-            expected_temperature_key=expected_temperature_key,
             before_payload=before_payload,
-            expected_override_active=expected_override_active,
         )
 
     async def async_set_hvac_mode(self, hvac_mode):
@@ -219,5 +211,4 @@ class FerroliHeating(ClimateEntity):
         await self.runtime.control_thermostat(
             thermostat_mode_command(self.sdid, mode, **self._header()),
             sdid=self.sdid,
-            expected_mode=mode,
         )

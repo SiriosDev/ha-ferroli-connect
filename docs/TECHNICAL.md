@@ -21,7 +21,8 @@ MAC address, or Wi-Fi box identifiers for them.
 
 - The climate entity reports each thermostat's room temperature, effective
   target, and supported mode/preset. Thermostat target and mode writes are
-  opt-in and require a matching telemetry readback.
+  opt-in and reported after publication; regular polling updates the displayed
+  state afterward.
 - Boiler heating-water and DHW target number entities are separately
   opt-in. Supported ranges are 25–85 °C and 30–65 °C respectively, in
   integer-degree steps; writes require matching MQTT telemetry readback.

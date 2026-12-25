@@ -824,14 +824,10 @@ class FerroliRuntime:
         self,
         payload: bytes,
         *,
-        expected_mode: int,
         sdid: str | None = None,
-        expected_temperature: float | None = None,
-        expected_temperature_key: str = "room_manual_target_temperature",
         before_payload: bytes | None = None,
-        expected_override_active: bool | None = None,
     ) -> None:
-        """Publish a command sequence, then require REST readback without optimistic state."""
+        """Publish a thermostat command sequence without waiting for readback."""
         manual_temp_flags = getattr(self, "_thermostat_manual_temp_flags", {})
         if sdid is None:
             sdid = getattr(self, "_thermostat_sdid", None)
@@ -844,78 +840,10 @@ class FerroliRuntime:
             lock = self._thermostat_control_lock
         else:
             lock = locks.setdefault(sdid, asyncio.Lock())
-        manual_temp_flag = manual_temp_flags.get(
-            sdid, getattr(self, "_thermostat_manual_temp_flag", None)
-        )
-        if manual_temp_flag is None:
-            raise RuntimeError("Thermostat firmware profile is unavailable")
         async with lock:
             if before_payload is not None:
-                if expected_override_active is not True:
-                    raise ValueError(
-                        "Override activation requires an active-state readback"
-                    )
                 await self.publish(before_payload)
-                override_confirmed = False
-                for attempt in range(3):
-                    if attempt:
-                        await asyncio.sleep(1)
-                    points = parse_thermostat_points(
-                        await self._api.thermostat_points(
-                            str(self.entry.data["device"]["device_code"]), sdid
-                        ),
-                        manual_temp_flag=manual_temp_flag,
-                    )
-                    if (
-                        points.get("room_mode") == expected_mode
-                        and points.get("room_override_active") is True
-                    ):
-                        override_confirmed = True
-                        break
-                if not override_confirmed:
-                    raise RuntimeError(
-                        "Thermostat override activation was published but readback "
-                        "did not confirm it"
-                    )
             await self.publish(payload)
-            last_readback = {}
-            for attempt in range(3):
-                if attempt:
-                    await asyncio.sleep(1)
-                points = parse_thermostat_points(
-                    await self._api.thermostat_points(
-                        str(self.entry.data["device"]["device_code"]), sdid
-                    ),
-                    manual_temp_flag=manual_temp_flag,
-                )
-                last_readback = {
-                    "room_mode": points.get("room_mode"),
-                    expected_temperature_key: points.get(expected_temperature_key),
-                    "room_override_active": points.get("room_override_active"),
-                }
-                confirmed = points.get("room_mode") == expected_mode
-                if expected_temperature is not None:
-                    confirmed = (
-                        confirmed
-                        and points.get(expected_temperature_key) == expected_temperature
-                    )
-                if expected_override_active is not None:
-                    confirmed = (
-                        confirmed
-                        and points.get("room_override_active")
-                        == expected_override_active
-                    )
-                if confirmed:
-                    self._set_thermostat_state(sdid, points)
-                    self._update_thermostat_schedule_state(sdid)
-                    return
-            raise RuntimeError(
-                "Thermostat command was published but readback did not confirm it "
-                f"(expected mode={expected_mode}, "
-                f"{expected_temperature_key}={expected_temperature}, "
-                f"override_active={expected_override_active}; "
-                f"latest readback={last_readback})"
-            )
 
     def next_message_id(self) -> int:
         self._message_id = self._message_id % 255 + 1
